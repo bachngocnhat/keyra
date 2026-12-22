@@ -3,13 +3,12 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
-    @State private var targets: [Int: String] = [:]
 
     var body: some View {
         NavigationSplitView {
             List(selection: Binding(get: { model.screen }, set: { if let next = $0 { model.screen = next } })) {
                 ForEach(Screen.sections, id: \.title) { section in
-                    Section(section.title) {
+                    Section {
                         ForEach(section.screens) { screen in
                             HStack(spacing: 10) {
                                 IconTile(screen: screen)
@@ -18,6 +17,10 @@ struct RootView: View {
                             .padding(.vertical, 2)
                             .tag(screen)
                         }
+                    } header: {
+                        Text(section.title)
+                            .font(.caption.weight(.heavy))
+                            .foregroundStyle(section.screens[0].palette.start)
                     }
                 }
             }
@@ -35,20 +38,7 @@ struct RootView: View {
                 ConnectionTile().padding(12)
             }
         } detail: {
-            VStack(spacing: 0) {
-                content
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .entrance()
-                    .id(model.screen)
-                    .overlay(alignment: .bottom) { NoteSparks().frame(height: 130).padding(.horizontal, 32) }
-                    .overlay(alignment: .top) { ToastView() }
-                PianoCase { PianoView(targets: targets) }
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 18)
-            }
-            .onPreferenceChange(TargetsKey.self) { targets = $0 }
-            .background { AppBackground(palette: model.screen.palette) }
-            .tint(model.tint)
+            ScreenDetail()
             .navigationTitle(model.screen.title)
             .toolbar { toolbar }
         }
@@ -58,6 +48,66 @@ struct RootView: View {
         } message: {
             Text(model.errorMessage ?? "")
         }
+    }
+
+    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        ToolbarItemGroup {
+            ConnectionButton()
+            Button("Xuống một quãng tám", systemImage: "chevron.left") { model.shiftOctave(-12) }
+            Button("Lên một quãng tám", systemImage: "chevron.right") { model.shiftOctave(12) }
+            Menu {
+                ForEach(Instrument.builtIn, id: \.self) { instrument in
+                    Button(instrument.name) { model.select(instrument) }
+                }
+                Divider()
+                Button("Một file cho cả đàn…") { model.chooseSoundFile() }
+                Button("Mỗi phím một file…") { model.chooseKeySounds() }
+            } label: {
+                Label(model.soundName, systemImage: "pianokeys").labelStyle(.titleAndIcon)
+            }
+            Menu {
+                ForEach(Groove.all) { groove in Button(groove.title) { model.startGroove(groove) } }
+                Divider()
+                Button("Tắt") { model.stopGroove() }
+            } label: {
+                Label(model.groove?.title ?? "Nhịp", systemImage: "metronome").labelStyle(.titleAndIcon)
+            }
+            Stepper("\(Int(model.bpm)) BPM", value: Binding(get: { model.bpm }, set: { model.bpm = $0 }), in: 40...200, step: 5)
+            Button(model.studio.isRecording ? "Dừng ghi" : "Ghi", systemImage: model.studio.isRecording ? "stop.circle.fill" : "record.circle") {
+                model.studio.toggleRecording()
+            }
+            .labelStyle(.titleAndIcon)
+            .tint(model.studio.isRecording ? .red : nil)
+            SettingsLink { Label("Cài đặt", systemImage: "gearshape") }
+        }
+    }
+}
+
+/// The open screen above the shared keyboard, on its coloured page.
+struct ScreenDetail: View {
+    @Environment(AppModel.self) private var model
+    @State private var targets: [Int: String] = [:]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            VStack(spacing: 0) {
+                if model.screen.hasBanner {
+                    ScreenBanner().padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 4)
+                }
+                content.frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .entrance()
+            .id(model.screen)
+            .overlay(alignment: .bottom) { NoteSparks().frame(height: 130).padding(.horizontal, 32) }
+            .overlay(alignment: .top) { ToastView() }
+            PianoCase { PianoView(targets: targets) }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 18)
+        }
+        .onPreferenceChange(TargetsKey.self) { targets = $0 }
+        .background { AppBackground(palette: model.screen.palette) }
+        .tint(model.tint)
     }
 
     @ViewBuilder private var content: some View {
@@ -87,37 +137,6 @@ struct RootView: View {
         }
     }
 
-    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
-        ToolbarItemGroup {
-            ConnectionButton()
-            Button("Xuống một quãng tám", systemImage: "chevron.left") { model.shiftOctave(-12) }
-            Button("Lên một quãng tám", systemImage: "chevron.right") { model.shiftOctave(12) }
-            Menu {
-                ForEach(Instrument.builtIn, id: \.self) { instrument in
-                    Button(instrument.name) { model.select(instrument) }
-                }
-                Divider()
-                Button("Một file cho cả đàn…") { model.chooseSoundFile() }
-                Button("Mỗi phím một file…") { model.chooseKeySounds() }
-            } label: {
-                Label(model.soundName, systemImage: "pianokeys").labelStyle(.titleAndIcon)
-            }
-            Menu {
-                ForEach(Groove.all) { groove in Button(groove.title) { model.startGroove(groove) } }
-                Divider()
-                Button("Tắt") { model.stopGroove() }
-            } label: {
-                Label(model.groove?.title ?? "Nhịp", systemImage: "metronome").labelStyle(.titleAndIcon)
-            }
-            Stepper("\(Int(model.bpm)) BPM", value: Binding(get: { model.bpm }, set: { model.bpm = $0 }), in: 40...200, step: 5)
-            Button(model.isRecording ? "Dừng ghi" : "Ghi", systemImage: model.isRecording ? "stop.circle.fill" : "record.circle") {
-                model.toggleRecording()
-            }
-            .labelStyle(.titleAndIcon)
-            .tint(model.isRecording ? .red : nil)
-            SettingsLink { Label("Cài đặt", systemImage: "gearshape") }
-        }
-    }
 }
 
 /// Lets each screen tell the shared keyboard which keys to outline.
@@ -137,17 +156,48 @@ extension Color {
     })
 }
 
+/// A small score tile with its own colour and icon, chosen from the title.
 struct Stat: View {
     let title: String
     let value: String
 
-    var body: some View {
-        VStack(spacing: 2) {
-            Text(value).font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit()
-            Text(title).font(.callout).foregroundStyle(.secondary)
+    private var style: (icon: String, palette: Palette) {
+        switch title {
+        case "Đúng": ("checkmark", Palette(start: Color(hex: 0x2FBF71), end: Color(hex: 0x16936B)))
+        case "Sai": ("xmark", Palette.coral)
+        case "Chuỗi", "Liên tiếp": ("flame.fill", Palette.amber)
+        case "Chính xác", "Độ đều": ("scope", Palette.sky)
+        case "Điểm": ("star.fill", Palette(start: Color(hex: 0xF7B500), end: Color(hex: 0xEE7A16)))
+        case "Cấp": ("bolt.fill", Palette.orchid)
+        case "Mạng": ("heart.fill", Palette.flamingo)
+        case "Vòng": ("repeat", Palette.aqua)
+        case "Nốt mỗi giây": ("speedometer", Palette.lime)
+        default: ("music.note", Palette.violet)
         }
-        .frame(minWidth: 74)
-        .card(padding: 11, radius: 18)
+    }
+
+    var body: some View {
+        let style = style
+        HStack(spacing: 10) {
+            Image(systemName: style.icon)
+                .font(.system(size: 15, weight: .heavy))
+                .foregroundStyle(Color.white)
+                .frame(width: 34, height: 34)
+                .background(style.palette.gradient, in: Circle())
+                .shadow(color: style.palette.end.opacity(0.4), radius: 4, y: 2)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(value).font(.system(size: 24, weight: .heavy, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(style.palette.end)
+                Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.leading, 10)
+        .padding(.trailing, 16)
+        .padding(.vertical, 8)
+        .frame(minWidth: 110, alignment: .leading)
+        .background(.background, in: Capsule())
+        .overlay(Capsule().stroke(style.palette.start.opacity(0.25), lineWidth: 1.5))
+        .shadow(color: style.palette.end.opacity(0.15), radius: 8, y: 4)
     }
 }
 
@@ -165,7 +215,9 @@ struct PianoCase<Keys: View>: View {
                 }
             }
             .frame(height: 26)
-            Rectangle().fill(Color(hex: 0x9E2436)).frame(height: 5)
+            // A rainbow felt strip instead of the usual red.
+            Rectangle().fill(LinearGradient(colors: [Draw.coral, Draw.sun, Draw.mint, Draw.sky, Draw.grape, Draw.coral],
+                                            startPoint: .leading, endPoint: .trailing)).frame(height: 5)
             keys.frame(height: 184)
         }
         .padding(.horizontal, 12)
@@ -184,8 +236,20 @@ extension View {
 private struct PianoKeyReceiver: ViewModifier {
     @Environment(AppModel.self) private var model
     let action: (PlayedNote) -> Void
+    @State private var id: UUID?
 
-    func body(content: Content) -> some View { content.onAppear { model.onNote = action } }
+    func body(content: Content) -> some View {
+        content
+            .onAppear {
+                // Appearing twice must not leave a stale listener behind.
+                if let id { model.stopListening(id) }
+                id = model.listen(action)
+            }
+            .onDisappear {
+                if let id { model.stopListening(id) }
+                id = nil
+            }
+    }
 }
 
 struct Heading: View {

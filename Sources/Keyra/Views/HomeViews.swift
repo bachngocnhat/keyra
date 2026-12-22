@@ -41,7 +41,10 @@ struct TodayView: View {
                     }
                     .frame(width: 190)
                     .card()
-                    VStack(spacing: 10) { ForEach(plan, id: \.title) { row($0, count: day.counts[$0.screen.rawValue] ?? 0) } }
+                    VStack(spacing: 10) {
+                        ForEach(plan, id: \.title) { row($0, count: day.counts[$0.screen.rawValue] ?? 0) }
+                        if !reviews.isEmpty { reviewCard }
+                    }
                 }
                 Text("Chơi mà học").font(.system(size: 24, weight: .bold, design: .rounded))
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 16)], spacing: 16) {
@@ -73,6 +76,33 @@ struct TodayView: View {
             .frame(maxWidth: 1040)
             .frame(maxWidth: .infinity)
         }
+    }
+
+    /// Finished songs and exercises that are due to be played again, at most three.
+    private var reviews: [(piece: Piece, screen: Screen)] {
+        let known = Library.songs.map { ($0, Screen.songs) } + Library.exercises.map { ($0, Screen.exercises) }
+        let byID = Dictionary(known.map { ($0.0.id, $0) }) { first, _ in first }
+        return model.data.dueReviews().compactMap { byID[$0] }.prefix(3).map { (piece: $0.0, screen: $0.1) }
+    }
+
+    private var reviewCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Ôn lại hôm nay", systemImage: "arrow.counterclockwise.circle.fill").font(.headline)
+            Text("Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.").font(.callout).foregroundStyle(.secondary)
+            ForEach(reviews, id: \.piece.id) { item in
+                Button { model.open(item.piece, on: item.screen) } label: {
+                    HStack {
+                        IconTile(screen: item.screen, size: 28)
+                        Text(item.piece.title)
+                        Spacer()
+                        Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .card(padding: 12, radius: 18)
     }
 
     private func row(_ item: (title: String, screen: Screen, goal: Int), count: Int) -> some View {
@@ -273,7 +303,7 @@ struct StudioView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        @Bindable var model = model
+        @Bindable var studio = model.studio
         VStack(alignment: .leading, spacing: 14) {
             if model.data.takes.isEmpty {
                 HeroCard(palette: model.screen.palette, artwork: .studio) {
@@ -282,13 +312,13 @@ struct StudioView: View {
                 }
             }
             HStack(spacing: 14) {
-                Button(model.isRecording ? "Dừng và lưu" : "Ghi bản mới",
-                       systemImage: model.isRecording ? "stop.fill" : "record.circle") { model.toggleRecording() }
+                Button(model.studio.isRecording ? "Dừng và lưu" : "Ghi bản mới",
+                       systemImage: model.studio.isRecording ? "stop.fill" : "record.circle") { model.studio.toggleRecording() }
                     .buttonStyle(.borderedProminent).tint(.red)
-                Button("Lưu 5 phút vừa chơi", systemImage: "clock.arrow.circlepath") { model.saveJournal() }
-                Button("Nhập .mid", systemImage: "square.and.arrow.down") { model.importMIDI() }
-                Toggle("Phát lặp lại", isOn: $model.loopsPlayback)
-                if model.isCapturingAudio { Label("Đang xuất âm thanh", systemImage: "waveform").foregroundStyle(.secondary) }
+                Button("Lưu 5 phút vừa chơi", systemImage: "clock.arrow.circlepath") { model.studio.saveJournal() }
+                Button("Nhập .mid", systemImage: "square.and.arrow.down") { model.studio.importMIDI() }
+                Toggle("Phát lặp lại", isOn: $studio.loopsPlayback)
+                if model.studio.isCapturingAudio { Label("Đang xuất âm thanh", systemImage: "waveform").foregroundStyle(.secondary) }
             }
             .controlSize(.large)
             ScrollView {
@@ -307,29 +337,29 @@ private struct TakeRow: View {
         let isPlaying = model.playingID == take.id.uuidString
         HStack {
             Button(isPlaying ? "Dừng" : "Nghe", systemImage: isPlaying ? "stop.fill" : "play.fill") {
-                if isPlaying { model.stopPlayback() } else { model.play(take.notes, id: take.id.uuidString, loops: model.loopsPlayback) }
+                if isPlaying { model.stopPlayback() } else { model.play(take.notes, id: take.id.uuidString, loops: model.studio.loopsPlayback) }
             }
             .labelStyle(.iconOnly)
             VStack(alignment: .leading) {
-                TextField("Tên", text: Binding(get: { take.name }, set: { name in model.update(take) { $0.name = name } }))
+                TextField("Tên", text: Binding(get: { take.name }, set: { name in model.studio.update(take) { $0.name = name } }))
                     .textFieldStyle(.plain).font(.headline)
                 Text("\(take.notes.count) nốt, \(Int(take.duration.rounded())) giây").foregroundStyle(.secondary)
             }
             .frame(width: 210)
             NoteRibbon(notes: take.notes, duration: take.duration).frame(height: 44)
-            Button("Ghi chồng", systemImage: "plus.square.on.square") { model.toggleRecording(over: take) }.disabled(model.isRecording)
+            Button("Ghi chồng", systemImage: "plus.square.on.square") { model.studio.toggleRecording(over: take) }.disabled(model.studio.isRecording)
             Menu("Sửa") {
-                Button("Chỉnh đúng nhịp (\(Int(model.bpm)) BPM)") { model.update(take) { $0.notes = $0.quantized(bpm: model.bpm) } }
-                Button("Lên nửa cung") { model.update(take) { $0.notes = $0.transposed(by: 1) } }
-                Button("Xuống nửa cung") { model.update(take) { $0.notes = $0.transposed(by: -1) } }
+                Button("Chỉnh đúng nhịp (\(Int(model.bpm)) BPM)") { model.studio.update(take) { $0.notes = $0.quantized(bpm: model.bpm) } }
+                Button("Lên nửa cung") { model.studio.update(take) { $0.notes = $0.transposed(by: 1) } }
+                Button("Xuống nửa cung") { model.studio.update(take) { $0.notes = $0.transposed(by: -1) } }
             }
             .frame(width: 80)
             Menu("Xuất") {
-                Button("File MIDI (.mid)") { model.exportMIDI(take) }
-                Button("Âm thanh (.m4a)") { model.exportAudio(take) }
+                Button("File MIDI (.mid)") { model.studio.exportMIDI(take) }
+                Button("Âm thanh (.m4a)") { model.studio.exportAudio(take) }
             }
             .frame(width: 80)
-            Button("Xóa", systemImage: "trash", role: .destructive) { model.delete(take) }.labelStyle(.iconOnly)
+            Button("Xóa", systemImage: "trash", role: .destructive) { model.studio.delete(take) }.labelStyle(.iconOnly)
         }
         .card(padding: 12, radius: 18)
     }
@@ -395,17 +425,17 @@ private struct LatencyTest: View {
     private func measure() {
         isRunning = true
         taps = []
-        let previous = model.onNote
         let interval = 0.6
         let begin = AppModel.now + 0.5
-        model.onNote = { taps.append($0.time - begin) }
+        // Borrow the keys from the open screen; it gets them back when the test ends.
+        let listener = model.listen { taps.append($0.time - begin) }
         Task {
             for beat in 0..<12 {
                 try? await Task.sleep(for: .seconds(max(begin + Double(beat) * interval - AppModel.now, 0)))
                 model.click(accent: beat % 4 == 0)
             }
             try? await Task.sleep(for: .seconds(interval))
-            model.onNote = previous
+            model.stopListening(listener)
             isRunning = false
             if taps.count < 6 {
                 message = "Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ."

@@ -10,6 +10,8 @@ struct LessonPlayer: View {
     @State private var last: Int
     @State private var loops = false
     @State private var rounds = 0
+    @State private var hand = Hand.both
+    @State private var showsStaff = false
 
     init(piece: Piece) {
         self.piece = piece
@@ -21,6 +23,9 @@ struct LessonPlayer: View {
     private var section: Piece {
         Piece(id: piece.id, title: piece.title, steps: Array(piece.steps[(first - 1)..<last]))
     }
+
+    /// What the player presses: the section, for the chosen hand.
+    private var practised: Piece { section.part(hand) }
 
     var body: some View {
         VStack(spacing: 14) {
@@ -37,7 +42,12 @@ struct LessonPlayer: View {
                 }
                 .frame(width: 62, height: 62)
             }
-            strip
+            if showsStaff {
+                StaffStrip(steps: lesson.steps, index: lesson.index, collected: lesson.collected)
+                    .frame(height: 170)
+            } else {
+                strip
+            }
             HStack(spacing: 14) {
                 Button(model.playingID == piece.id ? "Dừng" : "Nghe mẫu",
                        systemImage: model.playingID == piece.id ? "stop.fill" : "play.fill") {
@@ -48,12 +58,22 @@ struct LessonPlayer: View {
                 Stepper("Từ bước \(first)", value: $first, in: 1...last)
                 Stepper("đến \(last)", value: $last, in: first...piece.steps.count)
             }
+            HStack(spacing: 14) {
+                Picker("Bạn chơi", selection: $hand) { ForEach(Hand.allCases, id: \.self) { Text($0.title).tag($0) } }
+                    .pickerStyle(.segmented).frame(width: 300)
+                Picker("Hiện", selection: $showsStaff) {
+                    Text("Tên nốt").tag(false)
+                    Text("Khuông nhạc").tag(true)
+                }
+                .pickerStyle(.segmented).frame(width: 230)
+            }
         }
         .card()
         .overlay { if lesson.isFinished { Confetti() } }
         .padding()
         .onChange(of: first) { restart() }
         .onChange(of: last) { restart() }
+        .onChange(of: hand) { restart() }
         .onAppear { model.focus(on: piece.steps.flatMap(\.notes)) }
         .onPianoKey { played in
             guard !lesson.isFinished else { return }
@@ -66,6 +86,7 @@ struct LessonPlayer: View {
     }
 
     private var status: String {
+        if lesson.steps.isEmpty { return "Đoạn này không có nốt nào cho \(hand.title.lowercased())." }
         if lesson.isFinished {
             return lesson.mistakes == 0 ? "Hoàn thành, không sai nốt nào." : "Hoàn thành, sai \(lesson.mistakes) lần. Thử lại chậm hơn nhé."
         }
@@ -100,16 +121,16 @@ struct LessonPlayer: View {
     }
 
     private func restart() {
-        lesson = SequenceLesson(steps: section.steps)
+        lesson = SequenceLesson(steps: practised.steps)
         rounds = 0
     }
 
     private func finish() {
-        // Only the whole piece counts as completed.
-        if first == 1, last == piece.steps.count { model.complete(piece.id) }
+        // Only the whole piece with both hands counts as completed.
+        if first == 1, last == piece.steps.count, hand == .both { model.complete(piece.id) }
         if loops {
             rounds += 1
-            lesson = SequenceLesson(steps: section.steps)
+            lesson = SequenceLesson(steps: practised.steps)
         }
     }
 }
@@ -157,6 +178,7 @@ struct PieceBrowser: View {
                 .padding(16)
             }
             .frame(width: 300)
+            .onAppear { if let requested = model.takeRequestedPiece() { selection = requested } }
             if let piece {
                 LessonPlayer(piece: piece).id(piece.id).frame(maxWidth: .infinity)
             }
@@ -237,9 +259,9 @@ struct SongsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PieceBrowser(pieces: Library.songs + model.data.takes.map { Piece(id: $0.id.uuidString, title: $0.name, recorded: $0.notes) })
+            PieceBrowser(pieces: Library.songs + model.takePieces)
             HStack {
-                Button("Nhập file .mid", systemImage: "square.and.arrow.down") { model.importMIDI() }
+                Button("Nhập file .mid", systemImage: "square.and.arrow.down") { model.studio.importMIDI() }
                 Text("File nhập và bản ghi của bạn đều thành bài để luyện.").foregroundStyle(.secondary)
             }
             .padding(.bottom, 14)
@@ -291,7 +313,7 @@ struct FindNoteView: View {
         .preference(key: TargetsKey.self, value: showHint ? targets : [:])
     }
 
-    private func restart() { quiz = NoteQuiz(includeBlackKeys: includeBlackKeys, weakness: model.data.weakness) }
+    private func restart() { quiz = NoteQuiz(includeBlackKeys: includeBlackKeys, weakness: model.weakness) }
 
     /// Any octave is accepted, so outline every matching key on screen.
     private var targets: [Int: String] {
@@ -311,7 +333,6 @@ struct StaffView: View {
 
     var body: some View {
         VStack(spacing: 18) {
-            Text("Nhấn đúng phím của nốt trên khuông").font(.title2).foregroundStyle(.secondary)
             HStack(spacing: 24) {
                 Companion(size: 130)
                 staff.frame(width: 340, height: 220).card()
@@ -438,5 +459,64 @@ struct RhythmView: View {
             phase = .idle
             if accuracy >= 0.99 { model.count() }
         }
+    }
+}
+
+/// The steps on a grand staff, scrolling so the current step stays near the left.
+struct StaffStrip: View {
+    @Environment(AppModel.self) private var model
+    let steps: [Step]
+    let index: Int
+    let collected: Set<Int>
+
+    var body: some View {
+        let tint = model.tint
+        Canvas { context, size in
+            let gap = 9.0
+            let trebleBottom = 70.0
+            let bassBottom = trebleBottom + 7 * gap
+            let left = 52.0, spacing = 36.0
+            func line(_ y: Double, from: Double, to: Double) {
+                var path = Path()
+                path.move(to: CGPoint(x: from, y: y))
+                path.addLine(to: CGPoint(x: to, y: y))
+                context.stroke(path, with: .color(.primary.opacity(0.7)), lineWidth: 1)
+            }
+            for bottom in [trebleBottom, bassBottom] {
+                for number in 0..<5 { line(bottom - Double(number) * gap, from: 8, to: size.width - 8) }
+            }
+            context.draw(Text("𝄞").font(.system(size: 46)), at: CGPoint(x: 26, y: trebleBottom - 2 * gap + 2))
+            context.draw(Text("𝄢").font(.system(size: 34)), at: CGPoint(x: 26, y: bassBottom - 2.5 * gap))
+
+            let visible = max(Int((size.width - left - 10) / spacing), 1)
+            let firstShown = min(max(index - 2, 0), max(steps.count - visible, 0))
+            for column in 0..<visible {
+                let stepIndex = firstShown + column
+                guard steps.indices.contains(stepIndex) else { break }
+                let x = left + 14 + Double(column) * spacing
+                let isCurrent = stepIndex == index
+                if isCurrent {
+                    context.fill(Path(roundedRect: CGRect(x: x - 15, y: 4, width: 30, height: size.height - 8), cornerRadius: 10),
+                                 with: .color(tint.opacity(0.14)))
+                }
+                for note in steps[stepIndex].notes {
+                    let isTreble = note >= 60
+                    let position = Staff.position(of: note, clef: isTreble ? .treble : .bass)
+                    let bottom = isTreble ? trebleBottom : bassBottom
+                    // Ledger lines sit on even positions outside the staff.
+                    if position < 0 { for step in stride(from: -2, through: position, by: -2) { line(bottom - Double(step) * gap / 2, from: x - 11, to: x + 11) } }
+                    if position > 8 { for step in stride(from: 10, through: position, by: 2) { line(bottom - Double(step) * gap / 2, from: x - 11, to: x + 11) } }
+                    let y = bottom - Double(position) * gap / 2
+                    let color: Color = stepIndex < index || (isCurrent && collected.contains(note)) ? .green
+                        : isCurrent ? tint : .primary
+                    context.fill(Path(ellipseIn: CGRect(x: x - 6.5, y: y - 4.5, width: 13, height: 9)), with: .color(color))
+                    if Note.isBlack(note) {
+                        context.draw(Text("♯").font(.system(size: 13, weight: .semibold)).foregroundStyle(color), at: CGPoint(x: x - 12, y: y))
+                    }
+                }
+            }
+        }
+        .accessibilityLabel("Khuông nhạc")
+        .accessibilityValue(steps.indices.contains(index) ? steps[index].notes.map { model.name($0) }.joined(separator: ", ") : "")
     }
 }

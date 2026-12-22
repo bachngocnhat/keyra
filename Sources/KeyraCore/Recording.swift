@@ -52,7 +52,11 @@ public struct NoteRecorder: Sendable {
         case .pedal:
             break
         }
-        if let keepLast { finished.removeAll { $0.start < time - keepLast } }
+        // Trim in batches: checking the oldest note is cheap, scanning every note on every key press is not.
+        // `notes(at:)` filters by time anyway, so keeping a little extra is harmless.
+        if let keepLast, let oldest = finished.first, oldest.start < time - keepLast - 30 {
+            finished.removeAll { $0.start < time - keepLast }
+        }
     }
 
     /// Everything played so far, timed from `origin`, or from the first note when it is nil.

@@ -1,0 +1,94 @@
+import KeyraCore
+import Observation
+
+/// Plays pieces and recordings, and runs the drum groove.
+@MainActor
+@Observable
+final class Playback {
+    /// Id of what is playing, nil when silent.
+    private(set) var playingID: String?
+    private(set) var groove: Groove?
+    /// Notes sounding because the app is playing something.
+    private(set) var notes: Set<Int> = []
+    /// True while playing for ear training, so the keys do not give the answer away.
+    private(set) var isHidden = false
+
+    /// Runs whenever playback is stopped by hand.
+    @ObservationIgnored var onStop: () -> Void = {}
+
+    @ObservationIgnored private let audio: AudioEngine
+    @ObservationIgnored private var task: Task<Void, Never>?
+    @ObservationIgnored private var grooveTask: Task<Void, Never>?
+
+    init(audio: AudioEngine) { self.audio = audio }
+
+    /// `hidden` plays without lighting up the keys, for ear training.
+    func play(_ recorded: [RecordedNote], id: String, loops: Bool = false, hidden: Bool = false,
+              then finish: (() -> Void)? = nil) {
+        stop()
+        let events = PlaybackSchedule.events(for: recorded)
+        guard let length = events.last?.time else { return }
+        playingID = id
+        isHidden = hidden
+        task = Task { [weak self] in
+            var begin = ContinuousClock.now
+            repeat {
+                for item in events {
+                    try? await Task.sleep(until: begin + .seconds(item.time), clock: .continuous)
+                    guard !Task.isCancelled, let self else { return }
+                    switch item.event {
+                    case let .on(note, velocity):
+                        self.notes.insert(note)
+                        self.audio.noteOn(note, velocity: velocity, by: .playback)
+                    case let .off(note):
+                        self.end(note)
+                    case .pedal:
+                        break
+                    }
+                }
+                begin = begin + .seconds(length)
+            } while loops && !Task.isCancelled
+            guard !Task.isCancelled else { return }
+            self?.playingID = nil
+            finish?()
+        }
+    }
+
+    func stop() {
+        task?.cancel()
+        task = nil
+        for note in notes { end(note) }
+        playingID = nil
+        onStop()
+    }
+
+    private func end(_ note: Int) {
+        notes.remove(note)
+        // The engine keeps the note sounding if the player is holding it.
+        audio.noteOff(note, by: .playback)
+    }
+
+    func startGroove(_ next: Groove, bpm: Double) {
+        stopGroove()
+        groove = next
+        let interval = 60 / bpm / Double(next.stepsPerBeat)
+        let begin = ContinuousClock.now
+        grooveTask = Task { [weak self] in
+            var step = 0
+            while !Task.isCancelled {
+                try? await Task.sleep(until: begin + .seconds(Double(step) * interval), clock: .continuous)
+                guard !Task.isCancelled, let self else { return }
+                for note in next.pattern[step % next.pattern.count] { self.audio.drum(note) }
+                step += 1
+            }
+        }
+    }
+
+    func stopGroove() {
+        grooveTask?.cancel()
+        grooveTask = nil
+        groove = nil
+    }
+
+    func click(accent: Bool) { audio.drum(accent ? 76 : 77) }
+}

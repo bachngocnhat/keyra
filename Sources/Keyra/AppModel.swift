@@ -33,15 +33,12 @@ struct Spark: Equatable {
 @MainActor
 @Observable
 final class AppModel {
-    /// Where a key press came from, so the same note held twice is released correctly.
-    private enum Source: Hashable { case midi, mouse }
-
     // MARK: State
 
     var screen: Screen = .today {
         didSet {
             guard screen != oldValue else { return }
-            onNote = nil
+            flushProgress()
             releaseAll()
             stopPlayback()
             focusRange = nil
@@ -50,7 +47,10 @@ final class AppModel {
         }
     }
     private(set) var midiSources: [String] = []
-    private(set) var lastMIDINote: (note: Int, velocity: Int)?
+    /// Only the connection panel reads this, so it can change on every key press.
+    private(set) var lastMIDINote: (note: Int, velocity: Int)? { didSet { refreshConnection() } }
+    /// Stored, and only set when it really changes, so the connection light is not redrawn on every key press.
+    private(set) var connection = Connection.none
     private(set) var toast: Toast?
     var showsConnection = false
     /// Recent key presses, drawn as little notes rising from the piano.
@@ -62,15 +62,13 @@ final class AppModel {
     var errorMessage: String?
     private(set) var data: PlayerData
     private(set) var soundName = Instrument.builtIn[0].name
+    /// Recordings as pieces to practise, rebuilt only when the recordings change.
+    private(set) var takePieces: [Piece] = []
+    @ObservationIgnored private var requestedPiece: String?
 
-    private(set) var isRecording = false
-    private(set) var playingID: String?
-    var loopsPlayback = false
-    private(set) var groove: Groove?
-    private(set) var isCapturingAudio = false
-
-    /// The visible exercise or game receives key presses here.
-    @ObservationIgnored var onNote: ((PlayedNote) -> Void)?
+    /// Screens that want key presses, newest last. Only the newest one hears them,
+    /// so a short task like the latency test can borrow the keys and give them back.
+    @ObservationIgnored private var listeners: [(id: UUID, action: (PlayedNote) -> Void)] = []
 
     // MARK: Settings
 
@@ -90,24 +88,26 @@ final class AppModel {
         didSet { if bpm != oldValue, let groove { startGroove(groove) } }
     }
 
-    private var held: [Source: Set<Int>] = [:]
-    /// Notes sounding because the app is playing something.
-    private var playbackNotes: Set<Int> = []
-    private var hidesPlayback = false
-    private var recorder = NoteRecorder()
-    private var journal = NoteRecorder(keepLast: 300)
-    /// When overdubbing, the take being played underneath.
-    private var overdubBase: Take?
-    private var recordingStart = 0.0
+    private var held = HeldKeys()
 
+    @ObservationIgnored let playback: Playback
+    @ObservationIgnored private(set) var studio: Studio!
     @ObservationIgnored private let defaults = UserDefaults.standard
-    @ObservationIgnored private let audio = AudioEngine()
+    @ObservationIgnored private let audio: AudioEngine
     @ObservationIgnored private let midi = MIDIInput()
+    @ObservationIgnored private let store: DataStore
     @ObservationIgnored private var started = false
     @ObservationIgnored private var canSave = true
-    @ObservationIgnored private var lastNoteTime = 0.0
-    @ObservationIgnored private var playback: Task<Void, Never>?
-    @ObservationIgnored private var grooveTask: Task<Void, Never>?
+    @ObservationIgnored private var practiceTimer = PracticeTimer()
+    /// Progress from key presses, added to `data` every few seconds instead of on every key,
+    /// because each change to `data` makes every screen that shows progress work again.
+    @ObservationIgnored private var pendingSeconds = 0.0
+    @ObservationIgnored private var pendingStats: [Int: NoteStat] = [:]
+    @ObservationIgnored private var pendingWeakness: [Int: Int]?
+    @ObservationIgnored private var pendingCounts: [String: Int] = [:]
+    /// Time from a key press on the keyboard until the keyboard on screen has drawn it.
+    @ObservationIgnored private(set) var drawLatency = LatencyMeter()
+    @ObservationIgnored private var undrawnKeyTime: Double?
     @ObservationIgnored private var feedbackReset: Task<Void, Never>?
     @ObservationIgnored private var toastReset: Task<Void, Never>?
     @ObservationIgnored private var sparkCount = 0
@@ -115,8 +115,11 @@ final class AppModel {
 
     static var now: Double { ProcessInfo.processInfo.systemUptime }
 
-    init() {
+    /// `dataDirectory` is for development: the snapshot mode keeps its sample data out of the real folder.
+    init(dataDirectory: URL = URL.applicationSupportDirectory.appending(path: "Keyra")) {
+        store = DataStore(directory: dataDirectory)
         let defaults = UserDefaults.standard
+        Self.copySettingsFromSwiftRun(into: defaults)
         naming = NoteNaming(rawValue: defaults.string(forKey: "naming") ?? "") ?? .letters
         keyCount = defaults.object(forKey: "keyCount") as? Int ?? 25
         latencyMs = defaults.double(forKey: "latencyMs")
@@ -125,14 +128,37 @@ final class AppModel {
         echo = defaults.double(forKey: "echo")
         appearance = Appearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .system
 
+        let audio = AudioEngine()
+        self.audio = audio
+        playback = Playback(audio: audio)
+
         var loaded = PlayerData()
         var loadError: String?
-        do { loaded = try Store.load() } catch {
+        do { loaded = try store.load() } catch {
             loadError = "Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: \(error.localizedDescription)"
         }
         data = loaded
+        takePieces = Self.pieces(from: loaded.takes)
         canSave = loadError == nil
         errorMessage = loadError
+
+        studio = Studio(model: self, audio: audio)
+        playback.onStop = { [unowned self] in studio.endCapture() }
+        store.onError = { [weak self] error in
+            MainActor.assumeIsolated { self?.errorMessage = "Không lưu được dữ liệu: \(error.localizedDescription)" }
+        }
+    }
+
+    /// `swift run` keeps settings under the name "Keyra"; the packaged app uses its bundle id.
+    /// Copies them over once, so switching to the app keeps the player's choices.
+    private static func copySettingsFromSwiftRun(into defaults: UserDefaults) {
+        guard let id = Bundle.main.bundleIdentifier, id != "Keyra", !defaults.bool(forKey: "copiedSwiftRunSettings"),
+              let old = UserDefaults.standard.persistentDomain(forName: "Keyra") else { return }
+        let keys = ["naming", "keyCount", "latencyMs", "volume", "reverb", "echo", "appearance", "program"]
+        for key in keys where defaults.object(forKey: key) == nil {
+            if let value = old[key] { defaults.set(value, forKey: key) }
+        }
+        defaults.set(true, forKey: "copiedSwiftRunSettings")
     }
 
     func start() {
@@ -149,6 +175,8 @@ final class AppModel {
             try audio.loadBuiltIn(program: program)
             soundName = Instrument.builtIn.first { $0.program == program }?.name ?? "Piano"
         }
+        // The sound starts on CoreMIDI's thread; the screen catches up on the main thread.
+        midi.onEventImmediately = { [audio] event in audio.play(event) }
         midi.onEvent = { [weak self] event, time in
             MainActor.assumeIsolated {
                 if case let .on(note, velocity) = event { self?.lastMIDINote = (note, velocity) }
@@ -171,13 +199,17 @@ final class AppModel {
         ) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.audio.stopCapture()
-                self?.saveNow()
+                self?.saveBeforeQuitting()
             }
         }
     }
 
     var hasMIDI: Bool { !midiSources.isEmpty }
-    var connection: Connection { !hasMIDI ? .none : lastMIDINote == nil ? .found : .working }
+
+    private func refreshConnection() {
+        let next: Connection = !hasMIDI ? .none : lastMIDINote == nil ? .found : .working
+        if next != connection { connection = next }
+    }
 
     func rescanMIDI() { midi.reconnect() }
 
@@ -187,6 +219,7 @@ final class AppModel {
         let added = names.filter { !midiSources.contains($0) }
         let removed = midiSources.filter { !names.contains($0) }
         midiSources = names
+        refreshConnection()
         if !added.isEmpty {
             lastMIDINote = nil
             show(Toast(isGood: true, title: "Đã kết nối \(added.joined(separator: ", "))", detail: "Nhấn thử một phím trên đàn nhé."))
@@ -214,8 +247,8 @@ final class AppModel {
             self?.sparks.removeAll { $0.id == id }
         }
     }
-    var pressed: Set<Int> { hidesPlayback ? userHeld : userHeld.union(playbackNotes) }
-    var userHeld: Set<Int> { held.values.reduce(into: []) { $0.formUnion($1) } }
+    var pressed: Set<Int> { playback.isHidden ? userHeld : userHeld.union(playback.notes) }
+    var userHeld: Set<Int> { held.all }
     /// Without a real keyboard, clicks stay down so chords can be built one key at a time.
     var latchesMouse: Bool { !hasMIDI && screen.needsHeldChords }
 
@@ -229,7 +262,7 @@ final class AppModel {
     // MARK: Input
 
     func mouseDown(_ note: Int, velocity: Int) {
-        if latchesMouse, held[.mouse]?.contains(note) == true {
+        if latchesMouse, held.contains(note, from: .mouse) {
             handle(.off(note: note), from: .mouse, at: Self.now)
         } else {
             handle(.on(note: note, velocity: velocity), from: .mouse, at: Self.now)
@@ -240,39 +273,54 @@ final class AppModel {
         if !latchesMouse { handle(.off(note: note), from: .mouse, at: Self.now) }
     }
 
-    private func handle(_ event: NoteEvent, from source: Source, at time: Double) {
-        let before = userHeld
+    private func handle(_ event: NoteEvent, from source: InputSource, at time: Double) {
         switch event {
+        // Keyboard notes were already sounded on the MIDI thread; only mouse clicks are sounded here.
         case let .on(note, velocity):
-            held[source, default: []].insert(note)
-            audio.noteOn(note, velocity: velocity)
-            record(event, at: time)
+            held.press(note, from: source)
+            if source == .mouse { audio.noteOn(note, velocity: velocity, by: .mouse) }
+            if source == .midi, undrawnKeyTime == nil { undrawnKeyTime = time }
+            listeners.last?.action(PlayedNote(note: note, velocity: velocity, time: time))
+            studio.record(event, at: time)
             addSpark(note)
-            // Pauses longer than ten seconds do not count as practice.
-            let gap = min(max(time - lastNoteTime, 0), 10)
-            lastNoteTime = time
-            data.updateDay { $0.seconds += gap }
-            scheduleSave()
-            onNote?(PlayedNote(note: note, velocity: velocity, time: time))
+            let gap = practiceTimer.notePlayed(at: time)
+            if gap > 0 {
+                pendingSeconds += gap
+                scheduleSave()
+            }
         case let .off(note):
-            held[source]?.remove(note)
-            guard before.contains(note), !userHeld.contains(note) else { return }
-            if !playbackNotes.contains(note) { audio.noteOff(note) }
-            record(event, at: time)
-        case let .pedal(down):
-            audio.setPedal(down)
+            if source == .mouse, held.contains(note, from: .mouse) { audio.noteOff(note, by: .mouse) }
+            guard held.release(note, from: source) else { return }
+            studio.record(event, at: time)
+        case .pedal:
+            break
         }
     }
 
-    private func record(_ event: NoteEvent, at time: Double) {
-        journal.handle(event, at: time)
-        if isRecording { recorder.handle(event, at: time) }
+    /// Called by the on-screen keyboard each time it draws pressed keys.
+    func keysDrawn() {
+        guard let time = undrawnKeyTime else { return }
+        undrawnKeyTime = nil
+        drawLatency.record((Self.now - time) * 1000)
     }
+
+    /// Starts sending key presses to `action`, until `stopListening(_:)` is called with the returned id.
+    func listen(_ action: @escaping (PlayedNote) -> Void) -> UUID {
+        let id = UUID()
+        listeners.append((id, action))
+        return id
+    }
+
+    func stopListening(_ id: UUID) { listeners.removeAll { $0.id == id } }
 
     func releaseMouse() { release(.mouse) }
 
-    private func release(_ source: Source) {
-        for note in held[source] ?? [] { handle(.off(note: note), from: source, at: Self.now) }
+    private func release(_ source: InputSource) {
+        for note in held.notes(from: source) {
+            // Also silences keyboard notes whose release will never arrive, for example after unplugging.
+            if source == .midi { audio.noteOff(note, by: .keyboard) }
+            handle(.off(note: note), from: source, at: Self.now)
+        }
     }
 
     private func releaseAll() {
@@ -300,7 +348,7 @@ final class AppModel {
     /// Shows and remembers whether a key press was right. `expected` is the note asked for.
     func mark(_ note: Int, correct: Bool, expected: Int? = nil) {
         let pitch = Note.pitchClass(expected ?? note)
-        if correct { data.noteStats[pitch, default: NoteStat()].correct += 1 } else { data.noteStats[pitch, default: NoteStat()].wrong += 1 }
+        if correct { pendingStats[pitch, default: NoteStat()].correct += 1 } else { pendingStats[pitch, default: NoteStat()].wrong += 1 }
         feedback = (note, correct)
         feedbackReset?.cancel()
         feedbackReset = Task { [weak self] in
@@ -312,14 +360,27 @@ final class AppModel {
 
     /// Counts one finished question, round or piece of the current screen.
     func count() {
-        let key = screen.rawValue
-        data.updateDay { $0.counts[key, default: 0] += 1 }
+        pendingCounts[screen.rawValue, default: 0] += 1
         scheduleSave()
     }
 
     func complete(_ id: String) {
+        flushProgress()
         data.completed.insert(id)
+        data.finishedPiece(id)
         count()
+    }
+
+    /// Opens a piece from somewhere else, for example a review on the Today screen.
+    func open(_ piece: Piece, on screen: Screen) {
+        self.screen = screen
+        requestedPiece = piece.id
+    }
+
+    /// Read once by the piece list of the next screen.
+    func takeRequestedPiece() -> String? {
+        defer { requestedPiece = nil }
+        return requestedPiece
     }
 
     func submit(score: Int) {
@@ -330,195 +391,64 @@ final class AppModel {
     var best: Int { data.scores[screen.rawValue] ?? 0 }
 
     func saveWeakness(_ weakness: [Int: Int]) {
-        data.weakness = weakness
+        pendingWeakness = weakness
         scheduleSave()
     }
 
+    /// The latest weakness per pitch class, including answers not yet added to `data`.
+    var weakness: [Int: Int] { pendingWeakness ?? data.weakness }
+
+    /// Adds what key presses have collected to `data`.
+    private func flushProgress() {
+        guard pendingSeconds > 0 || !pendingStats.isEmpty || pendingWeakness != nil || !pendingCounts.isEmpty else { return }
+        let seconds = pendingSeconds, stats = pendingStats, weakness = pendingWeakness, counts = pendingCounts
+        pendingSeconds = 0
+        pendingStats = [:]
+        pendingWeakness = nil
+        pendingCounts = [:]
+        // One change to `data`, so screens update once.
+        var next = data
+        next.updateDay { day in
+            day.seconds += seconds
+            for (key, count) in counts { day.counts[key, default: 0] += count }
+        }
+        for (pitch, stat) in stats {
+            next.noteStats[pitch, default: NoteStat()].correct += stat.correct
+            next.noteStats[pitch, default: NoteStat()].wrong += stat.wrong
+        }
+        if let weakness { next.weakness = weakness }
+        data = next
+    }
+
     // MARK: Playback
+
+    var playingID: String? { playback.playingID }
+    var groove: Groove? { playback.groove }
 
     func play(_ piece: Piece, bpm: Double) { play(piece.recorded(bpm: bpm), id: piece.id) }
 
     /// `hidden` plays without lighting up the keys, for ear training.
     func play(_ notes: [RecordedNote], id: String, loops: Bool = false, hidden: Bool = false,
               then finish: (() -> Void)? = nil) {
-        stopPlayback()
-        guard !notes.isEmpty else { return }
-        var events: [(time: Double, event: NoteEvent)] = []
-        for note in notes {
-            events.append((note.start, .on(note: note.note, velocity: note.velocity)))
-            events.append((note.start + note.duration, .off(note: note.note)))
-        }
-        // Offs first at equal times so repeated notes sound again.
-        func order(_ event: NoteEvent) -> Int { if case .off = event { 0 } else { 1 } }
-        events.sort { ($0.time, order($0.event)) < ($1.time, order($1.event)) }
-        let length = events.last?.time ?? 0
-
-        playingID = id
-        hidesPlayback = hidden
-        playback = Task { [weak self] in
-            var begin = ContinuousClock.now
-            repeat {
-                for item in events {
-                    try? await Task.sleep(until: begin + .seconds(item.time), clock: .continuous)
-                    guard !Task.isCancelled, let self else { return }
-                    switch item.event {
-                    case let .on(note, velocity):
-                        self.playbackNotes.insert(note)
-                        self.audio.noteOn(note, velocity: velocity)
-                    case let .off(note):
-                        self.endPlaybackNote(note)
-                    case .pedal:
-                        break
-                    }
-                }
-                begin = begin + .seconds(length)
-            } while loops && !Task.isCancelled
-            self?.playingID = nil
-            finish?()
-        }
+        playback.play(notes, id: id, loops: loops, hidden: hidden, then: finish)
     }
 
-    func stopPlayback() {
-        playback?.cancel()
-        playback = nil
-        for note in playbackNotes { endPlaybackNote(note) }
-        playingID = nil
-        endCapture()
-    }
+    func stopPlayback() { playback.stop() }
+    func startGroove(_ groove: Groove) { playback.startGroove(groove, bpm: bpm) }
+    func stopGroove() { playback.stopGroove() }
+    func click(accent: Bool) { playback.click(accent: accent) }
 
-    private func endPlaybackNote(_ note: Int) {
-        playbackNotes.remove(note)
-        if !userHeld.contains(note) { audio.noteOff(note) }
-    }
+    // MARK: Recordings
 
-    func startGroove(_ groove: Groove) {
-        stopGroove()
-        self.groove = groove
-        let interval = 60 / bpm / Double(groove.stepsPerBeat)
-        let begin = ContinuousClock.now
-        grooveTask = Task { [weak self] in
-            var step = 0
-            while !Task.isCancelled {
-                try? await Task.sleep(until: begin + .seconds(Double(step) * interval), clock: .continuous)
-                guard !Task.isCancelled, let self else { return }
-                for note in groove.pattern[step % groove.pattern.count] { self.audio.drum(note) }
-                step += 1
-            }
-        }
-    }
-
-    func stopGroove() {
-        grooveTask?.cancel()
-        grooveTask = nil
-        groove = nil
-    }
-
-    func click(accent: Bool) { audio.drum(accent ? 76 : 77) }
-
-    // MARK: Studio
-
-    func toggleRecording(over base: Take? = nil) {
-        if isRecording {
-            isRecording = false
-            finishRecording()
-            return
-        }
-        stopPlayback()
-        recorder = NoteRecorder()
-        overdubBase = base
-        recordingStart = Self.now
-        isRecording = true
-        if let base { play(base.notes, id: base.id.uuidString) }
-    }
-
-    private func finishRecording() {
-        let now = Self.now
-        guard let base = overdubBase else {
-            addTake(recorder.notes(at: now), prefix: "Bản ghi")
-            return
-        }
-        overdubBase = nil
-        stopPlayback()
-        let layer = recorder.notes(at: now, origin: recordingStart)
-        guard !layer.isEmpty else { return }
-        let merged = (base.notes + layer).sorted { $0.start < $1.start }
-        data.takes.insert(Take(name: "\(base.name) + lớp mới", notes: merged), at: 0)
+    /// The only way recordings change, so every change is saved.
+    func changeTakes(_ change: (inout [Take]) -> Void) {
+        change(&data.takes)
+        takePieces = Self.pieces(from: data.takes)
         scheduleSave()
     }
 
-    /// Saves the last five minutes, even if recording was never started.
-    func saveJournal() {
-        let notes = journal.notes(at: Self.now)
-        if notes.isEmpty {
-            errorMessage = "Bạn chưa chơi nốt nào trong 5 phút vừa qua."
-        } else {
-            addTake(notes, prefix: "Ý tưởng")
-        }
-    }
-
-    private func addTake(_ notes: [RecordedNote], prefix: String) {
-        guard !notes.isEmpty else { return }
-        let time = Date().formatted(date: .numeric, time: .shortened)
-        data.takes.insert(Take(name: "\(prefix) \(time)", notes: notes), at: 0)
-        scheduleSave()
-    }
-
-    func update(_ take: Take, _ change: (inout Take) -> Void) {
-        guard let index = data.takes.firstIndex(where: { $0.id == take.id }) else { return }
-        change(&data.takes[index])
-        scheduleSave()
-    }
-
-    func delete(_ take: Take) {
-        if playingID == take.id.uuidString { stopPlayback() }
-        data.takes.removeAll { $0.id == take.id }
-        scheduleSave()
-    }
-
-    func importMIDI() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.midi]
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-        attempt("Không mở được file MIDI") {
-            let notes = try MIDIFile.read(Data(contentsOf: url))
-            data.takes.insert(Take(name: url.deletingPathExtension().lastPathComponent, notes: notes), at: 0)
-            scheduleSave()
-        }
-    }
-
-    func exportMIDI(_ take: Take) {
-        guard let url = askWhereToSave(take, extension: "mid") else { return }
-        attempt("Không xuất được file") { try MIDIFile.data(for: take.notes).write(to: url, options: .atomic) }
-    }
-
-    /// Plays the take once in real time while writing what is heard.
-    func exportAudio(_ take: Take) {
-        guard let url = askWhereToSave(take, extension: "m4a") else { return }
-        stopPlayback()
-        attempt("Không xuất được âm thanh") {
-            // `play` ends any running capture, so start capturing right after it.
-            play(take.notes, id: take.id.uuidString) { [weak self] in
-                Task { [weak self] in
-                    try? await Task.sleep(for: .seconds(1.5))  // let the reverb ring out
-                    self?.endCapture()
-                }
-            }
-            try audio.startCapture(to: url)
-            isCapturingAudio = true
-        }
-    }
-
-    private func endCapture() {
-        guard isCapturingAudio else { return }
-        audio.stopCapture()
-        isCapturingAudio = false
-    }
-
-    private func askWhereToSave(_ take: Take, extension fileExtension: String) -> URL? {
-        let panel = NSSavePanel()
-        panel.nameFieldStringValue = take.name
-            .replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: ".") + "." + fileExtension
-        return panel.runModal() == .OK ? panel.url : nil
+    private static func pieces(from takes: [Take]) -> [Piece] {
+        takes.map { Piece(id: $0.id.uuidString, title: $0.name, recorded: $0.notes) }
     }
 
     // MARK: Sound
@@ -567,13 +497,30 @@ final class AppModel {
         }
     }
 
+    /// Hands a copy to the store, which writes it in the background.
     private func saveNow() {
         pendingSave = nil
+        flushProgress()
         guard canSave else { return }
-        attempt("Không lưu được dữ liệu") { try Store.save(data) }
+        store.save(data)
     }
 
-    private func attempt(_ message: String, _ work: () throws -> Void) {
+    private func saveBeforeQuitting() {
+        pendingSave?.cancel()
+        pendingSave = nil
+        flushProgress()
+        guard canSave else { return }
+        try? store.saveNow(data)
+    }
+
+    /// Replaces everything, without saving. Only for the snapshot mode's sample data.
+    func useSampleData(_ sample: PlayerData) {
+        canSave = false
+        data = sample
+        takePieces = Self.pieces(from: sample.takes)
+    }
+
+    func attempt(_ message: String, _ work: () throws -> Void) {
         do { try work() } catch { errorMessage = "\(message): \(error.localizedDescription)" }
     }
 }

@@ -131,6 +131,12 @@ struct ConnectionPanel: View {
                         }
                     }
                     Text("App đang nhận tín hiệu từ đàn.").foregroundStyle(.secondary)
+                    TimelineView(.periodic(from: .now, by: 0.5)) { _ in
+                        if let median = model.drawLatency.percentile(0.5), let slow = model.drawLatency.percentile(0.95) {
+                            Text("Từ lúc nhấn phím đến lúc màn hình vẽ: thường \(Int(median.rounded())) ms, chậm nhất \(Int(slow.rounded())) ms (\(model.drawLatency.samples.count) lần gần nhất).")
+                                .font(.callout).monospacedDigit().foregroundStyle(.secondary)
+                        }
+                    }
                 } else {
                     Text("Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.").foregroundStyle(.secondary)
                 }

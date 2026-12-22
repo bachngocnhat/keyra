@@ -50,8 +50,23 @@ enum Screen: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Screens without a big illustrated card of their own get a slim banner on top.
+    var hasBanner: Bool {
+        [.findNote, .staff, .exercises, .scales, .songs, .rhythm, .chords, .progressions, .circle, .ear, .freePlay].contains(self)
+    }
+
     /// Screens that need several keys held at once.
     var needsHeldChords: Bool { [.chords, .chordTower, .freePlay].contains(self) }
+}
+
+extension Hand {
+    var title: String {
+        switch self {
+        case .both: "Cả hai tay"
+        case .right: "Tay phải"
+        case .left: "Tay trái"
+        }
+    }
 }
 
 enum Appearance: String, CaseIterable {

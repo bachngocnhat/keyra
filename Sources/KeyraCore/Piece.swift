@@ -126,3 +126,34 @@ public enum Library {
         ])),
     ]
 }
+
+/// Which hand plays. Notes from middle C up belong to the right hand.
+public enum Hand: String, CaseIterable, Sendable {
+    case both, right, left
+
+    public func includes(_ note: Int) -> Bool {
+        switch self {
+        case .both: true
+        case .right: note >= 60
+        case .left: note < 60
+        }
+    }
+}
+
+extension Piece {
+    /// Only the notes for `hand`. Steps left empty are dropped, and their time goes to the step before.
+    public func part(_ hand: Hand) -> Piece {
+        guard hand != .both else { return self }
+        var kept: [Step] = []
+        for step in steps {
+            let pairs = step.notes.indices.filter { hand.includes(step.notes[$0]) }
+            if pairs.isEmpty {
+                if let last = kept.popLast() { kept.append(Step(last.notes, fingers: last.fingers, beats: last.beats + step.beats)) }
+                continue
+            }
+            let fingers = step.fingers.count == step.notes.count ? pairs.map { step.fingers[$0] } : []
+            kept.append(Step(pairs.map { step.notes[$0] }, fingers: fingers, beats: step.beats))
+        }
+        return Piece(id: id, title: title, detail: detail, steps: kept)
+    }
+}

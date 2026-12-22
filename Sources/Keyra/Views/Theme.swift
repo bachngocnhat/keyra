@@ -8,7 +8,7 @@ extension Color {
 }
 
 /// Every section has its own pair of colours; white text stays readable on both.
-struct Palette {
+struct Palette: Equatable {
     let start: Color
     let end: Color
 
@@ -19,22 +19,97 @@ struct Palette {
     static let pink = Palette(start: Color(hex: 0xD0408A), end: Color(hex: 0x9A3BB5))
     static let orange = Palette(start: Color(hex: 0xDB5A26), end: Color(hex: 0xCB3352))
     static let teal = Palette(start: Color(hex: 0x0E857B), end: Color(hex: 0x1F6FA3))
+
+    private init(_ start: UInt32, _ end: UInt32) { self.init(start: Color(hex: start), end: Color(hex: end)) }
+    init(start: Color, end: Color) { self.start = start; self.end = end }
+
+    // One pair per screen, so every corner of the app has its own mood.
+    static let sunrise = Palette(0xFF7A3D, 0xE8456B)
+    static let lagoon = Palette(0x12A3A0, 0x2F74DF)
+    static let indigo = Palette(0x5B5CE6, 0x8A3FD0)
+    static let leaf = Palette(0x1FA66A, 0x0E8A7B)
+    static let sky = Palette(0x1E9BE0, 0x2F6FDF)
+    static let coral = Palette(0xF25F5C, 0xD9437F)
+    static let amber = Palette(0xEE8A16, 0xD9532B)
+    static let orchid = Palette(0xB847D6, 0x6E4BE8)
+    static let rose = Palette(0xE5487A, 0xB33FB0)
+    static let aqua = Palette(0x0FA3B1, 0x2A7DE1)
+    static let plum = Palette(0x9B4DDB, 0x5D46D6)
+    static let night = Palette(0x5A47D1, 0x2A1F7A)
+    static let lime = Palette(0x34B55A, 0x138A7B)
+    static let flamingo = Palette(0xF0477F, 0xB23ACB)
+    static let cherry = Palette(0xE8505B, 0xB83A8E)
 }
 
 extension Screen {
     var palette: Palette {
-        let index = Self.sections.firstIndex { $0.screens.contains(self) } ?? 0
-        return [Palette.violet, .blue, .pink, .orange, .teal][index]
+        switch self {
+        case .today: .violet
+        case .roadmap: .sunrise
+        case .stats: .lagoon
+        case .findNote: .blue
+        case .staff: .indigo
+        case .exercises: .leaf
+        case .scales: .sky
+        case .songs: .coral
+        case .rhythm: .amber
+        case .chords: .pink
+        case .progressions: .orchid
+        case .circle: .rose
+        case .ear: .aqua
+        case .theory: .plum
+        case .fallingNotes: .orange
+        case .shooter: .night
+        case .echo: .aqua
+        case .chordTower: .sky
+        case .scaleRace: .lime
+        case .dynamics: .flamingo
+        case .freePlay: .teal
+        case .studio: .cherry
+        }
+    }
+
+    /// One line under the screen's name in its banner.
+    var tagline: String {
+        switch self {
+        case .today: "Bốn việc nhỏ mỗi ngày"
+        case .roadmap: "Từng bước một, từ nốt đầu tiên"
+        case .stats: "Nhìn lại quãng đường đã đi"
+        case .findNote: "Tìm phím thật nhanh, quãng tám nào cũng được"
+        case .staff: "Nhìn nốt trên khuông, nhấn đúng phím"
+        case .exercises: "Mỗi ngày một chút cho mười ngón tay"
+        case .scales: "Lên xuống đều tay như leo cầu thang"
+        case .songs: "Chơi giai điệu quen, app chờ bạn từng nốt"
+        case .rhythm: "Nghe một ô nhịp, rồi gõ lại thật đúng"
+        case .chords: "Ba nốt cùng vang lên một lúc"
+        case .progressions: "Vài hợp âm đủ đệm cả trăm bài hát"
+        case .circle: "Bản đồ của các giọng nhạc"
+        case .ear: "Nhắm mắt, lắng nghe, đoán thử"
+        case .theory: "Tám ý ngắn, mỗi ý một câu đố"
+        case .fallingNotes: "Nhấn đúng lúc nốt chạm vạch"
+        case .shooter: "Bắn hạ quái vật bằng tên nốt"
+        case .echo: "Nghe rồi chơi lại y hệt"
+        case .chordTower: "Mỗi hợp âm đúng thêm một tầng"
+        case .scaleRace: "Nhanh và đều thì về nhất"
+        case .dynamics: "Lúc thì thầm, lúc vang to"
+        case .freePlay: "Chơi gì cũng được, app đoán hợp âm"
+        case .studio: "Ghi lại, nghe lại, chỉnh sửa"
+        }
     }
 
     var artwork: Artwork {
         switch self {
         case .today: .hero
         case .roadmap, .stats: .trophy
-        case .findNote, .staff, .exercises, .theory: .reading
-        case .scales, .scaleRace: .race
+        case .findNote: .search
+        case .staff: .staff
+        case .exercises: .hands
+        case .theory: .reading
+        case .scales: .stairs
+        case .scaleRace: .race
+        case .rhythm: .drum
         case .songs, .ear: .listening
-        case .rhythm, .dynamics: .dynamics
+        case .dynamics: .dynamics
         case .chords, .progressions, .circle: .chords
         case .fallingNotes: .falling
         case .shooter: .monsters
@@ -70,20 +145,110 @@ struct Wave: Shape {
     }
 }
 
-/// The page behind every screen, washed with the section's colours.
+/// The page behind every screen: the screen's colours, two soft glows and a scatter of little drawings.
+/// Nothing here moves, so the page costs nothing while the player is playing.
 struct AppBackground: View {
     let palette: Palette
 
     var body: some View {
         ZStack {
             Color.canvas
-            LinearGradient(colors: [palette.start.opacity(0.22), palette.end.opacity(0.04)], startPoint: .topLeading, endPoint: .bottomTrailing)
-            Wave(level: 0.42, height: 0.07, phase: 0.1).fill(palette.start.opacity(0.08))
-            Wave(level: 0.58, height: 0.06, phase: 0.55).fill(palette.end.opacity(0.09))
+            LinearGradient(colors: [palette.start.opacity(0.26), palette.end.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            GeometryReader { geometry in
+                let size = geometry.size
+                Circle().fill(RadialGradient(colors: [palette.start.opacity(0.3), .clear], center: .center, startRadius: 0, endRadius: size.width * 0.32))
+                    .frame(width: size.width * 0.64, height: size.width * 0.64)
+                    .position(x: size.width * 0.92, y: size.height * 0.08)
+                Circle().fill(RadialGradient(colors: [palette.end.opacity(0.22), .clear], center: .center, startRadius: 0, endRadius: size.width * 0.28))
+                    .frame(width: size.width * 0.56, height: size.width * 0.56)
+                    .position(x: size.width * 0.02, y: size.height * 0.62)
+            }
+            Wave(level: 0.58, height: 0.06, phase: 0.55).fill(palette.end.opacity(0.08))
             Wave(level: 0.74, height: 0.05, phase: 0.3).fill(palette.start.opacity(0.1))
+            Doodles(palette: palette)
         }
         .ignoresSafeArea()
     }
+}
+
+/// Notes, stars, sparkles, rings and squiggles scattered thinly over a page.
+struct Doodles: View {
+    let palette: Palette
+    var opacity = 0.32
+    var count = 26
+    /// Drawings start this far across, so text on the left stays clear.
+    var startX = 0.0
+
+    var body: some View {
+        Canvas { context, size in
+            let colors = [palette.start, Draw.sun, Draw.coral, Draw.mint, Draw.sky, palette.end, Draw.grape]
+            for index in 0..<count {
+                // Repeatable scatter, a little denser near the edges where content rarely sits.
+                let a = Double((index * 73 + 11) % 97) / 97, b = Double((index * 41 + 7) % 89) / 89
+                let spread = a < 0.5 ? a * a * 2 : 1 - (1 - a) * (1 - a) * 2
+                let x = (startX + spread * (1 - startX)) * size.width
+                let y = b * size.height
+                let color = colors[index % colors.count].opacity(opacity)
+                let scale = 0.7 + Double(index % 4) * 0.25
+                var board = context
+                board.translateBy(x: x, y: y)
+                board.rotate(by: .degrees(Double((index * 37) % 60) - 30))
+                switch index % 6 {
+                case 0: Draw.note(in: board, x: 0, y: 0, size: 26 * scale, color: color, tilt: 0)
+                case 1: Draw.star(in: board, x: 0, y: 0, radius: 10 * scale, color: color)
+                case 2: Draw.sparkle(in: board, x: 0, y: 0, radius: 9 * scale, color: color)
+                case 3: board.stroke(Draw.circle(0, 0, 7 * scale), with: .color(color), lineWidth: 3)
+                case 4: Draw.note(in: board, x: 0, y: 0, size: 24 * scale, color: color, tilt: 0, double: true)
+                default: Draw.squiggle(in: board, x: 0, y: 0, width: 30 * scale, color: color)
+                }
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// A slim coloured header with the screen's name, a line about it and a small drawing.
+struct ScreenBanner<Accessory: View>: View {
+    @Environment(AppModel.self) private var model
+    var detail: String?
+    @ViewBuilder var accessory: Accessory
+
+    var body: some View {
+        let screen = model.screen
+        HStack(spacing: 16) {
+            Image(systemName: screen.icon)
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(screen.palette.end)
+                .frame(width: 48, height: 48)
+                .background(Color.white, in: RoundedRectangle(cornerRadius: 15))
+                .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(screen.title).font(.system(size: 26, weight: .heavy, design: .rounded))
+                Text(detail ?? screen.tagline).font(.callout.weight(.medium)).opacity(0.9).lineLimit(1)
+            }
+            .foregroundStyle(Color.white)
+            Spacer(minLength: 8)
+            accessory
+            ArtworkView(artwork: screen.artwork).frame(width: 140, height: 86).bobbing()
+        }
+        .padding(.leading, 18)
+        .padding(.trailing, 10)
+        .frame(height: 92)
+        .background {
+            ZStack {
+                screen.palette.gradient
+                Wave(level: 0.66, height: 0.16, phase: 0.2).fill(Color.white.opacity(0.1))
+                Doodles(palette: Palette(start: .white, end: .white), opacity: 0.22, count: 8, startX: 0.5)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 24))
+        }
+        .shadow(color: screen.palette.end.opacity(0.3), radius: 12, y: 6)
+    }
+}
+
+extension ScreenBanner where Accessory == EmptyView {
+    init(detail: String? = nil) { self.init(detail: detail) { EmptyView() } }
 }
 
 /// A coloured banner with waves and an illustration.
@@ -104,8 +269,10 @@ struct HeroCard<Content: View>: View {
         .background {
             ZStack {
                 palette.gradient
+                Circle().fill(Color.white.opacity(0.08)).frame(width: 260).offset(x: -260, y: -120)
                 Wave(level: 0.62, height: 0.14, phase: 0.15).fill(Color.white.opacity(0.1))
                 Wave(level: 0.78, height: 0.1, phase: 0.6).fill(Color.white.opacity(0.1))
+                Doodles(palette: Palette(start: .white, end: .white), opacity: 0.2, count: 10, startX: 0.45)
             }
             .clipShape(RoundedRectangle(cornerRadius: 28))
         }

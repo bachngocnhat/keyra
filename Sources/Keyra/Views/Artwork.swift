@@ -4,6 +4,7 @@ import SwiftUI
 /// Illustrations drawn in code, on a 240 × 180 board, so they stay sharp at any size.
 enum Artwork: Hashable {
     case hero, reading, listening, falling, monsters, echo, tower, race, dynamics, studio, chords, trophy
+    case search, staff, hands, stairs, drum
     case unplugged, plugged
 }
 
@@ -34,6 +35,11 @@ struct MascotView: View {
             let scale = min(size.width, size.height) / 110
             board.translateBy(x: size.width / 2, y: size.height / 2 + 4 * scale)
             board.scaleBy(x: scale, y: scale)
+            if mood == .happy {
+                Draw.sparkle(in: board, x: -46, y: -40, radius: 9, color: Draw.sun)
+                Draw.sparkle(in: board, x: 48, y: -30, radius: 7, color: Draw.mint)
+                Draw.sparkle(in: board, x: 44, y: 26, radius: 5, color: Draw.coral)
+            }
             Draw.bird(in: board, mood: mood)
         }
         .accessibilityHidden(true)
@@ -49,6 +55,43 @@ enum Draw {
     static let sky = Color(hex: 0x5FB4FF)
     static let grape = Color(hex: 0x9B7BFF)
     static let cream = Color(hex: 0xFFF6E6)
+
+    /// A five-pointed star with rounded look.
+    static func star(in context: GraphicsContext, x: Double, y: Double, radius: Double, color: Color) {
+        var path = Path()
+        for index in 0..<10 {
+            let angle = Double(index) * .pi / 5 - .pi / 2
+            let r = index % 2 == 0 ? radius : radius * 0.48
+            let point = CGPoint(x: x + cos(angle) * r, y: y + sin(angle) * r)
+            if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
+        }
+        path.closeSubpath()
+        context.fill(path, with: .color(color))
+        context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: radius * 0.25, lineJoin: .round))
+    }
+
+    /// A four-pointed twinkle.
+    static func sparkle(in context: GraphicsContext, x: Double, y: Double, radius: Double, color: Color) {
+        var path = Path()
+        path.move(to: CGPoint(x: x, y: y - radius))
+        path.addQuadCurve(to: CGPoint(x: x + radius, y: y), control: CGPoint(x: x + radius * 0.15, y: y - radius * 0.15))
+        path.addQuadCurve(to: CGPoint(x: x, y: y + radius), control: CGPoint(x: x + radius * 0.15, y: y + radius * 0.15))
+        path.addQuadCurve(to: CGPoint(x: x - radius, y: y), control: CGPoint(x: x - radius * 0.15, y: y + radius * 0.15))
+        path.addQuadCurve(to: CGPoint(x: x, y: y - radius), control: CGPoint(x: x - radius * 0.15, y: y - radius * 0.15))
+        context.fill(path, with: .color(color))
+    }
+
+    /// A playful wavy stroke.
+    static func squiggle(in context: GraphicsContext, x: Double, y: Double, width: Double, color: Color) {
+        var path = Path()
+        path.move(to: CGPoint(x: x - width / 2, y: y))
+        let step = width / 4
+        for index in 0..<4 {
+            let start = x - width / 2 + Double(index) * step
+            path.addQuadCurve(to: CGPoint(x: start + step, y: y), control: CGPoint(x: start + step / 2, y: y + (index % 2 == 0 ? -step * 0.7 : step * 0.7)))
+        }
+        context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
+    }
 
     static func circle(_ x: Double, _ y: Double, _ radius: Double) -> Path {
         Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2))
@@ -379,6 +422,87 @@ extension Artwork {
             context.fill(Draw.circle(184, 121, 3), with: .color(isOn ? Draw.mint : Draw.coral))
             for index in 0..<8 { context.fill(Draw.box(25 + Double(index) * 20.4, 128, 18.6, 33, 4), with: .color(isOn && index == 4 ? Draw.sun : .white)) }
             for index in [1, 2, 4, 5, 6] { context.fill(Draw.box(18.5 + Double(index) * 20.4, 128, 12, 19, 2), with: .color(Draw.ink)) }
+        case .search:
+            bubble(120, 88, 80)
+            // A key with a big magnifying glass over it.
+            context.fill(Draw.box(40, 104, 160, 58, 12), with: .color(Draw.ink))
+            for index in 0..<7 { context.fill(Draw.box(46 + Double(index) * 21.6, 110, 19.6, 46, 5), with: .color(index == 3 ? Draw.sun : .white)) }
+            for index in [1, 2, 4, 5, 6] { context.fill(Draw.box(39 + Double(index) * 21.6, 110, 13, 28, 3), with: .color(Draw.ink)) }
+            context.stroke(Draw.curve(CGPoint(x: 150, y: 92), CGPoint(x: 165, y: 108), CGPoint(x: 172, y: 116), CGPoint(x: 184, y: 128)),
+                           with: .color(Color(hex: 0xC8742A)), style: StrokeStyle(lineWidth: 14, lineCap: .round))
+            context.fill(Draw.circle(124, 66, 40), with: .color(.white.opacity(0.35)))
+            context.stroke(Draw.circle(124, 66, 40), with: .color(Draw.sun), lineWidth: 10)
+            Draw.note(in: context, x: 122, y: 66, size: 36, color: Draw.ink, tilt: 0)
+            Draw.sparkle(in: context, x: 196, y: 38, radius: 11, color: .white)
+            Draw.sparkle(in: context, x: 52, y: 44, radius: 8, color: Draw.mint)
+        case .staff:
+            bubble(120, 90, 80)
+            context.fill(Draw.box(22, 40, 196, 100, 18), with: .color(.white))
+            for line in 0..<5 {
+                let y = 62 + Double(line) * 12
+                var path = Path()
+                path.move(to: CGPoint(x: 36, y: y))
+                path.addLine(to: CGPoint(x: 204, y: y))
+                context.stroke(path, with: .color(Draw.ink.opacity(0.7)), lineWidth: 1.6)
+            }
+            context.draw(Text("𝄞").font(.system(size: 64)).foregroundStyle(Draw.ink), at: CGPoint(x: 56, y: 84))
+            for (index, color) in [Draw.coral, Draw.sun, Draw.mint, Draw.sky].enumerated() {
+                let x = 98 + Double(index) * 28, y = 110 - Double(index) * 12
+                context.fill(Path(ellipseIn: CGRect(x: x - 9, y: y - 6.5, width: 18, height: 13)), with: .color(color))
+                var stem = Path()
+                stem.move(to: CGPoint(x: x + 8, y: y))
+                stem.addLine(to: CGPoint(x: x + 8, y: y - 34))
+                context.stroke(stem, with: .color(color), lineWidth: 3)
+            }
+            at(206, 138, 0.42) { Draw.bird(in: $0, mood: .happy) }
+        case .hands:
+            bubble(120, 90, 80)
+            for (index, color) in [Draw.coral, Draw.sun, Draw.mint, Draw.sky, Draw.grape].enumerated() {
+                // Five fingers as round, bouncy bars, each with its number.
+                let x = 52 + Double(index) * 34
+                let height = [70.0, 104, 116, 106, 82][index]
+                context.fill(Draw.box(x - 13, 150 - height, 26, height, 13), with: .color(color))
+                context.fill(Draw.circle(x, 150 - height + 14, 10), with: .color(.white.opacity(0.85)))
+                context.draw(Text("\(index + 1)").font(.system(size: 13, weight: .heavy)).foregroundStyle(Draw.ink), at: CGPoint(x: x, y: 150 - height + 14))
+            }
+            context.fill(Draw.box(30, 140, 180, 26, 13), with: .color(Draw.ink))
+            Draw.sparkle(in: context, x: 206, y: 30, radius: 10, color: .white)
+        case .stairs:
+            bubble(120, 90, 80)
+            let colors = [Draw.coral, Draw.sun, Draw.mint, Draw.sky, Draw.grape, Draw.coral, Draw.sun]
+            for index in 0..<7 {
+                let x = 22 + Double(index) * 28
+                let top = 150 - Double(index + 1) * 17
+                context.fill(Draw.box(x, top, 28, 162 - top, 6), with: .color(colors[index]))
+                context.draw(Text(["C", "D", "E", "F", "G", "A", "B"][index]).font(.system(size: 12, weight: .heavy)).foregroundStyle(Draw.ink.opacity(0.8)),
+                             at: CGPoint(x: x + 14, y: top + 10))
+            }
+            at(176, 26, 0.42) { Draw.bird(in: $0, mood: .happy) }
+            Draw.note(in: context, x: 44, y: 54, size: 28, color: .white, tilt: -10)
+        case .drum:
+            bubble(120, 90, 80)
+            // A snare drum with two sticks.
+            context.fill(Draw.box(62, 82, 116, 64, 14), with: Draw.shade(Draw.coral, Color(hex: 0xD93A4A), from: 82, to: 146))
+            for index in 0..<6 {
+                var zig = Path()
+                let x = 70 + Double(index) * 20
+                zig.move(to: CGPoint(x: x, y: 90))
+                zig.addLine(to: CGPoint(x: x + 10, y: 138))
+                zig.addLine(to: CGPoint(x: x + 20, y: 90))
+                context.stroke(zig, with: .color(.white.opacity(0.75)), lineWidth: 2.5)
+            }
+            context.fill(Path(ellipseIn: CGRect(x: 60, y: 66, width: 120, height: 32)), with: .color(Draw.cream))
+            context.stroke(Path(ellipseIn: CGRect(x: 60, y: 66, width: 120, height: 32)), with: .color(Draw.sun), lineWidth: 5)
+            for (from, to) in [(CGPoint(x: 52, y: 22), CGPoint(x: 108, y: 76)), (CGPoint(x: 196, y: 26), CGPoint(x: 136, y: 76))] {
+                var stick = Path()
+                stick.move(to: from)
+                stick.addLine(to: to)
+                context.stroke(stick, with: .color(Color(hex: 0xE9B872)), style: StrokeStyle(lineWidth: 7, lineCap: .round))
+                context.fill(Draw.circle(to.x, to.y, 6), with: .color(Color(hex: 0xE9B872)))
+            }
+            Draw.sparkle(in: context, x: 122, y: 40, radius: 12, color: .white)
+            Draw.note(in: context, x: 30, y: 120, size: 26, color: Draw.sun)
+            Draw.note(in: context, x: 212, y: 116, size: 24, color: Draw.mint, double: true)
         case .trophy:
             bubble(120, 88, 78)
             for side in [-1.0, 1.0] {
