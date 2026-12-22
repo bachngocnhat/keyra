@@ -19,10 +19,18 @@ public struct FallingNotesGame: Equatable, Sendable {
     public private(set) var combo = 0
     public private(set) var bestCombo = 0
 
-    public init(notes: [Int], bpm: Double, leadIn: Double = 3) {
-        items = notes.enumerated().map {
-            Item(id: $0.offset, note: $0.element, time: leadIn + Double($0.offset) * 60 / bpm, result: nil)
+    /// `includes` picks the notes the player is responsible for (one hand, for example).
+    public init(piece: Piece, bpm: Double, leadIn: Double = 3, includes: (Int) -> Bool = { _ in true }) {
+        var items: [Item] = []
+        for note in piece.recorded(bpm: bpm) where includes(note.note) {
+            items.append(Item(id: items.count, note: note.note, time: leadIn + note.start, result: nil))
         }
+        self.items = items
+    }
+
+    /// Share of notes hit so far, 0...1.
+    public var accuracy: Double {
+        items.isEmpty ? 0 : Double(count(.perfect) + count(.good)) / Double(items.count)
     }
 
     public var isFinished: Bool { items.allSatisfy { $0.result != nil } }
@@ -57,15 +65,16 @@ public struct FallingNotesGame: Equatable, Sendable {
     }
 
     /// Random white keys from C4 to C5, moving by small steps so they suit one hand.
-    public static func randomMelody(count: Int) -> [Int] {
+    public static func randomMelody(count: Int) -> Piece {
         let scale = [60, 62, 64, 65, 67, 69, 71, 72]
         var position = 0
-        return (0..<count).map { _ in
+        let steps = (0..<count).map { _ -> Step in
             defer {
                 let choices = [-2, -1, 1, 2].map { position + $0 }.filter(scale.indices.contains)
                 position = choices.randomElement() ?? 0
             }
-            return scale[position]
+            return Step([scale[position]])
         }
+        return Piece(id: "random", title: "Ngẫu nhiên", steps: steps)
     }
 }

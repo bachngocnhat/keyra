@@ -1,0 +1,398 @@
+import KeyraCore
+import SwiftUI
+
+/// Illustrations drawn in code, on a 240 × 180 board, so they stay sharp at any size.
+enum Artwork: Hashable {
+    case hero, reading, listening, falling, monsters, echo, tower, race, dynamics, studio, chords, trophy
+    case unplugged, plugged
+}
+
+enum Mood { case calm, happy, sad }
+
+struct ArtworkView: View {
+    let artwork: Artwork
+
+    var body: some View {
+        Canvas { context, size in
+            var board = context
+            let scale = min(size.width / 240, size.height / 180)
+            board.translateBy(x: (size.width - 240 * scale) / 2, y: (size.height - 180 * scale) / 2)
+            board.scaleBy(x: scale, y: scale)
+            artwork.draw(in: board)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Nốt, the songbird that keeps the learner company.
+struct MascotView: View {
+    var mood = Mood.calm
+
+    var body: some View {
+        Canvas { context, size in
+            var board = context
+            let scale = min(size.width, size.height) / 110
+            board.translateBy(x: size.width / 2, y: size.height / 2 + 4 * scale)
+            board.scaleBy(x: scale, y: scale)
+            Draw.bird(in: board, mood: mood)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Reusable drawing pieces.
+enum Draw {
+    static let ink = Color(hex: 0x2B2350)
+    static let sun = Color(hex: 0xFFC94D)
+    static let coral = Color(hex: 0xFF7A6B)
+    static let mint = Color(hex: 0x4FD6B0)
+    static let sky = Color(hex: 0x5FB4FF)
+    static let grape = Color(hex: 0x9B7BFF)
+    static let cream = Color(hex: 0xFFF6E6)
+
+    static func circle(_ x: Double, _ y: Double, _ radius: Double) -> Path {
+        Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2))
+    }
+
+    static func box(_ x: Double, _ y: Double, _ width: Double, _ height: Double, _ radius: Double) -> Path {
+        Path(roundedRect: CGRect(x: x, y: y, width: width, height: height), cornerRadius: radius)
+    }
+
+    static func shade(_ top: Color, _ bottom: Color, from: Double, to: Double) -> GraphicsContext.Shading {
+        .linearGradient(Gradient(colors: [top, bottom]), startPoint: CGPoint(x: 0, y: from), endPoint: CGPoint(x: 0, y: to))
+    }
+
+    static func curve(_ start: CGPoint, _ control1: CGPoint, _ control2: CGPoint, _ end: CGPoint) -> Path {
+        var path = Path()
+        path.move(to: start)
+        path.addCurve(to: end, control1: control1, control2: control2)
+        return path
+    }
+
+    static func note(in context: GraphicsContext, x: Double, y: Double, size: Double, color: Color, tilt: Double = -12, double: Bool = false) {
+        var board = context
+        board.translateBy(x: x, y: y)
+        board.rotate(by: .degrees(tilt))
+        board.scaleBy(x: size / 40, y: size / 40)
+        let round = StrokeStyle(lineWidth: 4, lineCap: .round)
+        func head(_ x: Double) {
+            board.fill(Path(ellipseIn: CGRect(x: x - 9, y: 8, width: 18, height: 14)), with: .color(color))
+            var stem = Path()
+            stem.move(to: CGPoint(x: x + 7, y: 14))
+            stem.addLine(to: CGPoint(x: x + 7, y: -18))
+            board.stroke(stem, with: .color(color), style: round)
+        }
+        if double {
+            head(-12)
+            head(12)
+            var beam = Path()
+            beam.move(to: CGPoint(x: -5, y: -17))
+            beam.addLine(to: CGPoint(x: 19, y: -17))
+            board.stroke(beam, with: .color(color), style: StrokeStyle(lineWidth: 8, lineCap: .round))
+        } else {
+            head(0)
+            board.stroke(curve(CGPoint(x: 7, y: -18), CGPoint(x: 9, y: -8), CGPoint(x: 22, y: -8), CGPoint(x: 18, y: 5)), with: .color(color), style: round)
+        }
+    }
+
+    /// Centred on the body, about 90 points tall.
+    static func bird(in context: GraphicsContext, mood: Mood, headphones: Bool = true) {
+        let round = StrokeStyle(lineWidth: 3.5, lineCap: .round)
+        // Feet
+        for x in [-10.0, 10.0] {
+            var foot = Path()
+            foot.move(to: CGPoint(x: x, y: 34))
+            foot.addLine(to: CGPoint(x: x, y: 44))
+            foot.move(to: CGPoint(x: x - 6, y: 45))
+            foot.addLine(to: CGPoint(x: x + 6, y: 45))
+            context.stroke(foot, with: .color(Color(hex: 0xF08A24)), style: round)
+        }
+        // Tail and body
+        var tail = Path()
+        tail.move(to: CGPoint(x: -28, y: 12))
+        tail.addQuadCurve(to: CGPoint(x: -52, y: 2), control: CGPoint(x: -44, y: 16))
+        tail.addQuadCurve(to: CGPoint(x: -26, y: 26), control: CGPoint(x: -48, y: 26))
+        tail.closeSubpath()
+        context.fill(tail, with: .color(Color(hex: 0x5A3FD6)))
+        context.fill(Path(ellipseIn: CGRect(x: -36, y: -38, width: 72, height: 76)), with: shade(Color(hex: 0x9A7BFF), Color(hex: 0x6A48EA), from: -38, to: 38))
+        context.fill(Path(ellipseIn: CGRect(x: -21, y: -2, width: 44, height: 37)), with: .color(cream))
+        // Wing: raised when happy
+        var wing = Path()
+        if mood == .happy {
+            wing.move(to: CGPoint(x: -30, y: 6))
+            wing.addQuadCurve(to: CGPoint(x: -52, y: -24), control: CGPoint(x: -52, y: 0))
+            wing.addQuadCurve(to: CGPoint(x: -20, y: -8), control: CGPoint(x: -32, y: -24))
+        } else {
+            wing.move(to: CGPoint(x: -32, y: -4))
+            wing.addQuadCurve(to: CGPoint(x: -20, y: 28), control: CGPoint(x: -42, y: 20))
+            wing.addQuadCurve(to: CGPoint(x: -14, y: 0), control: CGPoint(x: -8, y: 14))
+        }
+        wing.closeSubpath()
+        context.fill(wing, with: .color(Color(hex: 0x5A3FD6)))
+        // Face
+        for x in [-10.0, 14.0] {
+            if mood == .happy {
+                context.stroke(curve(CGPoint(x: x - 6, y: -11), CGPoint(x: x - 4, y: -19), CGPoint(x: x + 4, y: -19), CGPoint(x: x + 6, y: -11)), with: .color(ink), style: round)
+            } else {
+                context.fill(circle(x, -13, 8), with: .color(.white))
+                context.fill(circle(x + 1, mood == .sad ? -10 : -13, 4.5), with: .color(ink))
+                context.fill(circle(x + 2.5, mood == .sad ? -12 : -15, 1.6), with: .color(.white))
+            }
+        }
+        if mood == .sad {
+            context.stroke(curve(CGPoint(x: -18, y: -22), CGPoint(x: -14, y: -25), CGPoint(x: -10, y: -26), CGPoint(x: -6, y: -26)), with: .color(ink), style: round)
+            context.stroke(curve(CGPoint(x: 10, y: -26), CGPoint(x: 14, y: -26), CGPoint(x: 18, y: -25), CGPoint(x: 22, y: -22)), with: .color(ink), style: round)
+        }
+        for x in [-19.0, 24.0] { context.fill(Path(ellipseIn: CGRect(x: x - 5, y: -5, width: 10, height: 6)), with: .color(coral.opacity(0.7))) }
+        var beak = Path()
+        beak.move(to: CGPoint(x: -4, y: -6))
+        beak.addQuadCurve(to: CGPoint(x: 8, y: -6), control: CGPoint(x: 2, y: -10))
+        beak.addQuadCurve(to: CGPoint(x: 2, y: mood == .happy ? 7 : 3), control: CGPoint(x: 7, y: 2))
+        beak.addQuadCurve(to: CGPoint(x: -4, y: -6), control: CGPoint(x: -3, y: 2))
+        context.fill(beak, with: .color(sun))
+        // Headphones, or a small crest
+        if headphones {
+            context.stroke(curve(CGPoint(x: -34, y: -12), CGPoint(x: -34, y: -54), CGPoint(x: 36, y: -54), CGPoint(x: 36, y: -12)), with: .color(ink), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+            context.fill(box(-42, -22, 13, 24, 6), with: .color(coral))
+            context.fill(box(30, -22, 13, 24, 6), with: .color(coral))
+        } else {
+            context.stroke(curve(CGPoint(x: 0, y: -36), CGPoint(x: -4, y: -46), CGPoint(x: 4, y: -52), CGPoint(x: 10, y: -48)), with: .color(Color(hex: 0x5A3FD6)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+        }
+    }
+
+    /// A keyboard bent along an arch.
+    static func archedKeys(in context: GraphicsContext, center: CGPoint, radius: Double, depth: Double, count: Int, spread: Double) {
+        func point(_ angle: Double, _ radius: Double) -> CGPoint {
+            CGPoint(x: center.x + sin(angle) * radius, y: center.y - cos(angle) * radius)
+        }
+        func key(_ from: Double, _ to: Double, _ inner: Double, _ color: Color) {
+            var path = Path()
+            path.move(to: point(from, radius))
+            path.addLine(to: point(to, radius))
+            path.addLine(to: point(to, inner))
+            path.addLine(to: point(from, inner))
+            path.closeSubpath()
+            context.fill(path, with: .color(color))
+        }
+        let step = spread / Double(count)
+        key(-spread / 2 - 0.015, spread / 2 + 0.015, radius - depth - 5, ink)
+        for index in 0..<count {
+            let start = -spread / 2 + Double(index) * step
+            key(start + 0.004, start + step - 0.004, radius - depth, index == count / 2 - 2 ? sun : index == count / 2 + 2 ? mint : .white)
+        }
+        for index in 1..<count where [1, 2, 4, 5, 6].contains(index % 7) {
+            let middle = -spread / 2 + Double(index) * step
+            key(middle - step * 0.28, middle + step * 0.28, radius - depth * 0.6, ink)
+        }
+    }
+
+    static func monster(in context: GraphicsContext, x: Double, y: Double, radius: Double, color: Color) {
+        var body = Path()
+        body.move(to: CGPoint(x: x - radius, y: y + radius * 0.8))
+        body.addCurve(to: CGPoint(x: x + radius, y: y + radius * 0.8),
+                      control1: CGPoint(x: x - radius * 1.1, y: y - radius * 1.7), control2: CGPoint(x: x + radius * 1.1, y: y - radius * 1.7))
+        // Wavy feet
+        for step in 0..<3 {
+            let right = x + radius - Double(step) * radius * 2 / 3
+            body.addQuadCurve(to: CGPoint(x: right - radius * 2 / 3, y: y + radius * 0.8), control: CGPoint(x: right - radius / 3, y: y + radius * 1.35))
+        }
+        body.closeSubpath()
+        context.fill(body, with: .color(color))
+        for side in [-1.0, 1.0] {
+            context.fill(circle(x + side * radius * 0.36, y - radius * 0.35, radius * 0.24), with: .color(.white))
+            context.fill(circle(x + side * radius * 0.36, y - radius * 0.3, radius * 0.12), with: .color(ink))
+        }
+    }
+
+    static func car(in context: GraphicsContext, x: Double, y: Double, scale: Double) {
+        var board = context
+        board.translateBy(x: x, y: y)
+        board.scaleBy(x: scale, y: scale)
+        var cabin = Path()
+        cabin.move(to: CGPoint(x: -16, y: -8))
+        cabin.addCurve(to: CGPoint(x: 16, y: -8), control1: CGPoint(x: -10, y: -28), control2: CGPoint(x: 8, y: -28))
+        cabin.closeSubpath()
+        board.fill(cabin, with: .color(sky))
+        board.fill(box(-28, -10, 58, 16, 8), with: shade(Color(hex: 0xFF6B5E), Color(hex: 0xD93A4A), from: -10, to: 6))
+        board.fill(circle(27, -3, 3), with: .color(sun))
+        for wheel in [-15.0, 16.0] {
+            board.fill(circle(wheel, 7, 7), with: .color(ink))
+            board.fill(circle(wheel, 7, 3), with: .color(.white))
+        }
+    }
+}
+
+extension Artwork {
+    func draw(in context: GraphicsContext) {
+        func at(_ x: Double, _ y: Double, _ scale: Double, _ content: (GraphicsContext) -> Void) {
+            var board = context
+            board.translateBy(x: x, y: y)
+            board.scaleBy(x: scale, y: scale)
+            content(board)
+        }
+        func bubble(_ x: Double, _ y: Double, _ radius: Double, _ color: Color = .white, _ opacity: Double = 0.16) {
+            context.fill(Draw.circle(x, y, radius), with: .color(color.opacity(opacity)))
+        }
+        switch self {
+        case .hero:
+            bubble(120, 84, 78)
+            bubble(196, 40, 20)
+            Draw.archedKeys(in: context, center: CGPoint(x: 120, y: 360), radius: 228, depth: 42, count: 14, spread: 0.96)
+            at(120, 88, 1.05) { Draw.bird(in: $0, mood: .happy) }
+            Draw.note(in: context, x: 38, y: 62, size: 32, color: Draw.sun)
+            Draw.note(in: context, x: 200, y: 44, size: 30, color: Draw.mint, tilt: 10, double: true)
+            Draw.note(in: context, x: 210, y: 100, size: 22, color: .white, tilt: 16)
+            Draw.note(in: context, x: 62, y: 20, size: 20, color: .white, tilt: -20)
+        case .reading:
+            bubble(120, 86, 74)
+            at(120, 74, 1) { Draw.bird(in: $0, mood: .calm, headphones: false) }
+            for side in [-1.0, 1.0] {
+                var page = Path()
+                page.move(to: CGPoint(x: 120, y: 112))
+                page.addQuadCurve(to: CGPoint(x: 120 + side * 76, y: 108), control: CGPoint(x: 120 + side * 40, y: 94))
+                page.addLine(to: CGPoint(x: 120 + side * 76, y: 156))
+                page.addQuadCurve(to: CGPoint(x: 120, y: 162), control: CGPoint(x: 120 + side * 40, y: 144))
+                page.closeSubpath()
+                context.fill(page, with: .color(side < 0 ? Draw.cream : .white))
+                for line in 0..<4 {
+                    let y = 118 + Double(line) * 9
+                    context.stroke(Draw.curve(CGPoint(x: 120 + side * 10, y: y), CGPoint(x: 120 + side * 30, y: y - 9), CGPoint(x: 120 + side * 50, y: y - 9), CGPoint(x: 120 + side * 68, y: y - 4)),
+                                   with: .color(Draw.ink.opacity(0.25)), lineWidth: 1.5)
+                }
+            }
+            Draw.note(in: context, x: 78, y: 124, size: 22, color: Draw.coral, tilt: 0)
+            Draw.note(in: context, x: 162, y: 124, size: 22, color: Draw.grape, tilt: 0, double: true)
+        case .listening, .echo:
+            for radius in [84.0, 66, 48] { bubble(120, 92, radius, .white, 0.12) }
+            at(self == .echo ? 82 : 120, 96, 1) { Draw.bird(in: $0, mood: self == .echo ? .calm : .happy) }
+            if self == .echo {
+                at(176, 112, 0.62) { Draw.bird(in: $0, mood: .happy, headphones: false) }
+                Draw.note(in: context, x: 128, y: 50, size: 26, color: Draw.sun)
+                Draw.note(in: context, x: 172, y: 58, size: 20, color: Draw.sun.opacity(0.7))
+            } else {
+                Draw.note(in: context, x: 40, y: 70, size: 28, color: Draw.sun)
+                Draw.note(in: context, x: 202, y: 70, size: 28, color: Draw.mint, tilt: 12, double: true)
+            }
+        case .falling:
+            let colors = [Draw.sun, Draw.mint, Draw.coral, Draw.sky, Draw.grape]
+            for (index, top) in [58.0, 18, 84, 36, 66].enumerated() {
+                let x = 30 + Double(index) * 38
+                context.fill(Draw.box(x, 6, 28, top + 30, 12), with: Draw.shade(colors[index].opacity(0), colors[index].opacity(0.45), from: 6, to: top + 30))
+                context.fill(Draw.box(x, top, 28, 40, 12), with: .color(colors[index]))
+            }
+            context.fill(Draw.box(18, 128, 204, 46, 10), with: .color(Draw.ink))
+            for index in 0..<7 { context.fill(Draw.box(23 + Double(index) * 28, 134, 26, 36, 5), with: .color(index == 2 ? Draw.coral : .white)) }
+            for index in [1, 2, 4, 5, 6] { context.fill(Draw.box(14 + Double(index) * 28, 134, 17, 22, 3), with: .color(Draw.ink)) }
+        case .monsters:
+            for (index, star) in [(24.0, 30.0), (60, 14), (110, 26), (160, 12), (214, 34), (222, 96), (16, 100), (132, 70)].enumerated() {
+                context.fill(Draw.circle(star.0, star.1, index % 2 == 0 ? 2.5 : 1.6), with: .color(.white.opacity(0.85)))
+            }
+            Draw.monster(in: context, x: 62, y: 62, radius: 26, color: Draw.mint)
+            Draw.monster(in: context, x: 176, y: 54, radius: 30, color: Draw.sun)
+            Draw.monster(in: context, x: 116, y: 38, radius: 17, color: Draw.sky)
+            var beam = Path()
+            beam.move(to: CGPoint(x: 126, y: 118))
+            beam.addLine(to: CGPoint(x: 166, y: 88))
+            context.stroke(beam, with: .color(.white), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+            at(114, 140, 0.78) { Draw.bird(in: $0, mood: .happy) }
+        case .tower:
+            var hill = Path()
+            hill.move(to: CGPoint(x: 0, y: 180))
+            hill.addCurve(to: CGPoint(x: 240, y: 180), control1: CGPoint(x: 60, y: 130), control2: CGPoint(x: 180, y: 130))
+            hill.closeSubpath()
+            context.fill(hill, with: .color(Draw.mint))
+            bubble(200, 36, 18, Draw.sun, 1)
+            let colors = [Draw.coral, Draw.sun, Draw.sky, Draw.grape]
+            for (index, name) in ["C", "Am", "F", "G"].enumerated() {
+                let width = 92 - Double(index) * 10
+                let y = 128 - Double(index) * 27
+                let x = 108 - width / 2 + (index % 2 == 0 ? 3 : -3)
+                context.fill(Draw.box(x, y, width, 26, 7), with: .color(colors[index]))
+                context.draw(Text(name).font(.system(size: 15, weight: .bold)).foregroundStyle(index == 1 ? Draw.ink : Color.white), at: CGPoint(x: x + width / 2, y: y + 13))
+            }
+            at(108, 27, 0.44) { Draw.bird(in: $0, mood: .happy) }
+        case .race:
+            bubble(48, 40, 18, Draw.sun, 1)
+            var hills = Path()
+            hills.move(to: CGPoint(x: 0, y: 116))
+            hills.addCurve(to: CGPoint(x: 120, y: 100), control1: CGPoint(x: 30, y: 66), control2: CGPoint(x: 80, y: 70))
+            hills.addCurve(to: CGPoint(x: 240, y: 90), control1: CGPoint(x: 160, y: 56), control2: CGPoint(x: 210, y: 60))
+            hills.addLine(to: CGPoint(x: 240, y: 180))
+            hills.addLine(to: CGPoint(x: 0, y: 180))
+            hills.closeSubpath()
+            context.fill(hills, with: .color(Draw.mint))
+            let road = Draw.curve(CGPoint(x: -6, y: 158), CGPoint(x: 70, y: 176), CGPoint(x: 130, y: 104), CGPoint(x: 246, y: 128))
+            context.stroke(road, with: .color(Draw.ink), lineWidth: 34)
+            context.stroke(road, with: .color(.white), style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [12, 10]))
+            Draw.car(in: context, x: 104, y: 124, scale: 1.25)
+            Draw.note(in: context, x: 190, y: 40, size: 28, color: .white, double: true)
+        case .dynamics:
+            bubble(120, 90, 80, .white, 0.1)
+            for (index, height) in [18.0, 34, 58, 92, 124, 96, 62, 36, 20].enumerated() {
+                let color = [Draw.mint, Draw.sun, Draw.coral][height < 40 ? 0 : height < 90 ? 1 : 2]
+                context.fill(Draw.box(24 + Double(index) * 22, 90 - height / 2, 14, height, 7), with: .color(color))
+            }
+        case .studio:
+            bubble(110, 92, 80, .white, 0.12)
+            context.fill(Draw.circle(104, 94, 62), with: .color(Draw.ink))
+            for radius in [52.0, 42, 32] { context.stroke(Draw.circle(104, 94, radius), with: .color(.white.opacity(0.18)), lineWidth: 1.5) }
+            context.fill(Draw.circle(104, 94, 22), with: .color(Draw.coral))
+            context.fill(Draw.circle(104, 94, 5), with: .color(.white))
+            context.stroke(Draw.curve(CGPoint(x: 204, y: 30), CGPoint(x: 206, y: 80), CGPoint(x: 190, y: 110), CGPoint(x: 142, y: 116)), with: .color(Draw.cream), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+            context.fill(Draw.circle(204, 30, 11), with: .color(Draw.sun))
+            Draw.note(in: context, x: 212, y: 140, size: 30, color: Draw.mint, tilt: 10)
+        case .chords:
+            bubble(120, 90, 80, .white, 0.12)
+            for (index, color) in [Draw.coral, Draw.sun, Draw.mint].enumerated() {
+                let y = 128 - Double(index) * 38
+                context.stroke(Draw.curve(CGPoint(x: 28, y: y + 14), CGPoint(x: 80, y: y - 24), CGPoint(x: 160, y: y + 34), CGPoint(x: 212, y: y - 6)), with: .color(color.opacity(0.6)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                context.fill(Draw.circle(120, y + 4, 19), with: .color(color))
+                context.draw(Text(["C", "E", "G"][index]).font(.system(size: 17, weight: .bold)).foregroundStyle(Draw.ink), at: CGPoint(x: 120, y: y + 4))
+            }
+        case .unplugged, .plugged:
+            let isOn = self == .plugged
+            bubble(120, 88, 80, .white, 0.12)
+            // Laptop
+            context.fill(Draw.box(136, 22, 88, 58, 7), with: .color(Draw.ink))
+            context.fill(Draw.box(141, 27, 78, 48, 4), with: isOn ? Draw.shade(Draw.sky, Draw.grape, from: 27, to: 75) : .color(Color(hex: 0x4A4370)))
+            context.fill(Draw.box(126, 80, 108, 8, 4), with: .color(Draw.cream))
+            Draw.note(in: context, x: 179, y: 50, size: 28, color: .white.opacity(isOn ? 1 : 0.35), tilt: 0, double: true)
+            // Cable, with a gap when nothing is plugged in
+            let line = StrokeStyle(lineWidth: 5, lineCap: .round)
+            let color = isOn ? Draw.mint : Draw.cream
+            if isOn {
+                context.stroke(Draw.curve(CGPoint(x: 60, y: 116), CGPoint(x: 50, y: 60), CGPoint(x: 94, y: 48), CGPoint(x: 126, y: 84)), with: .color(color), style: line)
+                context.fill(Draw.circle(74, 70, 15), with: .color(Draw.mint))
+                var tick = Path()
+                tick.move(to: CGPoint(x: 67, y: 70))
+                tick.addLine(to: CGPoint(x: 72, y: 76))
+                tick.addLine(to: CGPoint(x: 82, y: 64))
+                context.stroke(tick, with: .color(Draw.ink), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+            } else {
+                context.stroke(Draw.curve(CGPoint(x: 60, y: 116), CGPoint(x: 56, y: 94), CGPoint(x: 60, y: 80), CGPoint(x: 70, y: 72)), with: .color(color), style: line)
+                context.stroke(Draw.curve(CGPoint(x: 98, y: 66), CGPoint(x: 108, y: 66), CGPoint(x: 118, y: 72), CGPoint(x: 126, y: 84)), with: .color(color), style: line)
+                context.fill(Draw.box(66, 62, 14, 12, 3), with: .color(Draw.coral))
+                context.fill(Draw.box(88, 60, 12, 12, 3), with: .color(Draw.sun))
+            }
+            // Keyboard
+            context.fill(Draw.box(18, 114, 176, 52, 10), with: .color(Draw.ink))
+            context.fill(Draw.circle(184, 121, 3), with: .color(isOn ? Draw.mint : Draw.coral))
+            for index in 0..<8 { context.fill(Draw.box(25 + Double(index) * 20.4, 128, 18.6, 33, 4), with: .color(isOn && index == 4 ? Draw.sun : .white)) }
+            for index in [1, 2, 4, 5, 6] { context.fill(Draw.box(18.5 + Double(index) * 20.4, 128, 12, 19, 2), with: .color(Draw.ink)) }
+        case .trophy:
+            bubble(120, 88, 78)
+            for side in [-1.0, 1.0] {
+                context.stroke(Draw.curve(CGPoint(x: 120 + side * 30, y: 48), CGPoint(x: 120 + side * 66, y: 44), CGPoint(x: 120 + side * 58, y: 92), CGPoint(x: 120 + side * 22, y: 90)), with: .color(Draw.sun), style: StrokeStyle(lineWidth: 8, lineCap: .round))
+            }
+            var cup = Path()
+            cup.move(to: CGPoint(x: 82, y: 34))
+            cup.addLine(to: CGPoint(x: 158, y: 34))
+            cup.addCurve(to: CGPoint(x: 82, y: 34), control1: CGPoint(x: 156, y: 130), control2: CGPoint(x: 84, y: 130))
+            cup.closeSubpath()
+            context.fill(cup, with: Draw.shade(Color(hex: 0xFFD96B), Color(hex: 0xF2A52C), from: 34, to: 106))
+            context.fill(Draw.box(113, 100, 14, 28, 3), with: .color(Color(hex: 0xE0932A)))
+            context.fill(Draw.box(90, 126, 60, 16, 6), with: .color(Draw.ink))
+            Draw.note(in: context, x: 118, y: 64, size: 34, color: .white, tilt: 0)
+        }
+    }
+}

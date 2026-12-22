@@ -22,6 +22,16 @@ public struct Take: Codable, Identifiable, Equatable, Sendable {
     }
 
     public var duration: Double { notes.map { $0.start + $0.duration }.max() ?? 0 }
+
+    public func transposed(by semitones: Int) -> [RecordedNote] {
+        notes.map { var note = $0; note.note = min(max(note.note + semitones, 0), 127); return note }
+    }
+
+    /// Moves note starts to the nearest sixteenth.
+    public func quantized(bpm: Double) -> [RecordedNote] {
+        let grid = 15 / bpm
+        return notes.map { var note = $0; note.start = (note.start / grid).rounded() * grid; return note }
+    }
 }
 
 /// Collects note events. With `keepLast` set it acts as an always-on idea journal.
@@ -39,18 +49,20 @@ public struct NoteRecorder: Sendable {
             open[note] = (velocity, time)
         case let .off(note):
             close(note, at: time)
+        case .pedal:
+            break
         }
         if let keepLast { finished.removeAll { $0.start < time - keepLast } }
     }
 
-    /// Everything played so far, shifted so the first note starts at zero.
-    public func notes(at time: Double) -> [RecordedNote] {
+    /// Everything played so far, timed from `origin`, or from the first note when it is nil.
+    public func notes(at time: Double, origin: Double? = nil) -> [RecordedNote] {
         let cutoff = keepLast.map { time - $0 } ?? -.infinity
         let held = open.map {
             RecordedNote(note: $0.key, velocity: $0.value.velocity, start: $0.value.start, duration: time - $0.value.start)
         }
         let all = (finished + held).filter { $0.start >= cutoff }.sorted { ($0.start, $0.note) < ($1.start, $1.note) }
-        guard let first = all.first?.start else { return [] }
+        guard let first = origin ?? all.first?.start else { return [] }
         return all.map { var note = $0; note.start -= first; return note }
     }
 

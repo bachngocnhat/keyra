@@ -1,6 +1,7 @@
 public enum NoteEvent: Equatable, Sendable {
     case on(note: Int, velocity: Int)
     case off(note: Int)
+    case pedal(down: Bool)
 }
 
 public enum MIDIParser {
@@ -13,26 +14,8 @@ public enum MIDIParser {
         switch status {
         case 0x9: return velocity == 0 ? .off(note: note) : .on(note: note, velocity: velocity)
         case 0x8: return .off(note: note)
+        case 0xB where note == 64: return .pedal(down: velocity >= 64)
         default: return nil
         }
-    }
-}
-
-/// Physical key positions (macOS virtual key codes), so Vietnamese input methods don't interfere.
-public enum ComputerKeyMap {
-    public static let octaveDownKey: UInt16 = 6  // Z
-    public static let octaveUpKey: UInt16 = 7    // X
-
-    /// A W S E D F T G Y H U J K O L P ; ' map to consecutive semitones starting at C.
-    private static let keyCodes: [UInt16] = [0, 13, 1, 14, 2, 3, 17, 5, 16, 4, 32, 38, 40, 31, 37, 35, 41, 39]
-    private static let labels = ["A", "W", "S", "E", "D", "F", "T", "G", "Y", "H", "U", "J", "K", "O", "L", "P", ";", "'"]
-
-    public static func note(forKeyCode code: UInt16, baseNote: Int) -> Int? {
-        keyCodes.firstIndex(of: code).map { baseNote + $0 }
-    }
-
-    public static func label(forNote note: Int, baseNote: Int) -> String? {
-        let offset = note - baseNote
-        return labels.indices.contains(offset) ? labels[offset] : nil
     }
 }

@@ -6,7 +6,10 @@ import KeyraCore
 /// Callbacks are delivered on the main queue.
 final class MIDIInput {
     var onEvent: ((NoteEvent, _ time: Double) -> Void)?
+    /// Names of the connected keyboards, empty when there are none.
     var onSourcesChanged: (([String]) -> Void)?
+    /// Called with a system error code when macOS refuses to set up MIDI.
+    var onFailure: ((OSStatus) -> Void)?
 
     private var client = MIDIClientRef()
     private var port = MIDIPortRef()
@@ -14,24 +17,38 @@ final class MIDIInput {
 
     func start() {
         guard client == 0 else { return }
-        MIDIClientCreateWithBlock("Keyra" as CFString, &client) { [weak self] message in
+        var status = MIDIClientCreateWithBlock("Keyra" as CFString, &client) { [weak self] message in
             guard message.pointee.messageID == .msgSetupChanged else { return }
             DispatchQueue.main.async { self?.reconnect() }
         }
-        MIDIInputPortCreateWithProtocol(client, "Input" as CFString, ._1_0, &port) { [weak self] list, _ in
+        guard status == noErr else { onFailure?(status); return }
+        status = MIDIInputPortCreateWithProtocol(client, "Input" as CFString, ._1_0, &port) { [weak self] list, _ in
             let now = ProcessInfo.processInfo.systemUptime
             let events = Self.events(in: list)
             guard !events.isEmpty else { return }
             DispatchQueue.main.async { events.forEach { self?.onEvent?($0, now) } }
         }
+        guard status == noErr else { onFailure?(status); return }
         reconnect()
     }
 
-    private func reconnect() {
+    /// Looks for keyboards again; also runs by itself whenever a device is plugged in or removed.
+    func reconnect() {
+        guard port != 0 else { return }
         connected.forEach { MIDIPortDisconnectSource(port, $0) }
         connected = (0..<MIDIGetNumberOfSources()).map { MIDIGetSource($0) }.filter { $0 != 0 }
         connected.forEach { MIDIPortConnectSource(port, $0, nil) }
-        onSourcesChanged?(connected.map(Self.name))
+        onSourcesChanged?(connected.filter(Self.isKeyboard).map(Self.name))
+    }
+
+    /// The IAC bus is a link between apps on this Mac, not a device someone plugged in.
+    private static func isKeyboard(_ source: MIDIEndpointRef) -> Bool {
+        var isOffline: Int32 = 0
+        MIDIObjectGetIntegerProperty(source, kMIDIPropertyOffline, &isOffline)
+        var owner: Unmanaged<CFString>?
+        MIDIObjectGetStringProperty(source, kMIDIPropertyDriverOwner, &owner)
+        let driver = owner.map { $0.takeRetainedValue() as String } ?? ""
+        return isOffline == 0 && !driver.contains("IAC")
     }
 
     private static func name(of source: MIDIEndpointRef) -> String {

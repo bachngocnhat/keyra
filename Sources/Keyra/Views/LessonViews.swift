@@ -1,0 +1,442 @@
+import KeyraCore
+import SwiftUI
+
+/// Practises any piece in wait mode: demo, looped sections, fingers and mistakes.
+struct LessonPlayer: View {
+    @Environment(AppModel.self) private var model
+    let piece: Piece
+    @State private var lesson: SequenceLesson
+    @State private var first: Int
+    @State private var last: Int
+    @State private var loops = false
+    @State private var rounds = 0
+
+    init(piece: Piece) {
+        self.piece = piece
+        _lesson = State(initialValue: SequenceLesson(steps: piece.steps))
+        _first = State(initialValue: 1)
+        _last = State(initialValue: piece.steps.count)
+    }
+
+    private var section: Piece {
+        Piece(id: piece.id, title: piece.title, steps: Array(piece.steps[(first - 1)..<last]))
+    }
+
+    var body: some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 14) {
+                Companion(size: 78)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(piece.title).font(.system(size: 26, weight: .bold, design: .rounded)).lineLimit(1)
+                    Text(status).foregroundStyle(.secondary)
+                }
+                Spacer()
+                ZStack {
+                    ProgressRing(value: Double(lesson.index) / Double(max(lesson.steps.count, 1)), palette: model.screen.palette, width: 7)
+                    Text(percent(Double(lesson.index) / Double(max(lesson.steps.count, 1)))).font(.callout.bold()).monospacedDigit()
+                }
+                .frame(width: 62, height: 62)
+            }
+            strip
+            HStack(spacing: 14) {
+                Button(model.playingID == piece.id ? "Dừng" : "Nghe mẫu",
+                       systemImage: model.playingID == piece.id ? "stop.fill" : "play.fill") {
+                    if model.playingID == piece.id { model.stopPlayback() } else { model.play(section, bpm: model.bpm) }
+                }
+                Button("Từ đầu", systemImage: "arrow.counterclockwise") { restart() }
+                Toggle("Lặp lại", isOn: $loops)
+                Stepper("Từ bước \(first)", value: $first, in: 1...last)
+                Stepper("đến \(last)", value: $last, in: first...piece.steps.count)
+            }
+        }
+        .card()
+        .overlay { if lesson.isFinished { Confetti() } }
+        .padding()
+        .onChange(of: first) { restart() }
+        .onChange(of: last) { restart() }
+        .onAppear { model.focus(on: piece.steps.flatMap(\.notes)) }
+        .onPianoKey { played in
+            guard !lesson.isFinished else { return }
+            let expected = lesson.current?.notes.first
+            let correct = lesson.answer(played.note)
+            model.mark(played.note, correct: correct, expected: correct ? nil : expected)
+            if lesson.isFinished { finish() }
+        }
+        .preference(key: TargetsKey.self, value: targets)
+    }
+
+    private var status: String {
+        if lesson.isFinished {
+            return lesson.mistakes == 0 ? "Hoàn thành, không sai nốt nào." : "Hoàn thành, sai \(lesson.mistakes) lần. Thử lại chậm hơn nhé."
+        }
+        let round = rounds > 0 ? ", đã xong \(rounds) lượt" : ""
+        return "Bước \(lesson.index + 1)/\(lesson.steps.count)\(round). App chờ bạn nhấn đúng."
+    }
+
+    private var strip: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(lesson.steps.indices, id: \.self) { index in
+                        StepCell(step: lesson.steps[index], isCurrent: index == lesson.index, isDone: index < lesson.index)
+                    }
+                }
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+            }
+            .onChange(of: lesson.index) {
+                withAnimation(.snappy(duration: 0.2)) { proxy.scrollTo(lesson.index, anchor: .center) }
+            }
+        }
+    }
+
+    private var targets: [Int: String] {
+        guard let step = lesson.current else { return [:] }
+        var result: [Int: String] = [:]
+        for (index, note) in step.notes.enumerated() where !lesson.collected.contains(note) {
+            result[note] = step.fingers.indices.contains(index) ? "\(step.fingers[index])" : ""
+        }
+        return result
+    }
+
+    private func restart() {
+        lesson = SequenceLesson(steps: section.steps)
+        rounds = 0
+    }
+
+    private func finish() {
+        // Only the whole piece counts as completed.
+        if first == 1, last == piece.steps.count { model.complete(piece.id) }
+        if loops {
+            rounds += 1
+            lesson = SequenceLesson(steps: section.steps)
+        }
+    }
+}
+
+private struct StepCell: View {
+    @Environment(AppModel.self) private var model
+    let step: Step
+    let isCurrent: Bool
+    let isDone: Bool
+
+    var body: some View {
+        VStack(spacing: 4) {
+            ForEach(Array(step.notes.enumerated().reversed()), id: \.offset) { index, note in
+                HStack(spacing: 5) {
+                    Text(model.name(note)).font(.headline)
+                    if step.fingers.indices.contains(index) { Text("\(step.fingers[index])").font(.callout).opacity(0.7) }
+                }
+            }
+        }
+        .padding(.horizontal, 9)
+        .frame(minWidth: 46, minHeight: 58)
+        .foregroundStyle(isCurrent ? Color.white : Color.primary)
+        .background(isCurrent ? model.tint : isDone ? Color.green.opacity(0.25) : Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 14))
+        .scaleEffect(isCurrent ? 1.08 : 1)
+        .opacity(isDone ? 0.7 : 1)
+    }
+}
+
+/// A list of pieces next to the player.
+struct PieceBrowser: View {
+    @Environment(AppModel.self) private var model
+    let pieces: [Piece]
+    @State private var selection: String?
+
+    private var piece: Piece? { pieces.first { $0.id == selection } ?? pieces.first }
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: 10) {
+                    ForEach(pieces) { item in
+                        PieceRow(piece: item, isSelected: item.id == piece?.id) { selection = item.id }
+                    }
+                }
+                .padding(16)
+            }
+            .frame(width: 300)
+            if let piece {
+                LessonPlayer(piece: piece).id(piece.id).frame(maxWidth: .infinity)
+            }
+        }
+    }
+}
+
+private struct PieceRow: View {
+    @Environment(AppModel.self) private var model
+    let piece: Piece
+    let isSelected: Bool
+    let select: () -> Void
+
+    var body: some View {
+        let isDone = model.data.completed.contains(piece.id)
+        Button(action: select) {
+            HStack(spacing: 12) {
+                Image(systemName: isDone ? "checkmark" : "music.note")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: 36, height: 36)
+                    .background(isDone ? Color(hex: 0x1D8A72) : isSelected ? Color.white.opacity(0.25) : model.tint, in: Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(piece.title).font(.headline).lineLimit(1)
+                    Text(piece.detail).font(.callout).lineLimit(2).opacity(0.8)
+                }
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(isSelected ? Color.white : Color.primary)
+            .padding(12)
+            .background {
+                if isSelected {
+                    RoundedRectangle(cornerRadius: 18).fill(model.screen.palette.gradient)
+                } else {
+                    RoundedRectangle(cornerRadius: 18).fill(.background)
+                }
+            }
+            .shadow(color: .black.opacity(isSelected ? 0.18 : 0.06), radius: 8, y: 3)
+        }
+        .buttonStyle(CardButtonStyle())
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+struct ScalesView: View {
+    @Environment(AppModel.self) private var model
+    @State private var root = 0
+    @State private var kind = ScaleKind.major
+
+    var body: some View {
+        let piece = kind.piece(root: 60 + root)
+        VStack(spacing: 12) {
+            HStack {
+                RootPicker(root: $root)
+                Picker("Loại", selection: $kind) { ForEach(ScaleKind.allCases, id: \.self) { Text($0.title).tag($0) } }
+                    .frame(width: 230)
+            }
+            LessonPlayer(piece: piece).id(piece.id)
+            if piece.steps[0].fingers.isEmpty {
+                Text("Âm giai này chưa có gợi ý số ngón.").foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+struct RootPicker: View {
+    @Environment(AppModel.self) private var model
+    @Binding var root: Int
+
+    var body: some View {
+        Picker("Nốt gốc", selection: $root) { ForEach(0..<12, id: \.self) { Text(model.name($0)).tag($0) } }
+            .frame(width: 160)
+    }
+}
+
+struct SongsView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(spacing: 0) {
+            PieceBrowser(pieces: Library.songs + model.data.takes.map { Piece(id: $0.id.uuidString, title: $0.name, recorded: $0.notes) })
+            HStack {
+                Button("Nhập file .mid", systemImage: "square.and.arrow.down") { model.importMIDI() }
+                Text("File nhập và bản ghi của bạn đều thành bài để luyện.").foregroundStyle(.secondary)
+            }
+            .padding(.bottom, 14)
+        }
+    }
+}
+
+struct FindNoteView: View {
+    @Environment(AppModel.self) private var model
+    @State private var quiz = NoteQuiz(includeBlackKeys: false)
+    @State private var includeBlackKeys = false
+    @State private var showHint = false
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text("Nhấn phím").font(.title2).foregroundStyle(.secondary)
+            HStack(spacing: 30) {
+                Companion(size: 150)
+                Text(model.name(quiz.target))
+                    .font(.system(size: 92, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(width: 190, height: 170)
+                    .background(model.screen.palette.gradient, in: RoundedRectangle(cornerRadius: 40))
+                    .shadow(color: model.screen.palette.end.opacity(0.4), radius: 16, y: 8)
+            }
+            HStack(spacing: 30) {
+                Stat(title: "Đúng", value: "\(quiz.correct)")
+                Stat(title: "Sai", value: "\(quiz.wrong)")
+                Stat(title: "Chuỗi", value: "\(quiz.streak)")
+                Stat(title: "Chính xác", value: percent(quiz.accuracy))
+            }
+            HStack(spacing: 20) {
+                Toggle("Gợi ý vị trí", isOn: $showHint)
+                Toggle("Thêm phím đen", isOn: $includeBlackKeys)
+                Button("Làm lại") { restart() }
+            }
+        }
+        .onAppear { restart() }
+        .onChange(of: includeBlackKeys) { restart() }
+        .onPianoKey { played in
+            let target = quiz.target
+            let correct = quiz.answer(played.note)
+            model.mark(played.note, correct: correct, expected: target)
+            model.saveWeakness(quiz.weakness)
+            if correct { model.count() }
+        }
+        .preference(key: TargetsKey.self, value: showHint ? targets : [:])
+    }
+
+    private func restart() { quiz = NoteQuiz(includeBlackKeys: includeBlackKeys, weakness: model.data.weakness) }
+
+    /// Any octave is accepted, so outline every matching key on screen.
+    private var targets: [Int: String] {
+        let pitch = Note.pitchClass(quiz.target)
+        return Dictionary(uniqueKeysWithValues: model.keyRange.filter { Note.pitchClass($0) == pitch }.map { ($0, "") })
+    }
+}
+
+func percent(_ value: Double) -> String { "\(Int((value * 100).rounded()))%" }
+
+struct StaffView: View {
+    @Environment(AppModel.self) private var model
+    @State private var clef = Staff.Clef.treble
+    @State private var target = 67
+    @State private var correct = 0
+    @State private var wrong = 0
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Text("Nhấn đúng phím của nốt trên khuông").font(.title2).foregroundStyle(.secondary)
+            HStack(spacing: 24) {
+                Companion(size: 130)
+                staff.frame(width: 340, height: 220).card()
+            }
+            HStack(spacing: 30) {
+                Stat(title: "Đúng", value: "\(correct)")
+                Stat(title: "Sai", value: "\(wrong)")
+                Picker("Khóa", selection: $clef) {
+                    Text("Khóa Sol").tag(Staff.Clef.treble)
+                    Text("Khóa Fa").tag(Staff.Clef.bass)
+                }
+                .pickerStyle(.segmented).labelsHidden().frame(width: 190)
+            }
+        }
+        .onAppear { next() }
+        .onChange(of: clef) { next() }
+        .onPianoKey { played in
+            let isRight = played.note == target
+            model.mark(played.note, correct: isRight, expected: target)
+            if isRight { correct += 1; model.count(); next() } else { wrong += 1 }
+        }
+    }
+
+    private func next() {
+        let notes = Staff.notes(clef)
+        target = notes.filter { $0 != target }.randomElement() ?? notes[0]
+        model.focus(on: notes)
+    }
+
+    private var staff: some View {
+        let position = Staff.position(of: target, clef: clef)
+        let isTreble = clef == .treble
+        let tint = model.tint
+        return Canvas { context, size in
+            let gap = 20.0
+            let bottom = size.height / 2 + 2 * gap
+            func line(_ y: Double, from: Double, to: Double) {
+                var path = Path()
+                path.move(to: CGPoint(x: from, y: y))
+                path.addLine(to: CGPoint(x: to, y: y))
+                context.stroke(path, with: .color(.primary), lineWidth: 1.5)
+            }
+            for index in 0..<5 { line(bottom - Double(index) * gap, from: 0, to: size.width) }
+            context.draw(Text(isTreble ? "𝄞" : "𝄢").font(.system(size: isTreble ? 92 : 72)), at: CGPoint(x: 45, y: size.height / 2))
+            let x = size.width * 0.6
+            // Ledger lines sit on even positions outside the staff.
+            if position < 0 { for step in stride(from: -2, through: position, by: -2) { line(bottom - Double(step) * gap / 2, from: x - 20, to: x + 20) } }
+            if position > 8 { for step in stride(from: 10, through: position, by: 2) { line(bottom - Double(step) * gap / 2, from: x - 20, to: x + 20) } }
+            let y = bottom - Double(position) * gap / 2
+            context.fill(Path(ellipseIn: CGRect(x: x - 13, y: y - 9, width: 26, height: 18)), with: .color(tint))
+        }
+    }
+}
+
+struct RhythmView: View {
+    @Environment(AppModel.self) private var model
+    @State private var pattern = Rhythm.patterns[0]
+    @State private var level = 0
+    @State private var phase = Phase.idle
+    @State private var barStart = 0.0
+    @State private var taps: [Double] = []
+    @State private var result: Double?
+    @State private var run: Task<Void, Never>?
+
+    private enum Phase { case idle, listening, playing }
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Companion(size: 90)
+            Heading(title: phase == .playing ? "Đến lượt bạn" : phase == .listening ? "Nghe" : "Tiết tấu",
+                    detail: "Nghe một ô nhịp, rồi gõ lại đúng nhịp bằng một phím bất kỳ.")
+            HStack(spacing: 5) {
+                ForEach(0..<16, id: \.self) { step in
+                    RoundedRectangle(cornerRadius: 15)
+                        .fill(pattern.contains(Double(step) / 4) ? model.tint : Color.primary.opacity(step % 4 == 0 ? 0.18 : 0.07))
+                        .frame(width: 30, height: 58)
+                }
+            }
+            .card()
+            if let result {
+                Text(result >= 0.99 ? "Chính xác" : "Khớp \(percent(result))").font(.title2.bold())
+                    .foregroundStyle(result >= 0.8 ? Color.green : Color.red)
+            }
+            HStack(spacing: 14) {
+                MainButton(title: phase == .idle ? "Bắt đầu" : "Bắt đầu lại") { start() }
+                Button("Mẫu khác") { level += 1; pattern = Rhythm.patterns[level % Rhythm.patterns.count]; result = nil }
+            }
+            Text("Tốc độ theo ô BPM trên thanh công cụ.").foregroundStyle(.secondary)
+        }
+        .onPianoKey { played in
+            if phase == .playing { taps.append((played.time - barStart - model.latencyMs / 1000) * model.bpm / 60) }
+        }
+        .onDisappear { run?.cancel() }
+    }
+
+    private func start() {
+        run?.cancel()
+        model.stopGroove()
+        let beat = 60 / model.bpm
+        let onsets = pattern
+        taps = []
+        result = nil
+        phase = .listening
+        // The played bar is timed from the same clock as key presses.
+        let begin = AppModel.now + 0.3
+        barStart = begin + 4 * beat
+        let clicks = (0..<8).map { (time: Double($0) * beat, sound: 0) } + onsets.map { (time: $0 * beat, sound: 1) }
+        run = Task {
+            for item in clicks.sorted(by: { $0.time < $1.time }) {
+                try? await Task.sleep(for: .seconds(max(begin + item.time - AppModel.now, 0)))
+                guard !Task.isCancelled else { return }
+                // Open for taps slightly before the bar so an early first note still counts.
+                if item.time >= 3 * beat { phase = .playing }
+                if item.sound == 0 {
+                    model.click(accent: Int((item.time / beat).rounded()) % 4 == 0)
+                } else {
+                    model.play([RecordedNote(note: 72, velocity: 90, start: 0, duration: 0.12)], id: "rhythm")
+                }
+            }
+            try? await Task.sleep(for: .seconds(max(barStart + 4 * beat - AppModel.now, 0)))
+            guard !Task.isCancelled else { return }
+            let accuracy = Rhythm.accuracy(taps: taps.filter { $0 > -0.5 }, onsets: onsets, tolerance: 0.2)
+            result = accuracy
+            phase = .idle
+            if accuracy >= 0.99 { model.count() }
+        }
+    }
+}

@@ -50,17 +50,13 @@ public struct NoteQuiz: Sendable {
     }
 }
 
-/// Wait mode: the sequence only advances when the right key is pressed.
+/// Wait mode: only advances once every note of the step has been pressed.
 public struct SequenceLesson: Sendable {
-    public struct Step: Equatable, Sendable {
-        public let note: Int
-        public let finger: Int
-        public init(note: Int, finger: Int) { self.note = note; self.finger = finger }
-    }
-
     public let steps: [Step]
     public private(set) var index = 0
     public private(set) var mistakes = 0
+    /// Notes of the current step already pressed, so chords can be built one key at a time.
+    public private(set) var collected: Set<Int> = []
 
     public init(steps: [Step]) { self.steps = steps }
 
@@ -70,16 +66,12 @@ public struct SequenceLesson: Sendable {
     @discardableResult
     public mutating func answer(_ note: Int) -> Bool {
         guard let current else { return false }
-        guard note == current.note else { mistakes += 1; return false }
-        index += 1
+        guard current.notes.contains(note) else { mistakes += 1; return false }
+        collected.insert(note)
+        if collected.isSuperset(of: current.notes) {
+            index += 1
+            collected = []
+        }
         return true
-    }
-
-    /// C major up and down, right hand: 1-2-3, thumb under, 1-2-3-4-5.
-    public static var cMajorRightHand: SequenceLesson {
-        let notes = [60, 62, 64, 65, 67, 69, 71, 72]
-        let fingers = [1, 2, 3, 1, 2, 3, 4, 5]
-        let up = zip(notes, fingers).map { Step(note: $0, finger: $1) }
-        return SequenceLesson(steps: up + up.dropLast().reversed())
     }
 }
