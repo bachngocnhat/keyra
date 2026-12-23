@@ -9,6 +9,8 @@ enum Snapshots {
     private static var activity: NSObjectProtocol?
     /// With `KEYRA_SNAPSHOT_DEMO=1` the new games open in the middle of a round, so their drawing can be checked.
     nonisolated static let showsDemo = ProcessInfo.processInfo.environment["KEYRA_SNAPSHOT_DEMO"] != nil
+    /// `KEYRA_COURSE=course-3` or `course-3a` opens that lesson or piece of the course.
+    nonisolated static let coursePage = ProcessInfo.processInfo.environment["KEYRA_COURSE"]
 
     static var folder: URL? {
         ProcessInfo.processInfo.environment["KEYRA_SNAPSHOTS"].map { URL(fileURLWithPath: $0, isDirectory: true) }
@@ -145,6 +147,7 @@ enum Snapshots {
         data.weakness = [1: 3, 6: 2, 10: 1]
         data.completed = ["five-right", "five-left", "twinkle", "thumb-under"]
         data.scores = ["fallingNotes": 1240, "shooter": 320, "echo": 5, "chordTower": 14, "scaleRace": 860, "dynamics": 9, "fireflies": 1520, "frog": 240, "mountain": 780, "heartbeat": 410]
+        data.stars = ["course-1a": 3, "course-1b": 2, "course-2a": 2, "course-2b": 1, "course-3a": 1]
         data.finishedPiece("twinkle", on: calendar.date(byAdding: .day, value: -4, to: Date()) ?? Date())
         data.finishedPiece("five-right", on: calendar.date(byAdding: .day, value: -2, to: Date()) ?? Date())
         let melody = [60, 64, 67, 72, 67, 64, 62, 65, 69, 72, 71, 67]

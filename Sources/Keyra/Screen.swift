@@ -3,6 +3,7 @@ import KeyraCore
 
 enum Screen: String, CaseIterable, Identifiable {
     case today, roadmap, stats
+    case course
     case findNote, staff, exercises, scales, songs, rhythm
     case chords, progressions, circle, freePlay
     case ear, theory
@@ -14,7 +15,7 @@ enum Screen: String, CaseIterable, Identifiable {
 
     static var sections: [(title: String, screens: [Screen])] { [
         (L("Của bạn"), [.today, .roadmap, .stats]),
-        (L("Luyện tập"), [.findNote, .staff, .exercises, .scales, .songs, .rhythm]),
+        (L("Luyện tập"), [.course, .findNote, .staff, .exercises, .scales, .songs, .rhythm]),
         (L("Hợp âm và nhạc lý"), [.chords, .progressions, .circle, .ear, .theory]),
         (L("Game"), [.fallingNotes, .shooter, .echo, .chordTower, .scaleRace, .dynamics, .fireflies, .frog, .mountain, .heartbeat]),
         (L("Sáng tạo"), [.freePlay, .studio]),
@@ -28,6 +29,7 @@ enum Screen: String, CaseIterable, Identifiable {
         switch self {
         case .today: (L("Hôm nay"), "sun.max")
         case .roadmap: (L("Lộ trình"), "map")
+        case .course: (L("Khóa học piano"), "graduationcap")
         case .stats: (L("Tiến bộ"), "chart.bar")
         case .findNote: (L("Tìm nốt"), "scope")
         case .staff: (L("Đọc khuông nhạc"), "music.note.list")

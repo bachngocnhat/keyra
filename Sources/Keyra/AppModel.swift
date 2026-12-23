@@ -387,6 +387,13 @@ final class AppModel {
         count()
     }
 
+    /// Keeps the best result for a course piece.
+    func saveStars(_ stars: Int, for id: String) {
+        guard stars > (data.stars[id] ?? 0) else { return }
+        data.stars[id] = stars
+        scheduleSave()
+    }
+
     /// Opens a piece from somewhere else, for example a review on the Today screen.
     func open(_ piece: Piece, on screen: Screen) {
         self.screen = screen
