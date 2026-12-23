@@ -5,10 +5,10 @@ public enum MIDIReadError: LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .notMIDI: return "Đây không phải file MIDI."
-        case .unsupportedTiming: return "File dùng kiểu thời gian SMPTE, app chưa hỗ trợ."
-        case .damaged: return "File MIDI bị hỏng hoặc thiếu dữ liệu."
-        case .empty: return "File không có nốt nào."
+        case .notMIDI: return L("Đây không phải file MIDI.")
+        case .unsupportedTiming: return L("File dùng kiểu thời gian SMPTE, app chưa hỗ trợ.")
+        case .damaged: return L("File MIDI bị hỏng hoặc thiếu dữ liệu.")
+        case .empty: return L("File không có nốt nào.")
         }
     }
 }

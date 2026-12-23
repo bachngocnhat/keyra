@@ -115,16 +115,16 @@ public struct PlayerData: Codable, Equatable, Sendable {
         let correct = noteStats.values.reduce(0) { $0 + $1.correct }
         let minutes = days.values.reduce(0) { $0 + $1.seconds } / 60
         return [
-            ("Nốt đầu tiên", "Nhấn đúng 1 nốt", correct >= 1),
-            ("Trăm nốt", "Nhấn đúng 100 nốt", correct >= 100),
-            ("Nghìn nốt", "Nhấn đúng 1.000 nốt", correct >= 1000),
-            ("Ba ngày liền", "Luyện 3 ngày liên tiếp", streak() >= 3),
-            ("Một tuần", "Luyện 7 ngày liên tiếp", streak() >= 7),
-            ("Một giờ", "Luyện tổng cộng 60 phút", minutes >= 60),
-            ("Bài hát đầu", "Hoàn thành một bài hát", !completed.isDisjoint(with: Library.songs.map(\.id))),
-            ("Đủ mười ngón", "Hoàn thành mọi bài luyện ngón", completed.isSuperset(of: Library.exercises.map(\.id))),
-            ("Xạ thủ", "300 điểm Bắn nốt", (scores["shooter"] ?? 0) >= 300),
-            ("Tai thính", "Nhớ được 6 vòng Nhại theo", (scores["echo"] ?? 0) >= 6),
+            (L("Nốt đầu tiên"), L("Nhấn đúng 1 nốt"), correct >= 1),
+            (L("Trăm nốt"), L("Nhấn đúng 100 nốt"), correct >= 100),
+            (L("Nghìn nốt"), L("Nhấn đúng 1.000 nốt"), correct >= 1000),
+            (L("Ba ngày liền"), L("Luyện 3 ngày liên tiếp"), streak() >= 3),
+            (L("Một tuần"), L("Luyện 7 ngày liên tiếp"), streak() >= 7),
+            (L("Một giờ"), L("Luyện tổng cộng 60 phút"), minutes >= 60),
+            (L("Bài hát đầu"), L("Hoàn thành một bài hát"), !completed.isDisjoint(with: Library.songs.map(\.id))),
+            (L("Đủ mười ngón"), L("Hoàn thành mọi bài luyện ngón"), completed.isSuperset(of: Library.exercises.map(\.id))),
+            (L("Xạ thủ"), L("300 điểm Bắn nốt"), (scores["shooter"] ?? 0) >= 300),
+            (L("Tai thính"), L("Nhớ được 6 vòng Nhại theo"), (scores["echo"] ?? 0) >= 6),
         ]
     }
 }

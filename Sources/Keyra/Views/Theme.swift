@@ -39,6 +39,10 @@ struct Palette: Equatable {
     static let lime = Palette(0x34B55A, 0x138A7B)
     static let flamingo = Palette(0xF0477F, 0xB23ACB)
     static let cherry = Palette(0xE8505B, 0xB83A8E)
+    static let dusk = Palette(0x3F51C7, 0x1B7A9C)
+    static let pond = Palette(0x23A55A, 0x1C86B8)
+    static let peak = Palette(0x7B5BE0, 0xE0628A)
+    static let berry = Palette(0xEC4466, 0xF08A3C)
 }
 
 extension Screen {
@@ -64,6 +68,10 @@ extension Screen {
         case .chordTower: .sky
         case .scaleRace: .lime
         case .dynamics: .flamingo
+        case .fireflies: .dusk
+        case .frog: .pond
+        case .mountain: .peak
+        case .heartbeat: .berry
         case .freePlay: .teal
         case .studio: .cherry
         }
@@ -72,28 +80,32 @@ extension Screen {
     /// One line under the screen's name in its banner.
     var tagline: String {
         switch self {
-        case .today: "Bốn việc nhỏ mỗi ngày"
-        case .roadmap: "Từng bước một, từ nốt đầu tiên"
-        case .stats: "Nhìn lại quãng đường đã đi"
-        case .findNote: "Tìm phím thật nhanh, quãng tám nào cũng được"
-        case .staff: "Nhìn nốt trên khuông, nhấn đúng phím"
-        case .exercises: "Mỗi ngày một chút cho mười ngón tay"
-        case .scales: "Lên xuống đều tay như leo cầu thang"
-        case .songs: "Chơi giai điệu quen, app chờ bạn từng nốt"
-        case .rhythm: "Nghe một ô nhịp, rồi gõ lại thật đúng"
-        case .chords: "Ba nốt cùng vang lên một lúc"
-        case .progressions: "Vài hợp âm đủ đệm cả trăm bài hát"
-        case .circle: "Bản đồ của các giọng nhạc"
-        case .ear: "Nhắm mắt, lắng nghe, đoán thử"
-        case .theory: "Tám ý ngắn, mỗi ý một câu đố"
-        case .fallingNotes: "Nhấn đúng lúc nốt chạm vạch"
-        case .shooter: "Bắn hạ quái vật bằng tên nốt"
-        case .echo: "Nghe rồi chơi lại y hệt"
-        case .chordTower: "Mỗi hợp âm đúng thêm một tầng"
-        case .scaleRace: "Nhanh và đều thì về nhất"
-        case .dynamics: "Lúc thì thầm, lúc vang to"
-        case .freePlay: "Chơi gì cũng được, app đoán hợp âm"
-        case .studio: "Ghi lại, nghe lại, chỉnh sửa"
+        case .today: L("Bốn việc nhỏ mỗi ngày")
+        case .roadmap: L("Từng bước một, từ nốt đầu tiên")
+        case .stats: L("Nhìn lại quãng đường đã đi")
+        case .findNote: L("Tìm phím thật nhanh, quãng tám nào cũng được")
+        case .staff: L("Nhìn nốt trên khuông, nhấn đúng phím")
+        case .exercises: L("Mỗi ngày một chút cho mười ngón tay")
+        case .scales: L("Lên xuống đều tay như leo cầu thang")
+        case .songs: L("Chơi giai điệu quen, app chờ bạn từng nốt")
+        case .rhythm: L("Nghe một ô nhịp, rồi gõ lại thật đúng")
+        case .chords: L("Ba nốt cùng vang lên một lúc")
+        case .progressions: L("Vài hợp âm đủ đệm cả trăm bài hát")
+        case .circle: L("Bản đồ của các giọng nhạc")
+        case .ear: L("Nhắm mắt, lắng nghe, đoán thử")
+        case .theory: L("Tám ý ngắn, mỗi ý một câu đố")
+        case .fallingNotes: L("Nhấn đúng lúc nốt chạm vạch")
+        case .shooter: L("Bắn hạ quái vật bằng tên nốt")
+        case .echo: L("Nghe rồi chơi lại y hệt")
+        case .chordTower: L("Mỗi hợp âm đúng thêm một tầng")
+        case .scaleRace: L("Nhanh và đều thì về nhất")
+        case .dynamics: L("Lúc thì thầm, lúc vang to")
+        case .fireflies: L("Đom đóm đậu đâu, nhấn ngay phím đó")
+        case .frog: L("Đọc nốt trên lá sen để ếch nhảy qua")
+        case .mountain: L("Mỗi quãng đúng là một bước lên đỉnh")
+        case .heartbeat: L("Tiếng gõ tắt rồi, nhịp vẫn phải đều")
+        case .freePlay: L("Chơi gì cũng được, app đoán hợp âm")
+        case .studio: L("Ghi lại, nghe lại, chỉnh sửa")
         }
     }
 
@@ -110,6 +122,10 @@ extension Screen {
         case .rhythm: .drum
         case .songs, .ear: .listening
         case .dynamics: .dynamics
+        case .fireflies: .fireflies
+        case .frog: .frog
+        case .mountain: .mountain
+        case .heartbeat: .heartbeat
         case .chords, .progressions, .circle: .chords
         case .fallingNotes: .falling
         case .shooter: .monsters

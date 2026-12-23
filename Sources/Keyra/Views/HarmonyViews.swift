@@ -31,18 +31,18 @@ struct ChordsView: View {
             }
             HStack {
                 RootPicker(root: $root)
-                Picker("Loại", selection: $quality) { ForEach(Chord.Quality.allCases, id: \.self) { Text($0.title).tag($0) } }
+                Picker(L("Loại"), selection: $quality) { ForEach(Chord.Quality.allCases, id: \.self) { Text($0.title).tag($0) } }
                     .frame(width: 210)
-                Picker("Thế bấm", selection: $inversion) {
-                    ForEach(0..<chord.inversionCount, id: \.self) { Text($0 == 0 ? "Gốc" : "Đảo \($0)").tag($0) }
+                Picker(L("Thế bấm"), selection: $inversion) {
+                    ForEach(0..<chord.inversionCount, id: \.self) { Text($0 == 0 ? L("Gốc") : L("Đảo \($0)")).tag($0) }
                 }
                 .pickerStyle(.segmented).labelsHidden().frame(width: 230)
-                Picker("Tay", selection: $hand) {
-                    Text("Tay trái").tag(Chord.Hand.left)
-                    Text("Tay phải").tag(Chord.Hand.right)
+                Picker(L("Tay"), selection: $hand) {
+                    Text(L("Tay trái")).tag(Chord.Hand.left)
+                    Text(L("Tay phải")).tag(Chord.Hand.right)
                 }
                 .pickerStyle(.segmented).labelsHidden().frame(width: 160)
-                Button("Nghe", systemImage: "speaker.wave.2") {
+                Button(L("Nghe"), systemImage: "speaker.wave.2") {
                     model.play(notes.map { RecordedNote(note: $0, velocity: 85, start: 0, duration: 1.2) }, id: "chord")
                 }
             }
@@ -55,8 +55,8 @@ struct ChordsView: View {
     }
 
     private var prompt: String {
-        if isHeld { return "Đúng rồi" }
-        return model.latchesMouse ? "Click lần lượt các phím có viền" : "Nhấn cùng lúc các phím có viền"
+        if isHeld { return L("Đúng rồi") }
+        return model.latchesMouse ? L("Click lần lượt các phím có viền") : L("Nhấn cùng lúc các phím có viền")
     }
 }
 
@@ -277,7 +277,7 @@ struct HandView: View {
                 context.draw(Text("\(finger.number)").font(.system(size: 12, weight: .heavy)).foregroundStyle(Color.white), at: badge)
             }
         }
-        .accessibilityLabel("Hình bàn tay, các ngón \(fingers.map { "\($0)" }.joined(separator: ", "))")
+        .accessibilityLabel(L("Hình bàn tay, các ngón \(fingers.map { "\($0)" }.joined(separator: ", "))"))
     }
 }
 
@@ -291,9 +291,9 @@ struct ProgressionsView: View {
         let piece = Harmony.piece(progression, key: key, style: style)
         VStack(spacing: 8) {
             HStack {
-                Picker("Vòng", selection: $progression) { ForEach(Progression.all) { Text($0.title).tag($0) } }.frame(width: 270)
-                Picker("Giọng", selection: $key) { ForEach(0..<12, id: \.self) { Text(model.name($0)).tag($0) } }.frame(width: 140)
-                Picker("Kiểu đệm", selection: $style) { ForEach(Accompaniment.allCases, id: \.self) { Text($0.title).tag($0) } }
+                Picker(L("Vòng"), selection: $progression) { ForEach(Progression.all) { Text($0.title).tag($0) } }.frame(width: 270)
+                Picker(L("Giọng"), selection: $key) { ForEach(0..<12, id: \.self) { Text(model.name($0)).tag($0) } }.frame(width: 140)
+                Picker(L("Kiểu đệm"), selection: $style) { ForEach(Accompaniment.allCases, id: \.self) { Text($0.title).tag($0) } }
                     .frame(width: 210)
             }
             .padding(.top)
@@ -332,10 +332,10 @@ struct CircleView: View {
             }
             .frame(width: 340, height: 340)
             VStack(alignment: .leading, spacing: 14) {
-                Text("\(Harmony.circleLabels[position]) trưởng").font(.largeTitle.bold())
-                Text("\(Harmony.signature(position: position)), giọng thứ song song \(Harmony.relativeMinorLabels[position])")
+                Text(L("\(Harmony.circleLabels[position]) trưởng")).font(.largeTitle.bold())
+                Text(L("\(Harmony.signature(position: position)), giọng thứ song song \(Harmony.relativeMinorLabels[position])"))
                     .foregroundStyle(.secondary)
-                Text("Hợp âm thuộc giọng này, click để nghe:")
+                Text(L("Hợp âm thuộc giọng này, click để nghe:"))
                 HStack {
                     ForEach(Harmony.diatonic(key: key), id: \.numeral) { item in
                         Button {
@@ -345,7 +345,7 @@ struct CircleView: View {
                         }
                     }
                 }
-                Text("Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.").foregroundStyle(.secondary)
+                Text(L("Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.")).foregroundStyle(.secondary)
             }
             .frame(maxWidth: 480)
             .card(padding: 24)
@@ -360,21 +360,21 @@ struct FreePlayView: View {
     var body: some View {
         @Bindable var model = model
         VStack(spacing: 14) {
-            Text(Chord.identify(model.userHeld) ?? (model.userHeld.isEmpty ? "Chơi bất kỳ" : "…"))
+            Text(Chord.identify(model.userHeld) ?? (model.userHeld.isEmpty ? L("Chơi bất kỳ") : "…"))
                 .font(.system(size: 80, weight: .bold, design: .rounded))
                 .foregroundStyle(model.screen.palette.gradient)
-            Text(model.userHeld.isEmpty ? "App hiện tên hợp âm bạn đang bấm." : model.userHeld.sorted().map { model.name($0) }.joined(separator: "  "))
+            Text(model.userHeld.isEmpty ? L("App hiện tên hợp âm bạn đang bấm.") : model.userHeld.sorted().map { model.name($0) }.joined(separator: "  "))
                 .font(.title2).foregroundStyle(.secondary)
             HStack(spacing: 20) {
-                Toggle("Chia đàn: trái bass, phải tiếng chính", isOn: $model.splitsKeyboard)
-                Button("Nhả hết phím") { model.releaseMouse() }
+                Toggle(L("Chia đàn: trái bass, phải tiếng chính"), isOn: $model.splitsKeyboard)
+                Button(L("Nhả hết phím")) { model.releaseMouse() }
             }
             HStack(spacing: 24) {
-                Slider(value: $model.reverb, in: 0...1) { Text("Vang") }.frame(width: 260)
-                Slider(value: $model.echo, in: 0...1) { Text("Dội") }.frame(width: 260)
+                Slider(value: $model.reverb, in: 0...1) { Text(L("Vang")) }.frame(width: 260)
+                Slider(value: $model.echo, in: 0...1) { Text(L("Dội")) }.frame(width: 260)
             }
             .card()
-            Text("Bật nhịp trống ở thanh công cụ để chơi cùng.").foregroundStyle(.secondary)
+            Text(L("Bật nhịp trống ở thanh công cụ để chơi cùng.")).foregroundStyle(.secondary)
         }
     }
 }
@@ -385,23 +385,23 @@ struct EarView: View {
     @State private var question = EarQuestion.random(.note)
     @State private var correct = 0
     @State private var wrong = 0
-    @State private var message = "Nhấn Nghe để bắt đầu."
+    @State private var message = L("Nhấn Nghe để bắt đầu.")
 
     var body: some View {
         VStack(spacing: 16) {
-            Picker("Bài", selection: $mode) {
-                Text("Đoán nốt").tag(EarQuestion.Mode.note)
-                Text("Đoán quãng").tag(EarQuestion.Mode.interval)
-                Text("Đoán hợp âm").tag(EarQuestion.Mode.chord)
+            Picker(L("Bài"), selection: $mode) {
+                Text(L("Đoán nốt")).tag(EarQuestion.Mode.note)
+                Text(L("Đoán quãng")).tag(EarQuestion.Mode.interval)
+                Text(L("Đoán hợp âm")).tag(EarQuestion.Mode.chord)
             }
             .pickerStyle(.segmented).labelsHidden().frame(width: 380)
             HStack(spacing: 24) {
                 Companion(size: 130)
-                MainButton(title: "Nghe") { listen() }
+                MainButton(title: L("Nghe")) { listen() }
             }
             Text(message).font(.title2)
             if mode == .note {
-                Button("Nghe Đô giữa để so sánh") {
+                Button(L("Nghe Đô giữa để so sánh")) {
                     model.play([RecordedNote(note: 60, velocity: 85, start: 0, duration: 1)], id: "reference")
                 }
             } else {
@@ -413,7 +413,7 @@ struct EarView: View {
             }
             HStack(spacing: 30) { Stat(title: "Đúng", value: "\(correct)"); Stat(title: "Sai", value: "\(wrong)") }
         }
-        .onChange(of: mode) { question = .random(mode); message = "Nhấn Nghe để bắt đầu." }
+        .onChange(of: mode) { question = .random(mode); message = L("Nhấn Nghe để bắt đầu.") }
         .onPianoKey { played in
             guard mode == .note else { return }
             let isRight = Note.pitchClass(played.note) == Note.pitchClass(question.root)
@@ -425,7 +425,7 @@ struct EarView: View {
     private func listen() {
         // Hide the playing keys: they would give the answer away.
         model.play(question.sound, id: "ear", hidden: true)
-        message = mode == .note ? "Tìm phím vừa nghe." : "Bạn nghe thấy gì?"
+        message = mode == .note ? L("Tìm phím vừa nghe.") : L("Bạn nghe thấy gì?")
     }
 
     private func grade(_ isRight: Bool) {
@@ -433,10 +433,10 @@ struct EarView: View {
             correct += 1
             model.count()
             question = .random(mode)
-            message = "Đúng rồi. Nghe câu tiếp theo nhé."
+            message = L("Đúng rồi. Nghe câu tiếp theo nhé.")
         } else {
             wrong += 1
-            message = "Chưa đúng, nghe lại thử xem."
+            message = L("Chưa đúng, nghe lại thử xem.")
         }
     }
 }
@@ -451,24 +451,24 @@ struct TheoryView: View {
         let answer: Int
     }
 
-    private static let cards = [
-        Card(id: 0, title: "Tên nốt", text: "Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen.",
-             question: "Nốt nào nằm bên trái nhóm hai phím đen?", options: ["C", "F", "A"], answer: 0),
-        Card(id: 1, title: "Cung và nửa cung", text: "Hai phím sát nhau, kể cả phím đen, cách nhau nửa cung. Hai nửa cung là một cung. E–F và B–C không có phím đen ở giữa nên chỉ cách nửa cung.",
-             question: "Cặp nào cách nhau nửa cung?", options: ["C–D", "E–F", "G–A"], answer: 1),
-        Card(id: 2, title: "Dấu thăng và giáng", text: "Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.",
-             question: "F♯ cùng phím với nốt nào?", options: ["E♭", "A♭", "G♭"], answer: 2),
-        Card(id: 3, title: "Âm giai trưởng", text: "Công thức: cung, cung, nửa, cung, cung, cung, nửa. Bắt đầu từ C thì toàn phím trắng.",
-             question: "Sol trưởng có nốt nào là phím đen?", options: ["F♯", "C♯", "B♭"], answer: 0),
-        Card(id: 4, title: "Hợp âm ba nốt", text: "Hợp âm trưởng gồm nốt gốc, cách 4 nửa cung và cách 7 nửa cung. Hạ nốt giữa xuống nửa cung thì thành hợp âm thứ, nghe buồn hơn.",
-             question: "Đô thứ gồm những nốt nào?", options: ["C E G", "C E♭ G", "C F G"], answer: 1),
-        Card(id: 5, title: "Đảo hợp âm", text: "Đảo hợp âm là đổi nốt thấp nhất, các nốt vẫn như cũ. Nhờ đó tay di chuyển ít hơn khi chuyển hợp âm.",
-             question: "Đảo 1 của C có nốt thấp nhất là gì?", options: ["C", "G", "E"], answer: 2),
-        Card(id: 6, title: "Trường độ", text: "Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.",
-             question: "Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?", options: ["8", "4", "16"], answer: 0),
-        Card(id: 7, title: "Bậc I, IV, V", text: "Ba hợp âm bậc 1, 4 và 5 đủ để đệm rất nhiều bài hát. Trong Đô trưởng đó là C, F và G.",
-             question: "Trong Sol trưởng, bậc I, IV, V là gì?", options: ["G A B", "G C D", "G D E"], answer: 1),
-    ]
+    private static var cards: [Card] { [
+        Card(id: 0, title: L("Tên nốt"), text: L("Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen."),
+             question: L("Nốt nào nằm bên trái nhóm hai phím đen?"), options: ["C", "F", "A"], answer: 0),
+        Card(id: 1, title: L("Cung và nửa cung"), text: L("Hai phím sát nhau, kể cả phím đen, cách nhau nửa cung. Hai nửa cung là một cung. E–F và B–C không có phím đen ở giữa nên chỉ cách nửa cung."),
+             question: L("Cặp nào cách nhau nửa cung?"), options: ["C–D", "E–F", "G–A"], answer: 1),
+        Card(id: 2, title: L("Dấu thăng và giáng"), text: L("Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím."),
+             question: L("F♯ cùng phím với nốt nào?"), options: ["E♭", "A♭", "G♭"], answer: 2),
+        Card(id: 3, title: L("Âm giai trưởng"), text: L("Công thức: cung, cung, nửa, cung, cung, cung, nửa. Bắt đầu từ C thì toàn phím trắng."),
+             question: L("Sol trưởng có nốt nào là phím đen?"), options: ["F♯", "C♯", "B♭"], answer: 0),
+        Card(id: 4, title: L("Hợp âm ba nốt"), text: L("Hợp âm trưởng gồm nốt gốc, cách 4 nửa cung và cách 7 nửa cung. Hạ nốt giữa xuống nửa cung thì thành hợp âm thứ, nghe buồn hơn."),
+             question: L("Đô thứ gồm những nốt nào?"), options: ["C E G", "C E♭ G", "C F G"], answer: 1),
+        Card(id: 5, title: L("Đảo hợp âm"), text: L("Đảo hợp âm là đổi nốt thấp nhất, các nốt vẫn như cũ. Nhờ đó tay di chuyển ít hơn khi chuyển hợp âm."),
+             question: L("Đảo 1 của C có nốt thấp nhất là gì?"), options: ["C", "G", "E"], answer: 2),
+        Card(id: 6, title: L("Trường độ"), text: L("Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách."),
+             question: L("Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?"), options: ["8", "4", "16"], answer: 0),
+        Card(id: 7, title: L("Bậc I, IV, V"), text: L("Ba hợp âm bậc 1, 4 và 5 đủ để đệm rất nhiều bài hát. Trong Đô trưởng đó là C, F và G."),
+             question: L("Trong Sol trưởng, bậc I, IV, V là gì?"), options: ["G A B", "G C D", "G D E"], answer: 1),
+    ] }
 
     @Environment(AppModel.self) private var model
     @State private var answers: [Int: Int] = [:]
@@ -476,8 +476,8 @@ struct TheoryView: View {
     var body: some View {
         ScrollView {
             HeroCard(palette: model.screen.palette, artwork: .reading) {
-                Text("Nhạc lý dễ hiểu").font(.system(size: 34, weight: .bold, design: .rounded))
-                Text("Tám ý ngắn, mỗi ý một câu đố.").font(.title3)
+                Text(L("Nhạc lý dễ hiểu")).font(.system(size: 34, weight: .bold, design: .rounded))
+                Text(L("Tám ý ngắn, mỗi ý một câu đố.")).font(.title3)
             }
             .padding(.horizontal, 24)
             .padding(.top, 24)
@@ -498,7 +498,7 @@ struct TheoryView: View {
                                 Button(card.options[index]) { choose(index, in: card) }
                             }
                             if let chosen = answers[card.id] {
-                                Text(chosen == card.answer ? "✓ Đúng" : "✕ Thử lại")
+                                Text(chosen == card.answer ? L("✓ Đúng") : L("✕ Thử lại"))
                                     .foregroundStyle(chosen == card.answer ? Color.green : Color.red)
                             }
                         }

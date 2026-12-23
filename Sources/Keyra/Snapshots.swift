@@ -7,6 +7,9 @@ import SwiftUI
 @MainActor
 enum Snapshots {
     private static var activity: NSObjectProtocol?
+    /// With `KEYRA_SNAPSHOT_DEMO=1` the new games open in the middle of a round, so their drawing can be checked.
+    nonisolated static let showsDemo = ProcessInfo.processInfo.environment["KEYRA_SNAPSHOT_DEMO"] != nil
+
     static var folder: URL? {
         ProcessInfo.processInfo.environment["KEYRA_SNAPSHOTS"].map { URL(fileURLWithPath: $0, isDirectory: true) }
     }
@@ -17,6 +20,10 @@ enum Snapshots {
         activity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .latencyCritical], reason: "Drawing snapshots")
         let model = AppModel(dataDirectory: FileManager.default.temporaryDirectory.appending(path: "KeyraSnapshots-\(UUID().uuidString)"))
         model.useSampleData(sampleData())
+        // Only for this run; the saved choice is left alone.
+        if let code = ProcessInfo.processInfo.environment["KEYRA_LANGUAGE"], let language = Language(rawValue: code) {
+            Localization.language = language
+        }
         if let appearance = ProcessInfo.processInfo.environment["KEYRA_APPEARANCE"] {
             NSApp.appearance = NSAppearance(named: appearance == "dark" ? .darkAqua : .aqua)
         }
@@ -109,7 +116,7 @@ enum Snapshots {
         for pitch in 0..<12 { data.noteStats[pitch] = NoteStat(correct: 20 + pitch * 7, wrong: [2, 9, 1, 6, 3, 1, 11, 2, 5, 3, 8, 1][pitch]) }
         data.weakness = [1: 3, 6: 2, 10: 1]
         data.completed = ["five-right", "five-left", "twinkle", "thumb-under"]
-        data.scores = ["fallingNotes": 1240, "shooter": 320, "echo": 5, "chordTower": 14, "scaleRace": 860, "dynamics": 9]
+        data.scores = ["fallingNotes": 1240, "shooter": 320, "echo": 5, "chordTower": 14, "scaleRace": 860, "dynamics": 9, "fireflies": 1520, "frog": 240, "mountain": 780, "heartbeat": 410]
         data.finishedPiece("twinkle", on: calendar.date(byAdding: .day, value: -4, to: Date()) ?? Date())
         data.finishedPiece("five-right", on: calendar.date(byAdding: .day, value: -2, to: Date()) ?? Date())
         let melody = [60, 64, 67, 72, 67, 64, 62, 65, 69, 72, 71, 67]

@@ -104,7 +104,7 @@ private struct PressedKeys: View {
             blacks.sorted().compactMap { keys[$0] }.forEach(draw)
         }
         .allowsHitTesting(false)
-        .accessibilityLabel("Đàn piano")
+        .accessibilityLabel(L("Đàn piano"))
         .accessibilityValue(pressed.sorted().map { Note.name($0, naming: look.naming) }.joined(separator: ", "))
     }
 }

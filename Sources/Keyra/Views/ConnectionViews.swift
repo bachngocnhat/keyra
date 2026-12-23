@@ -4,9 +4,9 @@ import SwiftUI
 extension Connection {
     var title: String {
         switch self {
-        case .none: "Chưa có đàn"
-        case .found: "Đã thấy đàn"
-        case .working: "Đã kết nối"
+        case .none: L("Chưa có đàn")
+        case .found: L("Đã thấy đàn")
+        case .working: L("Đã kết nối")
         }
     }
 
@@ -55,7 +55,7 @@ struct ConnectionTile: View {
                     .background(model.connection.color, in: Circle())
                 VStack(alignment: .leading, spacing: 1) {
                     Text(model.connection.title).font(.headline)
-                    Text(model.hasMIDI ? model.midiSources.joined(separator: ", ") : "Đang dùng chuột")
+                    Text(model.hasMIDI ? model.midiSources.joined(separator: ", ") : L("Đang dùng chuột"))
                         .font(.callout).foregroundStyle(.secondary).lineLimit(1)
                 }
                 Spacer(minLength: 0)
@@ -88,13 +88,13 @@ struct ConnectionLight: View {
 struct ConnectionPanel: View {
     @Environment(AppModel.self) private var model
 
-    private static let help = [
-        "Bật nguồn đàn, nếu đàn có công tắc.",
-        "Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.",
-        "Cắm vào cổng USB TO HOST hoặc USB-B của đàn. Đàn chỉ có cổng MIDI tròn thì cần bộ chuyển MIDI sang USB.",
-        "Thử cổng khác trên máy, tránh hub USB.",
-        "Một số đàn cần driver từ trang web của hãng.",
-    ]
+    private static var help: [String] { [
+        L("Bật nguồn đàn, nếu đàn có công tắc."),
+        L("Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc."),
+        L("Cắm vào cổng USB TO HOST hoặc USB-B của đàn. Đàn chỉ có cổng MIDI tròn thì cần bộ chuyển MIDI sang USB."),
+        L("Thử cổng khác trên máy, tránh hub USB."),
+        L("Một số đàn cần driver từ trang web của hãng."),
+    ] }
 
     var body: some View {
         let palette = model.hasMIDI ? Palette.teal : Palette.violet
@@ -118,7 +118,7 @@ struct ConnectionPanel: View {
                             .frame(width: 84, height: 62)
                             .background(palette.gradient, in: RoundedRectangle(cornerRadius: 16))
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Lực nhấn \(last.velocity)/127").monospacedDigit()
+                            Text(L("Lực nhấn \(last.velocity)/127")).monospacedDigit()
                             GeometryReader { geometry in
                                 ZStack(alignment: .leading) {
                                     Capsule().fill(Color.primary.opacity(0.1))
@@ -130,18 +130,18 @@ struct ConnectionPanel: View {
                             .frame(height: 10)
                         }
                     }
-                    Text("App đang nhận tín hiệu từ đàn.").foregroundStyle(.secondary)
+                    Text(L("App đang nhận tín hiệu từ đàn.")).foregroundStyle(.secondary)
                     TimelineView(.periodic(from: .now, by: 0.5)) { _ in
                         if let median = model.drawLatency.percentile(0.5), let slow = model.drawLatency.percentile(0.95) {
-                            Text("Từ lúc nhấn phím đến lúc màn hình vẽ: thường \(Int(median.rounded())) ms, chậm nhất \(Int(slow.rounded())) ms (\(model.drawLatency.samples.count) lần gần nhất).")
+                            Text(L("Từ lúc nhấn phím đến lúc màn hình vẽ: thường \(Int(median.rounded())) ms, chậm nhất \(Int(slow.rounded())) ms (\(model.drawLatency.samples.count) lần gần nhất)."))
                                 .font(.callout).monospacedDigit().foregroundStyle(.secondary)
                         }
                     }
                 } else {
-                    Text("Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.").foregroundStyle(.secondary)
+                    Text(L("Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.")).foregroundStyle(.secondary)
                 }
             } else {
-                Text("Cắm đàn vào máy bằng cáp USB, app sẽ tự nhận. Nếu chưa thấy:").foregroundStyle(.secondary)
+                Text(L("Cắm đàn vào máy bằng cáp USB, app sẽ tự nhận. Nếu chưa thấy:")).foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(Array(Self.help.enumerated()), id: \.offset) { index, text in
                         HStack(alignment: .top, spacing: 10) {
@@ -154,9 +154,9 @@ struct ConnectionPanel: View {
                 }
             }
             HStack {
-                Button("Tìm lại", systemImage: "arrow.clockwise") { model.rescanMIDI() }
+                Button(L("Tìm lại"), systemImage: "arrow.clockwise") { model.rescanMIDI() }
                 Spacer()
-                Button("Xong") { model.showsConnection = false }.buttonStyle(PillButtonStyle(palette: palette))
+                Button(L("Xong")) { model.showsConnection = false }.buttonStyle(PillButtonStyle(palette: palette))
             }
         }
         .padding(20)
@@ -175,8 +175,8 @@ struct ConnectCard: View {
                     .frame(width: 120, height: 84)
                     .background(Palette.teal.gradient, in: RoundedRectangle(cornerRadius: 16))
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Cắm đàn MIDI để chơi thật").font(.title3.bold())
-                    Text("App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.").foregroundStyle(.secondary)
+                    Text(L("Cắm đàn MIDI để chơi thật")).font(.title3.bold())
+                    Text(L("App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.")).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").foregroundStyle(.secondary)

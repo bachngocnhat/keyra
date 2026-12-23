@@ -25,15 +25,30 @@ Cắm đàn MIDI qua USB, app tự nhận. Đèn trên thân đàn và nút trê
 - **Luyện tập:** tìm nốt, đọc khuông nhạc, luyện ngón, âm giai, bài hát, tiết tấu. Khi luyện bài có thể chọn tay phải, tay trái hoặc cả hai, và xem bài dưới dạng tên nốt hoặc khuông nhạc
 - **Ôn lại:** bài đã hoàn thành sẽ được nhắc ôn trên màn hình Hôm nay, cách 1, 3, 7, 14, 30 rồi 60 ngày
 - **Hợp âm và nhạc lý:** thư viện hợp âm có hình bàn tay, vòng hợp âm và kiểu đệm, vòng bậc 5, cảm âm, bài học nhạc lý
-- **Game:** Nốt rơi, Bắn nốt, Nhại theo, Xây tháp hợp âm, Đua âm giai, Mạnh hay nhẹ
+- **Game:** Nốt rơi, Bắn nốt, Nhại theo, Xây tháp hợp âm, Đua âm giai, Mạnh hay nhẹ, và bốn game mới:
+  - **Bắt đom đóm:** đom đóm đậu lên một phím, nhấn đúng phím đó trước khi nó bay mất; càng nhanh càng nhiều điểm
+  - **Ếch qua sông:** mỗi lá sen có một nốt trên khuông nhạc (khóa Sol hoặc Fa), nhấn đúng phím đúng quãng tám để ếch nhảy, trong 60 giây
+  - **Leo núi quãng:** từ phím có chấm, tìm nốt cách một quãng cho trước; đúng thì leo lên, sai thì trượt xuống
+  - **Giữ nhịp tim:** chơi theo tiếng gõ, rồi tự giữ nhịp khi tiếng gõ tắt, qua 4 vòng nhanh dần
 - **Sáng tạo:** chơi tự do có nhận diện hợp âm, phòng thu (ghi chồng, sửa, nhập và xuất MIDI, xuất âm thanh)
 - **Âm thanh:** 18 tiếng có sẵn, SoundFont hoặc file riêng, trống đệm, vang và dội
+
+## Ngôn ngữ
+
+App có 11 ngôn ngữ: Tiếng Việt, English, 简体中文, Español, हिन्दी, العربية, Français, Português, Русский, 日本語, Deutsch. Đổi trong **Cài đặt → Ngôn ngữ**, có hiệu lực ngay. Lần đầu chạy, app dùng tiếng Việt nếu máy có tiếng Việt trong danh sách ngôn ngữ, nếu không thì theo ngôn ngữ của máy.
+
+- Câu chữ viết bằng tiếng Việt ngay trong code, bọc trong `L("…")`; phần giá trị `\(…)` thành `{0}`, `{1}`… trong khóa tra cứu
+- Bản dịch nằm trong `Localization/<mã>.json`. Sau khi thêm hoặc sửa câu chữ:
+  1. `scripts/localize.py extract` cập nhật danh sách câu cần dịch (`Localization/keys.json`)
+  2. Dịch các câu mới trong từng file `Localization/<mã>.json`
+  3. `scripts/localize.py check` báo câu còn thiếu, `scripts/localize.py build` sinh lại `Sources/KeyraCore/Translations/`
+- Câu chưa có bản dịch thì hiện tiếng Việt
 
 ## Giao diện
 
 - Mỗi màn hình có một cặp màu, một dòng giới thiệu và một hình minh họa riêng, khai báo trong `Views/Theme.swift`
 - Hình minh họa, chú chim Nốt, bàn tay ở màn hình hợp âm và các hình vẽ nhỏ trên nền đều vẽ bằng code (`Views/Artwork.swift`, `Views/HarmonyViews.swift`), không cần file ảnh
-- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm
+- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm, `KEYRA_LANGUAGE=ja` để chụp bằng một ngôn ngữ khác (không đổi lựa chọn đã lưu), `KEYRA_SNAPSHOT_DEMO=1` để bốn game mới mở sẵn giữa ván
 
 ## Cấu trúc
 

@@ -7,8 +7,8 @@ struct TodayView: View {
     /// A balanced session of about 15 minutes.
     private var plan: [(title: String, screen: Screen, goal: Int)] {
         let game = Screen.sections[3].screens[Calendar.current.component(.day, from: Date()) % 6]
-        return [("Khởi động: tìm đúng 15 nốt", .findNote, 15), ("Luyện ngón: 2 bài", .exercises, 2),
-                ("Hợp âm: bấm đúng 5 lần", .chords, 5), ("Game: 1 lượt \(game.title)", game, 1)]
+        return [(L("Khởi động: tìm đúng 15 nốt"), .findNote, 15), (L("Luyện ngón: 2 bài"), .exercises, 2),
+                (L("Hợp âm: bấm đúng 5 lần"), .chords, 5), (L("Game: 1 lượt \(game.title)"), game, 1)]
     }
 
     var body: some View {
@@ -20,7 +20,7 @@ struct TodayView: View {
                     Text(greeting).font(.system(size: 38, weight: .bold, design: .rounded))
                     Text(hint).font(.title3)
                     if let next {
-                        Button("Học tiếp: \(next.title)") { model.screen = next.screen }
+                        Button(L("Học tiếp: \(next.title)")) { model.screen = next.screen }
                             .buttonStyle(PillButtonStyle(palette: .violet, isInverted: true))
                     }
                 }
@@ -31,13 +31,13 @@ struct TodayView: View {
                             ProgressRing(value: day.seconds / 900, palette: .orange, width: 14)
                             VStack(spacing: 0) {
                                 Text("\(Int(day.seconds / 60))").font(.system(size: 40, weight: .bold, design: .rounded)).monospacedDigit()
-                                Text("/ 15 phút").foregroundStyle(.secondary)
+                                Text(L("/ 15 phút")).foregroundStyle(.secondary)
                             }
                         }
                         .frame(width: 150, height: 150)
-                        Label("\(model.data.streak()) ngày liên tiếp", systemImage: "flame.fill").font(.headline).foregroundStyle(Palette.orange.start)
+                        Label(L("\(model.data.streak()) ngày liên tiếp"), systemImage: "flame.fill").font(.headline).foregroundStyle(Palette.orange.start)
                         weekDots
-                        Text("Cấp \(model.data.level), \(model.data.experience) điểm").foregroundStyle(.secondary)
+                        Text(L("Cấp \(model.data.level), \(model.data.experience) điểm")).foregroundStyle(.secondary)
                     }
                     .frame(width: 190)
                     .card()
@@ -46,7 +46,7 @@ struct TodayView: View {
                         if !reviews.isEmpty { reviewCard }
                     }
                 }
-                Text("Chơi mà học").font(.system(size: 24, weight: .bold, design: .rounded))
+                Text(L("Chơi mà học")).font(.system(size: 24, weight: .bold, design: .rounded))
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 16)], spacing: 16) {
                     ForEach(Screen.sections[3].screens) { game in
                         Button { model.screen = game } label: {
@@ -54,8 +54,8 @@ struct TodayView: View {
                                 ArtworkView(artwork: game.artwork)
                                     .frame(height: 140)
                                     .frame(maxWidth: .infinity)
-                                    .background(game == .shooter ? Palette(start: Color(hex: 0x1C1838), end: Color(hex: 0x4A3488)).gradient
-                                                : game == .chordTower || game == .scaleRace ? Palette(start: Color(hex: 0x4AA3E8), end: Color(hex: 0x3B7FD4)).gradient
+                                    .background(game == .shooter || game == .fireflies ? Palette(start: Color(hex: 0x1C1838), end: Color(hex: 0x4A3488)).gradient
+                                                : game == .chordTower || game == .scaleRace || game == .mountain ? Palette(start: Color(hex: 0x4AA3E8), end: Color(hex: 0x3B7FD4)).gradient
                                                 : game.palette.gradient)
                                 HStack {
                                     Text(game.title).font(.headline)
@@ -87,8 +87,8 @@ struct TodayView: View {
 
     private var reviewCard: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("Ôn lại hôm nay", systemImage: "arrow.counterclockwise.circle.fill").font(.headline)
-            Text("Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.").font(.callout).foregroundStyle(.secondary)
+            Label(L("Ôn lại hôm nay"), systemImage: "arrow.counterclockwise.circle.fill").font(.headline)
+            Text(L("Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.")).font(.callout).foregroundStyle(.secondary)
             ForEach(reviews, id: \.piece.id) { item in
                 Button { model.open(item.piece, on: item.screen) } label: {
                     HStack {
@@ -132,10 +132,10 @@ struct TodayView: View {
 
     private var greeting: String {
         switch Calendar.current.component(.hour, from: Date()) {
-        case 5..<11: "Chào buổi sáng"
-        case 11..<14: "Chào buổi trưa"
-        case 14..<18: "Chào buổi chiều"
-        default: "Chào buổi tối"
+        case 5..<11: L("Chào buổi sáng")
+        case 11..<14: L("Chào buổi trưa")
+        case 14..<18: L("Chào buổi chiều")
+        default: L("Chào buổi tối")
         }
     }
 
@@ -155,7 +155,7 @@ struct TodayView: View {
     private var hint: String {
         let weak = model.data.weakness.filter { $0.value > 0 }
             .sorted { ($1.value, $0.key) < ($0.value, $1.key) }.prefix(3).map { model.name($0.key) }
-        return weak.isEmpty ? "Bốn việc nhỏ, khoảng 15 phút." : "Nốt cần ôn thêm: \(weak.joined(separator: ", "))"
+        return weak.isEmpty ? L("Bốn việc nhỏ, khoảng 15 phút.") : L("Nốt cần ôn thêm: \(weak.joined(separator: ", "))")
     }
 }
 
@@ -221,7 +221,7 @@ struct RoadmapView: View {
         .position(point)
         VStack(alignment: .leading, spacing: 2) {
             Text(item.title).font(.headline)
-            Text(done ? "Đã xong" : item.screen.title).font(.callout).foregroundStyle(.secondary)
+            Text(done ? L("Đã xong") : item.screen.title).font(.callout).foregroundStyle(.secondary)
         }
         .frame(width: 190, alignment: .leading)
         .card(padding: 12, radius: 16)
@@ -247,10 +247,10 @@ struct StatsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 HeroCard(palette: .violet, artwork: .trophy) {
-                    Text("Cấp \(model.data.level)").font(.system(size: 38, weight: .bold, design: .rounded))
-                    Text("\(model.data.experience) điểm kinh nghiệm, \(model.data.streak()) ngày liên tiếp").font(.title3)
+                    Text(L("Cấp \(model.data.level)")).font(.system(size: 38, weight: .bold, design: .rounded))
+                    Text(L("\(model.data.experience) điểm kinh nghiệm, \(model.data.streak()) ngày liên tiếp")).font(.title3)
                 }
-                Text("Phút luyện 7 ngày qua").font(.title3.bold())
+                Text(L("Phút luyện 7 ngày qua")).font(.title3.bold())
                 HStack(alignment: .bottom, spacing: 14) {
                     ForEach(week, id: \.label) { day in
                         VStack(spacing: 4) {
@@ -261,7 +261,7 @@ struct StatsView: View {
                     }
                 }
                 .card()
-                Text("Độ chính xác từng nốt").font(.title3.bold())
+                Text(L("Độ chính xác từng nốt")).font(.title3.bold())
                 HStack(spacing: 6) {
                     ForEach(0..<12, id: \.self) { pitch in
                         let stat = model.data.noteStats[pitch] ?? NoteStat()
@@ -277,7 +277,7 @@ struct StatsView: View {
                     }
                 }
                 .card()
-                Text("Huy hiệu").font(.title3.bold())
+                Text(L("Huy hiệu")).font(.title3.bold())
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 14)], spacing: 14) {
                     ForEach(model.data.badges, id: \.title) { badge in
                         VStack(spacing: 8) {
@@ -307,18 +307,18 @@ struct StudioView: View {
         VStack(alignment: .leading, spacing: 14) {
             if model.data.takes.isEmpty {
                 HeroCard(palette: model.screen.palette, artwork: .studio) {
-                    Text("Phòng thu của bạn").font(.system(size: 34, weight: .bold, design: .rounded))
-                    Text("Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.").font(.title3)
+                    Text(L("Phòng thu của bạn")).font(.system(size: 34, weight: .bold, design: .rounded))
+                    Text(L("Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.")).font(.title3)
                 }
             }
             HStack(spacing: 14) {
-                Button(model.studio.isRecording ? "Dừng và lưu" : "Ghi bản mới",
+                Button(model.studio.isRecording ? L("Dừng và lưu") : L("Ghi bản mới"),
                        systemImage: model.studio.isRecording ? "stop.fill" : "record.circle") { model.studio.toggleRecording() }
                     .buttonStyle(.borderedProminent).tint(.red)
-                Button("Lưu 5 phút vừa chơi", systemImage: "clock.arrow.circlepath") { model.studio.saveJournal() }
-                Button("Nhập .mid", systemImage: "square.and.arrow.down") { model.studio.importMIDI() }
-                Toggle("Phát lặp lại", isOn: $studio.loopsPlayback)
-                if model.studio.isCapturingAudio { Label("Đang xuất âm thanh", systemImage: "waveform").foregroundStyle(.secondary) }
+                Button(L("Lưu 5 phút vừa chơi"), systemImage: "clock.arrow.circlepath") { model.studio.saveJournal() }
+                Button(L("Nhập .mid"), systemImage: "square.and.arrow.down") { model.studio.importMIDI() }
+                Toggle(L("Phát lặp lại"), isOn: $studio.loopsPlayback)
+                if model.studio.isCapturingAudio { Label(L("Đang xuất âm thanh"), systemImage: "waveform").foregroundStyle(.secondary) }
             }
             .controlSize(.large)
             ScrollView {
@@ -336,30 +336,30 @@ private struct TakeRow: View {
     var body: some View {
         let isPlaying = model.playingID == take.id.uuidString
         HStack {
-            Button(isPlaying ? "Dừng" : "Nghe", systemImage: isPlaying ? "stop.fill" : "play.fill") {
+            Button(isPlaying ? L("Dừng") : L("Nghe"), systemImage: isPlaying ? "stop.fill" : "play.fill") {
                 if isPlaying { model.stopPlayback() } else { model.play(take.notes, id: take.id.uuidString, loops: model.studio.loopsPlayback) }
             }
             .labelStyle(.iconOnly)
             VStack(alignment: .leading) {
-                TextField("Tên", text: Binding(get: { take.name }, set: { name in model.studio.update(take) { $0.name = name } }))
+                TextField(L("Tên"), text: Binding(get: { take.name }, set: { name in model.studio.update(take) { $0.name = name } }))
                     .textFieldStyle(.plain).font(.headline)
-                Text("\(take.notes.count) nốt, \(Int(take.duration.rounded())) giây").foregroundStyle(.secondary)
+                Text(L("\(take.notes.count) nốt, \(Int(take.duration.rounded())) giây")).foregroundStyle(.secondary)
             }
             .frame(width: 210)
             NoteRibbon(notes: take.notes, duration: take.duration).frame(height: 44)
-            Button("Ghi chồng", systemImage: "plus.square.on.square") { model.studio.toggleRecording(over: take) }.disabled(model.studio.isRecording)
-            Menu("Sửa") {
-                Button("Chỉnh đúng nhịp (\(Int(model.bpm)) BPM)") { model.studio.update(take) { $0.notes = $0.quantized(bpm: model.bpm) } }
-                Button("Lên nửa cung") { model.studio.update(take) { $0.notes = $0.transposed(by: 1) } }
-                Button("Xuống nửa cung") { model.studio.update(take) { $0.notes = $0.transposed(by: -1) } }
+            Button(L("Ghi chồng"), systemImage: "plus.square.on.square") { model.studio.toggleRecording(over: take) }.disabled(model.studio.isRecording)
+            Menu(L("Sửa")) {
+                Button(L("Chỉnh đúng nhịp (\(Int(model.bpm)) BPM)")) { model.studio.update(take) { $0.notes = $0.quantized(bpm: model.bpm) } }
+                Button(L("Lên nửa cung")) { model.studio.update(take) { $0.notes = $0.transposed(by: 1) } }
+                Button(L("Xuống nửa cung")) { model.studio.update(take) { $0.notes = $0.transposed(by: -1) } }
             }
             .frame(width: 80)
-            Menu("Xuất") {
+            Menu(L("Xuất")) {
                 Button("File MIDI (.mid)") { model.studio.exportMIDI(take) }
-                Button("Âm thanh (.m4a)") { model.studio.exportAudio(take) }
+                Button(L("Âm thanh (.m4a)")) { model.studio.exportAudio(take) }
             }
             .frame(width: 80)
-            Button("Xóa", systemImage: "trash", role: .destructive) { model.studio.delete(take) }.labelStyle(.iconOnly)
+            Button(L("Xóa"), systemImage: "trash", role: .destructive) { model.studio.delete(take) }.labelStyle(.iconOnly)
         }
         .card(padding: 12, radius: 18)
     }
@@ -390,16 +390,19 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var model = model
         Form {
-            Picker("Giao diện", selection: $model.appearance) { ForEach(Appearance.allCases, id: \.self) { Text($0.title).tag($0) } }
+            Picker(L("Ngôn ngữ"), selection: $model.language) {
+                ForEach(Language.allCases) { Text($0.nativeName).tag($0) }
+            }
+            Picker(L("Giao diện"), selection: $model.appearance) { ForEach(Appearance.allCases, id: \.self) { Text($0.title).tag($0) } }
                 .pickerStyle(.segmented)
-            Picker("Tên nốt", selection: $model.naming) {
+            Picker(L("Tên nốt"), selection: $model.naming) {
                 Text("C D E").tag(NoteNaming.letters)
-                Text("Đô Rê Mi").tag(NoteNaming.solfege)
+                Text(L("Đô Rê Mi")).tag(NoteNaming.solfege)
             }
             .pickerStyle(.segmented)
-            Picker("Số phím trên màn hình", selection: $model.keyCount) { ForEach([25, 49, 61, 88], id: \.self) { Text("\($0)").tag($0) } }
-            Slider(value: $model.volume, in: 0...1) { Text("Âm lượng") }
-            Slider(value: $model.latencyMs, in: 0...200, step: 5) { Text("Bù độ trễ: \(Int(model.latencyMs)) ms").monospacedDigit() }
+            Picker(L("Số phím trên màn hình"), selection: $model.keyCount) { ForEach([25, 49, 61, 88], id: \.self) { Text("\($0)").tag($0) } }
+            Slider(value: $model.volume, in: 0...1) { Text(L("Âm lượng")) }
+            Slider(value: $model.latencyMs, in: 0...200, step: 5) { Text(L("Bù độ trễ: \(Int(model.latencyMs)) ms")).monospacedDigit() }
             LatencyTest()
         }
         .formStyle(.grouped)
@@ -412,13 +415,13 @@ private struct LatencyTest: View {
     @Environment(AppModel.self) private var model
     @State private var taps: [Double] = []
     @State private var isRunning = false
-    @State private var message = "Nhấn một phím đàn theo từng tiếng gõ. App lấy độ lệch của bạn làm mức bù."
+    @State private var message = L("Nhấn một phím đàn theo từng tiếng gõ. App lấy độ lệch của bạn làm mức bù.")
 
     var body: some View {
         HStack {
             Text(message).font(.callout).foregroundStyle(.secondary)
             Spacer()
-            Button(isRunning ? "Đang đo…" : "Tự đo") { measure() }.disabled(isRunning)
+            Button(isRunning ? L("Đang đo…") : L("Tự đo")) { measure() }.disabled(isRunning)
         }
     }
 
@@ -438,10 +441,10 @@ private struct LatencyTest: View {
             model.stopListening(listener)
             isRunning = false
             if taps.count < 6 {
-                message = "Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ."
+                message = L("Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.")
             } else {
                 model.latencyMs = min(max((Rhythm.offset(taps: taps, interval: interval) * 1000 / 5).rounded() * 5, 0), 200)
-                message = "Đã đặt mức bù \(Int(model.latencyMs)) ms."
+                message = L("Đã đặt mức bù \(Int(model.latencyMs)) ms.")
             }
         }
     }

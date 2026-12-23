@@ -3,11 +3,11 @@ public enum ScaleKind: String, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .major: return "Trưởng"
-        case .minor: return "Thứ tự nhiên"
-        case .harmonicMinor: return "Thứ hòa âm"
-        case .majorPentatonic: return "Ngũ cung trưởng"
-        case .minorPentatonic: return "Ngũ cung thứ"
+        case .major: return L("Trưởng")
+        case .minor: return L("Thứ tự nhiên")
+        case .harmonicMinor: return L("Thứ hòa âm")
+        case .majorPentatonic: return L("Ngũ cung trưởng")
+        case .minorPentatonic: return L("Ngũ cung thứ")
         case .blues: return "Blues"
         }
     }
@@ -40,7 +40,7 @@ public enum ScaleKind: String, CaseIterable, Sendable {
             Step([root + intervals[$0]], fingers: fingers.isEmpty ? [] : [fingers[$0]], beats: 0.5)
         }
         return Piece(id: "scale-\(rawValue)-\(Note.pitchClass(root))", title: "\(Note.name(root)) \(title)",
-                     detail: fingers.isEmpty ? "" : "Tay phải", steps: up + up.dropLast().reversed())
+                     detail: fingers.isEmpty ? "" : L("Tay phải"), steps: up + up.dropLast().reversed())
     }
 }
 
@@ -50,14 +50,14 @@ public struct Progression: Identifiable, Hashable, Sendable {
     /// Zero-based degrees of the major scale.
     public let degrees: [Int]
 
-    public static let all = [
+    public static var all: [Progression] { [
         Progression(id: "pop", title: "I – V – vi – IV (pop)", degrees: [0, 4, 5, 3]),
         Progression(id: "ballad", title: "I – vi – IV – V (ballad)", degrees: [0, 5, 3, 4]),
-        Progression(id: "minor", title: "vi – IV – I – V (trữ tình)", degrees: [5, 3, 0, 4]),
-        Progression(id: "basic", title: "I – IV – V – I (cơ bản)", degrees: [0, 3, 4, 0]),
+        Progression(id: "minor", title: L("vi – IV – I – V (trữ tình)"), degrees: [5, 3, 0, 4]),
+        Progression(id: "basic", title: L("I – IV – V – I (cơ bản)"), degrees: [0, 3, 4, 0]),
         Progression(id: "jazz", title: "ii – V – I (jazz)", degrees: [1, 4, 0]),
         Progression(id: "canon", title: "Canon", degrees: [0, 4, 5, 2, 3, 0, 3, 4]),
-    ]
+    ] }
 
     public func chords(key: Int) -> [Chord] {
         let diatonic = Harmony.diatonic(key: key)
@@ -70,8 +70,8 @@ public enum Accompaniment: String, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .block: return "Chặn hợp âm"
-        case .arpeggio: return "Rải"
+        case .block: return L("Chặn hợp âm")
+        case .arpeggio: return L("Rải")
         case .ballad: return "Ballad"
         case .waltz: return "Valse"
         }
@@ -96,9 +96,9 @@ public enum Harmony {
 
     public static func signature(position: Int) -> String {
         switch position {
-        case 0: return "Không có dấu hóa"
-        case 1...6: return "\(position) dấu thăng"
-        default: return "\(12 - position) dấu giáng"
+        case 0: return L("Không có dấu hóa")
+        case 1...6: return L("\(position) dấu thăng")
+        default: return L("\(12 - position) dấu giáng")
         }
     }
 
@@ -145,11 +145,11 @@ public struct Groove: Identifiable, Hashable, Sendable {
     public let stepsPerBeat: Int
     public let pattern: [[Int]]
 
-    public static let all = [
-        Groove(id: "four", title: "Đếm nhịp 4/4", stepsPerBeat: 1, pattern: [[76], [77], [77], [77]]),
-        Groove(id: "three", title: "Đếm nhịp 3/4", stepsPerBeat: 1, pattern: [[76], [77], [77]]),
-        Groove(id: "pop", title: "Trống pop", stepsPerBeat: 2, pattern: [[36, 42], [42], [38, 42], [42], [36, 42], [36, 42], [38, 42], [42]]),
-        Groove(id: "ballad", title: "Trống ballad", stepsPerBeat: 2, pattern: [[36, 42], [42], [37, 42], [42], [42], [36, 42], [37, 42], [42]]),
-        Groove(id: "waltz", title: "Trống valse", stepsPerBeat: 1, pattern: [[36], [42], [42]]),
-    ]
+    public static var all: [Groove] { [
+        Groove(id: "four", title: L("Đếm nhịp 4/4"), stepsPerBeat: 1, pattern: [[76], [77], [77], [77]]),
+        Groove(id: "three", title: L("Đếm nhịp 3/4"), stepsPerBeat: 1, pattern: [[76], [77], [77]]),
+        Groove(id: "pop", title: L("Trống pop"), stepsPerBeat: 2, pattern: [[36, 42], [42], [38, 42], [42], [36, 42], [36, 42], [38, 42], [42]]),
+        Groove(id: "ballad", title: L("Trống ballad"), stepsPerBeat: 2, pattern: [[36, 42], [42], [37, 42], [42], [42], [36, 42], [37, 42], [42]]),
+        Groove(id: "waltz", title: L("Trống valse"), stepsPerBeat: 1, pattern: [[36], [42], [42]]),
+    ] }
 }

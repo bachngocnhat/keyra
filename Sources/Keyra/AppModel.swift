@@ -81,6 +81,9 @@ final class AppModel {
     var appearance: Appearance {
         didSet { defaults.set(appearance.rawValue, forKey: "appearance"); NSApp.appearance = appearance.nsAppearance }
     }
+    var language: Language {
+        didSet { defaults.set(language.rawValue, forKey: "language"); Localization.language = language }
+    }
     var splitsKeyboard = false {
         didSet { audio.splitNote = splitsKeyboard ? 60 : nil }
     }
@@ -127,6 +130,9 @@ final class AppModel {
         reverb = defaults.object(forKey: "reverb") as? Double ?? 0.3
         echo = defaults.double(forKey: "echo")
         appearance = Appearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .system
+        let language = Language(rawValue: defaults.string(forKey: "language") ?? "") ?? Self.firstLanguage()
+        self.language = language
+        Localization.language = language
 
         let audio = AudioEngine()
         self.audio = audio
@@ -135,7 +141,7 @@ final class AppModel {
         var loaded = PlayerData()
         var loadError: String?
         do { loaded = try store.load() } catch {
-            loadError = "Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: \(error.localizedDescription)"
+            loadError = L("Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: \(error.localizedDescription)")
         }
         data = loaded
         takePieces = Self.pieces(from: loaded.takes)
@@ -145,8 +151,14 @@ final class AppModel {
         studio = Studio(model: self, audio: audio)
         playback.onStop = { [unowned self] in studio.endCapture() }
         store.onError = { [weak self] error in
-            MainActor.assumeIsolated { self?.errorMessage = "Không lưu được dữ liệu: \(error.localizedDescription)" }
+            MainActor.assumeIsolated { self?.errorMessage = L("Không lưu được dữ liệu: \(error.localizedDescription)") }
         }
+    }
+
+    /// Vietnamese for anyone who reads it, since the app was written in it; otherwise the Mac's language.
+    private static func firstLanguage() -> Language {
+        let preferred = Locale.preferredLanguages
+        return preferred.contains { $0.hasPrefix("vi") } ? .vi : Language.preferred(preferred)
     }
 
     /// `swift run` keeps settings under the name "Keyra"; the packaged app uses its bundle id.
@@ -154,7 +166,7 @@ final class AppModel {
     private static func copySettingsFromSwiftRun(into defaults: UserDefaults) {
         guard let id = Bundle.main.bundleIdentifier, id != "Keyra", !defaults.bool(forKey: "copiedSwiftRunSettings"),
               let old = UserDefaults.standard.persistentDomain(forName: "Keyra") else { return }
-        let keys = ["naming", "keyCount", "latencyMs", "volume", "reverb", "echo", "appearance", "program"]
+        let keys = ["naming", "keyCount", "latencyMs", "volume", "reverb", "echo", "appearance", "program", "language"]
         for key in keys where defaults.object(forKey: key) == nil {
             if let value = old[key] { defaults.set(value, forKey: key) }
         }
@@ -168,12 +180,12 @@ final class AppModel {
         audio.setVolume(volume)
         audio.setReverb(reverb)
         audio.setEcho(echo)
-        attempt("Không khởi động được âm thanh") {
+        attempt(L("Không khởi động được âm thanh")) {
             try audio.start()
             try audio.loadRhythmSection()
             let program = defaults.integer(forKey: "program")
             try audio.loadBuiltIn(program: program)
-            soundName = Instrument.builtIn.first { $0.program == program }?.name ?? "Piano"
+            soundName = Instrument.builtIn.first { $0.program == program }?.name ?? L("Piano")
         }
         // The sound starts on CoreMIDI's thread; the screen catches up on the main thread.
         midi.onEventImmediately = { [audio] event in audio.play(event) }
@@ -190,7 +202,7 @@ final class AppModel {
         }
         midi.onFailure = { [weak self] status in
             MainActor.assumeIsolated {
-                self?.errorMessage = "macOS không mở được kết nối MIDI (mã \(status)). Hãy khởi động lại app, nếu vẫn lỗi thì khởi động lại máy."
+                self?.errorMessage = L("macOS không mở được kết nối MIDI (mã \(status)). Hãy khởi động lại app, nếu vẫn lỗi thì khởi động lại máy.")
             }
         }
         midi.start()
@@ -222,10 +234,10 @@ final class AppModel {
         refreshConnection()
         if !added.isEmpty {
             lastMIDINote = nil
-            show(Toast(isGood: true, title: "Đã kết nối \(added.joined(separator: ", "))", detail: "Nhấn thử một phím trên đàn nhé."))
+            show(Toast(isGood: true, title: L("Đã kết nối \(added.joined(separator: ", "))"), detail: L("Nhấn thử một phím trên đàn nhé.")))
         } else if !removed.isEmpty {
             if names.isEmpty { lastMIDINote = nil }
-            show(Toast(isGood: false, title: "Đã ngắt \(removed.joined(separator: ", "))", detail: "Cắm lại cáp để chơi tiếp."))
+            show(Toast(isGood: false, title: L("Đã ngắt \(removed.joined(separator: ", "))"), detail: L("Cắm lại cáp để chơi tiếp.")))
         }
     }
 
@@ -454,7 +466,7 @@ final class AppModel {
     // MARK: Sound
 
     func select(_ instrument: Instrument) {
-        attempt("Không đổi được âm thanh") {
+        attempt(L("Không đổi được âm thanh")) {
             try audio.loadBuiltIn(program: instrument.program)
             soundName = instrument.name
             defaults.set(instrument.program, forKey: "program")
@@ -463,9 +475,9 @@ final class AppModel {
 
     func chooseSoundFile() {
         let panel = NSOpenPanel()
-        panel.message = "Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)"
+        panel.message = L("Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)")
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        attempt("Không mở được file âm thanh") {
+        attempt(L("Không mở được file âm thanh")) {
             try audio.loadFile(url)
             soundName = url.deletingPathExtension().lastPathComponent
         }
@@ -476,13 +488,13 @@ final class AppModel {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = true
         panel.allowedContentTypes = [.audio]
-        panel.message = "Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp."
+        panel.message = L("Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.")
         guard panel.runModal() == .OK else { return }
         let files = panel.urls.sorted { $0.lastPathComponent < $1.lastPathComponent }
         let whites = (60...108).filter { !Note.isBlack($0) }
-        attempt("Không mở được file âm thanh") {
+        attempt(L("Không mở được file âm thanh")) {
             try audio.setPads(Dictionary(uniqueKeysWithValues: zip(whites, files)), volume: volume)
-            soundName = "Tiếng riêng (\(min(files.count, whites.count)))"
+            soundName = L("Tiếng riêng (\(min(files.count, whites.count)))")
         }
     }
 

@@ -48,37 +48,40 @@ struct RootView: View {
         } message: {
             Text(model.errorMessage ?? "")
         }
+        // Everything is built again in the new language, and dates and numbers follow it.
+        .id(model.language)
+        .environment(\.locale, Locale(identifier: model.language.rawValue))
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItemGroup {
             ConnectionButton()
-            Button("Xuống một quãng tám", systemImage: "chevron.left") { model.shiftOctave(-12) }
-            Button("Lên một quãng tám", systemImage: "chevron.right") { model.shiftOctave(12) }
+            Button(L("Xuống một quãng tám"), systemImage: "chevron.left") { model.shiftOctave(-12) }
+            Button(L("Lên một quãng tám"), systemImage: "chevron.right") { model.shiftOctave(12) }
             Menu {
                 ForEach(Instrument.builtIn, id: \.self) { instrument in
                     Button(instrument.name) { model.select(instrument) }
                 }
                 Divider()
-                Button("Một file cho cả đàn…") { model.chooseSoundFile() }
-                Button("Mỗi phím một file…") { model.chooseKeySounds() }
+                Button(L("Một file cho cả đàn…")) { model.chooseSoundFile() }
+                Button(L("Mỗi phím một file…")) { model.chooseKeySounds() }
             } label: {
                 Label(model.soundName, systemImage: "pianokeys").labelStyle(.titleAndIcon)
             }
             Menu {
                 ForEach(Groove.all) { groove in Button(groove.title) { model.startGroove(groove) } }
                 Divider()
-                Button("Tắt") { model.stopGroove() }
+                Button(L("Tắt")) { model.stopGroove() }
             } label: {
-                Label(model.groove?.title ?? "Nhịp", systemImage: "metronome").labelStyle(.titleAndIcon)
+                Label(model.groove?.title ?? L("Nhịp"), systemImage: "metronome").labelStyle(.titleAndIcon)
             }
             Stepper("\(Int(model.bpm)) BPM", value: Binding(get: { model.bpm }, set: { model.bpm = $0 }), in: 40...200, step: 5)
-            Button(model.studio.isRecording ? "Dừng ghi" : "Ghi", systemImage: model.studio.isRecording ? "stop.circle.fill" : "record.circle") {
+            Button(model.studio.isRecording ? L("Dừng ghi") : L("Ghi"), systemImage: model.studio.isRecording ? "stop.circle.fill" : "record.circle") {
                 model.studio.toggleRecording()
             }
             .labelStyle(.titleAndIcon)
             .tint(model.studio.isRecording ? .red : nil)
-            SettingsLink { Label("Cài đặt", systemImage: "gearshape") }
+            SettingsLink { Label(L("Cài đặt"), systemImage: "gearshape") }
         }
     }
 }
@@ -133,6 +136,10 @@ struct ScreenDetail: View {
         case .chordTower: ChordTowerView()
         case .scaleRace: ScaleRaceView()
         case .dynamics: DynamicsView()
+        case .fireflies: FireflyView()
+        case .frog: FrogView()
+        case .mountain: MountainView()
+        case .heartbeat: HeartbeatView()
         case .studio: StudioView()
         }
     }
@@ -172,6 +179,9 @@ struct Stat: View {
         case "Mạng": ("heart.fill", Palette.flamingo)
         case "Vòng": ("repeat", Palette.aqua)
         case "Nốt mỗi giây": ("speedometer", Palette.lime)
+        case "Đom đóm": ("sparkle", Palette.dusk)
+        case "Bước nhảy": ("arrow.up.forward", Palette.pond)
+        case "Độ cao": ("mountain.2.fill", Palette.peak)
         default: ("music.note", Palette.violet)
         }
     }
@@ -188,7 +198,7 @@ struct Stat: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(value).font(.system(size: 24, weight: .heavy, design: .rounded)).monospacedDigit()
                     .foregroundStyle(style.palette.end)
-                Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Text(tr(title)).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             }
         }
         .padding(.leading, 10)
