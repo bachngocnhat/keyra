@@ -35,7 +35,7 @@ Cắm đàn MIDI qua USB, app tự nhận. Đèn trên thân đàn và nút trê
 
 ## Khóa học piano
 
-Mục **Khóa học piano** (đầu nhóm Luyện tập) là một khóa cho người mới bắt đầu do Keyra tự soạn, đi theo trình tự của các giáo trình piano cổ điển kiểu Pháp: mỗi bài chỉ thêm một ý mới. Đợt 1 có 10 bài, mỗi bài gồm một trang lý thuyết (có hình bàn tay hoặc vài ô nhịp, nút "Nghe ví dụ") và 2 bài tập, tổng cộng 20 bản nhạc. Ngoài bài tập tự viết còn có các bài dân ca và nhạc đã hết bản quyền: Au clair de la lune, Frère Jacques, Khúc hoan ca (Beethoven), Jingle Bells.
+Mục **Khóa học piano** (đầu nhóm Luyện tập) là một khóa cho người mới bắt đầu do Keyra tự soạn, đi theo trình tự của các giáo trình piano cổ điển kiểu Pháp: mỗi bài chỉ thêm một ý mới. Khóa có 30 bài, mỗi bài gồm một trang lý thuyết (có hình bàn tay hoặc vài ô nhịp, nút "Nghe ví dụ") và 2 bài tập, tổng cộng 60 bản nhạc. Ngoài bài tập tự viết còn có các bài dân ca và nhạc đã hết bản quyền, do Keyra tự soạn lại cho dễ chơi: Au clair de la lune, Frère Jacques, Khúc hoan ca (Beethoven), Jingle Bells, Mary Had a Little Lamb, When the Saints Go Marching In, Hänschen klein, Für Elise (rút gọn), London Bridge, Amazing Grace, Joy to the World, Twinkle Twinkle, Oh! Susanna, Largo (Dvořák), Greensleeves, Old MacDonald, Minuet in G (Petzold).
 
 1. Ngồi đẹp, tay tròn: tư thế, số ngón, Đô giữa
 2. Đô, Rê, Mi
@@ -47,15 +47,40 @@ Mục **Khóa học piano** (đầu nhóm Luyện tập) là một khóa cho ng�
 8. Hai tay cùng lúc
 9. Liền tiếng, nảy tiếng, to và nhỏ: dấu luyến, staccato, f và p
 10. Móc đơn: nửa phách và nốt đen chấm
+11. Thế Sol, tay phải
+12. Thế Sol, tay trái và hai tay
+13. Nhịp hai: hành khúc 2/4
+14. Dấu nối và nốt trắng chấm
+15. Nốt lấy đà
+16. Fa thăng và Sol trưởng (hóa biểu một dấu thăng)
+17. Si giáng và Fa trưởng (hóa biểu một dấu giáng)
+18. Dấu hóa bất thường và dấu bình
+19. Mở rộng bàn tay
+20. Đổi thế tay
+21. Luồn ngón cái: thang âm Đô trưởng
+22. Ngón 3 vắt qua: thang âm hai tay
+23. Hợp âm ba
+24. Hợp âm rải và bass Alberti
+25. To dần, nhỏ dần: crescendo, diminuendo, mp và mf
+26. La thứ
+27. Móc kép
+28. Hai tay độc lập
+29. Canon
+30. Buổi biểu diễn nhỏ: Minuet in G
 
 Khi tập một bản nhạc:
 
-- **Khuông nhạc đầy đủ:** ô nhịp, số chỉ nhịp, độ dài nốt, dấu lặng, dấu nối, số ngón, lời bài hát, sắc thái; nốt đúng chuyển xanh, nốt lỡ chuyển đỏ, trang tự lật theo vạch chạy
+- **Khuông nhạc đầy đủ:** ô nhịp có đánh số, số chỉ nhịp, hóa biểu, dấu hóa bất thường, nhịp lấy đà, độ dài nốt đến móc kép, dấu lặng, dấu nối, số ngón, lời bài hát, sắc thái và dấu to dần, nhỏ dần (phần nghe mẫu cũng to nhỏ theo); nốt đúng chuyển xanh, nốt lỡ chuyển đỏ, trang tự lật theo vạch chạy
 - **Nghe mẫu:** app chơi cả bài hoặc một tay, phím sáng lên và vạch chạy theo nhạc
 - **Gợi ý:** phím cần nhấn được viền trên đàn kèm số ngón; bật "Hiện tên nốt" để thấy tên nốt dưới mỗi nốt
-- **Chờ từng nốt:** app chờ bạn nhấn đúng mới đi tiếp
+- **Chờ từng nốt:** app chờ bạn nhấn đúng mới đi tiếp; khi tập một tay, app chơi tay kia sau mỗi phách bạn nhấn xong
 - **Theo nhịp:** đếm vào một ô nhịp, máy đếm nhịp gõ theo, chỉnh tốc độ từ 40% đến 120%; khi tập một tay, app chơi tay kia và phần đệm
-- **Sao:** Chờ từng nốt cho 1 sao; Theo nhịp cho đến 2 sao, và 3 sao khi chơi đủ 100% tốc độ, gần như không sai. Tập một tay của bài hai tay thì chưa tính sao. Bài sau mở khi mọi bài tập của bài trước có ít nhất 1 sao
+- **Biểu diễn:** chơi một lèo như trên sân khấu, không có gợi ý hay màu đúng sai, chấm điểm ở cuối bài
+- **Tập theo đoạn:** chọn từ ô nhịp nào đến ô nhịp nào, bật "Lặp lại" để app tự chơi lại đoạn đó
+- **Sổ liên lạc:** mỗi bản nhạc lưu các lượt chơi gần đây, có biểu đồ độ chính xác, những ô nhịp hay sai (được tô màu trên khuông) và lời khuyên như "bạn hay vội ở ô nhịp 3"; bấm vào một ô nhịp hay sai là tập riêng đoạn đó. Nút "Sổ liên lạc" ở trang khóa học mở sổ của mọi bản nhạc
+- **Sao:** Chờ từng nốt cho 1 sao; Theo nhịp cho đến 2 sao, và 3 sao khi chơi đủ 100% tốc độ, gần như không sai. Tập một tay của bài hai tay thì chưa tính sao. Bài sau mở khi mọi bài tập của bài trước có ít nhất 1 sao. Tập theo đoạn thì chưa tính sao
+
+**Bản nhạc của bạn (MusicXML):** ở cuối trang khóa học, bấm "Nhập MusicXML…" để mở file `.musicxml`, `.xml` hoặc `.mxl` (ví dụ xuất từ MuseScore) và tập như mọi bài khác, có sao và sổ liên lạc. File được chép vào thư mục dữ liệu của Keyra trên máy bạn, không gửi đi đâu. App đọc được bản piano hai khuông hoặc hai phần (tay phải, tay trái), hóa biểu, nhịp lấy đà, dấu nối, dấu luyến, staccato, số ngón, sắc thái và lời bài hát (lời thứ nhất); nốt hoa mỹ được bỏ qua, nhịp có nửa phách lẻ như 5/8 hay 7/8 chưa hỗ trợ
 
 ## Tiếng đàn từ plug-in (Audio Unit)
 
@@ -86,7 +111,7 @@ App có 11 ngôn ngữ: Tiếng Việt, English, 简体中文, Español, हि�
 
 - Mỗi màn hình có một cặp màu, một dòng giới thiệu và một hình minh họa riêng, khai báo trong `Views/Theme.swift`
 - Hình minh họa, chú chim Nốt, bàn tay ở màn hình hợp âm và các hình vẽ nhỏ trên nền đều vẽ bằng code (`Views/Artwork.swift`, `Views/HarmonyViews.swift`), không cần file ảnh
-- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm, `KEYRA_LANGUAGE=ja` để chụp bằng một ngôn ngữ khác (không đổi lựa chọn đã lưu), `KEYRA_SNAPSHOT_DEMO=1` để bốn game mới mở sẵn giữa ván, `KEYRA_SCREENS=plugins` để chụp cửa sổ hướng dẫn plug-in, `KEYRA_SCREENS=course KEYRA_COURSE=course-3` (một bài) hoặc `KEYRA_COURSE=course-3a` (một bản nhạc) để chụp khóa học
+- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm, `KEYRA_LANGUAGE=ja` để chụp bằng một ngôn ngữ khác (không đổi lựa chọn đã lưu), `KEYRA_SNAPSHOT_DEMO=1` để bốn game mới mở sẵn giữa ván, `KEYRA_SCREENS=plugins` để chụp cửa sổ hướng dẫn plug-in, `KEYRA_SCREENS=course KEYRA_COURSE=course-3` (một bài) hoặc `KEYRA_COURSE=course-3a` (một bản nhạc) để chụp khóa học, `KEYRA_COURSE=notebook` để chụp sổ liên lạc, `KEYRA_IMPORT=/đường/dẫn.musicxml KEYRA_COURSE=import-sample` để chụp một bản MusicXML (không lưu vào dữ liệu thật)
 
 ## Cấu trúc
 

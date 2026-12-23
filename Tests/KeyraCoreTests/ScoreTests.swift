@@ -39,16 +39,20 @@ final class ScoreTests: XCTestCase {
     }
 
     func testEveryCoursePieceReads() throws {
-        let scores = try Course.makeScores()
+        let scores = try Course.makeScores() + Course.makeSecondScores()
         XCTAssertEqual(Set(scores.map(\.id)).count, scores.count)
         let lessons = Course.lessons
-        XCTAssertEqual(lessons.count, 10)
+        XCTAssertEqual(lessons.count, 30)
+        XCTAssertEqual(lessons.map(\.number), Array(1...30))
+        XCTAssertEqual(Set(lessons.map(\.id)).count, 30)
         for lesson in lessons {
             XCTAssertFalse(lesson.pieces.isEmpty)
             for piece in lesson.pieces {
                 XCTAssertGreaterThan(piece.bars, 1, piece.id)
                 // Fingers stay 1 to 5, and the right hand plays the upper staff.
                 XCTAssertTrue(piece.notes.allSatisfy { ($0.finger ?? 1) >= 1 && ($0.finger ?? 1) <= 5 }, piece.id)
+                // Every note fits on its staff with at most four ledger lines.
+                XCTAssertTrue(piece.notes.allSatisfy { note in piece.position(of: note).map { (-8)...16 ~= $0 } ?? true }, piece.id)
                 if !piece.lyrics.isEmpty {
                     let onsets = Set(piece.notes.filter { $0.staff == .upper && !$0.isRest && !$0.isTiedFromPrevious }.map(\.start))
                     XCTAssertEqual(piece.lyrics.count, onsets.count, "\(piece.id) has a syllable for every note")
@@ -109,5 +113,50 @@ final class ScoreTests: XCTestCase {
         XCTAssertEqual(Set(score.accompaniment(bpm: 60, for: .left).map(\.note)), [72, 74, 64])
         XCTAssertEqual(score.accompaniment(bpm: 60, for: .both).map(\.note), [64])
         XCTAssertEqual(score.accompaniment(bpm: 60, for: .both).first?.velocity, 58)
+    }
+}
+
+final class ScoreNotationTests: XCTestCase {
+    func testKeySignatureHidesItsOwnAccidentals() throws {
+        // G major: F sharp is in the key; an F natural later in the bar needs a natural sign.
+        let score = try Score(id: "g", title: "", key: 1, upper: "g4q f#4q f4q f4q | f#4w")
+        XCTAssertEqual(score.accidentals(), [2: 0])
+        XCTAssertEqual(Score.keyAlter(letter: 3, key: 1), 1)
+        XCTAssertEqual(Score.keyAlter(letter: 6, key: -1), -1)
+    }
+
+    func testFlatsAreSpelledAsFlats() throws {
+        let score = try Score(id: "f", title: "", key: -1, upper: "bb4q a#4q bb4h")
+        XCTAssertEqual(score.notes[0].pitch, score.notes[1].pitch)
+        XCTAssertEqual(score.notes[0].alter, -1)
+        XCTAssertEqual(score.notes[1].alter, 1)
+        XCTAssertNotEqual(score.notes[0].step, score.notes[1].step)
+        XCTAssertEqual(score.accidentals(), [1: 1])
+    }
+
+    func testPickupBars() throws {
+        let score = try Score(id: "u", title: "", beats: 3, pickup: 1, upper: "c4q | e4h. | g4h")
+        XCTAssertEqual(score.barLines, [0, 1, 4, 6])
+        XCTAssertEqual(score.bars, 3)
+        XCTAssertTrue(score.hasPickup)
+        XCTAssertEqual(score.bar(at: 0.5), 0)
+        XCTAssertEqual(score.bar(at: 4), 2)
+        XCTAssertThrowsError(try Score(id: "u", title: "", beats: 3, pickup: 1, upper: "c4h | e4h."))
+    }
+
+    func testDynamicsAndWedgesSetLoudness() throws {
+        let score = try Score(id: "d", title: "", upper: "p < c4q d4q e4q f4q | f g4w")
+        XCTAssertEqual(score.hairpins.count, 1)
+        XCTAssertEqual(score.hairpins.first?.isCrescendo, true)
+        let loudness = score.velocities()
+        XCTAssertEqual(loudness[0], 52)
+        XCTAssertGreaterThan(loudness[3]!, loudness[1]!)
+        XCTAssertEqual(loudness[4], 96)
+        XCTAssertEqual(score.recorded(bpm: 60).first?.velocity, 52)
+    }
+
+    func testSixteenths() throws {
+        let score = try Score(id: "s", title: "", beats: 2, upper: "c4s d4s e4s f4s g4q")
+        XCTAssertEqual(score.notes.map(\.start), [0, 0.25, 0.5, 0.75, 1])
     }
 }

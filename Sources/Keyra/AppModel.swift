@@ -64,6 +64,9 @@ final class AppModel {
     var soundName = Instrument.builtIn[0].name
     /// Recordings as pieces to practise, rebuilt only when the recordings change.
     private(set) var takePieces: [Piece] = []
+    /// Scores the player brought in as MusicXML, kept in the data folder.
+    var courseImports: [Score] = []
+    @ObservationIgnored let scoresFolder: URL
     @ObservationIgnored private var requestedPiece: String?
 
     /// Screens that want key presses, newest last. Only the newest one hears them,
@@ -122,6 +125,7 @@ final class AppModel {
     /// `dataDirectory` is for development: the snapshot mode keeps its sample data out of the real folder.
     init(dataDirectory: URL = URL.applicationSupportDirectory.appending(path: "Keyra")) {
         store = DataStore(directory: dataDirectory)
+        scoresFolder = dataDirectory.appending(path: "scores")
         let defaults = UserDefaults.standard
         Self.copySettingsFromSwiftRun(into: defaults)
         naming = NoteNaming(rawValue: defaults.string(forKey: "naming") ?? "") ?? .letters
@@ -146,6 +150,7 @@ final class AppModel {
         }
         data = loaded
         takePieces = Self.pieces(from: loaded.takes)
+        courseImports = Self.loadImports(from: scoresFolder)
         canSave = loadError == nil
         errorMessage = loadError
 
@@ -387,6 +392,13 @@ final class AppModel {
         count()
     }
 
+    /// Writes a try into the piece's notebook page.
+    func log(_ practice: ScorePractice, score: Score, tempo: Double, hand: Hand, isSection: Bool, stars: Int) {
+        data.journal[score.id, default: PieceLog()].record(practice, score: score, tempo: tempo, hand: hand,
+                                                          isSection: isSection, stars: stars)
+        scheduleSave()
+    }
+
     /// Keeps the best result for a course piece.
     func saveStars(_ stars: Int, for id: String) {
         guard stars > (data.stars[id] ?? 0) else { return }
@@ -457,6 +469,7 @@ final class AppModel {
     }
 
     func stopPlayback() { playback.stop() }
+    func layer(_ notes: [RecordedNote]) { playback.layer(notes) }
     func startGroove(_ groove: Groove) { playback.startGroove(groove, bpm: bpm) }
     func stopGroove() { playback.stopGroove() }
     func click(accent: Bool) { playback.click(accent: accent) }

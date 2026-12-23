@@ -18,6 +18,7 @@ final class Playback {
 
     @ObservationIgnored private let audio: AudioEngine
     @ObservationIgnored private var task: Task<Void, Never>?
+    @ObservationIgnored private var layers: [Task<Void, Never>] = []
     @ObservationIgnored private var grooveTask: Task<Void, Never>?
 
     init(audio: AudioEngine) { self.audio = audio }
@@ -54,9 +55,35 @@ final class Playback {
         }
     }
 
+    /// Plays notes on top of whatever is playing, without stopping it; `stop` ends them too.
+    func layer(_ recorded: [RecordedNote]) {
+        let events = PlaybackSchedule.events(for: recorded)
+        guard !events.isEmpty else { return }
+        layers.removeAll { $0.isCancelled }
+        if layers.count > 16 { layers.removeFirst().cancel() }
+        layers.append(Task { [weak self] in
+            let begin = ContinuousClock.now
+            for item in events {
+                try? await Task.sleep(until: begin + .seconds(item.time), clock: .continuous)
+                guard !Task.isCancelled, let self else { return }
+                switch item.event {
+                case let .on(note, velocity):
+                    self.notes.insert(note)
+                    self.audio.noteOn(note, velocity: velocity, by: .playback)
+                case let .off(note):
+                    self.end(note)
+                case .pedal:
+                    break
+                }
+            }
+        })
+    }
+
     func stop() {
         task?.cancel()
         task = nil
+        for layer in layers { layer.cancel() }
+        layers = []
         for note in notes { end(note) }
         playingID = nil
         onStop()
