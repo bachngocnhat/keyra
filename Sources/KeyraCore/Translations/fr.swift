@@ -104,6 +104,7 @@ Chia đàn: trái bass, phải tiếng chính	Clavier partagé : basse à gauche
 Chiếc thuyền buồm	Le voilier
 Chiều mưa	Soir de pluie
 Chiều yên tĩnh	Soir paisible
+Cho mèo ra đàn	Faire revenir le chat sur le piano
 Chuông chiều	Cloches du soir
 Chuẩn {0}, được {1}, lỡ {2}. Chuỗi dài nhất {3}.	Précision {0}, {1} juste(s), {2} raté(s). Meilleure série : {3}.
 Chuỗi	Série
@@ -887,6 +888,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romantique)
 Đủ mười ngón	Les dix doigts
 đã học xong cả {0} bài: đọc nốt, đếm phách, hai tay, hóa biểu, thang âm, hợp âm, pedal và những bản nhạc đầu tiên của Bach, Clementi, Burgmüller, Schumann, Mozart.	a terminé les {0} leçons : lecture des notes, comptage des temps, jeu à deux mains, armures, gammes, accords, pédale, et premiers morceaux de Bach, Clementi, Burgmüller, Schumann et Mozart.
 đến {0}	jusqu’à {0}
+Ẩn mèo trên đàn	Cacher le chat du piano
 Ếch qua sông	La grenouille et la rivière
 Ở tay trái, nốt đi lên thì số ngón đi xuống: 5, 4, 3, 2, 1.	À la main gauche, quand les notes montent, les numéros des doigts descendent : 5, 4, 3, 2, 1.
 Ở ô thứ ba, ngón 2 vắt qua ngón cái xuống Si rồi trở về Đô. Ở ô thứ bảy, bàn tay dời xuống thế Sol thấp, hãy nhìn số ngón để chuẩn bị. Bản gốc viết cao hơn một quãng tám; ở đây được hạ xuống cho dễ đọc và rút gọn còn mười ô.	À la troisième mesure, le doigt 2 passe par-dessus le pouce jusqu’à si, puis revient à do. À la septième mesure, la main descend en position de sol grave : regarde les doigtés pour t’y préparer. L’original est écrit une octave plus haut ; ici, il est descendu pour être plus facile à lire et réduit à dix mesures.

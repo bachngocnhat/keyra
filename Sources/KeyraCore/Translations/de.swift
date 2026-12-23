@@ -104,6 +104,7 @@ Chia đàn: trái bass, phải tiếng chính	Geteiltes Keyboard: links Bass, re
 Chiếc thuyền buồm	Das Segelboot
 Chiều mưa	Regenabend
 Chiều yên tĩnh	Stiller Abend
+Cho mèo ra đàn	Katze aufs Klavier holen
 Chuông chiều	Abendglocken
 Chuẩn {0}, được {1}, lỡ {2}. Chuỗi dài nhất {3}.	Perfekt {0}, gut {1}, verpasst {2}. Längste Serie {3}.
 Chuỗi	Serie
@@ -887,6 +888,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (gefühlvoll)
 Đủ mười ngón	Alle zehn Finger
 đã học xong cả {0} bài: đọc nốt, đếm phách, hai tay, hóa biểu, thang âm, hợp âm, pedal và những bản nhạc đầu tiên của Bach, Clementi, Burgmüller, Schumann, Mozart.	hat alle {0} Lektionen abgeschlossen: Noten lesen, Schläge zählen, beidhändig spielen, Vorzeichen, Tonleitern, Akkorde, Pedal und die ersten Stücke von Bach, Clementi, Burgmüller, Schumann und Mozart.
 đến {0}	bis {0}
+Ẩn mèo trên đàn	Katze auf dem Klavier ausblenden
 Ếch qua sông	Frosch am Fluss
 Ở tay trái, nốt đi lên thì số ngón đi xuống: 5, 4, 3, 2, 1.	In der linken Hand gilt: Gehen die Töne nach oben, gehen die Fingernummern nach unten: 5, 4, 3, 2, 1.
 Ở ô thứ ba, ngón 2 vắt qua ngón cái xuống Si rồi trở về Đô. Ở ô thứ bảy, bàn tay dời xuống thế Sol thấp, hãy nhìn số ngón để chuẩn bị. Bản gốc viết cao hơn một quãng tám; ở đây được hạ xuống cho dễ đọc và rút gọn còn mười ô.	Im dritten Takt setzt Finger 2 über den Daumen zum H und kehrt dann zum C zurück. Im siebten Takt rückt die Hand in die tiefe G-Lage: Schau auf die Fingersätze, um dich vorzubereiten. Das Original steht eine Oktave höher; hier ist es leichter lesbar tiefer gesetzt und auf zehn Takte gekürzt.

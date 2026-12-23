@@ -104,6 +104,7 @@ Chia đàn: trái bass, phải tiếng chính	分区：左手低音，右手主�
 Chiếc thuyền buồm	小帆船
 Chiều mưa	雨天的午后
 Chiều yên tĩnh	宁静的黄昏
+Cho mèo ra đàn	让小猫回到钢琴上
 Chuông chiều	黄昏的钟声
 Chuẩn {0}, được {1}, lỡ {2}. Chuỗi dài nhất {3}.	准确 {0}，命中 {1}，漏掉 {2}。最长连击 {3}。
 Chuỗi	连击
@@ -887,6 +888,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 Đủ mười ngón	十指齐全
 đã học xong cả {0} bài: đọc nốt, đếm phách, hai tay, hóa biểu, thang âm, hợp âm, pedal và những bản nhạc đầu tiên của Bach, Clementi, Burgmüller, Schumann, Mozart.	已完成全部 {0} 课：识谱、数拍子、双手弹奏、调号、音阶、和弦、踏板，以及巴赫、克莱门蒂、布格缪勒、舒曼、莫扎特的第一批乐曲。
 đến {0}	到 {0}
+Ẩn mèo trên đàn	隐藏钢琴上的小猫
 Ếch qua sông	青蛙过河
 Ở tay trái, nốt đi lên thì số ngón đi xuống: 5, 4, 3, 2, 1.	左手弹上行音时，指法编号是往下数的：5、4、3、2、1。
 Ở ô thứ ba, ngón 2 vắt qua ngón cái xuống Si rồi trở về Đô. Ở ô thứ bảy, bàn tay dời xuống thế Sol thấp, hãy nhìn số ngón để chuẩn bị. Bản gốc viết cao hơn một quãng tám; ở đây được hạ xuống cho dễ đọc và rút gọn còn mười ô.	在第三小节，2 指跨过拇指下行到 B，再回到 C。在第七小节，手移到低音G 位置，看好指法数字提前准备。原曲高一个八度；这里降低了八度以便阅读，并缩减为十小节。

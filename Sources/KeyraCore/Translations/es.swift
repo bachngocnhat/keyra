@@ -104,6 +104,7 @@ Chia đàn: trái bass, phải tiếng chính	Teclado dividido: bajo a la izquie
 Chiếc thuyền buồm	El velero
 Chiều mưa	Tarde de lluvia
 Chiều yên tĩnh	Tarde tranquila
+Cho mèo ra đàn	Traer el gato al piano
 Chuông chiều	Campanas al atardecer
 Chuẩn {0}, được {1}, lỡ {2}. Chuỗi dài nhất {3}.	Precisión {0}, acertadas {1}, falladas {2}. Mejor racha {3}.
 Chuỗi	Racha
@@ -887,6 +888,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romántica)
 Đủ mười ngón	Los diez dedos
 đã học xong cả {0} bài: đọc nốt, đếm phách, hai tay, hóa biểu, thang âm, hợp âm, pedal và những bản nhạc đầu tiên của Bach, Clementi, Burgmüller, Schumann, Mozart.	por haber completado las {0} lecciones: lectura de notas, conteo de tiempos, las dos manos, armaduras, escalas, acordes, pedal y las primeras piezas de Bach, Clementi, Burgmüller, Schumann y Mozart.
 đến {0}	hasta {0}
+Ẩn mèo trên đàn	Ocultar el gato del piano
 Ếch qua sông	La rana cruza el río
 Ở tay trái, nốt đi lên thì số ngón đi xuống: 5, 4, 3, 2, 1.	En la mano izquierda, cuando las notas suben, los números de los dedos bajan: 5, 4, 3, 2, 1.
 Ở ô thứ ba, ngón 2 vắt qua ngón cái xuống Si rồi trở về Đô. Ở ô thứ bảy, bàn tay dời xuống thế Sol thấp, hãy nhìn số ngón để chuẩn bị. Bản gốc viết cao hơn một quãng tám; ở đây được hạ xuống cho dễ đọc và rút gọn còn mười ô.	En el tercer compás, el dedo 2 cruza por encima del pulgar para bajar a Si y luego vuelve a Do. En el séptimo compás, la mano baja a la posición de Sol grave; mira los números de los dedos para prepararte. El original está escrito una octava más agudo; aquí se ha bajado para que sea más fácil de leer y se ha reducido a diez compases.

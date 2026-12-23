@@ -95,6 +95,7 @@ struct RootView: View {
 /// The open screen above the shared keyboard, on its coloured page.
 struct ScreenDetail: View {
     @Environment(AppModel.self) private var model
+    @AppStorage("showsCat") private var showsCat = true
     @State private var targets: [Int: String] = [:]
 
     var body: some View {
@@ -113,7 +114,10 @@ struct ScreenDetail: View {
             PianoCase { PianoView(targets: targets) }
                 // The cat lives on top of the keyboard.
                 .overlay(alignment: .top) {
-                    StrollingCat().padding(.horizontal, 24).offset(y: -StrollingCat.size + 6)
+                    if showsCat {
+                        StrollingCat().padding(.horizontal, 24).offset(y: -StrollingCat.size + 6)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 18)
@@ -231,6 +235,7 @@ struct PianoCase<Keys: View>: View {
             ZStack {
                 Text("K E Y R A").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color(hex: 0xE3BE72))
                 HStack {
+                    CatSwitch()
                     Spacer()
                     ConnectionLight()
                 }
@@ -246,6 +251,27 @@ struct PianoCase<Keys: View>: View {
         .background(LinearGradient(colors: [Color(hex: 0x3A3444), Color(hex: 0x17141D)], startPoint: .top, endPoint: .bottom),
                     in: RoundedRectangle(cornerRadius: 22))
         .shadow(color: .black.opacity(0.3), radius: 16, y: 8)
+    }
+}
+
+/// Shows or hides the cat that sits on the keyboard.
+struct CatSwitch: View {
+    @AppStorage("showsCat") private var showsCat = true
+
+    var body: some View {
+        Button {
+            withAnimation(.snappy) { showsCat.toggle() }
+        } label: {
+            Image(systemName: showsCat ? "cat.fill" : "cat")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(showsCat ? Color(hex: 0xE3BE72) : Color.white.opacity(0.4))
+                .frame(width: 26, height: 20)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 2)
+        .help(showsCat ? L("Ẩn mèo trên đàn") : L("Cho mèo ra đàn"))
+        .accessibilityLabel(showsCat ? L("Ẩn mèo trên đàn") : L("Cho mèo ra đàn"))
     }
 }
 
