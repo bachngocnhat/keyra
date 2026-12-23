@@ -310,6 +310,7 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hôm nay	今天
 Hôm nay nên tập	今日练习建议
 Học bài {0}	学习第 {0} 课
+Học piano cùng chú mèo tinh nghịch	和调皮的小猫一起学钢琴
 Học tiếp: {0}	继续学习：{0}
 Hỏi và đáp	一问一答
 Hộp nhạc	音乐盒
@@ -416,6 +417,7 @@ Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái l
 Màu buồn của giọng thứ	小调的忧伤色彩
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	已检测到键盘。按任意一个键测试信号。
 Máy đếm nhịp	节拍器
+Mèo Keyra. Bấm để vuốt ve.	Keyra 的小猫。点一下摸摸它。
 Mèo con rón rén	蹑手蹑脚的小猫
 Móc kép	十六分音符
 Móc đơn	八分音符

@@ -310,6 +310,7 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hôm nay	Today
 Hôm nay nên tập	Practice today
 Học bài {0}	Start lesson {0}
+Học piano cùng chú mèo tinh nghịch	Learn piano with a cheeky cat
 Học tiếp: {0}	Continue: {0}
 Hỏi và đáp	Question and Answer
 Hộp nhạc	Music box
@@ -416,6 +417,7 @@ Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái l
 Màu buồn của giọng thứ	The sad color of minor keys
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	Your Mac can see the keyboard. Press any key to check the signal.
 Máy đếm nhịp	Metronome
+Mèo Keyra. Bấm để vuốt ve.	Keyra's cat. Click to pet it.
 Mèo con rón rén	Tiptoeing Kitten
 Móc kép	Sixteenth notes
 Móc đơn	Eighth notes

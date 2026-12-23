@@ -310,6 +310,7 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hôm nay	Heute
 Hôm nay nên tập	Heute üben
 Học bài {0}	Lektion {0} starten
+Học piano cùng chú mèo tinh nghịch	Klavier lernen mit einer frechen Katze
 Học tiếp: {0}	Weiterlernen: {0}
 Hỏi và đáp	Frage und Antwort
 Hộp nhạc	Spieluhr
@@ -416,6 +417,7 @@ Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái l
 Màu buồn của giọng thứ	Die traurige Farbe von Moll
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	Dein Mac hat das Keyboard gefunden. Drücke eine beliebige Taste, um das Signal zu prüfen.
 Máy đếm nhịp	Metronom
+Mèo Keyra. Bấm để vuốt ve.	Die Katze von Keyra. Klick, um sie zu streicheln.
 Mèo con rón rén	Kätzchen auf leisen Pfoten
 Móc kép	Sechzehntel
 Móc đơn	Achtelnoten

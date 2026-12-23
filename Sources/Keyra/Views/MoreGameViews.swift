@@ -402,7 +402,7 @@ struct MountainView: View {
     }
 }
 
-/// A mountain with a winding trail; the songbird sits on the ledge reached so far.
+/// A mountain with a winding trail; the cat sits on the ledge reached so far.
 private struct MountainScene: View {
     let height: Int
     let summit: Int

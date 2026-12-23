@@ -95,6 +95,10 @@ final class AppModel {
     }
 
     private var held = HeldKeys()
+    /// The cat's feelings about what happens at the piano.
+    private(set) var cat = CatMind(now: ProcessInfo.processInfo.systemUptime)
+    /// The key the cat last saw pressed, which it walks to.
+    private(set) var catSpot: Int?
     /// What the player plays during a performance, for listening back.
     @ObservationIgnored private var take: TakeRecorder?
 
@@ -304,6 +308,8 @@ final class AppModel {
             if source == .mouse { audio.noteOn(note, velocity: velocity, by: .mouse) }
             if source == .midi, undrawnKeyTime == nil { undrawnKeyTime = time }
             take?.handle(event, at: time)
+            cat.noticed(at: time)
+            catSpot = note
             listeners.last?.action(PlayedNote(note: note, velocity: velocity, time: time))
             studio.record(event, at: time)
             addSpark(note)
@@ -384,6 +390,7 @@ final class AppModel {
         let pitch = Note.pitchClass(expected ?? note)
         if correct { pendingStats[pitch, default: NoteStat()].correct += 1 } else { pendingStats[pitch, default: NoteStat()].wrong += 1 }
         feedback = (note, correct)
+        cat.heard(correct: correct, at: Self.now)
         feedbackReset?.cancel()
         feedbackReset = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(450))
@@ -392,6 +399,14 @@ final class AppModel {
         scheduleSave()
     }
 
+    /// The cat's face right now.
+    func catMood(at time: Double? = nil) -> Mood { cat.mood(at: time ?? Self.now, isListening: playingID != nil) }
+
+    /// A piece or round is over: the cat cheers, or looks thoughtful when it went badly.
+    func celebrate(stars: Int) { cat.finished(stars: stars, at: Self.now) }
+
+    func petCat() { cat.petted(at: Self.now) }
+
     /// Counts one finished question, round or piece of the current screen.
     func count() {
         pendingCounts[screen.rawValue, default: 0] += 1
@@ -399,6 +414,7 @@ final class AppModel {
     }
 
     func complete(_ id: String) {
+        cat.finished(stars: 2, at: Self.now)
         flushProgress()
         data.completed.insert(id)
         data.finishedPiece(id)

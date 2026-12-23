@@ -310,6 +310,7 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hôm nay	今日
 Hôm nay nên tập	今日のおすすめ練習
 Học bài {0}	レッスン{0}を始める
+Học piano cùng chú mèo tinh nghịch	いたずら好きなネコとピアノを習おう
 Học tiếp: {0}	続きを学ぶ：{0}
 Hỏi và đáp	問いかけと答え
 Hộp nhạc	オルゴール
@@ -416,6 +417,7 @@ Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái l
 Màu buồn của giọng thứ	短調の悲しい響き
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	キーボードを検出しました。好きな鍵を押して信号を確認しましょう。
 Máy đếm nhịp	メトロノーム
+Mèo Keyra. Bấm để vuốt ve.	Keyraのネコ。クリックしてなでてね。
 Mèo con rón rén	こねこのしのび足
 Móc kép	16分音符
 Móc đơn	8分音符

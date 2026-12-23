@@ -9,7 +9,6 @@ enum Artwork: Hashable {
     case unplugged, plugged
 }
 
-enum Mood { case calm, happy, sad }
 
 struct ArtworkView: View {
     let artwork: Artwork
@@ -26,24 +25,68 @@ struct ArtworkView: View {
     }
 }
 
-/// Nốt, the songbird that keeps the learner company.
+/// Mèo, the tuxedo cat that keeps the learner company.
 struct MascotView: View {
     var mood = Mood.calm
+    /// Off for pictures that must hold still, such as a PDF.
+    var isAnimated = true
+    /// The phase of its steps while walking.
+    var walk: Double?
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        Canvas { context, size in
-            var board = context
-            let scale = min(size.width, size.height) / 110
-            board.translateBy(x: size.width / 2, y: size.height / 2 + 4 * scale)
-            board.scaleBy(x: scale, y: scale)
-            if mood == .happy {
-                Draw.sparkle(in: board, x: -46, y: -40, radius: 9, color: Draw.sun)
-                Draw.sparkle(in: board, x: 48, y: -30, radius: 7, color: Draw.mint)
-                Draw.sparkle(in: board, x: 44, y: 26, radius: 5, color: Draw.coral)
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: !isAnimated || reduceMotion)) { timeline in
+            let time = isAnimated && !reduceMotion ? timeline.date.timeIntervalSinceReferenceDate : nil
+            Canvas { context, size in
+                var board = context
+                let scale = min(size.width, size.height) / 110
+                board.translateBy(x: size.width / 2, y: size.height / 2 + 4 * scale)
+                board.scaleBy(x: scale, y: scale)
+                if [.happy, .excited, .proud].contains(mood) {
+                    let twinkle = time.map { 1 + sin($0 * 5) * 0.25 } ?? 1
+                    Draw.sparkle(in: board, x: -46, y: -40, radius: 9 * twinkle, color: Draw.sun)
+                    Draw.sparkle(in: board, x: 48, y: -30, radius: 7 / twinkle, color: Draw.mint)
+                    Draw.sparkle(in: board, x: 44, y: 26, radius: 5 * twinkle, color: Draw.coral)
+                }
+                Self.move(&board, mood: mood, time: time, walk: walk)
+                Draw.cat(in: board, mood: mood, time: time, walk: walk)
             }
-            Draw.bird(in: board, mood: mood)
         }
         .accessibilityHidden(true)
+    }
+
+    /// How the whole cat moves for each mood: a hop when happy, a jolt when startled, a sway to the music.
+    static func move(_ board: inout GraphicsContext, mood: Mood, time: Double?, walk: Double?) {
+        guard let t = time else { return }
+        if let walk {
+            board.translateBy(x: 0, y: -abs(sin(walk)) * 3)
+            board.rotate(by: .degrees(sin(walk) * 3))
+            return
+        }
+        switch mood {
+        case .happy:
+            board.translateBy(x: 0, y: -abs(sin(t * 7)) * 4)
+        case .excited:
+            board.translateBy(x: 0, y: -abs(sin(t * 9)) * 9)
+        case .surprised:
+            board.translateBy(x: sin(t * 40) * 1.6, y: -2)
+        case .sad:
+            board.translateBy(x: 0, y: 3)
+            board.rotate(by: .degrees(-4))
+        case .listening:
+            board.translateBy(x: 0, y: 40)
+            board.rotate(by: .degrees(sin(t * 3.2) * 7))
+            board.translateBy(x: 0, y: -40)
+        case .thinking:
+            board.translateBy(x: 0, y: 40)
+            board.rotate(by: .degrees(6))
+            board.translateBy(x: 0, y: -40)
+        case .proud:
+            board.scaleBy(x: 1 + sin(t * 2) * 0.015, y: 1 + sin(t * 2) * 0.015)
+        default:
+            break
+        }
     }
 }
 
@@ -140,68 +183,276 @@ enum Draw {
     }
 
     /// Centred on the body, about 90 points tall.
-    static func bird(in context: GraphicsContext, mood: Mood, headphones: Bool = true) {
-        let round = StrokeStyle(lineWidth: 3.5, lineCap: .round)
-        // Feet
-        for x in [-10.0, 10.0] {
-            var foot = Path()
-            foot.move(to: CGPoint(x: x, y: 34))
-            foot.addLine(to: CGPoint(x: x, y: 44))
-            foot.move(to: CGPoint(x: x - 6, y: 45))
-            foot.addLine(to: CGPoint(x: x + 6, y: 45))
-            context.stroke(foot, with: .color(Color(hex: 0xF08A24)), style: round)
+    static let fur = Color(hex: 0x25222E)
+    static let furLight = Color(hex: 0x403A52)
+    static let bib = Color(hex: 0xFDFBF7)
+    static let nose = Color(hex: 0xFF8FA3)
+
+    /// Mèo, the tuxedo cat that keeps the learner company: black coat, white bib, muzzle and socks,
+    /// a red bow tie and a cheeky look. Drawn around (0, 0) on a board about 110 wide.
+    /// `time` (seconds) brings it to life: the tail sways and the eyes blink. `walk` is the phase of its steps.
+    static func cat(in context: GraphicsContext, mood: Mood, headphones: Bool = true, time: Double? = nil, walk: Double? = nil) {
+        let t = time ?? 0
+        let round = StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round)
+        let white = StrokeStyle(lineWidth: 3.2, lineCap: .round)
+        let rim = Color(hex: 0x8C83A8).opacity(0.55)
+        let iris = Color(hex: 0xC7E85A)
+        let blinks: Set<Mood> = [.calm, .sad, .surprised, .thinking]
+        let isBlinking = time != nil && blinks.contains(mood) && (t + 1.3).truncatingRemainder(dividingBy: 4.3) < 0.14
+        func text(_ string: String, _ x: Double, _ y: Double, _ size: Double, _ color: Color) {
+            context.draw(Text(string).font(.system(size: size, weight: .heavy, design: .rounded)).foregroundStyle(color), at: CGPoint(x: x, y: y))
         }
-        // Tail and body
+        func arm(to end: CGPoint, from start: CGPoint, bend: CGPoint) {
+            var path = Path()
+            path.move(to: start)
+            path.addQuadCurve(to: end, control: bend)
+            context.stroke(path, with: .color(rim), style: StrokeStyle(lineWidth: 13, lineCap: .round))
+            context.stroke(path, with: .color(fur), style: StrokeStyle(lineWidth: 10, lineCap: .round))
+            context.fill(circle(end.x, end.y - 3, 7.5), with: .color(bib))
+            for dx in [-3.5, 0, 3.5] {
+                context.stroke(Path { $0.move(to: CGPoint(x: end.x + dx, y: end.y - 9.5)); $0.addLine(to: CGPoint(x: end.x + dx, y: end.y - 6.5)) },
+                               with: .color(nose), lineWidth: 1.3)
+            }
+        }
+
+        // Tail, curling up behind on the right, with a white tip; it sways while the cat is alive.
+        let sway = time == nil ? 0 : sin(t * (walk != nil ? 7 : mood == .excited ? 5 : 1.8)) * (mood == .sleepy ? 2 : 8)
         var tail = Path()
-        tail.move(to: CGPoint(x: -28, y: 12))
-        tail.addQuadCurve(to: CGPoint(x: -52, y: 2), control: CGPoint(x: -44, y: 16))
-        tail.addQuadCurve(to: CGPoint(x: -26, y: 26), control: CGPoint(x: -48, y: 26))
-        tail.closeSubpath()
-        context.fill(tail, with: .color(Color(hex: 0x5A3FD6)))
-        context.fill(Path(ellipseIn: CGRect(x: -36, y: -38, width: 72, height: 76)), with: shade(Color(hex: 0x9A7BFF), Color(hex: 0x6A48EA), from: -38, to: 38))
-        context.fill(Path(ellipseIn: CGRect(x: -21, y: -2, width: 44, height: 37)), with: .color(cream))
-        // Wing: raised when happy
-        var wing = Path()
-        if mood == .happy {
-            wing.move(to: CGPoint(x: -30, y: 6))
-            wing.addQuadCurve(to: CGPoint(x: -52, y: -24), control: CGPoint(x: -52, y: 0))
-            wing.addQuadCurve(to: CGPoint(x: -20, y: -8), control: CGPoint(x: -32, y: -24))
-        } else {
-            wing.move(to: CGPoint(x: -32, y: -4))
-            wing.addQuadCurve(to: CGPoint(x: -20, y: 28), control: CGPoint(x: -42, y: 20))
-            wing.addQuadCurve(to: CGPoint(x: -14, y: 0), control: CGPoint(x: -8, y: 14))
+        tail.move(to: CGPoint(x: 20, y: 38))
+        tail.addCurve(to: CGPoint(x: 46 + sway, y: -6), control1: CGPoint(x: 52, y: 40), control2: CGPoint(x: 58 + sway * 0.6, y: 10))
+        tail.addQuadCurve(to: CGPoint(x: 40 + sway * 1.3, y: -18), control: CGPoint(x: 40 + sway, y: -14))
+        context.stroke(tail, with: .color(rim), style: StrokeStyle(lineWidth: 12, lineCap: .round))
+        context.stroke(tail, with: .color(fur), style: StrokeStyle(lineWidth: 9, lineCap: .round))
+        context.fill(circle(41 + sway * 1.3, -16, 4.6), with: .color(bib))
+        // Body, sitting, with a white bib; asleep it breathes.
+        let breath = mood == .sleepy && time != nil ? sin(t * 2.2) * 1.5 : 0
+        let body = Path(ellipseIn: CGRect(x: -29 - breath, y: 2 - breath, width: 58 + breath * 2, height: 44 + breath))
+        context.stroke(body, with: .color(rim), lineWidth: 3)
+        context.fill(body, with: shade(furLight, fur, from: 2, to: 46))
+        var chest = Path()
+        chest.move(to: CGPoint(x: -14, y: 6))
+        chest.addQuadCurve(to: CGPoint(x: 0, y: 40), control: CGPoint(x: -18, y: 32))
+        chest.addQuadCurve(to: CGPoint(x: 14, y: 6), control: CGPoint(x: 18, y: 32))
+        chest.closeSubpath()
+        context.fill(chest, with: .color(bib))
+        // White socks, stepping in turn while walking.
+        let step = walk.map { sin($0) } ?? 0
+        let raised: Set<Mood> = [.happy, .excited]
+        if !raised.contains(mood) || walk != nil {
+            context.fill(Path(ellipseIn: CGRect(x: -20, y: 36 - max(step, 0) * 7, width: 16, height: 10)), with: .color(bib))
         }
-        wing.closeSubpath()
-        context.fill(wing, with: .color(Color(hex: 0x5A3FD6)))
-        // Face
-        for x in [-10.0, 14.0] {
-            if mood == .happy {
-                context.stroke(curve(CGPoint(x: x - 6, y: -11), CGPoint(x: x - 4, y: -19), CGPoint(x: x + 4, y: -19), CGPoint(x: x + 6, y: -11)), with: .color(ink), style: round)
+        if mood != .excited || walk != nil {
+            context.fill(Path(ellipseIn: CGRect(x: 4, y: 36 - max(-step, 0) * 7, width: 16, height: 10)), with: .color(bib))
+        }
+        // Ears: pricked up, tall when startled, folded down when sad.
+        for side in [-1.0, 1.0] {
+            var ear = Path(), inner = Path()
+            if mood == .sad {
+                ear.move(to: CGPoint(x: side * 22, y: -40)); ear.addLine(to: CGPoint(x: side * 50, y: -40)); ear.addLine(to: CGPoint(x: side * 34, y: -24))
+                inner.move(to: CGPoint(x: side * 27, y: -37)); inner.addLine(to: CGPoint(x: side * 43, y: -38)); inner.addLine(to: CGPoint(x: side * 34, y: -29))
             } else {
-                context.fill(circle(x, -13, 8), with: .color(.white))
-                context.fill(circle(x + 1, mood == .sad ? -10 : -13, 4.5), with: .color(ink))
-                context.fill(circle(x + 2.5, mood == .sad ? -12 : -15, 1.6), with: .color(.white))
+                let tall = mood == .surprised ? 6.0 : 0
+                ear.move(to: CGPoint(x: side * 36, y: -26)); ear.addLine(to: CGPoint(x: side * 32, y: -60 - tall)); ear.addLine(to: CGPoint(x: side * 10, y: -42))
+                inner.move(to: CGPoint(x: side * 31, y: -32)); inner.addLine(to: CGPoint(x: side * 30, y: -51 - tall)); inner.addLine(to: CGPoint(x: side * 17, y: -41))
+            }
+            ear.closeSubpath(); inner.closeSubpath()
+            context.stroke(ear, with: .color(rim), style: StrokeStyle(lineWidth: 3, lineJoin: .round))
+            context.fill(ear, with: .color(fur))
+            context.fill(inner, with: .color(nose.opacity(0.85)))
+        }
+        // Head, round and big, with the tuxedo blaze and a white muzzle.
+        let head = Path(ellipseIn: CGRect(x: -38, y: -46, width: 76, height: 56))
+        context.stroke(head, with: .color(rim), lineWidth: 3)
+        context.fill(head, with: shade(furLight, fur, from: -46, to: 10))
+        var blaze = Path()
+        blaze.move(to: CGPoint(x: -3, y: -40))
+        blaze.addQuadCurve(to: CGPoint(x: -15, y: -6), control: CGPoint(x: -4, y: -16))
+        blaze.addLine(to: CGPoint(x: 15, y: -6))
+        blaze.addQuadCurve(to: CGPoint(x: 3, y: -40), control: CGPoint(x: 4, y: -16))
+        blaze.closeSubpath()
+        context.fill(blaze, with: .color(bib))
+        context.fill(Path(ellipseIn: CGRect(x: -21, y: -14, width: 42, height: 24)), with: .color(bib))
+        // Bow tie, slightly crooked, as a cat would wear it.
+        var tie = context
+        tie.translateBy(x: 0, y: 8)
+        tie.rotate(by: .degrees(-8))
+        var bow = Path()
+        bow.move(to: CGPoint(x: 0, y: 0)); bow.addLine(to: CGPoint(x: -13, y: -7)); bow.addLine(to: CGPoint(x: -13, y: 7)); bow.closeSubpath()
+        bow.move(to: CGPoint(x: 0, y: 0)); bow.addLine(to: CGPoint(x: 13, y: -7)); bow.addLine(to: CGPoint(x: 13, y: 7)); bow.closeSubpath()
+        tie.fill(bow, with: .color(Color(hex: 0xE5484D)))
+        tie.fill(box(-3.5, -3.5, 7, 7, 2), with: .color(Color(hex: 0xB3262B)))
+
+        // Eyes.
+        func closed(_ x: Double, smiling: Bool) {
+            // ^ when smiling, a sleepy curve otherwise.
+            let dip = smiling ? -8.0 : 5.0
+            context.stroke(curve(CGPoint(x: x - 7, y: -20), CGPoint(x: x - 4, y: -20 + dip), CGPoint(x: x + 4, y: -20 + dip), CGPoint(x: x + 7, y: -20)),
+                           with: .color(bib), style: white)
+        }
+        func open(_ x: Double, pupil: CGPoint, size: Double = 1, pupilWidth: Double = 6) {
+            context.fill(Path(ellipseIn: CGRect(x: x - 8 * size, y: -21 - 9 * size, width: 16 * size, height: 18 * size)), with: .color(iris))
+            context.fill(Path(ellipseIn: CGRect(x: x + pupil.x - pupilWidth / 2, y: -21 + pupil.y - 6.5, width: pupilWidth, height: 13)), with: .color(ink))
+            context.fill(circle(x + pupil.x + 2, -25 + pupil.y, 1.8), with: .color(.white))
+        }
+        func brow(_ x: Double, raise: Double, tilt: Double) {
+            context.stroke(curve(CGPoint(x: x - 8, y: -36 - raise + tilt), CGPoint(x: x - 4, y: -40 - raise), CGPoint(x: x + 3, y: -40 - raise), CGPoint(x: x + 8, y: -37 - raise - tilt)),
+                           with: .color(bib.opacity(0.9)), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
+        }
+        for side in [-1.0, 1.0] {
+            let x = side * 15
+            if isBlinking { closed(x, smiling: false); continue }
+            switch mood {
+            case .happy:
+                closed(x, smiling: true)
+            case .excited:
+                // Star-struck.
+                star(in: context, x: x, y: -21, outer: 9.5, inner: 4, color: sun)
+            case .calm:
+                open(x, pupil: CGPoint(x: 2.5, y: 0))
+                if side > 0 { brow(x, raise: 0, tilt: 0) }
+            case .sad:
+                open(x, pupil: CGPoint(x: 0, y: 3), size: 0.95)
+                brow(x, raise: -2, tilt: side * 4)
+            case .surprised:
+                context.fill(Path(ellipseIn: CGRect(x: x - 10, y: -32, width: 20, height: 22)), with: .color(iris))
+                context.fill(circle(x, -21, 3), with: .color(ink))
+                context.fill(circle(x + 2.5, -25, 1.6), with: .color(.white))
+                brow(x, raise: 5, tilt: 0)
+            case .sleepy, .listening:
+                closed(x, smiling: false)
+            case .thinking:
+                open(x, pupil: CGPoint(x: -1.5, y: -3.5))
+                if side < 0 { brow(x, raise: 3, tilt: 0) }
+            case .proud:
+                // Half-closed, very pleased with itself.
+                open(x, pupil: CGPoint(x: 0, y: 2))
+                context.fill(Path(CGRect(x: x - 9, y: -32, width: 18, height: 11)), with: .color(fur))
+                context.stroke(Path { $0.move(to: CGPoint(x: x - 8, y: -21)); $0.addLine(to: CGPoint(x: x + 8, y: -21)) }, with: .color(bib), style: white)
+            case .wink:
+                if side < 0 { closed(x, smiling: true) } else { open(x, pupil: CGPoint(x: 0, y: 0)); brow(x, raise: 2, tilt: 0) }
             }
         }
         if mood == .sad {
-            context.stroke(curve(CGPoint(x: -18, y: -22), CGPoint(x: -14, y: -25), CGPoint(x: -10, y: -26), CGPoint(x: -6, y: -26)), with: .color(ink), style: round)
-            context.stroke(curve(CGPoint(x: 10, y: -26), CGPoint(x: 14, y: -26), CGPoint(x: 18, y: -25), CGPoint(x: 22, y: -22)), with: .color(ink), style: round)
+            var tear = Path()
+            tear.move(to: CGPoint(x: -21, y: -12))
+            tear.addQuadCurve(to: CGPoint(x: -21, y: -2), control: CGPoint(x: -26, y: -5))
+            tear.addQuadCurve(to: CGPoint(x: -21, y: -12), control: CGPoint(x: -16, y: -5))
+            context.fill(tear, with: .color(sky))
         }
-        for x in [-19.0, 24.0] { context.fill(Path(ellipseIn: CGRect(x: x - 5, y: -5, width: 10, height: 6)), with: .color(coral.opacity(0.7))) }
-        var beak = Path()
-        beak.move(to: CGPoint(x: -4, y: -6))
-        beak.addQuadCurve(to: CGPoint(x: 8, y: -6), control: CGPoint(x: 2, y: -10))
-        beak.addQuadCurve(to: CGPoint(x: 2, y: mood == .happy ? 7 : 3), control: CGPoint(x: 7, y: 2))
-        beak.addQuadCurve(to: CGPoint(x: -4, y: -6), control: CGPoint(x: -3, y: 2))
-        context.fill(beak, with: .color(sun))
-        // Headphones, or a small crest
+        // Blush, nose and mouth.
+        for side in [-1.0, 1.0] {
+            let glow = [.excited, .proud, .wink].contains(mood) ? 0.8 : 0.55
+            context.fill(Path(ellipseIn: CGRect(x: side * 13 - 4, y: -6, width: 8, height: 5)), with: .color(coral.opacity(glow)))
+        }
+        var snout = Path()
+        snout.move(to: CGPoint(x: -3.5, y: -9)); snout.addLine(to: CGPoint(x: 3.5, y: -9)); snout.addLine(to: CGPoint(x: 0, y: -5)); snout.closeSubpath()
+        context.fill(snout, with: .color(nose))
+        func grin(_ width: Double, _ depth: Double) {
+            var mouth = Path()
+            mouth.move(to: CGPoint(x: -width, y: -3))
+            mouth.addQuadCurve(to: CGPoint(x: width, y: -3), control: CGPoint(x: 0, y: depth))
+            mouth.closeSubpath()
+            context.fill(mouth, with: .color(Color(hex: 0x7A2E3E)))
+            context.fill(Path(ellipseIn: CGRect(x: -3, y: depth / 2 - 6, width: 7, height: 7)), with: .color(nose))
+        }
+        func smile(_ width: Double) {
+            context.stroke(curve(CGPoint(x: 0, y: -5), CGPoint(x: -1, y: -1), CGPoint(x: -width + 2, y: -1), CGPoint(x: -width, y: -4)), with: .color(ink), style: round)
+            context.stroke(curve(CGPoint(x: 0, y: -5), CGPoint(x: 1, y: -1), CGPoint(x: width - 2, y: -1), CGPoint(x: width, y: -4)), with: .color(ink), style: round)
+        }
+        switch mood {
+        case .happy: grin(8, 12)
+        case .excited: grin(10, 16)
+        case .calm:
+            // A lopsided smirk.
+            context.stroke(curve(CGPoint(x: 0, y: -5), CGPoint(x: -1, y: -1), CGPoint(x: -5, y: -1), CGPoint(x: -7, y: -3)), with: .color(ink), style: round)
+            context.stroke(curve(CGPoint(x: 0, y: -5), CGPoint(x: 2, y: 0), CGPoint(x: 7, y: 0), CGPoint(x: 9, y: -5)), with: .color(ink), style: round)
+        case .sad:
+            context.stroke(curve(CGPoint(x: -6, y: 2), CGPoint(x: -3, y: -3), CGPoint(x: 3, y: -3), CGPoint(x: 6, y: 2)), with: .color(ink), style: round)
+        case .surprised:
+            context.fill(Path(ellipseIn: CGRect(x: -3.5, y: -3, width: 7, height: 8)), with: .color(Color(hex: 0x7A2E3E)))
+        case .sleepy:
+            context.fill(Path(ellipseIn: CGRect(x: -2.5, y: -3, width: 5, height: 4 + (time == nil ? 0 : sin(t * 2.2) * 1.2))), with: .color(Color(hex: 0x7A2E3E)))
+        case .listening, .proud: smile(mood == .proud ? 9 : 6)
+        case .thinking:
+            context.stroke(curve(CGPoint(x: -5, y: -1), CGPoint(x: -2, y: -3), CGPoint(x: 2, y: 1), CGPoint(x: 6, y: -2)), with: .color(ink), style: round)
+        case .wink:
+            smile(8)
+            context.fill(Path(ellipseIn: CGRect(x: 2, y: -2, width: 6, height: 6)), with: .color(nose))
+        }
+        // Whiskers, twitching now and then.
+        let twitch = time == nil ? 0 : max(0, sin(t * 9)) * (t.truncatingRemainder(dividingBy: 6) < 0.7 ? 2.5 : 0)
+        for side in [-1.0, 1.0] {
+            for (offset, droop) in [(-3.0, -5.0), (0.0, 0.0), (3.0, 5.0)] {
+                var whisker = Path()
+                whisker.move(to: CGPoint(x: side * 16, y: -5 + offset))
+                whisker.addQuadCurve(to: CGPoint(x: side * 44, y: -8 + offset + droop + (mood == .sad ? 6 : 0) - twitch),
+                                     control: CGPoint(x: side * 30, y: -9 + offset))
+                context.stroke(whisker, with: .color(Color(hex: 0xC9C4D8)), lineWidth: 1.2)
+            }
+        }
+        // Headphones over the ears.
         if headphones {
-            context.stroke(curve(CGPoint(x: -34, y: -12), CGPoint(x: -34, y: -54), CGPoint(x: 36, y: -54), CGPoint(x: 36, y: -12)), with: .color(ink), style: StrokeStyle(lineWidth: 6, lineCap: .round))
-            context.fill(box(-42, -22, 13, 24, 6), with: .color(coral))
-            context.fill(box(30, -22, 13, 24, 6), with: .color(coral))
-        } else {
-            context.stroke(curve(CGPoint(x: 0, y: -36), CGPoint(x: -4, y: -46), CGPoint(x: 4, y: -52), CGPoint(x: 10, y: -48)), with: .color(Color(hex: 0x5A3FD6)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+            context.stroke(curve(CGPoint(x: -38, y: -14), CGPoint(x: -40, y: -64), CGPoint(x: 40, y: -64), CGPoint(x: 38, y: -14)), with: .color(ink), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+            context.fill(box(-46, -26, 13, 24, 6), with: .color(coral))
+            context.fill(box(33, -26, 13, 24, 6), with: .color(coral))
         }
+        // Paws in front of everything: a wave, both up, or one at the chin.
+        if walk == nil {
+            switch mood {
+            case .happy:
+                arm(to: CGPoint(x: -55, y: -2), from: CGPoint(x: -22, y: 16), bend: CGPoint(x: -46, y: 18))
+            case .excited:
+                let pump = time == nil ? 0 : sin(t * 12) * 3
+                arm(to: CGPoint(x: -52, y: -24 + pump), from: CGPoint(x: -22, y: 16), bend: CGPoint(x: -48, y: 10))
+                arm(to: CGPoint(x: 52, y: -24 - pump), from: CGPoint(x: 22, y: 16), bend: CGPoint(x: 48, y: 10))
+            case .thinking:
+                arm(to: CGPoint(x: 10, y: 10), from: CGPoint(x: 22, y: 24), bend: CGPoint(x: 28, y: 12))
+            default:
+                break
+            }
+        }
+        // Little signs over the head.
+        switch mood {
+        case .surprised:
+            text("!", 44, -56, 22, coral)
+        case .thinking:
+            text("?", 46, -54, 20, sun)
+        case .sleepy:
+            let drift = time == nil ? 0 : (t * 0.6).truncatingRemainder(dividingBy: 1)
+            text("z", 40 + drift * 6, -48 - drift * 14, 12, sky.opacity(1 - drift * 0.6))
+            text("Z", 50 + drift * 6, -62 - drift * 14, 16, sky.opacity(1 - drift * 0.6))
+        case .listening:
+            for (index, color) in [(0, mint), (1, sun)] {
+                let drift = time == nil ? Double(index) * 0.5 : (t * 0.5 + Double(index) * 0.5).truncatingRemainder(dividingBy: 1)
+                let x = (index == 0 ? -50.0 : 48) + sin(drift * 6) * 3, y = -40 - drift * 22
+                context.fill(Path(ellipseIn: CGRect(x: x - 4, y: y, width: 7, height: 5.5)), with: .color(color.opacity(1 - drift * 0.7)))
+                context.stroke(Path { $0.move(to: CGPoint(x: x + 2.6, y: y + 2)); $0.addLine(to: CGPoint(x: x + 2.6, y: y - 11)) }, with: .color(color.opacity(1 - drift * 0.7)), lineWidth: 1.6)
+            }
+        case .proud:
+            // A small golden crown between the ears.
+            var crown = Path()
+            crown.move(to: CGPoint(x: -14, y: -50))
+            for (x, y) in [(-14.0, -64.0), (-7, -56), (0, -68), (7, -56), (14, -64), (14, -50)] { crown.addLine(to: CGPoint(x: x, y: y)) }
+            crown.closeSubpath()
+            context.fill(crown, with: .color(sun))
+            context.stroke(crown, with: .color(Color(hex: 0xD9971E)), style: StrokeStyle(lineWidth: 1.5, lineJoin: .round))
+            for x in [-14.0, 0, 14] { context.fill(circle(x, x == 0 ? -68 : -64, 2.2), with: .color(coral)) }
+        default:
+            break
+        }
+    }
+
+    /// A five-pointed star centred on a point.
+    static func star(in context: GraphicsContext, x: Double, y: Double, outer: Double, inner: Double, color: Color) {
+        var path = Path()
+        for index in 0..<10 {
+            let angle = Double(index) * .pi / 5 - .pi / 2
+            let radius = index % 2 == 0 ? outer : inner
+            let point = CGPoint(x: x + cos(angle) * radius, y: y + sin(angle) * radius)
+            if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
+        }
+        path.closeSubpath()
+        context.fill(path, with: .color(color))
     }
 
     /// A keyboard bent along an arch.
@@ -282,14 +533,14 @@ extension Artwork {
             bubble(120, 84, 78)
             bubble(196, 40, 20)
             Draw.archedKeys(in: context, center: CGPoint(x: 120, y: 360), radius: 228, depth: 42, count: 14, spread: 0.96)
-            at(120, 88, 1.05) { Draw.bird(in: $0, mood: .happy) }
+            at(120, 88, 1.05) { Draw.cat(in: $0, mood: .happy) }
             Draw.note(in: context, x: 38, y: 62, size: 32, color: Draw.sun)
             Draw.note(in: context, x: 200, y: 44, size: 30, color: Draw.mint, tilt: 10, double: true)
             Draw.note(in: context, x: 210, y: 100, size: 22, color: .white, tilt: 16)
             Draw.note(in: context, x: 62, y: 20, size: 20, color: .white, tilt: -20)
         case .reading:
             bubble(120, 86, 74)
-            at(120, 74, 1) { Draw.bird(in: $0, mood: .calm, headphones: false) }
+            at(120, 74, 1) { Draw.cat(in: $0, mood: .calm, headphones: false) }
             for side in [-1.0, 1.0] {
                 var page = Path()
                 page.move(to: CGPoint(x: 120, y: 112))
@@ -308,9 +559,9 @@ extension Artwork {
             Draw.note(in: context, x: 162, y: 124, size: 22, color: Draw.grape, tilt: 0, double: true)
         case .listening, .echo:
             for radius in [84.0, 66, 48] { bubble(120, 92, radius, .white, 0.12) }
-            at(self == .echo ? 82 : 120, 96, 1) { Draw.bird(in: $0, mood: self == .echo ? .calm : .happy) }
+            at(self == .echo ? 82 : 120, 96, 1) { Draw.cat(in: $0, mood: self == .echo ? .calm : .happy) }
             if self == .echo {
-                at(176, 112, 0.62) { Draw.bird(in: $0, mood: .happy, headphones: false) }
+                at(176, 112, 0.62) { Draw.cat(in: $0, mood: .happy, headphones: false) }
                 Draw.note(in: context, x: 128, y: 50, size: 26, color: Draw.sun)
                 Draw.note(in: context, x: 172, y: 58, size: 20, color: Draw.sun.opacity(0.7))
             } else {
@@ -338,7 +589,7 @@ extension Artwork {
             beam.move(to: CGPoint(x: 126, y: 118))
             beam.addLine(to: CGPoint(x: 166, y: 88))
             context.stroke(beam, with: .color(.white), style: StrokeStyle(lineWidth: 4, lineCap: .round))
-            at(114, 140, 0.78) { Draw.bird(in: $0, mood: .happy) }
+            at(114, 140, 0.78) { Draw.cat(in: $0, mood: .happy) }
         case .tower:
             var hill = Path()
             hill.move(to: CGPoint(x: 0, y: 180))
@@ -354,7 +605,7 @@ extension Artwork {
                 context.fill(Draw.box(x, y, width, 26, 7), with: .color(colors[index]))
                 context.draw(Text(name).font(.system(size: 15, weight: .bold)).foregroundStyle(index == 1 ? Draw.ink : Color.white), at: CGPoint(x: x + width / 2, y: y + 13))
             }
-            at(108, 27, 0.44) { Draw.bird(in: $0, mood: .happy) }
+            at(108, 27, 0.44) { Draw.cat(in: $0, mood: .happy) }
         case .race:
             bubble(48, 40, 18, Draw.sun, 1)
             var hills = Path()
@@ -455,7 +706,7 @@ extension Artwork {
                 stem.addLine(to: CGPoint(x: x + 8, y: y - 34))
                 context.stroke(stem, with: .color(color), lineWidth: 3)
             }
-            at(206, 138, 0.42) { Draw.bird(in: $0, mood: .happy) }
+            at(206, 138, 0.42) { Draw.cat(in: $0, mood: .happy) }
         case .hands:
             bubble(120, 90, 80)
             for (index, color) in [Draw.coral, Draw.sun, Draw.mint, Draw.sky, Draw.grape].enumerated() {
@@ -478,7 +729,7 @@ extension Artwork {
                 context.draw(Text(["C", "D", "E", "F", "G", "A", "B"][index]).font(.system(size: 12, weight: .heavy)).foregroundStyle(Draw.ink.opacity(0.8)),
                              at: CGPoint(x: x + 14, y: top + 10))
             }
-            at(176, 26, 0.42) { Draw.bird(in: $0, mood: .happy) }
+            at(176, 26, 0.42) { Draw.cat(in: $0, mood: .happy) }
             Draw.note(in: context, x: 44, y: 54, size: 28, color: .white, tilt: -10)
         case .drum:
             bubble(120, 90, 80)
@@ -519,7 +770,7 @@ extension Artwork {
                 context.fill(Draw.circle(x, y, 10), with: .color(Draw.sun.opacity(0.25)))
                 context.fill(Draw.circle(x, y, 3.5), with: .color(Draw.sun))
             }
-            at(200, 140, 0.4) { Draw.bird(in: $0, mood: .happy) }
+            at(200, 140, 0.4) { Draw.cat(in: $0, mood: .happy) }
         case .frog:
             context.fill(Path(ellipseIn: CGRect(x: 0, y: 112, width: 240, height: 90)), with: .color(Draw.sky.opacity(0.55)))
             for (x, y, r) in [(54.0, 140.0, 34.0), (150, 150, 30), (214, 132, 22)] {
@@ -570,7 +821,7 @@ extension Artwork {
             flag.addLine(to: CGPoint(x: 132, y: 11))
             flag.addLine(to: CGPoint(x: 110, y: 18))
             context.fill(flag, with: .color(Draw.coral))
-            at(124, 66, 0.4) { Draw.bird(in: $0, mood: .happy) }
+            at(124, 66, 0.4) { Draw.cat(in: $0, mood: .happy) }
         case .heartbeat:
             bubble(120, 90, 80)
             var heart = Path()
@@ -622,5 +873,57 @@ extension Artwork {
             context.fill(Draw.box(90, 126, 60, 16, 6), with: .color(Draw.ink))
             Draw.note(in: context, x: 118, y: 64, size: 34, color: .white, tilt: 0)
         }
+    }
+}
+
+/// The app icon: the cat with headphones sitting on a keyboard, in a macOS rounded square.
+/// Drawn on a 1024 board like Apple's icon grid: an 824 square with a 100 margin.
+struct AppIconView: View {
+    var body: some View {
+        Canvas { context, size in
+            var board = context
+            let scale = min(size.width, size.height) / 1024
+            board.scaleBy(x: scale, y: scale)
+            let tile = Path(roundedRect: CGRect(x: 100, y: 100, width: 824, height: 824), cornerRadius: 185, style: .continuous)
+            board.drawLayer { shadow in
+                shadow.addFilter(.shadow(color: .black.opacity(0.28), radius: 18, y: 12))
+                shadow.fill(tile, with: .color(Color(hex: 0x7A4BF5)))
+            }
+            board.clip(to: tile)
+            board.fill(tile, with: .linearGradient(Gradient(colors: [Color(hex: 0x8F5CFF), Color(hex: 0x5B3FD6), Color(hex: 0x2F6FDF)]),
+                                                   startPoint: CGPoint(x: 100, y: 100), endPoint: CGPoint(x: 924, y: 924)))
+            // A soft glow behind the cat, and a few notes in the air.
+            board.fill(Path(ellipseIn: CGRect(x: 230, y: 150, width: 564, height: 564)),
+                       with: .radialGradient(Gradient(colors: [Color.white.opacity(0.28), Color.white.opacity(0)]),
+                                             center: CGPoint(x: 512, y: 430), startRadius: 0, endRadius: 290))
+            for (x, y, r, color) in [(205.0, 260.0, 1.0, Draw.sun), (812, 330, 0.8, Draw.mint), (770, 200, 0.6, Draw.coral)] {
+                var note = board
+                note.translateBy(x: x, y: y)
+                note.scaleBy(x: r, y: r)
+                note.fill(Path(ellipseIn: CGRect(x: -26, y: 20, width: 40, height: 30)), with: .color(color))
+                note.fill(Path(CGRect(x: 8, y: -60, width: 8, height: 92)), with: .color(color))
+                var flag = Path()
+                flag.move(to: CGPoint(x: 16, y: -60))
+                flag.addQuadCurve(to: CGPoint(x: 46, y: -14), control: CGPoint(x: 50, y: -40))
+                note.stroke(flag, with: .color(color), style: StrokeStyle(lineWidth: 8, lineCap: .round))
+            }
+            // Keys along the bottom.
+            let top = 770.0, white = 824.0 / 10
+            board.fill(Path(CGRect(x: 100, y: top - 14, width: 824, height: 14)), with: .color(Draw.ink))
+            for index in 0..<10 {
+                let x = 100 + Double(index) * white
+                board.fill(Path(roundedRect: CGRect(x: x + 3, y: top, width: white - 6, height: 170), cornerRadius: 10), with: .color(.white))
+            }
+            for index in [0, 1, 3, 4, 5, 7, 8] {
+                let x = 100 + Double(index + 1) * white - 22
+                board.fill(Path(roundedRect: CGRect(x: x, y: top, width: 44, height: 96), cornerRadius: 8), with: .color(Draw.ink))
+            }
+            // The cat, sitting on the keys.
+            var cat = board
+            cat.translateBy(x: 512, y: 500)
+            cat.scaleBy(x: 5.6, y: 5.6)
+            Draw.cat(in: cat, mood: .calm)
+        }
+        .accessibilityHidden(true)
     }
 }

@@ -107,7 +107,7 @@ struct CertificatePage: View {
             RoundedRectangle(cornerRadius: 18 * scale).strokeBorder(palette.gradient, lineWidth: 10 * scale).padding(22 * scale)
             RoundedRectangle(cornerRadius: 12 * scale).strokeBorder(Color(hex: 0xF7B500), lineWidth: 2 * scale).padding(40 * scale)
             VStack(spacing: 22 * scale) {
-                MascotView(mood: .happy).frame(width: 120 * scale, height: 120 * scale)
+                MascotView(mood: .proud, isAnimated: false).frame(width: 120 * scale, height: 120 * scale)
                 Text(L("Chứng nhận hoàn thành")).font(.system(size: 40 * scale, weight: .heavy, design: .serif))
                     .foregroundStyle(palette.gradient)
                     .lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 50 * scale)

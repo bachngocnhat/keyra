@@ -95,3 +95,32 @@ final class CourseReviewTests: XCTestCase {
         XCTAssertEqual(CourseReview.today(lessons: lessons, stars: all, journal: [:], now: now), [.polish(pieceID: first[0], stars: 1), .polish(pieceID: first[1], stars: 1)])
     }
 }
+
+final class CatMindTests: XCTestCase {
+    func testReactsToNotesThenSettles() {
+        var cat = CatMind(now: 0)
+        XCTAssertEqual(cat.mood(at: 1, isListening: false), .calm)
+        cat.heard(correct: true, at: 2)
+        XCTAssertEqual(cat.mood(at: 2.1, isListening: false), .happy)
+        XCTAssertEqual(cat.mood(at: 3, isListening: false), .calm)
+        cat.heard(correct: false, at: 4)
+        XCTAssertEqual(cat.mood(at: 4.1, isListening: false), .surprised)
+        cat.heard(correct: false, at: 5)
+        cat.heard(correct: false, at: 6)
+        XCTAssertEqual(cat.mood(at: 6.1, isListening: false), .sad)
+        XCTAssertEqual(cat.mood(at: 9, isListening: true), .listening)
+    }
+
+    func testStreaksExciteAndQuietSendsToSleep() {
+        var cat = CatMind(now: 0)
+        for index in 1...CatMind.cheerEvery { cat.heard(correct: true, at: Double(index)) }
+        XCTAssertEqual(cat.mood(at: Double(CatMind.cheerEvery) + 0.1, isListening: false), .excited)
+        let last = Double(CatMind.cheerEvery)
+        XCTAssertEqual(cat.mood(at: last + CatMind.wonderAfter + 1, isListening: false), .thinking)
+        XCTAssertEqual(cat.mood(at: last + CatMind.sleepAfter + 1, isListening: false), .sleepy)
+        cat.finished(stars: 3, at: 200)
+        XCTAssertEqual(cat.mood(at: 201, isListening: false), .proud)
+        cat.petted(at: 300)
+        XCTAssertEqual(cat.mood(at: 300.5, isListening: false), .wink)
+    }
+}

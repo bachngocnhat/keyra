@@ -111,6 +111,10 @@ struct ScreenDetail: View {
             .overlay(alignment: .bottom) { NoteSparks().frame(height: 130).padding(.horizontal, 32) }
             .overlay(alignment: .top) { ToastView() }
             PianoCase { PianoView(targets: targets) }
+                // The cat lives on top of the keyboard.
+                .overlay(alignment: .top) {
+                    StrollingCat().padding(.horizontal, 24).offset(y: -StrollingCat.size + 6)
+                }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 18)
         }
@@ -291,12 +295,16 @@ struct MainButton: View {
     }
 }
 
-/// The songbird reacting to the latest key press.
+/// The cat reacting to the latest key press.
 struct Companion: View {
     @Environment(AppModel.self) private var model
     var size = 110.0
 
     var body: some View {
-        MascotView(mood: model.feedback.map { $0.correct ? .happy : .sad } ?? .calm).frame(width: size, height: size)
+        // Checked a few times a second, so a passing reaction ends and a long quiet sends it to sleep.
+        TimelineView(.periodic(from: .now, by: 0.25)) { _ in
+            MascotView(mood: model.catMood()).frame(width: size, height: size)
+        }
+        .onTapGesture { model.petCat() }
     }
 }

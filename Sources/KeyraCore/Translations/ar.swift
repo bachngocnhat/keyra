@@ -310,6 +310,7 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hôm nay	اليوم
 Hôm nay nên tập	تدريب اليوم
 Học bài {0}	تعلّم الدرس {0}
+Học piano cùng chú mèo tinh nghịch	تعلّم البيانو مع قطّ شقيّ
 Học tiếp: {0}	تابع التعلم: {0}
 Hỏi và đáp	سؤال وجواب
 Hộp nhạc	صندوق الموسيقى
@@ -416,6 +417,7 @@ Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái l
 Màu buồn của giọng thứ	اللون الحزين للسلم الصغير
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	رأى الحاسوب البيانو. اضغط أي مفتاح لاختبار الإشارة.
 Máy đếm nhịp	المترونوم
+Mèo Keyra. Bấm để vuốt ve.	قطّ Keyra. انقر لتداعبه.
 Mèo con rón rén	القطة الصغيرة على أطراف أصابعها
 Móc kép	نصف الثُّمنية
 Móc đơn	النوتة الثُّمنية

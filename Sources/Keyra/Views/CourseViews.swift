@@ -809,6 +809,8 @@ struct ScorePlayer: View {
     private func finish() {
         if mode.isTimed { lastTake = model.finishTake() }
         let stars = countsForStars ? practice.stars(tempo: tempo) : 0
+        // The cat cheers for stars, or for a clean run when stars are not counted.
+        model.celebrate(stars: countsForStars && !isSight ? stars : practice.accuracy >= 0.95 ? 3 : practice.accuracy >= 0.8 ? 2 : 0)
         earned = stars
         phase = .done
         run = nil

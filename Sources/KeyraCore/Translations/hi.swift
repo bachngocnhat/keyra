@@ -310,6 +310,7 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hôm nay	आज
 Hôm nay nên tập	आज का अभ्यास
 Học bài {0}	पाठ {0} सीखें
+Học piano cùng chú mèo tinh nghịch	एक नटखट बिल्ली के साथ पियानो सीखें
 Học tiếp: {0}	आगे सीखें: {0}
 Hỏi và đáp	सवाल और जवाब
 Hộp nhạc	म्यूज़िक बॉक्स
@@ -416,6 +417,7 @@ Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái l
 Màu buồn của giọng thứ	माइनर का उदास रंग
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	कंप्यूटर को कीबोर्ड दिख गया है। सिग्नल जाँचने के लिए कोई भी की दबाएँ।
 Máy đếm nhịp	मेट्रोनोम
+Mèo Keyra. Bấm để vuốt ve.	Keyra की बिल्ली। सहलाने के लिए क्लिक करें।
 Mèo con rón rén	दबे पाँव बिल्ली का बच्चा
 Móc kép	सेमीक्वेवर
 Móc đơn	क्वेवर

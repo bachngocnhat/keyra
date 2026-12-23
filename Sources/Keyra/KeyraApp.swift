@@ -20,8 +20,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Snapshots.run(into: folder)
             return
         }
-        // Launched from a Swift package there is no app bundle, so ask for a normal Dock app.
+        // Launched from a Swift package there is no app bundle, so ask for a normal Dock app,
+        // with the cat as its icon (a built Keyra.app gets it from AppIcon.icns).
         NSApp.setActivationPolicy(.regular)
+        if Bundle.main.object(forInfoDictionaryKey: "CFBundleIconFile") == nil {
+            let renderer = ImageRenderer(content: AppIconView().frame(width: 512, height: 512))
+            renderer.scale = 2
+            if let icon = renderer.nsImage { NSApp.applicationIconImage = icon }
+        }
         NSApp.activate(ignoringOtherApps: true)
     }
 
@@ -36,6 +42,8 @@ struct KeyraApp: App {
     @State private var model = AppModel(dataDirectory: Snapshots.folder != nil
         ? FileManager.default.temporaryDirectory.appending(path: "KeyraSnapshotsMain")
         : URL.applicationSupportDirectory.appending(path: "Keyra"))
+    /// The cat's welcome, once per launch; never in snapshots.
+    @State private var showsLaunch = Snapshots.folder == nil
 
     var body: some Scene {
         WindowGroup("Keyra") {
@@ -43,6 +51,12 @@ struct KeyraApp: App {
                 .environment(model)
                 .frame(minWidth: 960, minHeight: 640)
                 .onAppear { if Snapshots.folder == nil { model.start() } }
+                .overlay {
+                    if showsLaunch {
+                        LaunchView { withAnimation(.easeInOut(duration: 0.4)) { showsLaunch = false } }
+                            .transition(.opacity)
+                    }
+                }
         }
         Settings {
             SettingsView().environment(model)

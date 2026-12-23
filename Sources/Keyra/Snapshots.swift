@@ -39,6 +39,43 @@ enum Snapshots {
         let screens = Screen.allCases.filter { only?.contains($0.rawValue) ?? true }
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
 
+        if ProcessInfo.processInfo.environment["KEYRA_SNAPSHOT_MASCOT"] != nil {
+            // The cat in every mood on light and dark, and the app icon at full size.
+            let sheet = VStack(spacing: 0) {
+                ForEach([Color.white, Color(hex: 0x1E1B2E)], id: \.self) { background in
+                    VStack(spacing: 10) {
+                        ForEach([Array(Mood.allCases.prefix(5)), Array(Mood.allCases.suffix(5))], id: \.self) { row in
+                            HStack(spacing: 20) {
+                                ForEach(row, id: \.self) { mood in
+                                    VStack(spacing: 2) {
+                                        MascotView(mood: mood, isAnimated: false).frame(width: 180, height: 180)
+                                        Text(mood.rawValue).font(.caption).foregroundStyle(.gray)
+                                    }
+                                }
+                            }
+                        }
+                        HStack(spacing: 20) {
+                            ForEach([0.0, 1.2, 2.4, 3.6], id: \.self) { phase in
+                                MascotView(mood: .calm, isAnimated: false, walk: phase).frame(width: 90, height: 90)
+                            }
+                            MascotView(mood: .calm, isAnimated: false).frame(width: 40, height: 40)
+                        }
+                    }
+                    .padding(20).background(background)
+                }
+            }
+            for (name, view, scale) in [("mascot", AnyView(sheet), 2.0), ("icon", AnyView(AppIconView().frame(width: 1024, height: 1024)), 1.0),
+                                       ("launch", AnyView(LaunchView(done: {}, isStill: true).frame(width: 1000, height: 640)), 1.0)] {
+                let renderer = ImageRenderer(content: view)
+                renderer.scale = scale
+                if let tiff = renderer.nsImage?.tiffRepresentation, let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) {
+                    try? png.write(to: folder.appending(path: "\(name).png"))
+                }
+            }
+            NSApp.terminate(nil)
+            return
+        }
+
         if ProcessInfo.processInfo.environment["KEYRA_SNAPSHOT_HANDS"] != nil {
             // Several chords and both hands side by side, to check the hand drawing.
             let cases: [(Chord, Int, Chord.Hand)] = [

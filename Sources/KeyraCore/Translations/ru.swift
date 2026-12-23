@@ -310,6 +310,7 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hôm nay	Сегодня
 Hôm nay nên tập	Рекомендуем на сегодня
 Học bài {0}	Начать урок {0}
+Học piano cùng chú mèo tinh nghịch	Учись играть на пианино с озорным котом
 Học tiếp: {0}	Продолжить: {0}
 Hỏi và đáp	Вопрос и ответ
 Hộp nhạc	Музыкальная шкатулка
@@ -416,6 +417,7 @@ Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái l
 Màu buồn của giọng thứ	Грустная краска минора
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	Компьютер видит клавиатуру. Нажми любую клавишу, чтобы проверить сигнал.
 Máy đếm nhịp	Метроном
+Mèo Keyra. Bấm để vuốt ve.	Кот Keyra. Нажми, чтобы погладить.
 Mèo con rón rén	Котёнок крадётся
 Móc kép	Шестнадцатые
 Móc đơn	Восьмые

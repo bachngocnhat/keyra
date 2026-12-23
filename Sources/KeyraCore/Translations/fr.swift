@@ -310,6 +310,7 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hôm nay	Aujourd’hui
 Hôm nay nên tập	À travailler aujourd’hui
 Học bài {0}	Commencer la leçon {0}
+Học piano cùng chú mèo tinh nghịch	Apprends le piano avec un chat espiègle
 Học tiếp: {0}	Continuer : {0}
 Hỏi và đáp	Question et réponse
 Hộp nhạc	Boîte à musique
@@ -416,6 +417,7 @@ Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái l
 Màu buồn của giọng thứ	La couleur triste du mode mineur
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	L’ordinateur voit ton clavier. Appuie sur une touche pour tester le signal.
 Máy đếm nhịp	Métronome
+Mèo Keyra. Bấm để vuốt ve.	Le chat de Keyra. Clique pour le caresser.
 Mèo con rón rén	Le chaton à pas de velours
 Móc kép	Doubles croches
 Móc đơn	Les croches
