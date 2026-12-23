@@ -3,6 +3,16 @@ import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if ProcessInfo.processInfo.environment["KEYRA_PLUGIN_CHECK"] != nil {
+            NSApp.setActivationPolicy(.prohibited)
+            NSApp.windows.forEach { $0.orderOut(nil) }
+            let model = AppModel(dataDirectory: FileManager.default.temporaryDirectory.appending(path: "KeyraPluginCheck"))
+            Task {
+                await model.plugins.runCheck()
+                exit(0)
+            }
+            return
+        }
         if let folder = Snapshots.folder {
             // Stay out of the way: no Dock icon, and the normal window is hidden at once.
             NSApp.setActivationPolicy(.prohibited)
@@ -15,7 +25,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { Snapshots.folder == nil }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        Snapshots.folder == nil && ProcessInfo.processInfo.environment["KEYRA_PLUGIN_CHECK"] == nil
+    }
 }
 
 @main

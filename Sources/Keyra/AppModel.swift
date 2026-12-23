@@ -61,7 +61,7 @@ final class AppModel {
     private(set) var feedback: (note: Int, correct: Bool)?
     var errorMessage: String?
     private(set) var data: PlayerData
-    private(set) var soundName = Instrument.builtIn[0].name
+    var soundName = Instrument.builtIn[0].name
     /// Recordings as pieces to practise, rebuilt only when the recordings change.
     private(set) var takePieces: [Piece] = []
     @ObservationIgnored private var requestedPiece: String?
@@ -95,6 +95,7 @@ final class AppModel {
 
     @ObservationIgnored let playback: Playback
     @ObservationIgnored private(set) var studio: Studio!
+    @ObservationIgnored private(set) var plugins: Plugins!
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private let audio: AudioEngine
     @ObservationIgnored private let midi = MIDIInput()
@@ -149,6 +150,7 @@ final class AppModel {
         errorMessage = loadError
 
         studio = Studio(model: self, audio: audio)
+        plugins = Plugins(model: self, audio: audio, dataDirectory: dataDirectory)
         playback.onStop = { [unowned self] in studio.endCapture() }
         store.onError = { [weak self] error in
             MainActor.assumeIsolated { self?.errorMessage = L("Không lưu được dữ liệu: \(error.localizedDescription)") }
@@ -187,6 +189,7 @@ final class AppModel {
             try audio.loadBuiltIn(program: program)
             soundName = Instrument.builtIn.first { $0.program == program }?.name ?? L("Piano")
         }
+        Task { await plugins.restoreSaved() }
         // The sound starts on CoreMIDI's thread; the screen catches up on the main thread.
         midi.onEventImmediately = { [audio] event in audio.play(event) }
         midi.onEvent = { [weak self] event, time in
@@ -211,6 +214,7 @@ final class AppModel {
         ) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.audio.stopCapture()
+                self?.plugins.saveState()
                 self?.saveBeforeQuitting()
             }
         }
@@ -468,6 +472,7 @@ final class AppModel {
     func select(_ instrument: Instrument) {
         attempt(L("Không đổi được âm thanh")) {
             try audio.loadBuiltIn(program: instrument.program)
+            plugins.forget()
             soundName = instrument.name
             defaults.set(instrument.program, forKey: "program")
         }
@@ -479,6 +484,7 @@ final class AppModel {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         attempt(L("Không mở được file âm thanh")) {
             try audio.loadFile(url)
+            plugins.forget()
             soundName = url.deletingPathExtension().lastPathComponent
         }
     }
@@ -494,6 +500,7 @@ final class AppModel {
         let whites = (60...108).filter { !Note.isBlack($0) }
         attempt(L("Không mở được file âm thanh")) {
             try audio.setPads(Dictionary(uniqueKeysWithValues: zip(whites, files)), volume: volume)
+            plugins.forget()
             soundName = L("Tiếng riêng (\(min(files.count, whites.count)))")
         }
     }

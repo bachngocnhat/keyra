@@ -3,6 +3,7 @@ import KeyraCore
 import os
 
 /// Plays notes, bass and drums through Apple's sampler, using the General MIDI sounds built into macOS by default.
+/// The main sound can instead come from an instrument plug-in (Audio Unit) the learner installed.
 ///
 /// Notes can be started and stopped from any thread, so key presses from the MIDI thread sound
 /// without waiting for the main thread. Everything else is called on the main thread.
@@ -12,6 +13,8 @@ final class AudioEngine: @unchecked Sendable {
         var holders = SoundHolders()
         var splitNote: Int?
         var pads: [Int: AVAudioPlayer] = [:]
+        /// Plays the main sound instead of the sampler while set.
+        var plugin: AVAudioUnitMIDIInstrument?
     }
 
     private let live = OSAllocatedUnfairLock(uncheckedState: Live())
@@ -24,6 +27,8 @@ final class AudioEngine: @unchecked Sendable {
     private let echoUnit = AVAudioUnitDelay()
     private let reverbUnit = AVAudioUnitReverb()
     private var capture: AVAudioFile?
+    /// The plug-in in use, if any. Main thread.
+    private(set) var pluginUnit: AVAudioUnit?
 
     /// Notes below this play the bass sound; nil turns the split off.
     var splitNote: Int? {
@@ -80,6 +85,7 @@ final class AudioEngine: @unchecked Sendable {
     func setEcho(_ value: Double) { echoUnit.wetDryMix = Float(value * 50) }
 
     func loadBuiltIn(program: Int) throws {
+        removePlugin()
         try sampler.loadSoundBankInstrument(at: Self.systemBank, program: UInt8(program),
                                             bankMSB: Self.melodicBank, bankLSB: 0)
         live.withLockUnchecked { $0.pads = [:] }
@@ -87,6 +93,7 @@ final class AudioEngine: @unchecked Sendable {
 
     /// `.sf2`/`.dls` files are instrument banks; any other audio file is pitched across the keys.
     func loadFile(_ url: URL) throws {
+        removePlugin()
         if ["sf2", "dls"].contains(url.pathExtension.lowercased()) {
             try sampler.loadSoundBankInstrument(at: url, program: 0, bankMSB: Self.melodicBank, bankLSB: 0)
         } else {
@@ -97,6 +104,7 @@ final class AudioEngine: @unchecked Sendable {
 
     /// Gives single keys their own sound; other keys keep the current instrument.
     func setPads(_ files: [Int: URL], volume: Double) throws {
+        removePlugin()
         var players: [Int: AVAudioPlayer] = [:]
         for (note, url) in files {
             let player = try AVAudioPlayer(contentsOf: url)
@@ -118,7 +126,7 @@ final class AudioEngine: @unchecked Sendable {
                 return
             }
             try? start()  // the engine stops when the output device changes
-            let target = live.splitNote.map { note < $0 } == true ? bass : sampler
+            let target = live.splitNote.map { note < $0 } == true ? bass : live.plugin ?? sampler
             target.startNote(UInt8(note), withVelocity: UInt8(velocity), onChannel: 0)
         }
     }
@@ -129,12 +137,64 @@ final class AudioEngine: @unchecked Sendable {
             guard live.holders.stop(note, by: source) else { return }
             sampler.stopNote(UInt8(note), onChannel: 0)
             bass.stopNote(UInt8(note), onChannel: 0)
+            live.plugin?.stopNote(UInt8(note), onChannel: 0)
         }
     }
 
     /// Any thread.
     func setPedal(_ down: Bool) {
-        sampler.sendController(64, withValue: down ? 127 : 0, onChannel: 0)
+        live.withLockUnchecked { live in
+            (live.plugin ?? sampler).sendController(64, withValue: down ? 127 : 0, onChannel: 0)
+        }
+    }
+
+    // MARK: Plug-ins
+
+    enum PluginError: LocalizedError {
+        case notAnInstrument
+
+        var errorDescription: String? { L("Đây không phải plug-in nhạc cụ.") }
+    }
+
+    /// Opens a plug-in in its own process first, where a crash cannot take the app down and
+    /// macOS does not ask for it to be signed by the same developer; then in this process.
+    static func makePlugin(_ description: AudioComponentDescription) async throws -> (unit: AVAudioUnit, inProcess: Bool) {
+        do {
+            return (try await AVAudioUnit.instantiate(with: description, options: .loadOutOfProcess), false)
+        } catch {
+            return (try await AVAudioUnit.instantiate(with: description, options: []), true)
+        }
+    }
+
+    /// Main thread. Only a plug-in in this process can show the standard list of controls.
+    private(set) var pluginRunsInProcess = false
+
+    /// Main thread. Plays the main sound through `unit` from now on.
+    func usePlugin(_ unit: AVAudioUnit, inProcess: Bool) throws {
+        guard let instrument = unit as? AVAudioUnitMIDIInstrument else { throw PluginError.notAnInstrument }
+        try start()
+        removePlugin()
+        engine.attach(unit)
+        engine.connect(unit, to: mixer, format: nil)
+        pluginUnit = unit
+        pluginRunsInProcess = inProcess
+        live.withLockUnchecked { live in
+            live.plugin = instrument
+            live.pads = [:]
+        }
+    }
+
+    /// Main thread. Goes back to the sampler.
+    func removePlugin() {
+        guard let unit = pluginUnit else { return }
+        let instrument = live.withLockUnchecked { live in
+            defer { live.plugin = nil }
+            return live.plugin
+        }
+        // All notes off, so nothing hangs when the plug-in is opened again.
+        instrument?.sendController(123, withValue: 0, onChannel: 0)
+        engine.detach(unit)
+        pluginUnit = nil
     }
 
     /// Any thread. Sounds a key press from the keyboard straight away.
@@ -165,6 +225,25 @@ final class AudioEngine: @unchecked Sendable {
         node.installTap(onBus: 0, bufferSize: 4096, format: format) { buffer, _ in
             try? file.write(from: buffer)
         }
+    }
+
+    /// Development aid: the loudest sample the app plays between `startMeter` and `stopMeter`.
+    private let meter = OSAllocatedUnfairLock(initialState: Float(0))
+
+    func startMeter() throws {
+        try start()
+        meter.withLock { $0 = 0 }
+        let node = engine.mainMixerNode
+        node.installTap(onBus: 0, bufferSize: 1024, format: node.outputFormat(forBus: 0)) { [meter] buffer, _ in
+            guard let channel = buffer.floatChannelData?[0] else { return }
+            let peak = UnsafeBufferPointer(start: channel, count: Int(buffer.frameLength)).map(abs).max() ?? 0
+            meter.withLock { $0 = max($0, peak) }
+        }
+    }
+
+    func stopMeter() -> Float {
+        engine.mainMixerNode.removeTap(onBus: 0)
+        return meter.withLock { $0 }
     }
 
     func stopCapture() {

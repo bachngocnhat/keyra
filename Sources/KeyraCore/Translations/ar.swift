@@ -30,6 +30,7 @@ Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	الخطوة {0}/{1}{2}. ال
 Bạn chơi	عزفك
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	لم تعزف أي نوتة في آخر 5 دقائق.
 Bạn nghe thấy gì?	ماذا سمعت؟
+Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	إذا صمتت النسخة التجريبية عند بعض النوتات أو كتمت الصوت من حين لآخر، فهذا حدّ من حدود النسخة التجريبية وليس خطأً.
 Bản ghi	التسجيل
 Bản đồ của các giọng nhạc	خريطة السلالم الموسيقية
 Bảy (7)	سابعة السيادة (7)
@@ -67,21 +68,31 @@ Chơi lại	أعد العزف
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	أعد العزف على المقطوعات القديمة كي لا تنساها. كلما أنهيت مراجعة، تباعد موعد المراجعة التالية.
 Chơi mà học	تعلّم باللعب
 Chơi theo tiếng gõ	اعزف مع صوت النقر
+Chơi thử	جرّب
 Chơi tự do	عزف حر
 Chưa có đàn	لا يوجد بيانو
+Chưa thấy plug-in nhạc cụ nào trên máy. Làm bước 1 trước nhé.	لم يتم العثور على أي إضافة آلة موسيقية على هذا الجهاز بعد. نفّذ الخطوة 1 أولًا.
 Chưa đúng, nghe lại thử xem.	غير صحيح، استمع مرة أخرى.
 Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.	البيانات غير كافية، انقر مع 6 نقرات على الأقل.
 Chặn hợp âm	كورد مجمّع
 Chỉnh đúng nhịp ({0} BPM)	اضبط الإيقاع ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	اختر SoundFont (.sf2, .dls) أو ملف صوتي (.wav, .aif, .mp3, .m4a)
+Chọn một plug-in ở bước 2 trước.	اختر إضافة في الخطوة 2 أولًا.
 Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).	اختر يدًا ليعزف التطبيق اليد الأخرى (التقسيم عند دو الوسطى).
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	اختر عدة ملفات. الملف الأول لـ C4 والباقي للمفاتيح البيضاء التالية بالترتيب.
+Chọn plug-in để chơi	اختر إضافة للعزف
+Chọn tiếng và chơi thử	اختر صوتًا وجرّبه
 Click lần lượt các phím có viền	انقر على المفاتيح المحاطة بإطار بالترتيب
 Click từng phím để giữ, click lại để nhả.	انقر على مفتاح لإبقائه مضغوطًا، وانقر مجددًا لتركه.
 Cung và nửa cung	النغمة ونصف النغمة
+Cài một plug-in nhạc cụ	ثبّت إضافة آلة موسيقية
+Cài rồi mà không thấy: plug-in có thể chỉ được cài định dạng VST. Chạy lại trình cài đặt và chọn Audio Unit (AU).	ثبّتّها ولا تظهر؟ ربما تم تثبيت الإضافة بصيغة VST فقط. شغّل المثبّت مرة أخرى واختر Audio Unit (AU).
+Cài thêm plug-in khác	تثبيت إضافة أخرى
+Cài xong, quay lại đây. Danh sách ở bước 2 tự cập nhật; nếu chưa thấy, bấm Tìm lại.	انتهى التثبيت؟ عد إلى هنا. تتحدّث القائمة في الخطوة 2 تلقائيًا؛ وإن لم تظهر بعد، اضغط بحث مرة أخرى.
 Cài đặt	الإعدادات
 Cách {0} nửa cung	يبعد {0} نصف نغمة
 Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen.	هناك 7 نوتات بيضاء: C D E F G A B، أي دو ري مي فا صول لا سي، ثم تتكرر. نوتة C دائمًا على يسار مجموعة المفتاحين الأسودين مباشرة.
+Có bản dùng thử. Nhẹ, độ trễ thấp, chỉnh được rất nhiều.	تتوفر نسخة تجريبية. خفيفة، بزمن استجابة منخفض، وقابلة للضبط بدرجة كبيرة.
 Công thức: cung, cung, nửa, cung, cung, cung, nửa. Bắt đầu từ C thì toàn phím trắng.	القاعدة: نغمة، نغمة، نصف، نغمة، نغمة، نغمة، نصف. إذا بدأت من C فكلها مفاتيح بيضاء.
 Cả hai tay	اليدان معًا
 Cảm âm	تدريب الأذن
@@ -97,6 +108,7 @@ Cặp nào cách nhau nửa cung?	أي زوج يفصل بينهما نصف نغ�
 Của bạn	لك
 Dàn dây	الأوتار
 Dàn hợp xướng	الجوقة
+Dùng	استخدام
 Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.	استخدم كابل USB ينقل البيانات. كثير من الكابلات للشحن فقط.
 Dấu thăng và giáng	الدييز والبيمول
 Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.	الدييز ♯ يرفع النوتة نصف نغمة والبيمول ♭ يخفضها نصف نغمة. C♯ وD♭ هما المفتاح نفسه.
@@ -128,6 +140,7 @@ Giữ nhịp tim	حافظ على نبض القلب
 Guitar	غيتار
 Guitar điện	غيتار كهربائي
 Gõ đúng 3 mẫu tiết tấu	انقر 3 أنماط إيقاعية بشكل صحيح
+Gặp sự cố?	هل تواجه مشكلة؟
 Gốc	الأساس
 Gợi ý vị trí	تلميح الموضع
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	السلمان المتجاوران يختلفان بنوتة واحدة فقط، لذا يبدو الانتقال بينهما طبيعيًا جدًا.
@@ -165,10 +178,14 @@ Khóa	المفتاح
 Khóa Fa	مفتاح فا
 Khóa Sol	مفتاح صول
 Không có dấu hóa	بلا علامات تحويل
+Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	لا يوجد صوت: افتح نافذة المحرّر الخاصة بالإضافة واختر صوت بيانو. بعض الإضافات تتطلب تسجيل الدخول أو تفعيل الترخيص في نافذة المحرّر أولًا.
 Không khởi động được âm thanh	تعذّر تشغيل الصوت
 Không lưu được dữ liệu: {0}	تعذّر حفظ البيانات: {0}
 Không mở được file MIDI	تعذّر فتح ملف MIDI
 Không mở được file âm thanh	تعذّر فتح الملف الصوتي
+Không mở được plug-in {0}. Keyra dùng tiếng piano có sẵn. Bạn có thể chọn lại trong Plug-in nhạc cụ.	تعذّر فتح الإضافة {0}. يستخدم Keyra صوت البيانو المدمج. يمكنك الاختيار مجددًا من إضافات الآلات الموسيقية.
+Không mở được {0}: {1}	تعذّر فتح {0}: {1}
+Không tìm thấy plug-in đã chọn lần trước, có thể nó đã bị gỡ. Keyra dùng tiếng piano có sẵn.	لم يتم العثور على الإضافة التي اخترتها في المرة الماضية، ربما تمت إزالتها. يستخدم Keyra صوت البيانو المدمج.
 Không xuất được file	تعذّر تصدير الملف
 Không xuất được âm thanh	تعذّر تصدير الصوت
 Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: {0}	تعذّرت قراءة البيانات المحفوظة، لذا لن يكتب التطبيق فوقها هذه المرة: {0}
@@ -204,6 +221,7 @@ Lặp lại	تكرار
 Lộ trình	خارطة الطريق
 Lực nhấn {0}/127	القوة {0}/127
 Mi	مي
+Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	مجانية. تضم صوت بيانو أكوستيك دافئًا وناعمًا (Soft Piano).
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	رأى الحاسوب البيانو. اضغط أي مفتاح لاختبار الإشارة.
 Mạng	الأرواح
 Mạnh	قوي
@@ -219,6 +237,9 @@ Một giờ	ساعة
 Một số đàn cần driver từ trang web của hãng.	بعض البيانوهات تحتاج تعريفًا من موقع الشركة المصنّعة.
 Một tuần	أسبوع
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	كم نوتة ثُمنية في ميزان 4/4 واحد؟
+Mở bảng điều khiển của plug-in	افتح نافذة المحرّر الخاصة بالإضافة
+Mở thư mục plug-in	افتح مجلد الإضافات
+Mở trang web	افتح الموقع
 Nghe	استمع
 Nghe lại	استمع مجددًا
 Nghe mẫu	استمع للنموذج
@@ -242,6 +263,7 @@ Ngẫu nhiên	عشوائي
 Nhanh và đều thì về nhất	السريع والمنتظم يفوز بالمركز الأول
 Nhìn lại quãng đường đã đi	انظر إلى ما قطعته من طريق
 Nhìn nốt trên khuông, nhấn đúng phím	انظر إلى النوتة على المدرج واضغط المفتاح الصحيح
+Nhạc cụ có sẵn của macOS (để thử)	آلات macOS المدمجة (للتجربة)
 Nhạc lý	نظرية الموسيقى
 Nhạc lý dễ hiểu	نظرية الموسيقى بسهولة
 Nhại theo	قلّدني
@@ -284,6 +306,12 @@ Phần đi lên, mở rộng bàn tay	في الصعود، افتح يدك
 Piano	بيانو
 Piano sáng	بيانو مشرق
 Piano điện	بيانو كهربائي
+Plug-in bị treo hoặc mất tiếng: chọn lại plug-in ở bước 2, hoặc quay về tiếng có sẵn. Keyra chạy plug-in ở tiến trình riêng khi có thể, để app không bị tắt theo.	الإضافة متوقفة أو فقدت الصوت: اختر الإضافة مرة أخرى في الخطوة 2، أو ارجع إلى الأصوات المدمجة. يشغّل Keyra الإضافات في عملية منفصلة عند الإمكان حتى لا يُغلق التطبيق معها.
+Plug-in là phần mềm nhạc cụ của các hãng khác, cho tiếng piano thật hơn nhiều. Keyra gửi phím bạn bấm tới plug-in và phát tiếng của nó. Làm theo ba bước dưới đây.	الإضافات برامج آلات موسيقية من شركات أخرى تمنح صوت بيانو أكثر واقعية بكثير. يرسل Keyra المفاتيح التي تضغط عليها إلى الإضافة ويشغّل صوتها. اتبع الخطوات الثلاث أدناه.
+Plug-in nhạc cụ (Audio Unit)…	إضافة آلة موسيقية (Audio Unit)…
+Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	ليس لهذه الإضافة نافذة محرّر. اختر صوتًا من القائمة أدناه.
+Plug-in này trễ thêm khoảng {0} ms.	تضيف هذه الإضافة تأخيرًا بحوالي {0} ms.
+Quay về tiếng có sẵn	العودة إلى الأصوات المدمجة
 Quãng {0}	{0}
 Rê	ري
 Rê♯	ري♯
@@ -317,11 +345,15 @@ Thứ hòa âm	صغير هارموني
 Thứ tự nhiên	صغير طبيعي
 Thử cổng khác trên máy, tránh hub USB.	جرّب منفذًا آخر في الحاسوب وتجنّب موزّع USB.
 Tiến bộ	التقدّم
+Tiếng bị rè hoặc lụp bụp: plug-in đang dùng nhiều CPU. Đóng bớt app khác, hoặc chọn tiếng nhẹ hơn trong plug-in.	الصوت مشوّش أو متقطّع: الإضافة تستخدم الكثير من CPU. أغلق بعض التطبيقات الأخرى، أو اختر صوتًا أخف في الإضافة.
+Tiếng có sẵn	الأصوات المدمجة
 Tiếng gõ tắt rồi, nhịp vẫn phải đều	توقفت النقرات لكن حافظ على الإيقاع
 Tiếng gõ đã tắt, giữ nhịp!	توقفت النقرات، حافظ على الإيقاع!
 Tiếng riêng ({0})	صوتك الخاص ({0})
+Tiếng đàn từ plug-in	صوت البيانو من الإضافة
 Tiết tấu	الإيقاع
 Trong Sol trưởng, bậc I, IV, V là gì?	في صول الكبير، ما هي الدرجات I وIV وV؟
+Trong bảng điều khiển, bạn chọn cây đàn, độ sáng của tiếng, vị trí micro… tùy plug-in. Keyra nhớ plug-in và các chỉnh sửa này cho lần sau.	في نافذة المحرّر تختار البيانو ودرجة سطوع الصوت وموضع الميكروفون… حسب الإضافة. يتذكّر Keyra الإضافة وهذه الإعدادات للمرة القادمة.
 Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.	في ميزان 4/4: الدائرة 4 أزمنة، البيضاء زمنان، السوداء زمن واحد، والثُّمنية نصف زمن.
 Trumpet	ترومبيت
 Trăm nốt	مئة نوتة
@@ -341,6 +373,7 @@ Tìm phím thật nhanh, quãng tám nào cũng được	اعثر على الم�
 Tìm phím vừa nghe.	اعثر على المفتاح الذي سمعته للتو.
 Tìm đúng 20 nốt trắng	اعثر على 20 نوتة بيضاء بشكل صحيح
 Tăng	زائد
+Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	نزّل الإضافة من موقع الشركة المصنّعة ثم ثبّتها. عندما يسألك المثبّت عن الصيغة، احرص على اختيار Audio Unit (AU). لا حاجة إلى صيغتي VST أو AAX.
 Tập các ngón di chuyển độc lập	تمرين لتحريك الأصابع باستقلالية
 Tắt	إيقاف
 Tốc độ theo ô BPM trên thanh công cụ.	السرعة حسب خانة BPM في شريط الأدوات.
@@ -393,7 +426,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (عاطفي)
 Âm thanh (.m4a)	صوت (.m4a)
 Ôn lại hôm nay	مراجعة اليوم
 Ý tưởng	فكرة
+Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	تعزف الآن بـ {0}. اضغط بعض المفاتيح على لوحة المفاتيح لتجربتها.
+Đang dùng	قيد الاستخدام
 Đang dùng chuột	تستخدم الفأرة
+Đang dùng tiếng tự chọn	يُستخدم صوت مخصّص
+Đang mở…	جارٍ الفتح…
 Đang xuất âm thanh	جارٍ تصدير الصوت
 Đang đo…	جارٍ القياس…
 Đi lên	اصعد
@@ -410,9 +447,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (عاطفي)
 Đua âm giai	سباق السلالم
 Đàn piano	بيانو
 Đây không phải file MIDI.	هذا ليس ملف MIDI.
+Đây không phải plug-in nhạc cụ.	هذه ليست إضافة آلة موسيقية.
 Đã kết nối	متصل
 Đã kết nối {0}	تم الاتصال بـ {0}
 Đã ngắt {0}	تم فصل {0}
+Đã thấy {0} plug-in nhạc cụ trên máy.	تم العثور على {0} من إضافات الآلات الموسيقية على هذا الجهاز.
 Đã thấy đàn	تم العثور على البيانو
 Đã xong	تم
 Đã đặt mức bù {0} ms.	تم ضبط التعويض على {0} ms.

@@ -43,6 +43,7 @@ struct RootView: View {
             .toolbar { toolbar }
         }
         .sheet(isPresented: Binding(get: { model.showsConnection }, set: { model.showsConnection = $0 })) { ConnectionPanel() }
+        .sheet(isPresented: Binding(get: { model.plugins.showsPanel }, set: { model.plugins.showsPanel = $0 })) { PluginPanel().environment(model) }
         .alert("Keyra", isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
             Button("OK") {}
         } message: {
@@ -65,6 +66,11 @@ struct RootView: View {
                 Divider()
                 Button(L("Một file cho cả đàn…")) { model.chooseSoundFile() }
                 Button(L("Mỗi phím một file…")) { model.chooseKeySounds() }
+                Divider()
+                Button(L("Plug-in nhạc cụ (Audio Unit)…")) { model.plugins.showsPanel = true }
+                if model.plugins.current != nil {
+                    Button(L("Mở bảng điều khiển của plug-in")) { model.plugins.openEditor() }
+                }
             } label: {
                 Label(model.soundName, systemImage: "pianokeys").labelStyle(.titleAndIcon)
             }

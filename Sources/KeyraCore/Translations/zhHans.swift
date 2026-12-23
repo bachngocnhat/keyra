@@ -30,6 +30,7 @@ Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	第 {0}/{1} 步{2}。应用�
 Bạn chơi	你弹
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	过去 5 分钟你没有弹任何音符。
 Bạn nghe thấy gì?	你听到了什么？
+Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	试用版如果在个别音符上无声,或偶尔静音,这是试用版的限制,不是故障。
 Bản ghi	录音
 Bản đồ của các giọng nhạc	调式地图
 Bảy (7)	属七 (7)
@@ -67,21 +68,31 @@ Chơi lại	再玩一次
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	重温旧曲以免遗忘。每复习一次，下次的间隔就更长。
 Chơi mà học	边玩边学
 Chơi theo tiếng gõ	跟着敲击声弹
+Chơi thử	试一试
 Chơi tự do	自由演奏
 Chưa có đàn	还没有键盘
+Chưa thấy plug-in nhạc cụ nào trên máy. Làm bước 1 trước nhé.	这台 Mac 上还没有找到乐器插件。请先完成第 1 步。
 Chưa đúng, nghe lại thử xem.	还不对，再听一遍试试。
 Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.	数据不足，请至少跟着 6 下敲击声按键。
 Chặn hợp âm	挡住和弦
 Chỉnh đúng nhịp ({0} BPM)	校准节拍 ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	选择 SoundFont (.sf2, .dls) 或音频文件 (.wav, .aif, .mp3, .m4a)
+Chọn một plug-in ở bước 2 trước.	请先在第 2 步选择一个插件。
 Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).	选一只手，应用会弹另一只手（以中央C分界）。
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	选择多个文件。第一个对应 C4，其余依次对应后面的白键。
+Chọn plug-in để chơi	选择要弹奏的插件
+Chọn tiếng và chơi thử	选择音色并试弹
 Click lần lượt các phím có viền	依次点击带边框的键
 Click từng phím để giữ, click lại để nhả.	点击每个键即按住，再点一次即松开。
 Cung và nửa cung	全音和半音
+Cài một plug-in nhạc cụ	安装乐器插件
+Cài rồi mà không thấy: plug-in có thể chỉ được cài định dạng VST. Chạy lại trình cài đặt và chọn Audio Unit (AU).	装好了却看不到?插件可能只安装了 VST 格式。请重新运行安装程序,并选择 Audio Unit (AU)。
+Cài thêm plug-in khác	再安装一个插件
+Cài xong, quay lại đây. Danh sách ở bước 2 tự cập nhật; nếu chưa thấy, bấm Tìm lại.	装好后回到这里。第 2 步的列表会自动更新;如果还没看到,请点“重新查找”。
 Cài đặt	设置
 Cách {0} nửa cung	相差 {0} 个半音
 Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen.	共有 7 个白键音：C D E F G A B，也就是 Do Re Mi Fa Sol La Si，然后重复。C 总在两个黑键那一组的左边。
+Có bản dùng thử. Nhẹ, độ trễ thấp, chỉnh được rất nhiều.	有试用版。轻巧、低延迟,可调节的地方很多。
 Công thức: cung, cung, nửa, cung, cung, cung, nửa. Bắt đầu từ C thì toàn phím trắng.	公式：全、全、半、全、全、全、半。从 C 开始就全是白键。
 Cả hai tay	双手
 Cảm âm	听音
@@ -97,6 +108,7 @@ Cặp nào cách nhau nửa cung?	哪一对相差半音？
 Của bạn	我的
 Dàn dây	弦乐
 Dàn hợp xướng	合唱
+Dùng	使用
 Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.	请使用能传输数据的 USB 线。很多线只能充电。
 Dấu thăng và giáng	升号和降号
 Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.	升号 ♯ 把音升高半音，降号 ♭ 把音降低半音。C♯ 和 D♭ 是同一个键。
@@ -128,6 +140,7 @@ Giữ nhịp tim	保持节拍
 Guitar	吉他
 Guitar điện	电吉他
 Gõ đúng 3 mẫu tiết tấu	敲对 3 种节奏型
+Gặp sự cố?	遇到问题?
 Gốc	根音
 Gợi ý vị trí	位置提示
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	相邻的两个调只差一个音，所以来回切换听起来很自然。
@@ -165,10 +178,14 @@ Khóa	谱号
 Khóa Fa	低音谱号
 Khóa Sol	高音谱号
 Không có dấu hóa	无升降号
+Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	没有声音:打开插件的编辑窗口,选择一个钢琴音色。有些插件需要先在编辑窗口中登录或激活许可证。
 Không khởi động được âm thanh	无法启动音频
 Không lưu được dữ liệu: {0}	无法保存数据：{0}
 Không mở được file MIDI	无法打开 MIDI 文件
 Không mở được file âm thanh	无法打开音频文件
+Không mở được plug-in {0}. Keyra dùng tiếng piano có sẵn. Bạn có thể chọn lại trong Plug-in nhạc cụ.	无法打开插件 {0}。Keyra 正在使用内置钢琴音色。你可以在“乐器插件”中重新选择。
+Không mở được {0}: {1}	无法打开 {0}:{1}
+Không tìm thấy plug-in đã chọn lần trước, có thể nó đã bị gỡ. Keyra dùng tiếng piano có sẵn.	找不到上次选择的插件,可能已被卸载。Keyra 正在使用内置钢琴音色。
 Không xuất được file	无法导出文件
 Không xuất được âm thanh	无法导出音频
 Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: {0}	无法读取已保存的数据，所以这次应用不会覆盖它：{0}
@@ -204,6 +221,7 @@ Lặp lại	重复
 Lộ trình	学习路线
 Lực nhấn {0}/127	力度 {0}/127
 Mi	Mi
+Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	免费。内含温暖柔和的原声钢琴(Soft Piano)。
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	已检测到键盘。按任意一个键测试信号。
 Mạng	生命
 Mạnh	强
@@ -219,6 +237,9 @@ Một giờ	一小时
 Một số đàn cần driver từ trang web của hãng.	有些键盘需要从厂商网站下载驱动。
 Một tuần	一周
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	一个 4/4 小节里有几个八分音符？
+Mở bảng điều khiển của plug-in	打开插件的编辑窗口
+Mở thư mục plug-in	打开插件文件夹
+Mở trang web	打开网站
 Nghe	听
 Nghe lại	重听
 Nghe mẫu	听示范
@@ -242,6 +263,7 @@ Ngẫu nhiên	随机
 Nhanh và đều thì về nhất	又快又稳就能得第一
 Nhìn lại quãng đường đã đi	回顾走过的路
 Nhìn nốt trên khuông, nhấn đúng phím	看谱表上的音，按对键
+Nhạc cụ có sẵn của macOS (để thử)	macOS 内置乐器(用于试听)
 Nhạc lý	乐理
 Nhạc lý dễ hiểu	简明乐理
 Nhại theo	跟着学
@@ -284,6 +306,12 @@ Phần đi lên, mở rộng bàn tay	上行部分，张开手掌
 Piano	钢琴
 Piano sáng	明亮钢琴
 Piano điện	电钢琴
+Plug-in bị treo hoặc mất tiếng: chọn lại plug-in ở bước 2, hoặc quay về tiếng có sẵn. Keyra chạy plug-in ở tiến trình riêng khi có thể, để app không bị tắt theo.	插件卡住或没有声音:请在第 2 步重新选择插件,或回到内置音色。Keyra 会尽量在单独的进程中运行插件,这样 App 不会跟着退出。
+Plug-in là phần mềm nhạc cụ của các hãng khác, cho tiếng piano thật hơn nhiều. Keyra gửi phím bạn bấm tới plug-in và phát tiếng của nó. Làm theo ba bước dưới đây.	插件是其他厂商制作的乐器软件,能带来真实得多的钢琴音色。Keyra 会把你按下的琴键发送给插件,并播放它的声音。请按下面三步操作。
+Plug-in nhạc cụ (Audio Unit)…	乐器插件 (Audio Unit)…
+Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	这个插件没有编辑窗口。请在下面的列表中选择音色。
+Plug-in này trễ thêm khoảng {0} ms.	这个插件大约会增加 {0} ms 的延迟。
+Quay về tiếng có sẵn	回到内置音色
 Quãng {0}	{0}
 Rê	Re
 Rê♯	Re♯
@@ -317,11 +345,15 @@ Thứ hòa âm	和声小调
 Thứ tự nhiên	自然小调
 Thử cổng khác trên máy, tránh hub USB.	换电脑上另一个端口试试，避开 USB 集线器。
 Tiến bộ	进步
+Tiếng bị rè hoặc lụp bụp: plug-in đang dùng nhiều CPU. Đóng bớt app khác, hoặc chọn tiếng nhẹ hơn trong plug-in.	声音沙沙或噼啪:插件占用了很多 CPU。请关闭其他 App,或在插件中选择更轻量的音色。
+Tiếng có sẵn	内置音色
 Tiếng gõ tắt rồi, nhịp vẫn phải đều	敲击声停了，节拍还要保持稳定
 Tiếng gõ đã tắt, giữ nhịp!	敲击声停了，保持节拍！
 Tiếng riêng ({0})	自定义音色 ({0})
+Tiếng đàn từ plug-in	插件的钢琴音色
 Tiết tấu	节奏
 Trong Sol trưởng, bậc I, IV, V là gì?	G大调中，I、IV、V 级是什么？
+Trong bảng điều khiển, bạn chọn cây đàn, độ sáng của tiếng, vị trí micro… tùy plug-in. Keyra nhớ plug-in và các chỉnh sửa này cho lần sau.	在编辑窗口中,你可以选择钢琴、音色明亮度、麦克风位置等,具体取决于插件。Keyra 会记住插件和这些设置,下次继续使用。
 Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.	4/4 拍中：全音符 4 拍，二分音符 2 拍，四分音符 1 拍，八分音符半拍。
 Trumpet	小号
 Trăm nốt	百音
@@ -341,6 +373,7 @@ Tìm phím thật nhanh, quãng tám nào cũng được	飞快找到琴键，�
 Tìm phím vừa nghe.	找出刚才听到的键。
 Tìm đúng 20 nốt trắng	找对 20 个白键音
 Tăng	增
+Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	从厂商网站下载插件并安装。安装程序询问格式时,请务必选择 Audio Unit (AU)。VST 或 AAX 格式不需要。
 Tập các ngón di chuyển độc lập	练习各手指的独立活动
 Tắt	关
 Tốc độ theo ô BPM trên thanh công cụ.	速度跟随工具栏里的 BPM 框。
@@ -393,7 +426,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 Âm thanh (.m4a)	音频 (.m4a)
 Ôn lại hôm nay	今日复习
 Ý tưởng	灵感
+Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	正在使用 {0} 弹奏。按几个琴键试听一下。
+Đang dùng	使用中
 Đang dùng chuột	正在使用鼠标
+Đang dùng tiếng tự chọn	正在使用自选音色
+Đang mở…	正在打开…
 Đang xuất âm thanh	正在导出音频
 Đang đo…	测量中…
 Đi lên	上行
@@ -410,9 +447,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 Đua âm giai	音阶竞速
 Đàn piano	钢琴键盘
 Đây không phải file MIDI.	这不是 MIDI 文件。
+Đây không phải plug-in nhạc cụ.	这不是乐器插件。
 Đã kết nối	已连接
 Đã kết nối {0}	已连接 {0}
 Đã ngắt {0}	已断开 {0}
+Đã thấy {0} plug-in nhạc cụ trên máy.	在这台 Mac 上找到了 {0} 个乐器插件。
 Đã thấy đàn	已检测到键盘
 Đã xong	已完成
 Đã đặt mức bù {0} ms.	已设置补偿值 {0} 毫秒。

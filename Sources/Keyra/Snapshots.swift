@@ -98,7 +98,35 @@ enum Snapshots {
                 try? capture.run()
                 capture.waitUntilExit()
             }
+            if only?.contains("plugins") == true { await capturePlugins(model: model, into: folder) }
             NSApp.terminate(nil)
+        }
+    }
+
+    /// The plug-in guide, before and after choosing macOS's own synth as a plug-in.
+    private static func capturePlugins(model: AppModel, into folder: URL) async {
+        model.plugins.remembers = false
+        let window = OffscreenWindow(contentRect: NSRect(x: 0, y: 0, width: 680, height: 700), styleMask: [.titled],
+                                     backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: PluginPanel().environment(model))
+        window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)) - 1)
+        window.setFrameOrigin(NSScreen.main?.visibleFrame.origin ?? .zero)
+        window.orderFrontRegardless()
+        func shoot(_ name: String) async {
+            try? await Task.sleep(for: .milliseconds(900))
+            let capture = Process()
+            capture.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+            capture.arguments = ["-x", "-o", "-l", "\(window.windowNumber)", folder.appending(path: "\(name).png").path]
+            try? capture.run()
+            capture.waitUntilExit()
+        }
+        print("snapshot: plugins")
+        await shoot("plugins")
+        if let synth = model.plugins.builtIn.first {
+            await model.plugins.use(synth)
+            window.setContentSize(NSSize(width: 680, height: 1180))
+            await shoot("plugins-chosen")
         }
     }
 

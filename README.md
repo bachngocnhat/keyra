@@ -31,7 +31,21 @@ Cắm đàn MIDI qua USB, app tự nhận. Đèn trên thân đàn và nút trê
   - **Leo núi quãng:** từ phím có chấm, tìm nốt cách một quãng cho trước; đúng thì leo lên, sai thì trượt xuống
   - **Giữ nhịp tim:** chơi theo tiếng gõ, rồi tự giữ nhịp khi tiếng gõ tắt, qua 4 vòng nhanh dần
 - **Sáng tạo:** chơi tự do có nhận diện hợp âm, phòng thu (ghi chồng, sửa, nhập và xuất MIDI, xuất âm thanh)
-- **Âm thanh:** 18 tiếng có sẵn, SoundFont hoặc file riêng, trống đệm, vang và dội
+- **Âm thanh:** 18 tiếng có sẵn, SoundFont hoặc file riêng, plug-in nhạc cụ (Audio Unit), trống đệm, vang và dội
+
+## Tiếng đàn từ plug-in (Audio Unit)
+
+Keyra phát tiếng được qua plug-in nhạc cụ dạng Audio Unit (AUv2 hoặc AUv3), ví dụ Pianoteq, Spitfire LABS, Keyscape, Kontakt.
+
+1. Cài plug-in từ trang của hãng; khi trình cài đặt hỏi định dạng, chọn **Audio Unit (AU)**.
+2. Trong Keyra, mở menu tiếng đàn trên thanh công cụ (chữ **Piano**), chọn **Plug-in nhạc cụ (Audio Unit)…**. Cửa sổ hướng dẫn có ba bước.
+3. Bấm **Dùng** cạnh plug-in, rồi **Mở bảng điều khiển của plug-in** để chọn tiếng đàn, hoặc chọn trong danh sách tiếng có sẵn của plug-in. Bấm **Chơi thử** để nghe.
+
+Keyra nhớ plug-in và các chỉnh sửa trong bảng điều khiển (lưu ở `plugin-state.plist` cạnh `data.json`) và mở lại ở lần sau. Chọn một tiếng có sẵn trong menu, hoặc bấm **Quay về tiếng có sẵn**, là thôi dùng plug-in.
+
+- Phím bấm trên đàn được gửi thẳng tới plug-in ngay trên luồng MIDI, như với tiếng có sẵn, nên không trễ thêm (trừ độ trễ riêng của plug-in, được hiện trong cửa sổ hướng dẫn)
+- Plug-in được mở ở tiến trình riêng khi có thể, nên plug-in lỗi không làm tắt app, và macOS không đòi plug-in phải được ký cùng nhà phát triển với app
+- Kiểm tra plug-in khi phát triển: `KEYRA_PLUGIN_CHECK=1 swift run Keyra` mở từng plug-in nhạc cụ trên máy, cho chơi một hợp âm và in ra độ lớn tiếng đo được
 
 ## Ngôn ngữ
 
@@ -48,7 +62,7 @@ App có 11 ngôn ngữ: Tiếng Việt, English, 简体中文, Español, हि�
 
 - Mỗi màn hình có một cặp màu, một dòng giới thiệu và một hình minh họa riêng, khai báo trong `Views/Theme.swift`
 - Hình minh họa, chú chim Nốt, bàn tay ở màn hình hợp âm và các hình vẽ nhỏ trên nền đều vẽ bằng code (`Views/Artwork.swift`, `Views/HarmonyViews.swift`), không cần file ảnh
-- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm, `KEYRA_LANGUAGE=ja` để chụp bằng một ngôn ngữ khác (không đổi lựa chọn đã lưu), `KEYRA_SNAPSHOT_DEMO=1` để bốn game mới mở sẵn giữa ván
+- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm, `KEYRA_LANGUAGE=ja` để chụp bằng một ngôn ngữ khác (không đổi lựa chọn đã lưu), `KEYRA_SNAPSHOT_DEMO=1` để bốn game mới mở sẵn giữa ván, `KEYRA_SCREENS=plugins` để chụp cửa sổ hướng dẫn plug-in
 
 ## Cấu trúc
 
@@ -57,6 +71,7 @@ App có 11 ngôn ngữ: Tiếng Việt, English, 简体中文, Español, हि�
   - `AppModel`: trạng thái chung, phím bấm, tiến độ, cài đặt
   - `Playback`: phát bài và trống đệm
   - `Studio`: ghi âm, ghi chồng, nhập và xuất
+  - `Plugins`: tìm, mở và ghi nhớ plug-in nhạc cụ
 - `Tests/KeyraCoreTests`: kiểm thử phần lõi
 
 ## Dữ liệu
