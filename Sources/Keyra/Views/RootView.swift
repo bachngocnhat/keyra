@@ -135,7 +135,7 @@ struct ScreenDetail: View {
         case .stats: StatsView()
         case .findNote: FindNoteView()
         case .staff: StaffView()
-        case .exercises: PieceBrowser(pieces: Library.exercises)
+        case .exercises: PieceBrowser(pieces: Library.exercises, levels: Library.exerciseLevels)
         case .scales: ScalesView()
         case .songs: SongsView()
         case .rhythm: RhythmView()

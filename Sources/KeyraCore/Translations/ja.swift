@@ -18,17 +18,21 @@ App chờ bạn nhấn đúng	正しい鍵を押すまでアプリが待ちま�
 App hiện tên hợp âm bạn đang bấm.	押したコードの名前がアプリに表示されます。
 App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.	USBケーブルをつなぐと自動で認識します。待っている間はマウスでも弾けます。
 App đang nhận tín hiệu từ đàn.	キーボードからの信号を受信しています。
+Ba bài ngắn trước khi vào học	レッスン前の短い3つの練習
 Ba chú chim	3羽の小鳥
 Ba hợp âm	3つのコード
 Ba hợp âm bậc 1, 4 và 5 đủ để đệm rất nhiều bài hát. Trong Đô trưởng đó là C, F và G.	I・IV・Vの3つのコードで、たくさんの曲の伴奏ができます。ハ長調ならC、F、Gです。
 Ba ngày liền	3日連続
 Ba ngón 1, 2, 3 của tay phải nằm trên Đô, Rê, Mi.	右手の1・2・3の指を、ド・レ・ミにのせます。
+Ba ngón 1-3-5 rồi hai ngón 2-4	3本の指 1-3-5、次に2本の指 2-4
 Ba ngón đầu và nốt đi lên, đi xuống	3本の指で、上がる音と下がる音
 Ba nốt cùng vang lên một lúc	3つの音が同時に響く
 Ba sao cần chơi Theo nhịp ở tốc độ 100% và gần như không sai.	星3つには、「テンポに合わせて」を速さ100%で、ほぼミスなく弾くことが必要です。
 Bach và cuốn sổ của Anna Magdalena	バッハとアンナ・マグダレーナの音楽帳
 Bass Alberti là kiểu rải rất quen thuộc trong nhạc thời Mozart: thấp, cao, giữa, cao. Với hợp âm Đô là Đô, Sol, Mi, Sol, ngón 5, 1, 3, 1.	アルベルティ・バスは、モーツァルトの時代の音楽でおなじみの分散和音の形です：低・高・中・高。ドのコードならド、ソ、ミ、ソを、5、1、3、1の指で弾きます。
 Bass Alberti và Sonatina op. 36 số 1	アルベルティ・バスとソナチネ Op. 36 第1番
+Bass Alberti, tay trái	アルベルティ・バス・左手
+Bass và hợp âm, tay trái	バスと和音・左手
 Biến tấu “Ah! vous dirai-je, maman”	「Ah! vous dirai-je, maman（きらきら星）」による変奏
 Biểu diễn	本番
 Biểu diễn: chơi một lèo như trên sân khấu, không gợi ý, chấm điểm ở cuối bài.	本番：ステージのように最後まで通して弾きます。ヒントはなく、曲の終わりに採点します。
@@ -59,6 +63,7 @@ Bài đọc nhanh không tính sao. Bấm Bài khác để đọc tiếp.	初見
 Bài ở giọng Sol trưởng thường kết thúc ở nốt Sol, nghe như về đến nhà.	ト長調の曲はたいていソの音で終わり、家に帰ってきたように聞こえます。
 Bài “Au clair de la lune” là một bài dân ca Pháp mà trẻ em nào ở Pháp cũng biết.	「Au clair de la lune（月の光に）」はフランスの民謡で、フランスの子どもならだれでも知っている歌です。
 Bàn tay cong tròn như đang cầm một quả cam nhỏ. Chạm phím bằng đầu ngón, cổ tay không gập xuống.	小さなみかんを持つように、手を丸くしましょう。指先で鍵盤を押し、手首は下げないようにします。
+Bàn tay mở rộng, nhảy xa và bấm nhiều nốt cùng lúc	手を広げて、大きな跳躍と複数の音を同時に
 Bây giờ hai tay thay phiên nhau: tay phải hỏi, tay trái đáp.	今度は両手で交代に弾きます。右手が問いかけ、左手が答えます。
 Bình minh	夜明け
 Bù độ trễ: {0} ms	遅延補正：{0} ms
@@ -83,6 +88,7 @@ Bấm hợp âm	コードを押そう
 Bấm đúng 10 hợp âm	コードを10回正解
 Bấm đúng hợp âm để đặt một tầng. Bạn có 90 giây.	正しいコードを押すと1段積めます。制限時間は90秒です。
 Bậc I, IV, V	I・IV・V度
+Bậc thang	階段
 Bật nguồn đàn, nếu đàn có công tắc.	キーボードに電源スイッチがあれば、オンにしてください。
 Bật nhịp trống ở thanh công cụ để chơi cùng.	ツールバーのドラムをオンにして、一緒に弾きましょう。
 Bắn hạ quái vật bằng tên nốt	音名でモンスターを撃退
@@ -93,6 +99,7 @@ Bắt đầu	スタート
 Bắt đầu bằng ngón út	小指から始める
 Bắt đầu lại	最初からやり直す
 Bắt đầu thật chậm ở chế độ Theo nhịp, rồi tăng tốc độ dần khi đã đều tay.	「テンポに合わせて」モードでとてもゆっくり始め、安定して弾けるようになったら少しずつ速くしましょう。
+Bắt đầu từ ngón út, đi xuống rồi quay lên	小指から始めて下り、また戻る
 Bắt đầu từ {0}, phím có chấm tròn.	{0}からスタート。丸い点がついた鍵です。
 Bốn nốt trong một phách	1拍に4つの音
 Bốn việc nhỏ mỗi ngày	毎日4つのちいさなこと
@@ -129,6 +136,8 @@ Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau s�
 Chơi lại từ đầu	最初からやり直す
 Chơi mà học	遊びながら学ぶ
 Chơi một câu ở Đô trưởng rồi ở La thứ, và lắng nghe màu sắc khác nhau.	同じフレーズをハ長調とイ短調で弾いて、響きのちがいを聴きくらべましょう。
+Chơi nhanh mà vẫn đều, tăng tốc độ từng chút một	速くても均等に、少しずつテンポを上げよう
+Chơi năm ngón rồi dời cả bàn tay lên một phím trắng	5本指を弾いたら、手全体を白鍵1つ分上へずらす
 Chơi theo tiếng gõ	クリックに合わせて弾く
 Chơi thêm vài lượt Theo nhịp để sổ có nhận xét.	「テンポに合わせて」で何回か弾くと、ノートにアドバイスが表示されます。
 Chơi thử	試してみる
@@ -183,6 +192,12 @@ Cả hai tay	両手
 Cả hai tay đều ở thế Đô: tay phải bắt đầu từ Đô giữa, tay trái từ Đô thấp.	両手ともドのポジションです。右手は真ん中のドから、左手は低いドから始めます。
 Cảm âm	聴音
 Cấp	レベル
+Cấp 1: Làm quen năm ngón	レベル 1：5本指に慣れる
+Cấp 2: Ngón độc lập	レベル 2：指の独立
+Cấp 3: Chạy ngón kiểu Hanon	レベル 3：ハノン風の指の動き
+Cấp 4: Luồn ngón và âm giai	レベル 4：親指くぐりとスケール
+Cấp 5: Hợp âm, rải và quãng	レベル 5：和音・分散和音・音程
+Cấp 6: Tốc độ và sức bền	レベル 6：スピードと持久力
 Cấp {0}	レベル {0}
 Cấp {0}, {1} điểm	レベル {0}、{1}点
 Cần đàn có cảm ứng lực.	打鍵の強さを感知できるキーボードが必要です。
@@ -233,6 +248,7 @@ Dừng ghi	録音を停止
 Dừng và lưu	停止して保存
 Fa	ファ
 Fa thăng và Sol trưởng	ファ♯とト長調
+Fa trưởng	ヘ長調
 Fa♯	ファ♯
 File MIDI bị hỏng hoặc thiếu dữ liệu.	MIDIファイルが壊れているか、データが足りません。
 File dùng kiểu thời gian SMPTE, app chưa hỗ trợ.	このファイルはSMPTEタイムコードを使っており、アプリはまだ対応していません。
@@ -271,6 +287,7 @@ Giữa p và f còn có mp (mezzo piano, hơi nhỏ) và mf (mezzo forte, hơi t
 Guitar	ギター
 Guitar điện	エレキギター
 Gõ cửa	ノックの音
+Gõ từng ngón	1本ずつ打鍵
 Gõ đúng 3 mẫu tiết tấu	3つのリズムパターンを正しく叩く
 Gần được rồi, thử lại nhé	あと少し！もう一度やってみよう
 Gặp một dấu hóa, hãy nhìn tiếp đến hết ô nhịp: nốt cùng tên phía sau cũng bị ảnh hưởng.	臨時記号を見つけたら、小節の終わりまで見ましょう。あとに出てくる同じ名前の音にも効きます。
@@ -280,16 +297,31 @@ Gợi ý phím	鍵盤のヒント
 Gợi ý vị trí	位置のヒント
 Hai dấu thăng: Fa thăng và Đô thăng	シャープ2つ：ファ♯とド♯
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	となり合う2つの調は1音しかちがわないので、行き来してもとても自然に聞こえます。
+Hai ngón bấm cùng lúc, hai nốt kêu đều nhau	2本の指で同時に押し、2つの音を同じ大きさで
+Hai ngón cái cùng bắt đầu, hai tay đi ra xa rồi về	両手の親指から始めて、手を外へ広げて戻る
+Hai ngón cạnh nhau thay phiên, nhấc ngón lên rõ ràng	隣り合う2本の指を交互に、指をはっきり上げて
+Hai ngón thay nhau thật nhanh và đều	2本の指を速く均等に交互に
 Hai ngón yếu nhất, chơi chậm và nhẹ	いちばん弱い2本の指で、ゆっくりやさしく
+Hai nốt cùng lúc	2音同時
+Hai nốt cùng lúc, dời dần lên rồi xuống	2音同時に、少しずつ上がって下がる
 Hai phách lớn, mỗi phách ba móc đơn	大きな2拍、1拍に8分音符3つ
 Hai phím sát nhau, kể cả phím đen, cách nhau nửa cung. Hai nửa cung là một cung. E–F và B–C không có phím đen ở giữa nên chỉ cách nửa cung.	となり合う2つの鍵は、黒鍵をはさんでいても半音ちがいです。半音2つで全音1つ。E–F と B–C の間には黒鍵がないので、半音だけの差です。
+Hai quãng tám lên và xuống	2オクターブの上り下り
+Hai quãng tám, hai ngón cái luồn cùng lúc	2オクターブ、両手の親指が同時にくぐる
+Hai quãng tám, hai tay cách một quãng tám	2オクターブ、両手を1オクターブ離して
+Hai quãng tám, ngón cái luồn mềm	2オクターブ、親指をなめらかにくぐらせる
+Hai quãng tám, nhớ Fa thăng ở cả hai tay	2オクターブ、両手ともファ♯を忘れずに
 Hai tay	両手
+Hai tay cách một quãng tám, lên rồi xuống	両手を1オクターブ離して、上がって下がる
 Hai tay cùng lúc	両手同時に
 Hai tay cùng nốt, cách một quãng tám	両手で同じ音を、1オクターブ離して
+Hai tay ngược chiều	反進行
+Hai tay thay phiên	両手交互
 Hai tay thay phiên nhau	両手で交代に
 Hai tay thế Sol	両手でソのポジション
 Hai tay độc lập	両手を別々に
 Hai đường thẳng mở rộng dần là crescendo: chơi to dần. Hai đường khép lại là diminuendo: chơi nhỏ dần.	だんだん開いていく2本の線はクレッシェンドで、だんだん強く弾きます。だんだん閉じていく線はディミヌエンドで、だんだん弱く弾きます。
+Hanon số 1, hai tay	ハノン1番・両手
 Hanon số 1, tay phải	ハノン1番・右手
 Hanon số 1, tay trái	ハノン1番・左手
 Harpsichord	チェンバロ
@@ -297,6 +329,7 @@ Hiện	表示
 Hiện số nửa cung (dễ hơn)	半音の数を表示（やさしい）
 Hiện tên nốt	音名を表示
 Hoàn thành	完了
+Hoàn thành 11 bài luyện ngón đầu tiên	最初の11の指の練習をクリア
 Hoàn thành mọi bài luyện ngón	すべての指の練習をクリア
 Hoàn thành một bài hát	1曲を最後まで弾く
 Hoàn thành một vòng hợp âm	コード進行を1つクリア
@@ -320,6 +353,7 @@ Hợp âm ba	三和音
 Hợp âm ba gồm ba nốt cách nhau một bậc, chồng lên nhau. Trên khuông, ba nốt nằm trên ba dòng kẻ liền nhau hoặc trong ba khe liền nhau, như một người tuyết nhỏ.	三和音は、1つおきの3つの音を積み重ねたものです。五線では、となり合う3本の線の上か、となり合う3つの間に並び、小さな雪だるまのように見えます。
 Hợp âm ba nốt	3和音
 Hợp âm không nhất thiết phải chơi cùng lúc. Chơi lần lượt từng nốt, ta có hợp âm rải, nghe mềm mại và chuyển động.	コードはいつも同時に弾くとは限りません。1音ずつ順に弾くと分散和音になり、やわらかく動きのある響きになります。
+Hợp âm rải kiểu Alberti, tay phải	アルベルティ・バスの分散和音・右手
 Hợp âm rải và bass Alberti	分散和音とアルベルティ・バス
 Hợp âm rải, tay phải	分散和音・右手
 Hợp âm rải, tay trái	分散和音・左手
@@ -364,12 +398,15 @@ Không đổi được âm thanh	音色を変更できません
 Khúc hoan ca	歓喜の歌
 Khúc hoan ca là giai điệu trong Bản giao hưởng số 9 của Beethoven.	「歓喜の歌」はベートーヴェンの交響曲第9番のメロディです。
 Khớp {0}	一致 {0}
+Khởi động hôm nay	今日のウォームアップ
 Khởi động: tìm đúng 15 nốt	ウォームアップ：15個の音を見つけよう
 Kiểu đệm	伴奏スタイル
 Kèn đồng diễu hành	ラッパの行進
 Kỷ lục {0}	ベスト {0}
 La	ラ
 La thứ	イ短調
+La thứ hoà âm	イ短調（和声的）
+La trưởng	イ長調
 La, Si, Đô cao và Rê cao	ラ、シ、高いドと高いレ
 La♯	ラ♯
 Leo cầu thang	かいだんのぼり
@@ -386,8 +423,12 @@ Luyện tập	練習
 Luyện tổng cộng 60 phút	合計60分練習
 Luồn ngón 1 dưới ngón 3, không nhấc khuỷu tay	1の指を3の指の下にくぐらせ、ひじは上げない
 Luồn ngón cái	親指くぐり
+Luồn ngón cái dưới ngón 4	4の指の下を親指がくぐる
 Luồn ngón cái, tay phải	親指くぐり・右手
+Luồn ngón cái, tay trái	親指くぐり・左手
 Làm lại	やり直す
+Láy ngón {0}-{1}	トリル {0}-{1}
+Lên ba nốt, lùi một nốt	3音上がって1音戻る
 Lên cầu thang	かいだんをのぼろう
 Lên một quãng tám	1オクターブ上げる
 Lên nửa cung	半音上げる
@@ -409,6 +450,8 @@ Lực nhấn {0}/127	ベロシティ {0}/127
 Mi	ミ
 Mi thứ	ホ短調
 Mi thứ có cùng hóa biểu với Sol trưởng: một dấu thăng, Fa thăng. Nhưng giai điệu xoay quanh nốt Mi, nên nghe trầm và buồn như La thứ.	ホ短調の調号はト長調と同じ、シャープ1つのファ♯です。でもメロディはミを中心にしているので、イ短調のように低く悲しげに聞こえます。
+Mi thứ hoà âm	ホ短調（和声的）
+Mi trưởng	ホ長調
 Minuet in G, hai tay	メヌエット ト長調・両手
 Minuet là điệu nhảy: hơi nhấn phách một, để phách hai và ba nhẹ như bước chân lướt.	メヌエットは踊りの曲です。1拍目を少し強く、2拍目と3拍目はすべるような足取りで軽く弾きましょう。
 Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	無料。あたたかくやわらかいアコースティックピアノ(Soft Piano)が入っています。
@@ -423,9 +466,12 @@ Mèo con rón rén	こねこのしのび足
 Móc kép	16分音符
 Móc đơn	8分音符
 Móc đơn liền tiếng trên hợp âm êm	やわらかな和音の上で、なめらかな8分音符
+Mười ngón vàng	黄金の10本指
 Mạng	ライフ
 Mạnh	強
 Mạnh hay nhẹ	強い？弱い？
+Mẫu chạy ngón {0}	指の動きパターン {0}
+Mẫu chạy ngón {0}, hai tay	指の動きパターン {0}・両手
 Mẫu khác	別のパターン
 Mỗi bài một ý mới: đọc nốt, đếm phách, rồi chơi bằng cả hai tay. Đọc lý thuyết, nghe mẫu, rồi tự chơi để nhận sao.	1レッスンにひとつ新しいこと：音符を読み、拍を数え、両手で弾きます。説明を読んで、お手本を聴いて、自分で弾いて星を集めましょう。
 Mỗi bài tập của bài trước cần ít nhất một sao.	前のレッスンの練習曲すべてで、星を1つ以上とりましょう。
@@ -435,11 +481,16 @@ Mỗi lần bạn chơi xong một bài, app ghi lại độ chính xác, ô nh�
 Mỗi lần một bài mới chỉ dùng những gì bạn đã học. Nhìn qua một lượt rồi chơi luôn.	毎回、これまでに習ったことだけを使った新しい曲が出ます。ひととおり目を通したら、すぐに弾いてみましょう。
 Mỗi ngày một chút cho mười ngón tay	毎日少しずつ、10本の指を鍛えよう
 Mỗi ngón có một số: ngón cái là 1, ngón trỏ 2, ngón giữa 3, ngón áp út 4, ngón út 5. Hai tay đánh số giống nhau.	指には番号があります。親指が1、人さし指が2、中指が3、薬指が4、小指が5です。左右の手で同じ番号です。
+Mỗi ngón gõ bốn lần, các ngón khác nằm yên trên phím	各指4回ずつ打鍵、他の指は鍵盤の上で静かに
+Mỗi ngón một phím ở thế Đô, chậm và đều	ドのポジションで1本の指に1つの鍵盤、ゆっくり均等に
+Mỗi ngón tự đi một mình, các ngón khác không bị kéo theo	各指が1本だけで動き、他の指はつられない
+Mỗi phím bốn lần với ngón 4-3-2-1, nhẹ và nhanh	各鍵盤を4-3-2-1の指で4回ずつ、軽く速く
 Mỗi phím một file…	鍵ごとに1ファイル…
 Mỗi quãng đúng là một bước lên đỉnh	音程に正解するたび、頂上に一歩近づく
 Một dấu giáng ở đầu khuông, trên dòng kẻ Si, là hóa biểu của Fa trưởng: mọi nốt Si trong bài đều là Si giáng.	五線のはじめ、シの線の上にフラットが1つあれば、ヘ長調の調号です。曲中のシはすべてシ♭になります。
 Một file cho cả đàn…	1ファイルで鍵盤全体…
 Một giờ	1時間
+Một mẫu tám nốt dời dần lên rồi xuống, chơi chậm trước khi nhanh	8音のパターンを少しずつ上げて下げる、速くする前にゆっくり
 Một số đàn cần driver từ trang web của hãng.	メーカーのサイトからドライバーが必要なキーボードもあります。
 Một tuần	1週間
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	4/4拍の1小節に、8分音符はいくつ入る？
@@ -448,6 +499,7 @@ Mở rộng bàn tay	手を広げる
 Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo cả cánh tay.	腕ごと引っぱるのではなく、親指から扇を広げるように手を開きましょう。
 Mở thư mục plug-in	プラグインのフォルダを開く
 Mở trang web	ウェブサイトを開く
+Mở và khép bàn tay	手を開いて閉じる
 Nghe	聴く
 Nghe lại	もう一度聴く
 Nghe lại bạn chơi	自分の演奏を聴き返す
@@ -466,12 +518,22 @@ Nghe đếm…	カウントを聴いて…
 Nghe, rồi chơi lại.	聴いて、弾き返しましょう。
 Nghìn nốt	千音
 Nghĩ đến một người đang hát: thở ở cuối câu, và đừng chơi mọi nốt to như nhau.	だれかが歌っているところを思いうかべましょう。フレーズの終わりで息をつぎ、すべての音を同じ強さで弾かないように。
+Ngón 1 và 5 cùng lúc, rồi khép dần vào giữa	1と5の指を同時に、だんだん真ん中へ寄せる
+Ngón 1 và 5 mở rộng, cổ tay nảy nhẹ	1と5の指を広げて、手首を軽く弾ませる
 Ngón 3 vắt qua	3の指越え
 Ngón 3 vắt qua bằng một vòng nhẹ phía trên ngón cái, bàn tay chỉ xoay rất ít.	3の指は、親指の上を小さく弧をえがくように越えます。手はほとんど回しません。
 Ngón 4 và 5, tay phải	4・5の指・右手
 Ngón 4 và 5, tay trái	4・5の指・左手
+Ngón 4-3-2-1 lần lượt trên cùng một phím	同じ鍵盤で4-3-2-1の指を順番に
+Ngón cái luồn dưới, ngón 3 và 4 vắt qua, bàn tay đi xa	親指がくぐり、3と4の指が越えて、手が遠くへ移動
+Ngón cái làm trụ	親指を軸に
+Ngón cái quay lại sau mỗi ngón, cổ tay không lắc	1本ごとに親指に戻る、手首は揺らさない
+Ngón cái đi sẵn dưới lòng bàn tay trước khi tới phím	鍵盤に着く前に親指を手のひらの下へ準備
+Ngón lẻ, ngón chẵn	奇数の指、偶数の指
 Ngón tay đi lên là: 1 2 3 1 2 3 4 5. Giữ cổ tay ngang, không nhô lên khi ngón cái luồn qua, để các nốt đều như những bậc thang.	上りの指使いは 1 2 3 1 2 3 4 5 です。親指をくぐらせるときも手首は水平に保ち、持ち上げないこと。音が階段のように均等に並びます。
 Ngón tay ở sát phím và chỉ nhấc lên rất ít, để các nốt chạy đều như những hạt mưa.	指は鍵盤の近くに置き、ほんの少しだけ上げます。雨つぶのように音が均等に流れます。
+Ngón út làm trụ	小指を軸に
+Ngón út đứng vững, không gập khớp đầu	小指をしっかり立てて、第1関節を曲げない
 Ngôn ngữ	言語
 Ngũ cung thứ	マイナー・ペンタトニック
 Ngũ cung trưởng	メジャー・ペンタトニック
@@ -496,7 +558,11 @@ Nhạc lý dễ hiểu	わかる音楽理論
 Nhạc ở giọng Sol trưởng luôn dùng Fa thăng. Thay vì viết dấu thăng trước mỗi nốt Fa, người ta đặt một dấu thăng ở đầu khuông, trên dòng kẻ Fa. Dấu ấy gọi là hóa biểu: mọi nốt Fa trong bài đều là Fa thăng.	ト長調の曲ではいつもファ♯を使います。ファのたびにシャープを書くかわりに、五線のはじめのファの線の上にシャープを1つ書きます。これを調号といい、曲中のファはすべてファ♯になります。
 Nhại theo	まねっこ
 Nhả hết phím	すべての鍵を離す
+Nhảy ngón 1-4, 2-5	指の跳躍 1-4、2-5
+Nhảy qua ngón ở giữa mà không nhấc cả bàn tay	手全体を持ち上げずに真ん中の指を飛び越える
 Nhảy quãng ba, tay phải	3度跳躍・右手
+Nhảy quãng ba, tay trái	3度跳躍・左手
+Nhảy từ nốt trầm lên hợp âm, mắt không nhìn tay	低音から和音へ跳躍、手を見ないで
 Nhấn Bắt đầu, nghe đếm một ô nhịp rồi chơi theo vạch	スタートを押し、1小節のカウントを聴いてから、線に合わせて弾きましょう
 Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.	「新しく録音」を押してから弾きましょう。押し忘れても、直前の5分間は保存できます。
 Nhấn Nghe để bắt đầu.	「聴く」を押してスタート。
@@ -528,6 +594,8 @@ Nhịp hai: hành khúc	2拍子：行進曲
 Nhớ được 6 vòng Nhại theo	「まねっこ」を6ラウンド覚える
 Năm 1725, Johann Sebastian Bach tặng vợ là Anna Magdalena một cuốn sổ chép nhạc. Cả nhà chép vào đó những bài nhỏ để học đàn. Minuet in G ở bài 30 cũng nằm trong cuốn sổ này.	1725年、ヨハン・ゼバスティアン・バッハは妻のアンナ・マグダレーナに楽譜帳を贈りました。家族みんなで、練習用の小さな曲をそこに書きこみました。レッスン30の「メヌエット ト長調」も、この音楽帳に入っています。
 Năm bậc thang	5つのかいだん
+Năm ngón dời tay	5本指の移動
+Năm ngón đi xuống	5本指の下り
 Năm ngón ở thế Đô	ドのポジションで5本の指
 Năm ngón, tay phải	5本指・右手
 Năm ngón, tay trái	5本指・左手
@@ -535,6 +603,7 @@ Nếu quên đổi pedal, hai hợp âm trộn vào nhau nghe đục. Trong “C
 Nốt cần ôn thêm: {0}	復習したい音：{0}
 Nốt gốc	根音
 Nốt lấy đà	弱起（アウフタクト）
+Nốt lặp đổi ngón	同音連打の指替え
 Nốt móc kép có hai móc, hoặc hai gạch nối. Nó dài bằng nửa móc đơn, nên bốn móc kép mới bằng một phách.	16分音符には旗が2本、または横線が2本あります。長さは8分音符の半分なので、16分音符4つで1拍になります。
 Nốt móc đơn dài nửa phách: hai móc đơn bằng một nốt đen. Hai móc đơn liền nhau thường được nối bằng một gạch ngang.	8分音符は半拍です。8分音符2つで4分音符1つ分になります。続く2つの8分音符は、よく横線でつなげて書かれます。
 Nốt mỗi giây	1秒あたりの音数
@@ -554,6 +623,7 @@ Pedal bên phải dưới chân đàn là pedal ngân. Khi đạp xuống, các 
 Pedal ngân	ダンパーペダル
 Phách một là bước chân trái, hơi nhấn; phách hai nhẹ hơn. Nhạc hành khúc cho đoàn diễu hành thường viết ở nhịp này.	1拍目は左足の1歩で少し強く、2拍目は軽く。パレードの行進曲は、よくこの拍子で書かれます。
 Phát lặp lại	くり返し再生
+Phím đen ngón 3, phím trắng ngón 1 hoặc 2	黒鍵は3の指、白鍵は1か2の指
 Phím đen đầu tiên	はじめての黒鍵
 Phòng thu	スタジオ
 Phòng thu của bạn	あなたのスタジオ
@@ -569,12 +639,19 @@ Plug-in nhạc cụ (Audio Unit)…	楽器プラグイン(Audio Unit)…
 Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	このプラグインにはエディタウィンドウがありません。下のリストから音色を選んでください。
 Plug-in này trễ thêm khoảng {0} ms.	このプラグインは約{0} msの遅延があります。
 Quay về tiếng có sẵn	内蔵の音に戻す
+Quãng ba kép	重音3度
+Quãng tám	オクターブ
 Quãng {0}	{0}
 Robert Schumann viết “Album cho tuổi trẻ” op. 68 tặng các con gái của ông. Bài số 1, “Melodie”, là một giai điệu hát nhẹ nhàng trên tay trái chảy đều từng móc đơn.	ロベルト・シューマンは、娘たちのために「子供のためのアルバム」Op. 68 を書きました。第1番「メロディ」は、8分音符で均等に流れる左手の上で、やさしく歌うメロディです。
 Rê	レ
+Rê thứ	ニ短調
+Rê thứ hoà âm	ニ短調（和声的）
 Rê trưởng	ニ長調
 Rê♯	レ♯
 Rải	分散
+Rải {0}, tay phải	{0}の分散和音・右手
+Rải {0}, tay trái	{0}の分散和音・左手
+Rải Đô trưởng, hai tay	ハ長調の分散和音・両手
 Rất nhiều bài hát quen thuộc chỉ cần ba hợp âm này.	よく知られた歌の多くは、この3つのコードだけで弾けます。
 Rất tốt!	とてもよくできました！
 Rừng thu	秋の森
@@ -586,6 +663,7 @@ Si	シ
 Si giáng và Fa trưởng	シ♭とヘ長調
 Sol	ソ
 Sol thấp, rồi hai tay cùng ở thế Sol	低いソ、そして両手でソのポジション
+Sol trưởng	ト長調
 Sol trưởng có nốt nào là phím đen?	ト長調で黒鍵になる音はどれ？
 Sol♯	ソ♯
 Sonatina là bản sonata nhỏ. Muzio Clementi, nghệ sĩ dương cầm cùng thời với Mozart, viết sáu sonatina op. 36 cho học trò. Đến nay người học đàn khắp nơi vẫn chơi chúng.	ソナチネは小さなソナタです。モーツァルトと同じ時代のピアニスト、ムツィオ・クレメンティは、生徒のために6つのソナチネ Op. 36 を書きました。今でも世界中でピアノを習う人たちに弾かれています。
@@ -617,6 +695,7 @@ Tay trái chơi các móc đơn đều đặn và nhẹ hơn, để giai điệu
 Tay trái chơi hợp âm bằng ngón 5, 3, 1. Hợp âm Đô là Đô, Mi, Sol; hợp âm Fa là Fa, La, Đô; hợp âm Sol là Sol, Si, Rê.	左手は5、3、1の指でコードを弾きます。ドのコードはド・ミ・ソ、ファのコードはファ・ラ・ド、ソのコードはソ・シ・レです。
 Tay trái cũng có thế Sol. Ngón 5 đặt lên Sol thấp, thấp hơn Sol của tay phải hai quãng tám. Các ngón 4, 3, 2, 1 nằm trên La, Si, Đô, Rê.	左手にもソのポジションがあります。5の指を、右手のソより2オクターブ低いソにのせます。4、3、2、1の指はラ、シ、ド、レにのせます。
 Tay trái giữ nốt dài, tay phải hát giai điệu	左手は長い音、右手はメロディを歌う
+Tay trái một nốt, tay phải một nốt, cùng số ngón	左手で1音、右手で1音、同じ指番号で
 Tay trái thường yếu hơn. Chơi chậm và đều, để từng ngón tự đứng vững.	左手はたいてい右手より弱いものです。ゆっくり均等に弾いて、1本1本の指をしっかりさせましょう。
 Tay trái thật nhẹ, để các móc đơn tay phải trôi như dòng nước.	左手はとても軽く。右手の8分音符が水の流れのように進むように。
 Tay trái thế Sol	左手のソのポジション
@@ -636,6 +715,7 @@ Thêm phím đen	黒鍵を追加
 Thăng, giáng và bình ngay trong ô nhịp	小節の中のシャープ、フラット、ナチュラル
 Thư viện hợp âm	コードライブラリ
 Thả lỏng cổ tay	手首の力をぬく
+Thấp, cao, giữa, cao, cổ tay xoay nhẹ	低・高・中・高、手首を軽く回して
 Thế Fa: tay phải đặt ngón 1 lên Fa, các ngón còn lại trên Sol, La, Si giáng, Đô. Tay trái đặt ngón 5 lên Fa thấp. Ngón 4 tay phải và ngón 2 tay trái chạm phím đen.	ファのポジション：右手は1の指をファに、ほかの指をソ、ラ、シ♭、ドにのせます。左手は5の指を低いファにのせます。右手の4の指と左手の2の指が黒鍵にふれます。
 Thế La: tay phải đặt ngón 1 lên La, các ngón còn lại trên Si, Đô, Rê, Mi. Tay trái đặt ngón 5 lên La thấp.	ラのポジション：右手は1の指をラに、ほかの指をシ、ド、レ、ミにのせます。左手は5の指を低いラにのせます。
 Thế Mi: tay phải đặt ngón 1 lên Mi, các ngón còn lại trên Fa thăng, Sol, La, Si. Tay trái đặt ngón 5 lên Mi thấp.	ミのポジション：右手の1の指をミにのせ、ほかの指はファ♯、ソ、ラ、シにのせます。左手は5の指を低いミにのせます。
@@ -733,6 +813,7 @@ Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên	はじめ�
 Từ phím có chấm, tìm nốt cách đúng một quãng. Đúng thì leo lên, sai thì trượt xuống một bậc.	丸い点のある鍵から、ちょうどその音程だけ離れた音を探します。正解で登り、不正解で1段すべり落ちます。
 Từ đầu	最初から
 Từng bước một, từ nốt đầu tiên	一歩ずつ、最初の音から
+Từng cặp ngón	2本ずつの指
 Tự chỉnh tốc độ	自動テンポ調整
 Tự đo	自動測定
 Valse nhỏ	小さなワルツ
@@ -780,14 +861,22 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（叙情的）
 {0} điểm kinh nghiệm, {1} ngày liên tiếp	経験値 {0}、{1}日連続
 {0}% · {1} BPM	{0}% · {1} BPM
 {0}, giọng thứ song song {1}	{0}、平行調（短調）{1}
+{0}, tay phải	{0}・右手
+{0}, tay trái	{0}・左手
 {0}/{1} nốt	{0}/{1}音
 {0}/{1} sao	星 {0}/{1}
 {0}/{1} điểm	{0}/{1}点
 Âm giai	スケール
 Âm giai Sol trưởng	ト長調のスケール
+Âm giai Sol trưởng, hai tay	ト長調のスケール・両手
+Âm giai ngược chiều	反進行のスケール
 Âm giai này chưa có gợi ý số ngón.	このスケールにはまだ指づかいのヒントがありません。
+Âm giai nửa cung	半音階
 Âm giai trưởng	長音階
+Âm giai {0}, tay phải	{0}のスケール・右手
+Âm giai {0}, tay trái	{0}のスケール・左手
 Âm giai Đô trưởng	ハ長調のスケール
+Âm giai Đô trưởng, hai tay	ハ長調のスケール・両手
 Âm lượng	音量
 Âm thanh (.m4a)	音声 (.m4a)
 Ô cuối thường ngắn đi đúng bằng ô lấy đà, để hai ô ghép lại thành một ô đủ phách.	最後の小節は、たいてい弱起の小節の分だけ短くなっています。2つを合わせて、ちょうど1小節になります。
@@ -809,6 +898,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（叙情的）
 Đi bộ và chạy	あるいて、はしって
 Đi dạo	おさんぽ
 Đi lên	上行
+Đi lên rồi đi xuống, mỗi ngón chạm phím rõ ràng	上がって下がる、どの指もはっきり打鍵
 Đi xuống	下行
 Đi xuống thì ngược lại: chơi Đô, Si, La, Sol, Fa bằng 5, 4, 3, 2, 1, rồi ngón 3 vắt qua ngón cái xuống Mi. Ngón tay: 5 4 3 2 1 3 2 1.	下りはその逆です。ド、シ、ラ、ソ、ファを5、4、3、2、1で弾き、そこから3の指が親指を越えてミへ。指使い：5 4 3 2 1 3 2 1。
 Điểm	スコア
@@ -842,6 +932,9 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（叙情的）
 Đô giữa là phím trắng ngay bên trái nhóm hai phím đen ở giữa đàn. Trên khuông khóa Sol, nó nằm trên một dòng kẻ phụ ngay dưới khuông.	真ん中のドは、鍵盤の真ん中にある2つの黒鍵のすぐ左の白鍵です。ト音記号の五線では、五線のすぐ下の加線の上に書かれます。
 Đô thăng nằm ngay dưới Rê, như bậc thang cuối cùng dẫn về nhà. Trong bài “Bình minh”, tay trái chơi Đô thăng ở ô thứ tư.	ド♯はレのすぐ下にあり、家へ帰る最後の一段のようです。「夜明け」では、左手が4小節目でド♯を弾きます。
 Đô thứ gồm những nốt nào?	ハ短調にはどんな音がある？
+Đô trưởng	ハ長調
+Đô trưởng thế gốc, đảo 1, đảo 2 rồi lên quãng tám	ハ長調の基本形、第1転回形、第2転回形、そして1オクターブ上へ
+Đô trưởng, hai tay đi ra xa rồi về, cùng số ngón	ハ長調、両手を外へ広げて戻る、同じ指番号で
 Đô trưởng, một quãng tám	ハ長調・1オクターブ
 Đô và Rê	ドとレ
 Đô, Rê, Mi	ド、レ、ミ
@@ -857,6 +950,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（叙情的）
 Đảo 1 của C có nốt thấp nhất là gì?	Cの第1転回形で、いちばん低い音は？
 Đảo hợp âm	コードの転回
 Đảo hợp âm là đổi nốt thấp nhất, các nốt vẫn như cũ. Nhờ đó tay di chuyển ít hơn khi chuyển hợp âm.	転回とは、構成音はそのままで一番低い音を入れ替えることです。コードを替えるとき、手の動きが少なくてすみます。
+Đảo hợp âm, tay phải	コードの転回・右手
+Đảo hợp âm, tay trái	コードの転回・左手
 Đảo {0}	第{0}転回形
 Đặt ngón 1 tay phải lên Đô giữa, các ngón còn lại nằm nhẹ trên Rê, Mi, Fa, Sol.	右手の1の指を真ん中のドにのせ、ほかの指はレ、ミ、ファ、ソに軽くのせましょう。
 Đếm chậm: “một-i-và-a, hai-i-và-a”. Mỗi tiếng đếm là một móc kép.	ゆっくり数えましょう：「イチ・イ・ト・ア、ニ・イ・ト・ア」。1つの音節が16分音符1つです。
@@ -879,6 +974,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（叙情的）
 Đọc đúng 20 nốt trên khuông nhạc	五線譜の音を20個正解
 Đồng cỏ	草原
 Đồng hồ tích tắc	チクタクとけい
+Đổi ngón trên một phím	同じ鍵盤で指替え
 Đổi pedal theo kiểu “pedal sau”: tay nhấn hợp âm mới trước, rồi ngay sau đó chân nhả lên và đạp xuống lại. Hợp âm cũ tắt đi, còn hợp âm mới được giữ lại mà không bị đứt tiếng.	ペダルは「あと踏み」で踏みかえます。まず手で新しい和音を弾き、そのすぐあとで足を上げて、また踏みます。前の和音は消え、新しい和音はとぎれずにのびます。
 Đổi thế tay	ポジション移動
 Độ cao	高さ

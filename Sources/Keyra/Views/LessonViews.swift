@@ -163,26 +163,97 @@ private struct StepCell: View {
 struct PieceBrowser: View {
     @Environment(AppModel.self) private var model
     let pieces: [Piece]
+    /// When given, the list is grouped by level, with a warm-up suggestion on top.
+    var levels: [DrillLevel] = []
     @State private var selection: String?
+    @State private var openLevels: Set<String> = []
 
-    private var piece: Piece? { pieces.first { $0.id == selection } ?? pieces.first }
+    private var piece: Piece? { pieces.first { $0.id == selection } ?? warmUp.first ?? pieces.first }
+
+    private var warmUp: [Piece] {
+        guard !levels.isEmpty else { return [] }
+        let day = Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0
+        return FingerDrills.warmUp(levels: levels, completed: model.data.completed, day: day)
+    }
 
     var body: some View {
         HStack(spacing: 0) {
             ScrollView {
                 VStack(spacing: 10) {
-                    ForEach(pieces) { item in
-                        PieceRow(piece: item, isSelected: item.id == piece?.id) { selection = item.id }
+                    if levels.isEmpty {
+                        ForEach(pieces) { item in
+                            PieceRow(piece: item, isSelected: item.id == piece?.id) { selection = item.id }
+                        }
+                    } else {
+                        sectionTitle(L("Khởi động hôm nay"), detail: L("Ba bài ngắn trước khi vào học"))
+                        ForEach(warmUp) { item in
+                            PieceRow(piece: item, isSelected: item.id == piece?.id) { selection = item.id }
+                        }
+                        ForEach(levels) { level in
+                            levelHeader(level)
+                            if openLevels.contains(level.id) {
+                                ForEach(level.pieces) { item in
+                                    PieceRow(piece: item, isSelected: item.id == piece?.id) { selection = item.id }
+                                }
+                            }
+                        }
                     }
                 }
                 .padding(16)
             }
             .frame(width: 300)
-            .onAppear { if let requested = model.takeRequestedPiece() { selection = requested } }
+            .onAppear {
+                if let requested = model.takeRequestedPiece() { selection = requested }
+                // Open the level being worked on, and the one holding the chosen exercise.
+                let current = levels.first { $0.pieces.contains { !model.data.completed.contains($0.id) } } ?? levels.last
+                openLevels = Set([current?.id, levels.first { $0.pieces.contains { $0.id == selection } }?.id].compactMap { $0 })
+            }
             if let piece {
                 LessonPlayer(piece: piece).id(piece.id).frame(maxWidth: .infinity)
             }
         }
+    }
+}
+
+extension PieceBrowser {
+    private func sectionTitle(_ title: String, detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.title3.bold())
+            Text(detail).font(.callout).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 6)
+    }
+
+    private func levelHeader(_ level: DrillLevel) -> some View {
+        let done = level.pieces.filter { model.data.completed.contains($0.id) }.count
+        let isOpen = openLevels.contains(level.id)
+        return Button {
+            withAnimation(.snappy) {
+                if isOpen { openLevels.remove(level.id) } else { openLevels.insert(level.id) }
+            }
+        } label: {
+            HStack(alignment: .top, spacing: 8) {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .bold))
+                    .rotationEffect(.degrees(isOpen ? 90 : 0))
+                    .padding(.top, 5)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(level.title).font(.headline)
+                    Text(level.detail).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                }
+                Spacer(minLength: 4)
+                Text("\(done)/\(level.pieces.count)")
+                    .font(.caption.bold()).monospacedDigit()
+                    .padding(.horizontal, 8).padding(.vertical, 3)
+                    .background((done == level.pieces.count ? Color(hex: 0x1D8A72) : model.tint).opacity(0.18), in: Capsule())
+                    .padding(.top, 2)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .padding(.top, 10)
+        }
+        .buttonStyle(.plain)
     }
 }
 

@@ -18,17 +18,21 @@ App chờ bạn nhấn đúng	ऐप सही की का इंतज़ा�
 App hiện tên hợp âm bạn đang bấm.	ऐप आपके दबाए कॉर्ड का नाम दिखाता है।
 App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.	USB केबल लगाते ही ऐप खुद पहचान लेता है। तब तक आप माउस से बजा सकते हैं।
 App đang nhận tín hiệu từ đàn.	ऐप को कीबोर्ड से सिग्नल मिल रहा है।
+Ba bài ngắn trước khi vào học	पाठ से पहले तीन छोटे अभ्यास
 Ba chú chim	तीन चिड़ियाँ
 Ba hợp âm	तीन कॉर्ड
 Ba hợp âm bậc 1, 4 và 5 đủ để đệm rất nhiều bài hát. Trong Đô trưởng đó là C, F và G.	कॉर्ड I, IV और V से बहुत-से गाने बजाए जा सकते हैं। C मेजर में ये C, F और G हैं।
 Ba ngày liền	लगातार तीन दिन
 Ba ngón 1, 2, 3 của tay phải nằm trên Đô, Rê, Mi.	दाएँ हाथ की उँगलियाँ 1, 2 और 3, C, D और E पर रहती हैं।
+Ba ngón 1-3-5 rồi hai ngón 2-4	पहले उँगलियाँ 1-3-5, फिर 2-4
 Ba ngón đầu và nốt đi lên, đi xuống	पहली तीन उँगलियाँ, ऊपर और नीचे जाते नोट
 Ba nốt cùng vang lên một lúc	तीन नोट एक साथ बजते हैं
 Ba sao cần chơi Theo nhịp ở tốc độ 100% và gần như không sai.	तीन सितारों के लिए “ताल के साथ” मोड में 100% स्पीड पर लगभग बिना गलती बजाएँ।
 Bach và cuốn sổ của Anna Magdalena	बाख और अन्ना मैग्डालेना की नोटबुक
 Bass Alberti là kiểu rải rất quen thuộc trong nhạc thời Mozart: thấp, cao, giữa, cao. Với hợp âm Đô là Đô, Sol, Mi, Sol, ngón 5, 1, 3, 1.	अल्बर्टी बास मोत्ज़ार्ट के ज़माने के संगीत में बहुत आम टूटे कॉर्ड का पैटर्न है: नीचा, ऊँचा, बीच का, ऊँचा। C कॉर्ड के लिए यह C, G, E, G है, उँगलियाँ 5, 1, 3, 1।
 Bass Alberti và Sonatina op. 36 số 1	अल्बर्टी बास और सोनाटीना Op. 36 नंबर 1
+Bass Alberti, tay trái	अल्बर्टी बास, बायाँ हाथ
+Bass và hợp âm, tay trái	बास और कॉर्ड, बायाँ हाथ
 Biến tấu “Ah! vous dirai-je, maman”	“Ah! vous dirai-je, maman” पर वेरिएशन
 Biểu diễn	परफ़ॉर्म
 Biểu diễn: chơi một lèo như trên sân khấu, không gợi ý, chấm điểm ở cuối bài.	परफ़ॉर्म: मंच की तरह शुरू से आख़िर तक लगातार बजाएँ, कोई संकेत नहीं, अंक आख़िर में मिलेंगे।
@@ -59,6 +63,7 @@ Bài đọc nhanh không tính sao. Bấm Bài khác để đọc tiếp.	सा
 Bài ở giọng Sol trưởng thường kết thúc ở nốt Sol, nghe như về đến nhà.	G मेजर का पीस अक्सर G पर ख़त्म होता है, जैसे घर लौट आए हों।
 Bài “Au clair de la lune” là một bài dân ca Pháp mà trẻ em nào ở Pháp cũng biết.	“Au clair de la lune” एक फ़्रांसीसी लोकगीत है, जिसे फ़्रांस का हर बच्चा जानता है।
 Bàn tay cong tròn như đang cầm một quả cam nhỏ. Chạm phím bằng đầu ngón, cổ tay không gập xuống.	हाथ को ऐसे गोल रखें जैसे एक छोटा संतरा पकड़ा हो। उँगलियों के सिरों से की छुएँ, कलाई नीचे न झुकने दें।
+Bàn tay mở rộng, nhảy xa và bấm nhiều nốt cùng lúc	खुला हाथ, लंबी छलाँगें और एक साथ कई नोट
 Bây giờ hai tay thay phiên nhau: tay phải hỏi, tay trái đáp.	अब दोनों हाथ बारी-बारी से बजाते हैं: दायाँ हाथ सवाल पूछता है, बायाँ हाथ जवाब देता है।
 Bình minh	भोर
 Bù độ trễ: {0} ms	लेटेंसी भरपाई: {0} ms
@@ -83,6 +88,7 @@ Bấm hợp âm	कॉर्ड दबाएँ
 Bấm đúng 10 hợp âm	10 कॉर्ड सही दबाएँ
 Bấm đúng hợp âm để đặt một tầng. Bạn có 90 giây.	सही कॉर्ड दबाकर एक मंज़िल जोड़ें। आपके पास 90 सेकंड हैं।
 Bậc I, IV, V	डिग्री I, IV, V
+Bậc thang	सीढ़ी
 Bật nguồn đàn, nếu đàn có công tắc.	अगर कीबोर्ड में स्विच है तो उसे चालू करें।
 Bật nhịp trống ở thanh công cụ để chơi cùng.	साथ बजाने के लिए टूलबार में ड्रम बीट चालू करें।
 Bắn hạ quái vật bằng tên nốt	नोट के नाम से राक्षसों को मार गिराएँ
@@ -93,6 +99,7 @@ Bắt đầu	शुरू करें
 Bắt đầu bằng ngón út	छोटी उँगली से शुरू करें
 Bắt đầu lại	फिर से शुरू करें
 Bắt đầu thật chậm ở chế độ Theo nhịp, rồi tăng tốc độ dần khi đã đều tay.	“ताल के साथ” मोड में बहुत धीरे शुरू करें, फिर हाथ सधने पर धीरे-धीरे स्पीड बढ़ाएँ।
+Bắt đầu từ ngón út, đi xuống rồi quay lên	छोटी उँगली से शुरू करें, नीचे जाएँ फिर वापस ऊपर
 Bắt đầu từ {0}, phím có chấm tròn.	{0} से शुरू करें, जिस की पर बिंदु है।
 Bốn nốt trong một phách	एक बीट में चार नोट
 Bốn việc nhỏ mỗi ngày	रोज़ चार छोटे काम
@@ -129,6 +136,8 @@ Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau s�
 Chơi lại từ đầu	शुरू से बजाएँ
 Chơi mà học	खेलते-खेलते सीखें
 Chơi một câu ở Đô trưởng rồi ở La thứ, và lắng nghe màu sắc khác nhau.	एक वाक्य C मेजर में और फिर A माइनर में बजाएँ, और दोनों के अलग रंग को सुनें।
+Chơi nhanh mà vẫn đều, tăng tốc độ từng chút một	तेज़ पर बराबर बजाएँ, धीरे-धीरे गति बढ़ाएँ
+Chơi năm ngón rồi dời cả bàn tay lên một phím trắng	पाँचों उँगलियाँ बजाएँ, फिर पूरा हाथ एक सफ़ेद की ऊपर ले जाएँ
 Chơi theo tiếng gõ	टैप की आवाज़ के साथ बजाएँ
 Chơi thêm vài lượt Theo nhịp để sổ có nhận xét.	“ताल के साथ” मोड में कुछ बार और बजाएँ ताकि डायरी में सुझाव आ सकें।
 Chơi thử	आज़माएँ
@@ -183,6 +192,12 @@ Cả hai tay	दोनों हाथ
 Cả hai tay đều ở thế Đô: tay phải bắt đầu từ Đô giữa, tay trái từ Đô thấp.	दोनों हाथ C पोज़िशन में हैं: दायाँ हाथ मिडिल C से शुरू होता है, बायाँ हाथ लो C से।
 Cảm âm	कान की ट्रेनिंग
 Cấp	लेवल
+Cấp 1: Làm quen năm ngón	लेवल 1: पाँच उँगलियों से परिचय
+Cấp 2: Ngón độc lập	लेवल 2: स्वतंत्र उँगलियाँ
+Cấp 3: Chạy ngón kiểu Hanon	लेवल 3: Hanon शैली के रन
+Cấp 4: Luồn ngón và âm giai	लेवल 4: अँगूठा पार कराना और स्केल
+Cấp 5: Hợp âm, rải và quãng	लेवल 5: कॉर्ड, आर्पेजियो और इंटरवल
+Cấp 6: Tốc độ và sức bền	लेवल 6: गति और सहनशक्ति
 Cấp {0}	लेवल {0}
 Cấp {0}, {1} điểm	लेवल {0}, {1} अंक
 Cần đàn có cảm ứng lực.	कीबोर्ड में टच-सेंसिटिव (वेलोसिटी) होना चाहिए।
@@ -233,6 +248,7 @@ Dừng ghi	रिकॉर्डिंग रोकें
 Dừng và lưu	रोकें और सहेजें
 Fa	फ़ा
 Fa thăng và Sol trưởng	F शार्प और G मेजर
+Fa trưởng	F मेजर
 Fa♯	फ़ा♯
 File MIDI bị hỏng hoặc thiếu dữ liệu.	MIDI फ़ाइल खराब है या उसमें डेटा कम है।
 File dùng kiểu thời gian SMPTE, app chưa hỗ trợ.	फ़ाइल में SMPTE टाइमिंग है, ऐप अभी इसे सपोर्ट नहीं करता।
@@ -271,6 +287,7 @@ Giữa p và f còn có mp (mezzo piano, hơi nhỏ) và mf (mezzo forte, hơi t
 Guitar	गिटार
 Guitar điện	इलेक्ट्रिक गिटार
 Gõ cửa	दरवाज़े पर दस्तक
+Gõ từng ngón	हर उँगली से थपकी
 Gõ đúng 3 mẫu tiết tấu	3 रिदम पैटर्न सही टैप करें
 Gần được rồi, thử lại nhé	बस थोड़ा और, फिर कोशिश करें
 Gặp một dấu hóa, hãy nhìn tiếp đến hết ô nhịp: nốt cùng tên phía sau cũng bị ảnh hưởng.	कोई एक्सिडेंटल दिखे तो बार के आख़िर तक देखें: उसी नाम के बाद वाले नोट भी बदल जाते हैं।
@@ -280,16 +297,31 @@ Gợi ý phím	की संकेत
 Gợi ý vị trí	जगह का संकेत
 Hai dấu thăng: Fa thăng và Đô thăng	दो शार्प: F शार्प और C शार्प
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	पास की दो कीज़ में बस एक नोट का फ़र्क होता है, इसलिए इनके बीच आना-जाना बहुत सहज लगता है।
+Hai ngón bấm cùng lúc, hai nốt kêu đều nhau	दो उँगलियाँ एक साथ, दोनों नोट बराबर आवाज़ में
+Hai ngón cái cùng bắt đầu, hai tay đi ra xa rồi về	दोनों अँगूठे साथ शुरू करें, हाथ दूर जाएँ और लौटें
+Hai ngón cạnh nhau thay phiên, nhấc ngón lên rõ ràng	पास की दो उँगलियाँ बारी-बारी से, हर उँगली साफ़ उठाएँ
+Hai ngón thay nhau thật nhanh và đều	दो उँगलियाँ तेज़ी और बराबरी से बारी-बारी
 Hai ngón yếu nhất, chơi chậm và nhẹ	सबसे कमज़ोर दो उँगलियाँ, धीरे और हल्के से बजाएँ
+Hai nốt cùng lúc	एक साथ दो नोट
+Hai nốt cùng lúc, dời dần lên rồi xuống	एक साथ दो नोट, धीरे-धीरे ऊपर फिर नीचे
 Hai phách lớn, mỗi phách ba móc đơn	दो बड़ी बीट, हर बीट में तीन क्वेवर
 Hai phím sát nhau, kể cả phím đen, cách nhau nửa cung. Hai nửa cung là một cung. E–F và B–C không có phím đen ở giữa nên chỉ cách nửa cung.	सटी हुई दो कीज़, काली भी, सेमीटोन दूर होती हैं। दो सेमीटोन मिलकर एक टोन बनते हैं। E–F और B–C के बीच काली की नहीं है, इसलिए वे सिर्फ़ सेमीटोन दूर हैं।
+Hai quãng tám lên và xuống	दो ऑक्टेव ऊपर और नीचे
+Hai quãng tám, hai ngón cái luồn cùng lúc	दो ऑक्टेव, दोनों अँगूठे एक साथ पार
+Hai quãng tám, hai tay cách một quãng tám	दो ऑक्टेव, हाथ एक ऑक्टेव के अंतर से
+Hai quãng tám, ngón cái luồn mềm	दो ऑक्टेव, अँगूठा नरमी से पार
+Hai quãng tám, nhớ Fa thăng ở cả hai tay	दो ऑक्टेव, दोनों हाथों में F शार्प याद रखें
 Hai tay	दोनों हाथ
+Hai tay cách một quãng tám, lên rồi xuống	हाथ एक ऑक्टेव के अंतर से, ऊपर फिर नीचे
 Hai tay cùng lúc	दोनों हाथ साथ में
 Hai tay cùng nốt, cách một quãng tám	दोनों हाथ एक ही नोट पर, एक ऑक्टेव के अंतर से
+Hai tay ngược chiều	विपरीत दिशा में दोनों हाथ
+Hai tay thay phiên	हाथ बारी-बारी से
 Hai tay thay phiên nhau	दोनों हाथ बारी-बारी से
 Hai tay thế Sol	दोनों हाथ G पोज़िशन में
 Hai tay độc lập	दोनों हाथ आज़ाद
 Hai đường thẳng mở rộng dần là crescendo: chơi to dần. Hai đường khép lại là diminuendo: chơi nhỏ dần.	खुलती हुई दो लाइनें crescendo हैं: धीरे-धीरे तेज़ बजाएँ। सिमटती हुई दो लाइनें diminuendo हैं: धीरे-धीरे धीमा बजाएँ।
+Hanon số 1, hai tay	Hanon नंबर 1, दोनों हाथ
 Hanon số 1, tay phải	Hanon नंबर 1, दायाँ हाथ
 Hanon số 1, tay trái	Hanon नंबर 1, बायाँ हाथ
 Harpsichord	हार्प्सीकॉर्ड
@@ -297,6 +329,7 @@ Hiện	दिखाएँ
 Hiện số nửa cung (dễ hơn)	सेमीटोन की गिनती दिखाएँ (आसान)
 Hiện tên nốt	नोट के नाम दिखाएँ
 Hoàn thành	पूरा हुआ
+Hoàn thành 11 bài luyện ngón đầu tiên	पहले 11 उँगली अभ्यास पूरे करें
 Hoàn thành mọi bài luyện ngón	सभी उँगली अभ्यास पूरे करें
 Hoàn thành một bài hát	एक गाना पूरा करें
 Hoàn thành một vòng hợp âm	एक कॉर्ड प्रोग्रेशन पूरा करें
@@ -320,6 +353,7 @@ Hợp âm ba	ट्रायड
 Hợp âm ba gồm ba nốt cách nhau một bậc, chồng lên nhau. Trên khuông, ba nốt nằm trên ba dòng kẻ liền nhau hoặc trong ba khe liền nhau, như một người tuyết nhỏ.	ट्रायड तीन नोटों से बनता है जो एक-एक नोट छोड़कर एक के ऊपर एक रखे होते हैं। स्टाफ़ पर तीनों नोट लगातार तीन लाइनों पर या लगातार तीन स्पेस में होते हैं, किसी छोटे स्नोमैन की तरह।
 Hợp âm ba nốt	तीन नोट का कॉर्ड
 Hợp âm không nhất thiết phải chơi cùng lúc. Chơi lần lượt từng nốt, ta có hợp âm rải, nghe mềm mại và chuyển động.	कॉर्ड को एक साथ बजाना ज़रूरी नहीं। नोटों को एक-एक करके बजाएँ तो टूटा कॉर्ड (आर्पेजियो) बनता है, जो कोमल और बहता हुआ लगता है।
+Hợp âm rải kiểu Alberti, tay phải	अल्बर्टी शैली के टूटे कॉर्ड, दायाँ हाथ
 Hợp âm rải và bass Alberti	टूटे कॉर्ड और अल्बर्टी बास
 Hợp âm rải, tay phải	आर्पेजियो, दायाँ हाथ
 Hợp âm rải, tay trái	आर्पेजियो, बायाँ हाथ
@@ -364,12 +398,15 @@ Không đổi được âm thanh	साउंड बदला नहीं ज�
 Khúc hoan ca	Ode to Joy
 Khúc hoan ca là giai điệu trong Bản giao hưởng số 9 của Beethoven.	Ode to Joy बीथोवेन की नौवीं सिम्फ़नी की एक धुन है।
 Khớp {0}	मैच {0}
+Khởi động hôm nay	आज का वार्म-अप
 Khởi động: tìm đúng 15 nốt	वार्म-अप: 15 नोट सही खोजें
 Kiểu đệm	संगत की शैली
 Kèn đồng diễu hành	बैंड-बाजे की परेड
 Kỷ lục {0}	रिकॉर्ड {0}
 La	ला
 La thứ	A माइनर
+La thứ hoà âm	A हार्मोनिक माइनर
+La trưởng	A मेजर
 La, Si, Đô cao và Rê cao	A, B, हाई C और हाई D
 La♯	ला♯
 Leo cầu thang	सीढ़ियाँ चढ़ना
@@ -386,8 +423,12 @@ Luyện tập	अभ्यास
 Luyện tổng cộng 60 phút	कुल 60 मिनट अभ्यास करें
 Luồn ngón 1 dưới ngón 3, không nhấc khuỷu tay	उँगली 1 को उँगली 3 के नीचे से निकालें, कोहनी न उठाएँ
 Luồn ngón cái	अँगूठा पार कराना
+Luồn ngón cái dưới ngón 4	अँगूठा उँगली 4 के नीचे से
 Luồn ngón cái, tay phải	अँगूठा पार कराना, दायाँ हाथ
+Luồn ngón cái, tay trái	अँगूठा पार कराना, बायाँ हाथ
 Làm lại	फिर से करें
+Láy ngón {0}-{1}	ट्रिल {0}-{1}
+Lên ba nốt, lùi một nốt	तीन नोट ऊपर, एक पीछे
 Lên cầu thang	सीढ़ियाँ चढ़ो
 Lên một quãng tám	एक ऑक्टेव ऊपर
 Lên nửa cung	सेमीटोन ऊपर
@@ -409,6 +450,8 @@ Lực nhấn {0}/127	वेलोसिटी {0}/127
 Mi	मी
 Mi thứ	E माइनर
 Mi thứ có cùng hóa biểu với Sol trưởng: một dấu thăng, Fa thăng. Nhưng giai điệu xoay quanh nốt Mi, nên nghe trầm và buồn như La thứ.	E माइनर का की सिग्नेचर G मेजर जैसा ही है: एक शार्प, F शार्प। पर धुन E के आसपास घूमती है, इसलिए यह A माइनर की तरह गहरी और उदास लगती है।
+Mi thứ hoà âm	E हार्मोनिक माइनर
+Mi trưởng	E मेजर
 Minuet in G, hai tay	Minuet in G, दोनों हाथ
 Minuet là điệu nhảy: hơi nhấn phách một, để phách hai và ba nhẹ như bước chân lướt.	मिनुएट एक नृत्य है: पहली बीट पर हल्का ज़ोर दें, दूसरी और तीसरी बीट फिसलते कदमों की तरह हल्की रखें।
 Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	मुफ़्त। इसमें गर्म और मुलायम अकूस्टिक पियानो (Soft Piano) है।
@@ -423,9 +466,12 @@ Mèo con rón rén	दबे पाँव बिल्ली का बच्च
 Móc kép	सेमीक्वेवर
 Móc đơn	क्वेवर
 Móc đơn liền tiếng trên hợp âm êm	कोमल कॉर्ड पर जुड़े हुए क्वेवर
+Mười ngón vàng	दस सुनहरी उँगलियाँ
 Mạng	जान
 Mạnh	तेज़
 Mạnh hay nhẹ	तेज़ या धीमा
+Mẫu chạy ngón {0}	उँगली रन पैटर्न {0}
+Mẫu chạy ngón {0}, hai tay	उँगली रन पैटर्न {0}, दोनों हाथ
 Mẫu khác	दूसरा पैटर्न
 Mỗi bài một ý mới: đọc nốt, đếm phách, rồi chơi bằng cả hai tay. Đọc lý thuyết, nghe mẫu, rồi tự chơi để nhận sao.	हर पाठ में एक नई बात: नोट पढ़ना, बीट गिनना, फिर दोनों हाथों से बजाना। थ्योरी पढ़ें, नमूना सुनें, फिर खुद बजाकर सितारे पाएँ।
 Mỗi bài tập của bài trước cần ít nhất một sao.	पिछले पाठ की हर धुन में कम से कम एक सितारा चाहिए।
@@ -435,11 +481,16 @@ Mỗi lần bạn chơi xong một bài, app ghi lại độ chính xác, ô nh�
 Mỗi lần một bài mới chỉ dùng những gì bạn đã học. Nhìn qua một lượt rồi chơi luôn.	हर बार एक नई धुन, जिसमें सिर्फ़ वही है जो आप सीख चुके हैं। एक बार नज़र डालें, फिर सीधे बजाएँ।
 Mỗi ngày một chút cho mười ngón tay	दसों उँगलियों के लिए रोज़ थोड़ा-थोड़ा
 Mỗi ngón có một số: ngón cái là 1, ngón trỏ 2, ngón giữa 3, ngón áp út 4, ngón út 5. Hai tay đánh số giống nhau.	हर उँगली का एक नंबर है: अँगूठा 1, तर्जनी 2, बीच की उँगली 3, अनामिका 4, छोटी उँगली 5। दोनों हाथों में नंबर एक जैसे हैं।
+Mỗi ngón gõ bốn lần, các ngón khác nằm yên trên phím	हर उँगली चार बार, बाक़ी उँगलियाँ की पर स्थिर
+Mỗi ngón một phím ở thế Đô, chậm và đều	C पोज़िशन में हर उँगली एक की पर, धीमे और बराबर
+Mỗi ngón tự đi một mình, các ngón khác không bị kéo theo	हर उँगली अकेले चले, बाक़ी साथ न खिंचें
+Mỗi phím bốn lần với ngón 4-3-2-1, nhẹ và nhanh	हर की चार बार उँगलियों 4-3-2-1 से, हल्के और तेज़
 Mỗi phím một file…	हर की के लिए एक फ़ाइल…
 Mỗi quãng đúng là một bước lên đỉnh	हर सही इंटरवल शिखर की ओर एक कदम है
 Một dấu giáng ở đầu khuông, trên dòng kẻ Si, là hóa biểu của Fa trưởng: mọi nốt Si trong bài đều là Si giáng.	स्टाफ़ की शुरुआत में B लाइन पर एक फ़्लैट, F मेजर का की सिग्नेचर है: पीस का हर B, B फ़्लैट है।
 Một file cho cả đàn…	पूरे कीबोर्ड के लिए एक फ़ाइल…
 Một giờ	एक घंटा
+Một mẫu tám nốt dời dần lên rồi xuống, chơi chậm trước khi nhanh	आठ नोट का पैटर्न धीरे-धीरे ऊपर फिर नीचे, तेज़ से पहले धीमे
 Một số đàn cần driver từ trang web của hãng.	कुछ कीबोर्ड को निर्माता की वेबसाइट से ड्राइवर चाहिए।
 Một tuần	एक सप्ताह
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	4/4 की एक बार में कितने क्वेवर (आठवें नोट) आते हैं?
@@ -448,6 +499,7 @@ Mở rộng bàn tay	हाथ फैलाना
 Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo cả cánh tay.	हाथ को पंखे की तरह अँगूठे से खोलें, पूरी बाँह को न खींचें।
 Mở thư mục plug-in	प्लग-इन फ़ोल्डर खोलें
 Mở trang web	वेबसाइट खोलें
+Mở và khép bàn tay	हाथ खोलना और बंद करना
 Nghe	सुनें
 Nghe lại	फिर सुनें
 Nghe lại bạn chơi	अपना बजाया सुनें
@@ -466,12 +518,22 @@ Nghe đếm…	गिनती सुनें…
 Nghe, rồi chơi lại.	सुनें, फिर बजाएँ।
 Nghìn nốt	हज़ार नोट
 Nghĩ đến một người đang hát: thở ở cuối câu, và đừng chơi mọi nốt to như nhau.	किसी गाते हुए व्यक्ति के बारे में सोचें: वाक्य के आख़िर में साँस लें, और हर नोट एक जितना तेज़ न बजाएँ।
+Ngón 1 và 5 cùng lúc, rồi khép dần vào giữa	उँगली 1 और 5 एक साथ, फिर धीरे-धीरे बीच की ओर
+Ngón 1 và 5 mở rộng, cổ tay nảy nhẹ	उँगली 1 और 5 फैली हुई, कलाई हल्की उछले
 Ngón 3 vắt qua	उँगली 3 ऊपर से पार
 Ngón 3 vắt qua bằng một vòng nhẹ phía trên ngón cái, bàn tay chỉ xoay rất ít.	उँगली 3 अँगूठे के ऊपर से एक हल्के घेरे में पार जाती है, हाथ बस ज़रा-सा घूमता है।
 Ngón 4 và 5, tay phải	उँगली 4 और 5, दायाँ हाथ
 Ngón 4 và 5, tay trái	उँगली 4 और 5, बायाँ हाथ
+Ngón 4-3-2-1 lần lượt trên cùng một phím	उँगलियाँ 4-3-2-1 बारी-बारी से एक ही की पर
+Ngón cái luồn dưới, ngón 3 và 4 vắt qua, bàn tay đi xa	अँगूठा नीचे से, उँगली 3 और 4 ऊपर से, हाथ दूर तक जाए
+Ngón cái làm trụ	अँगूठा धुरी बने
+Ngón cái quay lại sau mỗi ngón, cổ tay không lắc	हर उँगली के बाद अँगूठा लौटे, कलाई न हिले
+Ngón cái đi sẵn dưới lòng bàn tay trước khi tới phím	की तक पहुँचने से पहले अँगूठा हथेली के नीचे तैयार रहे
+Ngón lẻ, ngón chẵn	विषम उँगलियाँ, सम उँगलियाँ
 Ngón tay đi lên là: 1 2 3 1 2 3 4 5. Giữ cổ tay ngang, không nhô lên khi ngón cái luồn qua, để các nốt đều như những bậc thang.	ऊपर जाते समय उँगलियाँ हैं: 1 2 3 1 2 3 4 5। कलाई सीधी रखें, अँगूठा नीचे से निकलते समय ऊपर न उठे, ताकि नोट सीढ़ी के पायदानों की तरह बराबर रहें।
 Ngón tay ở sát phím và chỉ nhấc lên rất ít, để các nốt chạy đều như những hạt mưa.	उँगलियाँ कीज़ के पास रखें और बस ज़रा-सा उठाएँ, ताकि नोट बारिश की बूँदों की तरह बराबर बहें।
+Ngón út làm trụ	छोटी उँगली धुरी बने
+Ngón út đứng vững, không gập khớp đầu	छोटी उँगली मज़बूत रहे, सिरे का जोड़ न मुड़े
 Ngôn ngữ	भाषा
 Ngũ cung thứ	माइनर पेंटाटोनिक
 Ngũ cung trưởng	मेजर पेंटाटोनिक
@@ -496,7 +558,11 @@ Nhạc lý dễ hiểu	आसान म्यूज़िक थ्योरी
 Nhạc ở giọng Sol trưởng luôn dùng Fa thăng. Thay vì viết dấu thăng trước mỗi nốt Fa, người ta đặt một dấu thăng ở đầu khuông, trên dòng kẻ Fa. Dấu ấy gọi là hóa biểu: mọi nốt Fa trong bài đều là Fa thăng.	G मेजर के संगीत में हमेशा F शार्प होता है। हर F से पहले शार्प लिखने के बजाय, स्टाफ़ की शुरुआत में F लाइन पर एक शार्प लगा दिया जाता है। इसे की सिग्नेचर कहते हैं: पीस का हर F, F शार्प है।
 Nhại theo	नकल करो
 Nhả hết phím	सारी कीज़ छोड़ें
+Nhảy ngón 1-4, 2-5	उँगली छलाँग 1-4, 2-5
+Nhảy qua ngón ở giữa mà không nhấc cả bàn tay	बीच की उँगली छोड़कर छलाँग, पूरा हाथ न उठाएँ
 Nhảy quãng ba, tay phải	तीसरे का उछाल, दायाँ हाथ
+Nhảy quãng ba, tay trái	तीसरे का उछाल, बायाँ हाथ
+Nhảy từ nốt trầm lên hợp âm, mắt không nhìn tay	निचले नोट से कॉर्ड तक छलाँग, हाथों को देखे बिना
 Nhấn Bắt đầu, nghe đếm một ô nhịp rồi chơi theo vạch	शुरू करें दबाएँ, एक बार की गिनती सुनें, फिर लाइन के साथ बजाएँ
 Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.	नई रिकॉर्डिंग दबाकर बजाएँ। रिकॉर्ड करना भूल जाएँ तो भी अभी बजाए 5 मिनट सहेज सकते हैं।
 Nhấn Nghe để bắt đầu.	शुरू करने के लिए सुनें दबाएँ।
@@ -528,6 +594,8 @@ Nhịp hai: hành khúc	दो बीट: मार्च
 Nhớ được 6 vòng Nhại theo	नकल करो के 6 राउंड याद रखें
 Năm 1725, Johann Sebastian Bach tặng vợ là Anna Magdalena một cuốn sổ chép nhạc. Cả nhà chép vào đó những bài nhỏ để học đàn. Minuet in G ở bài 30 cũng nằm trong cuốn sổ này.	1725 में योहान सेबास्टियन बाख ने अपनी पत्नी अन्ना मैग्डालेना को संगीत लिखने की एक नोटबुक दी। पूरा परिवार बजाना सीखने के लिए उसमें छोटे-छोटे पीस उतारता था। पाठ 30 का Minuet in G भी इसी नोटबुक में है।
 Năm bậc thang	पाँच सीढ़ियाँ
+Năm ngón dời tay	पाँच उँगलियाँ खिसकाना
+Năm ngón đi xuống	पाँच उँगलियाँ नीचे की ओर
 Năm ngón ở thế Đô	C पोज़िशन में पाँच उँगलियाँ
 Năm ngón, tay phải	पाँच उँगलियाँ, दायाँ हाथ
 Năm ngón, tay trái	पाँच उँगलियाँ, बायाँ हाथ
@@ -535,6 +603,7 @@ Nếu quên đổi pedal, hai hợp âm trộn vào nhau nghe đục. Trong “C
 Nốt cần ôn thêm: {0}	और अभ्यास चाहिए: {0}
 Nốt gốc	रूट नोट
 Nốt lấy đà	पिकअप नोट
+Nốt lặp đổi ngón	दोहराए नोट, उँगली बदलकर
 Nốt móc kép có hai móc, hoặc hai gạch nối. Nó dài bằng nửa móc đơn, nên bốn móc kép mới bằng một phách.	सेमीक्वेवर में दो झंडियाँ या दो बीम होती हैं। यह क्वेवर से आधा लंबा होता है, इसलिए चार सेमीक्वेवर मिलकर एक बीट बनाते हैं।
 Nốt móc đơn dài nửa phách: hai móc đơn bằng một nốt đen. Hai móc đơn liền nhau thường được nối bằng một gạch ngang.	क्वेवर आधी बीट का होता है: दो क्वेवर एक क्रॉचेट के बराबर। लगातार दो क्वेवर अक्सर एक आड़ी लाइन (बीम) से जुड़े होते हैं।
 Nốt mỗi giây	नोट प्रति सेकंड
@@ -554,6 +623,7 @@ Pedal bên phải dưới chân đàn là pedal ngân. Khi đạp xuống, các 
 Pedal ngân	सस्टेन पेडल
 Phách một là bước chân trái, hơi nhấn; phách hai nhẹ hơn. Nhạc hành khúc cho đoàn diễu hành thường viết ở nhịp này.	पहली बीट बायाँ कदम है, थोड़ा ज़ोर से; दूसरी बीट हल्की। परेड के मार्च अक्सर इसी ताल में लिखे जाते हैं।
 Phát lặp lại	लूप प्ले
+Phím đen ngón 3, phím trắng ngón 1 hoặc 2	काली की उँगली 3 से, सफ़ेद की उँगली 1 या 2 से
 Phím đen đầu tiên	पहली काली की
 Phòng thu	स्टूडियो
 Phòng thu của bạn	आपका स्टूडियो
@@ -569,12 +639,19 @@ Plug-in nhạc cụ (Audio Unit)…	इंस्ट्रूमेंट प्�
 Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	इस प्लग-इन में एडिटर विंडो नहीं है। नीचे की सूची से कोई आवाज़ चुनें।
 Plug-in này trễ thêm khoảng {0} ms.	यह प्लग-इन लगभग {0} ms की देरी जोड़ता है।
 Quay về tiếng có sẵn	बिल्ट-इन आवाज़ों पर लौटें
+Quãng ba kép	डबल थर्ड
+Quãng tám	ऑक्टेव
 Quãng {0}	{0}
 Robert Schumann viết “Album cho tuổi trẻ” op. 68 tặng các con gái của ông. Bài số 1, “Melodie”, là một giai điệu hát nhẹ nhàng trên tay trái chảy đều từng móc đơn.	रॉबर्ट शूमान ने अपनी बेटियों के लिए “युवाओं के लिए एल्बम” Op. 68 लिखा। नंबर 1, “Melodie”, एक कोमल गाती हुई धुन है, जिसके नीचे बायाँ हाथ बराबर क्वेवर में बहता है।
 Rê	रे
+Rê thứ	D माइनर
+Rê thứ hoà âm	D हार्मोनिक माइनर
 Rê trưởng	D मेजर
 Rê♯	रे♯
 Rải	आर्पेजियो
+Rải {0}, tay phải	{0} आर्पेजियो, दायाँ हाथ
+Rải {0}, tay trái	{0} आर्पेजियो, बायाँ हाथ
+Rải Đô trưởng, hai tay	C मेजर आर्पेजियो, दोनों हाथ
 Rất nhiều bài hát quen thuộc chỉ cần ba hợp âm này.	बहुत-से जाने-पहचाने गानों के लिए बस ये तीन कॉर्ड काफ़ी हैं।
 Rất tốt!	बहुत बढ़िया!
 Rừng thu	पतझड़ का जंगल
@@ -586,6 +663,7 @@ Si	सी
 Si giáng và Fa trưởng	B फ़्लैट और F मेजर
 Sol	सोल
 Sol thấp, rồi hai tay cùng ở thế Sol	लो G, फिर दोनों हाथ G पोज़िशन में
+Sol trưởng	G मेजर
 Sol trưởng có nốt nào là phím đen?	G मेजर में कौन-सा नोट काली की है?
 Sol♯	सोल♯
 Sonatina là bản sonata nhỏ. Muzio Clementi, nghệ sĩ dương cầm cùng thời với Mozart, viết sáu sonatina op. 36 cho học trò. Đến nay người học đàn khắp nơi vẫn chơi chúng.	सोनाटीना एक छोटा सोनाटा है। मोत्ज़ार्ट के ज़माने के पियानोवादक मुत्सियो क्लेमेंटी ने अपने शिष्यों के लिए छह सोनाटीना Op. 36 लिखे। आज भी दुनिया भर में पियानो सीखने वाले उन्हें बजाते हैं।
@@ -617,6 +695,7 @@ Tay trái chơi các móc đơn đều đặn và nhẹ hơn, để giai điệu
 Tay trái chơi hợp âm bằng ngón 5, 3, 1. Hợp âm Đô là Đô, Mi, Sol; hợp âm Fa là Fa, La, Đô; hợp âm Sol là Sol, Si, Rê.	बायाँ हाथ उँगली 5, 3, 1 से कॉर्ड बजाता है। C कॉर्ड है C, E, G; F कॉर्ड है F, A, C; G कॉर्ड है G, B, D।
 Tay trái cũng có thế Sol. Ngón 5 đặt lên Sol thấp, thấp hơn Sol của tay phải hai quãng tám. Các ngón 4, 3, 2, 1 nằm trên La, Si, Đô, Rê.	बाएँ हाथ की भी G पोज़िशन होती है। उँगली 5 लो G पर, जो दाएँ हाथ के G से दो ऑक्टेव नीचे है। उँगलियाँ 4, 3, 2, 1 A, B, C, D पर रहती हैं।
 Tay trái giữ nốt dài, tay phải hát giai điệu	बायाँ हाथ लंबे नोट पकड़े, दायाँ हाथ धुन गाए
+Tay trái một nốt, tay phải một nốt, cùng số ngón	बाएँ हाथ से एक नोट, दाएँ से एक, उँगली का नंबर एक ही
 Tay trái thường yếu hơn. Chơi chậm và đều, để từng ngón tự đứng vững.	बायाँ हाथ अक्सर कमज़ोर होता है। धीरे और एकसमान बजाएँ, ताकि हर उँगली खुद मज़बूती से टिके।
 Tay trái thật nhẹ, để các móc đơn tay phải trôi như dòng nước.	बायाँ हाथ बहुत हल्का रखें, ताकि दाएँ हाथ के क्वेवर पानी की तरह बहें।
 Tay trái thế Sol	बायाँ हाथ G पोज़िशन में
@@ -636,6 +715,7 @@ Thêm phím đen	काली कीज़ जोड़ें
 Thăng, giáng và bình ngay trong ô nhịp	बार के अंदर शार्प, फ़्लैट और नैचुरल
 Thư viện hợp âm	कॉर्ड लाइब्रेरी
 Thả lỏng cổ tay	कलाई ढीली रखें
+Thấp, cao, giữa, cao, cổ tay xoay nhẹ	नीचा, ऊँचा, बीच का, ऊँचा, कलाई हल्की घुमाएँ
 Thế Fa: tay phải đặt ngón 1 lên Fa, các ngón còn lại trên Sol, La, Si giáng, Đô. Tay trái đặt ngón 5 lên Fa thấp. Ngón 4 tay phải và ngón 2 tay trái chạm phím đen.	F पोज़िशन: दाएँ हाथ की उँगली 1 F पर, बाकी उँगलियाँ G, A, B फ़्लैट, C पर। बाएँ हाथ की उँगली 5 लो F पर। दाएँ हाथ की उँगली 4 और बाएँ हाथ की उँगली 2 काली की छूती हैं।
 Thế La: tay phải đặt ngón 1 lên La, các ngón còn lại trên Si, Đô, Rê, Mi. Tay trái đặt ngón 5 lên La thấp.	A पोज़िशन: दाएँ हाथ की उँगली 1 A पर, बाकी उँगलियाँ B, C, D, E पर। बाएँ हाथ की उँगली 5 लो A पर।
 Thế Mi: tay phải đặt ngón 1 lên Mi, các ngón còn lại trên Fa thăng, Sol, La, Si. Tay trái đặt ngón 5 lên Mi thấp.	E पोज़िशन: दाएँ हाथ की उँगली 1 को E पर रखें, बाकी उँगलियाँ F शार्प, G, A, B पर। बाएँ हाथ की उँगली 5 को लो E पर रखें।
@@ -733,6 +813,7 @@ Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên	पहल�
 Từ phím có chấm, tìm nốt cách đúng một quãng. Đúng thì leo lên, sai thì trượt xuống một bậc.	बिंदु वाली की से ठीक एक इंटरवल दूर का नोट खोजें। सही हो तो चढ़ें, गलत हो तो एक पायदान फिसलें।
 Từ đầu	शुरू से
 Từng bước một, từ nốt đầu tiên	एक-एक कदम, पहले नोट से
+Từng cặp ngón	उँगलियों की जोड़ियाँ
 Tự chỉnh tốc độ	गति अपने आप समायोजित
 Tự đo	ऑटो माप
 Valse nhỏ	छोटा वॉल्ट्ज़
@@ -780,14 +861,22 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 {0} điểm kinh nghiệm, {1} ngày liên tiếp	{0} XP, लगातार {1} दिन
 {0}% · {1} BPM	{0}% · {1} BPM
 {0}, giọng thứ song song {1}	{0}, रिलेटिव माइनर {1}
+{0}, tay phải	{0}, दायाँ हाथ
+{0}, tay trái	{0}, बायाँ हाथ
 {0}/{1} nốt	{0}/{1} नोट
 {0}/{1} sao	{0}/{1} सितारे
 {0}/{1} điểm	{0}/{1} अंक
 Âm giai	स्केल
 Âm giai Sol trưởng	G मेजर स्केल
+Âm giai Sol trưởng, hai tay	G मेजर स्केल, दोनों हाथ
+Âm giai ngược chiều	विपरीत दिशा का स्केल
 Âm giai này chưa có gợi ý số ngón.	इस स्केल के लिए अभी उँगली का संकेत नहीं है।
+Âm giai nửa cung	क्रोमैटिक स्केल
 Âm giai trưởng	मेजर स्केल
+Âm giai {0}, tay phải	{0} स्केल, दायाँ हाथ
+Âm giai {0}, tay trái	{0} स्केल, बायाँ हाथ
 Âm giai Đô trưởng	C मेजर स्केल
+Âm giai Đô trưởng, hai tay	C मेजर स्केल, दोनों हाथ
 Âm lượng	वॉल्यूम
 Âm thanh (.m4a)	ऑडियो (.m4a)
 Ô cuối thường ngắn đi đúng bằng ô lấy đà, để hai ô ghép lại thành một ô đủ phách.	आख़िरी बार अक्सर ठीक पिकअप जितनी छोटी होती है, ताकि दोनों मिलकर एक पूरी बार बन जाएँ।
@@ -809,6 +898,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Đi bộ và chạy	चलना और दौड़ना
 Đi dạo	सैर पर
 Đi lên	ऊपर जाएँ
+Đi lên rồi đi xuống, mỗi ngón chạm phím rõ ràng	ऊपर फिर नीचे, हर उँगली की को साफ़ छुए
 Đi xuống	नीचे जाएँ
 Đi xuống thì ngược lại: chơi Đô, Si, La, Sol, Fa bằng 5, 4, 3, 2, 1, rồi ngón 3 vắt qua ngón cái xuống Mi. Ngón tay: 5 4 3 2 1 3 2 1.	नीचे आते समय उल्टा: C, B, A, G, F को 5, 4, 3, 2, 1 से बजाएँ, फिर उँगली 3 अँगूठे के ऊपर से पार होकर नीचे E पर। उँगलियाँ: 5 4 3 2 1 3 2 1।
 Điểm	अंक
@@ -842,6 +932,9 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Đô giữa là phím trắng ngay bên trái nhóm hai phím đen ở giữa đàn. Trên khuông khóa Sol, nó nằm trên một dòng kẻ phụ ngay dưới khuông.	मिडिल C कीबोर्ड के बीच में दो काली कीज़ के समूह के ठीक बाईं ओर की सफ़ेद की है। ट्रेबल क्लेफ़ वाले स्टाफ़ पर यह स्टाफ़ के ठीक नीचे एक लेजर लाइन पर होता है।
 Đô thăng nằm ngay dưới Rê, như bậc thang cuối cùng dẫn về nhà. Trong bài “Bình minh”, tay trái chơi Đô thăng ở ô thứ tư.	C शार्प, D के ठीक नीचे है, जैसे घर ले जाने वाली आख़िरी सीढ़ी। “भोर” में बायाँ हाथ चौथी बार में C शार्प बजाता है।
 Đô thứ gồm những nốt nào?	C माइनर में कौन-से नोट होते हैं?
+Đô trưởng	C मेजर
+Đô trưởng thế gốc, đảo 1, đảo 2 rồi lên quãng tám	C मेजर मूल रूप, पहला इन्वर्शन, दूसरा इन्वर्शन, फिर एक ऑक्टेव ऊपर
+Đô trưởng, hai tay đi ra xa rồi về, cùng số ngón	C मेजर, हाथ दूर जाएँ और लौटें, उँगली नंबर एक ही
 Đô trưởng, một quãng tám	C मेजर, एक ऑक्टेव
 Đô và Rê	C और D
 Đô, Rê, Mi	C, D, E
@@ -857,6 +950,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Đảo 1 của C có nốt thấp nhất là gì?	C के पहले इन्वर्शन का सबसे निचला नोट कौन-सा है?
 Đảo hợp âm	कॉर्ड इन्वर्शन
 Đảo hợp âm là đổi nốt thấp nhất, các nốt vẫn như cũ. Nhờ đó tay di chuyển ít hơn khi chuyển hợp âm.	कॉर्ड इन्वर्शन में सबसे निचला नोट बदलता है, नोट वही रहते हैं। इससे कॉर्ड बदलते समय हाथ कम हिलता है।
+Đảo hợp âm, tay phải	कॉर्ड इन्वर्शन, दायाँ हाथ
+Đảo hợp âm, tay trái	कॉर्ड इन्वर्शन, बायाँ हाथ
 Đảo {0}	इन्वर्शन {0}
 Đặt ngón 1 tay phải lên Đô giữa, các ngón còn lại nằm nhẹ trên Rê, Mi, Fa, Sol.	दाएँ हाथ की उँगली 1 मिडिल C पर रखें, बाकी उँगलियाँ हल्के से D, E, F, G पर।
 Đếm chậm: “một-i-và-a, hai-i-và-a”. Mỗi tiếng đếm là một móc kép.	धीरे गिनें: “एक-इ-और-अ, दो-इ-और-अ”। हर बोल एक सेमीक्वेवर है।
@@ -879,6 +974,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Đọc đúng 20 nốt trên khuông nhạc	स्टाफ़ पर 20 नोट सही पढ़ें
 Đồng cỏ	घास का मैदान
 Đồng hồ tích tắc	टिक-टिक घड़ी
+Đổi ngón trên một phím	एक ही की पर उँगली बदलना
 Đổi pedal theo kiểu “pedal sau”: tay nhấn hợp âm mới trước, rồi ngay sau đó chân nhả lên và đạp xuống lại. Hợp âm cũ tắt đi, còn hợp âm mới được giữ lại mà không bị đứt tiếng.	पेडल “बाद में” बदलें (legato पेडलिंग): पहले हाथ नया कॉर्ड दबाएँ, फिर ठीक उसके बाद पैर पेडल छोड़कर दोबारा दबाए। पुराना कॉर्ड बुझ जाता है, और नया कॉर्ड बिना आवाज़ टूटे बना रहता है।
 Đổi thế tay	हाथ की पोज़िशन बदलना
 Độ cao	पिच

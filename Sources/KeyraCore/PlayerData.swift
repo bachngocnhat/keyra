@@ -128,7 +128,8 @@ public struct PlayerData: Codable, Equatable, Sendable {
             (L("Một tuần"), L("Luyện 7 ngày liên tiếp"), streak() >= 7),
             (L("Một giờ"), L("Luyện tổng cộng 60 phút"), minutes >= 60),
             (L("Bài hát đầu"), L("Hoàn thành một bài hát"), !completed.isDisjoint(with: Library.songs.map(\.id))),
-            (L("Đủ mười ngón"), L("Hoàn thành mọi bài luyện ngón"), completed.isSuperset(of: Library.exercises.map(\.id))),
+            (L("Đủ mười ngón"), L("Hoàn thành 11 bài luyện ngón đầu tiên"), completed.isSuperset(of: Library.classicExercises.map(\.id))),
+            (L("Mười ngón vàng"), L("Hoàn thành mọi bài luyện ngón"), completed.isSuperset(of: Library.exercises.map(\.id))),
             (L("Xạ thủ"), L("300 điểm Bắn nốt"), (scores["shooter"] ?? 0) >= 300),
             (L("Tai thính"), L("Nhớ được 6 vòng Nhại theo"), (scores["echo"] ?? 0) >= 6),
         ]

@@ -69,8 +69,14 @@ public enum Library {
         Array(repeating: fingers, count: count).flatMap { $0 }
     }
 
-    /// Finger exercises. Fingers: 1 = thumb, 5 = little finger.
-    public static var exercises: [Piece] {
+    /// Every finger exercise, level by level. Fingers: 1 = thumb, 5 = little finger.
+    public static var exercises: [Piece] { exerciseLevels.flatMap(\.pieces) }
+
+    /// Finger exercises grouped from first steps to advanced.
+    public static var exerciseLevels: [DrillLevel] { FingerDrills.levels(classic: classicExercises) }
+
+    /// The first exercises, kept with their ids so progress and milestones carry over.
+    static var classicExercises: [Piece] {
         let up = [0, 1, 2, 3, 4, 3, 2, 1]
         let hanon = [0, 2, 3, 4, 5, 4, 3, 2]
         let thirds = [0, 2, 1, 3, 2, 4, 3, 1]

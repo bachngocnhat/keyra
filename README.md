@@ -33,6 +33,14 @@ Without a keyboard, click the on-screen keys with the mouse. Clicking near the f
 
 - **You:** a daily plan, a roadmap, statistics and badges.
 - **Practice:** a 40-lesson piano course (see below), finding notes, reading the staff, finger exercises, scales, songs and rhythm.
+  - Over 100 finger exercises in 6 levels, each for the right and the left hand:
+    1. five-finger patterns;
+    2. independent fingers;
+    3. Hanon-style runs;
+    4. thumb crossing and two-octave scales in 9 keys;
+    5. arpeggios, chord inversions, Alberti bass, octaves and double thirds;
+    6. trills, repeated notes, the chromatic scale and hands-together runs.
+  - "Today's warm-up" suggests three short exercises before a lesson: the next new ones at your level and one to review.
   - In the exercises you can play the right hand, the left hand or both.
   - You can read the music as note names or on the staff.
 - **Review:** finished lessons come back on the Today screen after 1, 3, 7, 14, 30 and then 60 days.
