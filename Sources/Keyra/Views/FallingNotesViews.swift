@@ -15,6 +15,7 @@ struct FallingNotesView: View {
     @AppStorage("falling.difficulty") private var difficultyName = FallingDifficulty.easy.rawValue
     @AppStorage("falling.names") private var showsNames = true
     @AppStorage("falling.fingers") private var showsFingers = true
+    @AppStorage("falling.staff") private var showsStaff = true
     @State private var hand = Hand.both
     @State private var tempo = 1.0
     @State private var shelves: [SongShelf] = []
@@ -36,7 +37,7 @@ struct FallingNotesView: View {
     var body: some View {
         Group {
             if let round {
-                FallingStage(round: round, showsNames: showsNames, showsFingers: showsFingers) { finished in
+                FallingStage(round: round, showsNames: showsNames, showsFingers: showsFingers, showsStaff: showsStaff) { finished in
                     self.round = nil
                     if let finished { result = finished }
                 }
@@ -261,6 +262,9 @@ struct FallingNotesView: View {
         VStack(alignment: .leading, spacing: 8) {
             Toggle(L("Hiện tên nốt trên nốt rơi"), isOn: $showsNames).fixedSize()
             Toggle(L("Hiện số ngón"), isOn: $showsFingers).fixedSize()
+            Toggle(L("Hiện khuông nhạc phía trên"), isOn: $showsStaff).fixedSize()
+                .disabled(song?.score == nil)
+                .help(song?.score == nil ? L("Bài này không có bản nhạc viết sẵn.") : L("Đọc nốt trên khuông trong lúc nốt rơi xuống."))
         }
     }
 
@@ -505,6 +509,7 @@ private struct FallingStage: View {
     let hand: Hand
     let showsNames: Bool
     let showsFingers: Bool
+    let showsStaff: Bool
     let done: (RoundResult?) -> Void
 
     /// The round's clock runs from `anchorClock` at `anchorNow`; it stands still while paused or waiting.
@@ -524,7 +529,8 @@ private struct FallingStage: View {
     let loop: LoopPlan?
     private let startTempo: Double
 
-    init(round: FallingRound, showsNames: Bool, showsFingers: Bool, done: @escaping (RoundResult?) -> Void) {
+    init(round: FallingRound, showsNames: Bool, showsFingers: Bool, showsStaff: Bool, done: @escaping (RoundResult?) -> Void) {
+        self.showsStaff = showsStaff
         _game = State(initialValue: round.game)
         song = round.song
         difficulty = round.difficulty
@@ -544,6 +550,7 @@ private struct FallingStage: View {
     var body: some View {
         VStack(spacing: 0) {
             hud.padding(.horizontal, 24).padding(.vertical, 10)
+            if showsStaff, let score = song.score { staff(score) }
             TimelineView(.animation(paused: isPaused)) { timeline in
                 let now = AppModel.now
                 let time = clock(at: now)
@@ -624,6 +631,17 @@ private struct FallingStage: View {
             Button(L("Dừng"), systemImage: "stop.fill") { quit() }
                 .keyboardShortcut(.escape, modifiers: [])
         }
+    }
+
+    /// The written music moving along with the round, so the notes can be read as well as caught.
+    private func staff(_ score: Score) -> some View {
+        TimelineView(.animation(paused: isPaused || isFrozen)) { _ in
+            let beat = (clock(at: AppModel.now) - game.leadIn) / game.beat + song.scoreOffset
+            ScoreView(score: score, cursor: beat, focus: max(beat, song.scoreOffset), palette: model.screen.palette, lineGap: 6)
+        }
+        .padding(.horizontal, 10).padding(.vertical, 6)
+        .background(.background, in: RoundedRectangle(cornerRadius: 16))
+        .padding(.horizontal, 12).padding(.bottom, 8)
     }
 
     private func hudValue(_ title: String, _ value: String, badge: String? = nil) -> some View {

@@ -104,6 +104,36 @@ enum Snapshots {
             return
         }
 
+        if let id = ProcessInfo.processInfo.environment["KEYRA_SNAPSHOT_REVIEW"], let score = Course.scores[id] {
+            // A made-up run of a course piece, a little rushed in places and loud everywhere, to check the review sheet.
+            var played: [RecordedNote] = []
+            for (index, note) in score.notes.enumerated() {
+                guard let pitch = note.pitch, !note.isTiedFromPrevious, index % 11 != 5 else { continue }
+                let shift = score.bar(at: note.start) == 1 ? -0.22 : (index % 7 == 3 ? 0.18 : 0.02)
+                played.append(RecordedNote(note: pitch, velocity: note.staff == .upper ? 78 + index % 9 : 88 + index % 5,
+                                           start: (note.start + shift) * 0.75, duration: note.length * 0.75 * (index % 5 == 0 ? 0.4 : 0.9)))
+            }
+            played.append(RecordedNote(note: 61, velocity: 70, start: 2.1 * 0.75, duration: 0.2))
+            let review = RunReview(score: score, hand: .both, played: played, secondsPerBeat: 0.75)
+            let renderer = ImageRenderer(content: RunReviewView(score: score, review: review, isStill: true).environment(model)
+                .background(Color(nsColor: .windowBackgroundColor)))
+            renderer.scale = 1
+            if let tiff = renderer.nsImage?.tiffRepresentation, let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) {
+                try? png.write(to: folder.appending(path: "review.png"))
+            }
+            NSApp.terminate(nil)
+            return
+        }
+        // `KEYRA_SESSION=20` starts a 20-minute practice session; `done` shows its last card.
+        if let value = ProcessInfo.processInfo.environment["KEYRA_SESSION"] {
+            model.startSession(minutes: Int(value) ?? 20)
+            if value == "done", var run = model.session {
+                run.index = run.steps.count - 1
+                model.session = run
+                model.nextSessionStep()
+            }
+        }
+
         if coursePage == "pdf" {
             // `KEYRA_COURSE=pdf` writes the notebook and the certificate as PDF files, as saving them would.
             let pieces = Course.lessons.flatMap(\.pieces).filter { model.data.journal[$0.id] != nil }

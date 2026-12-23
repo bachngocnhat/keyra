@@ -37,7 +37,7 @@ struct CourseView: View {
                     .id(sight.id)
             } else if let pieceID, let piece = Course.scores[pieceID] ?? model.courseImports.first(where: { $0.id == pieceID }) {
                 ScorePlayer(score: piece, back: { self.pieceID = nil; focusBar = nil }, next: next(after: piece, in: lessons), focusBar: focusBar)
-                    .id(piece.id)
+                    .id("\(piece.id)-\(focusBar ?? -1)")
             } else if let lesson = lessons.first(where: { $0.id == lessonID }) {
                 CourseLessonView(lesson: lesson, back: { lessonID = nil }, open: { pieceID = $0.id },
                                  sightRead: { sight = SightReading.make(lesson: lesson.number, seed: UInt64.random(in: 0...UInt64.max)) })
@@ -68,9 +68,28 @@ struct CourseView: View {
             }
             .environment(model)
         }
+        .onAppear { followRequest() }
+        .onChange(of: model.courseRequestID) { followRequest() }
         .onChange(of: lessonID) { model.stopPlayback() }
         .onChange(of: pieceID) { model.stopPlayback() }
         .onChange(of: sight?.id) { model.stopPlayback() }
+    }
+
+    /// Opens what another screen asked for, such as a step of a practice session.
+    private func followRequest() {
+        guard let request = model.takeCourseRequest() else { return }
+        sight = nil
+        switch request {
+        case let .piece(id, bar):
+            focusBar = bar
+            lessonID = Course.lessons.first { $0.pieces.contains { $0.id == id } }?.id
+            pieceID = id
+        case let .lesson(id):
+            pieceID = nil
+            lessonID = id
+        case let .sightReading(lesson):
+            sight = SightReading.make(lesson: lesson, seed: UInt64.random(in: 0...UInt64.max))
+        }
     }
 
     /// Another sight-reading piece at the same level.
@@ -431,6 +450,9 @@ struct ScorePlayer: View {
     @State private var run: Task<Void, Never>?
     /// What was played in the last run in time, to listen back to.
     @State private var lastTake: [RecordedNote] = []
+    /// The last run in time, note by note, for the result card and the review sheet.
+    @State private var review: RunReview?
+    @State private var showsReview = false
 
     private enum Phase { case ready, counting, playing, done }
 
@@ -618,7 +640,18 @@ struct ScorePlayer: View {
             if countsForStars, !isSight { StarRow(count: stars, size: 40) }
             Text(resultTitle(stars)).font(.title2.bold())
             Text(resultDetail(stars)).foregroundStyle(.secondary).multilineTextAlignment(.center)
-            ForEach(Array((log?.advice ?? []).prefix(2).enumerated()), id: \.offset) { _, advice in
+            if let review {
+                // This run first, then what the notebook has seen over several runs.
+                if let dynamics = review.dynamics(in: score) {
+                    Label(L("Sắc thái to nhỏ: \(percent(dynamics))"), systemImage: "speaker.wave.2.fill")
+                        .font(.callout.bold()).foregroundStyle(Palette.orange.start)
+                }
+                ForEach(Array(review.advice.prefix(2).enumerated()), id: \.offset) { _, advice in
+                    Label(reviewAdviceText(advice, score: score), systemImage: reviewAdviceIcon(advice))
+                        .font(.callout.weight(.medium))
+                }
+            }
+            ForEach(Array((log?.advice ?? []).prefix(review == nil ? 2 : 1).enumerated()), id: \.offset) { _, advice in
                 Label(adviceText(advice, score: score), systemImage: adviceIcon(advice))
                     .font(.callout.weight(.medium))
             }
@@ -632,6 +665,10 @@ struct ScorePlayer: View {
                         if isPlaying { model.stopPlayback() } else { model.play(lastTake, id: takeID) }
                     }
                     .help(L("Nghe lại đúng những gì bạn vừa chơi, như một bản thu âm."))
+                }
+                if review != nil {
+                    Button(L("Xem lại lượt chơi"), systemImage: "chart.bar.xaxis") { showsReview = true }
+                        .help(L("So từng nốt bạn chơi với bản nhạc: sớm hay trễ, mạnh hay nhẹ."))
                 }
                 Button(L("Chơi lại"), systemImage: "arrow.counterclockwise") { mode.isTimed ? startTimed() : reset() }
                 if mode == .wait {
@@ -651,6 +688,9 @@ struct ScorePlayer: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))
         .shadow(color: .black.opacity(0.15), radius: 16, y: 6)
         .overlay { if stars > 0, countsForStars { Confetti().allowsHitTesting(false) } }
+        .sheet(isPresented: $showsReview) {
+            if let review { RunReviewView(score: score, review: review).environment(model) }
+        }
     }
 
     private func resultTitle(_ stars: Int) -> String {
@@ -760,6 +800,7 @@ struct ScorePlayer: View {
         practice = ScorePractice(score: score, hand: hand, mode: mode, from: sectionStart, to: sectionEnd)
         phase = .ready
         earned = nil
+        review = nil
         hintBeat = sectionStart
     }
 
@@ -807,7 +848,13 @@ struct ScorePlayer: View {
     }
 
     private func finish() {
-        if mode.isTimed { lastTake = model.finishTake() }
+        if mode.isTimed {
+            lastTake = model.finishTake()
+            if !lastTake.isEmpty {
+                review = RunReview(score: score, hand: hand, from: sectionStart, to: sectionEnd, played: lastTake,
+                                   secondsPerBeat: secondsPerBeat, latency: model.latencyMs / 1000)
+            }
+        }
         let stars = countsForStars ? practice.stars(tempo: tempo) : 0
         // The cat cheers for stars, or for a clean run when stars are not counted.
         model.celebrate(stars: countsForStars && !isSight ? stars : practice.accuracy >= 0.95 ? 3 : practice.accuracy >= 0.8 ? 2 : 0)

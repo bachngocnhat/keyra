@@ -103,6 +103,11 @@ struct ScreenDetail: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 0) {
+                // During a session, its steps stay in sight above every screen, except over a game round.
+                if model.session?.isFinished == false, !model.isRoundPlaying {
+                    SessionBar().padding(.horizontal, 24).padding(.top, 12)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
                 if model.screen.hasBanner {
                     ScreenBanner().padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 4)
                 }
@@ -115,6 +120,7 @@ struct ScreenDetail: View {
             .id(model.screen)
             .overlay(alignment: .bottom) { NoteSparks().frame(height: 130).padding(.horizontal, 32) }
             .overlay(alignment: .top) { ToastView() }
+            .overlay { SessionDoneCard() }
             PianoCase { PianoView(targets: targets) }
                 // The cat lives on top of the keyboard.
                 .overlay(alignment: .top) {

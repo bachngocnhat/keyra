@@ -19,6 +19,7 @@ App chơi phần còn lại cho bạn nghe.	La app toca el resto para que lo esc
 App chờ bạn nhấn đúng	La app espera la tecla correcta
 App hiện tên hợp âm bạn đang bấm.	La app muestra el nombre del acorde que estás tocando.
 App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.	La app lo detecta sola al conectar el cable USB. Mientras esperas, puedes usar el ratón.
+App xếp sẵn các bước, bạn chỉ việc làm theo.	La app prepara los pasos por ti. Solo tienes que seguirlos.
 App đang nhận tín hiệu từ đàn.	La app está recibiendo señal de tu teclado.
 BPM bạn giữ	BPM que mantuviste
 Ba bài ngắn trước khi vào học	Tres ejercicios cortos antes de la clase
@@ -49,6 +50,8 @@ Burgmüller: Sự trong sáng	Burgmüller: La candidez
 Buổi biểu diễn cuối chặng	Concierto de fin de etapa
 Buổi biểu diễn nhỏ	Un pequeño concierto
 Buổi hòa nhạc tốt nghiệp	Concierto de graduación
+Buổi tập hôm nay	La sesión de práctica de hoy
+Buổi tập · bước {0}/{1}	Sesión de práctica · paso {0}/{1}
 Bài	Pieza
 Bài Musette này từ lâu được in dưới tên Bach, nhưng ngày nay người ta không chắc ai đã viết nó. Câu thứ hai là tiếng vọng, chơi nhỏ hơn.	Esta Musette se publicó durante mucho tiempo con el nombre de Bach, pero hoy nadie sabe con certeza quién la escribió. La segunda frase es un eco, que se toca más suave.
 Bài bạn nhập	Piezas que importaste
@@ -59,7 +62,9 @@ Bài hát đầu tiên: Twinkle Twinkle	Tu primera canción: Estrellita
 Bài học	Lección
 Bài khác	Otra pieza
 Bài nhạc bắt đầu trước phách một	Piezas que empiezan antes del primer tiempo
+Bài này không có bản nhạc viết sẵn.	Esta lección no tiene partitura escrita.
 Bài này không có nốt nào cho {0}.	Esta pieza no tiene notas para {0}.
+Bài sau	Siguiente pieza
 Bài số 1, “La candeur”, nghĩa là sự trong sáng. Tay phải chơi các móc đơn liền tiếng, bốn nốt dưới một dấu luyến; tay trái giữ hợp âm dài và êm.	El n.º 1, “La candeur”, significa la candidez. La mano derecha toca corcheas ligadas, cuatro bajo cada ligadura; la izquierda mantiene acordes largos y suaves.
 Bài thứ hai là Gymnopédie số 1 của Erik Satie, rất chậm và mơ màng. Tay trái chơi một nốt trầm rồi một hợp âm, pedal đổi ở mỗi ô nhịp. Hai ô đầu chỉ có tay trái, để tiếng đàn lắng lại.	La segunda pieza es la Gymnopédie n.º 1 de Erik Satie, muy lenta y soñadora. La mano izquierda toca una nota grave y luego un acorde, y el pedal cambia en cada compás. Los dos primeros compases son solo de la mano izquierda, para que el sonido se asiente.
 Bài tiếp theo	Siguiente pieza
@@ -80,6 +85,7 @@ Bóng chiều trên sông	Sombras de la tarde en el río
 Bóng ma tinh nghịch	El fantasma travieso
 Bù độ trễ: {0} ms	Compensar latencia: {0} ms
 Bước nhảy	Salto
+Bước tiếp	Siguiente paso
 Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	Paso {0}/{1}{2}. La app espera a que toques la tecla correcta.
 Bạn chơi	Tú tocas
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	No has tocado ninguna nota en los últimos 5 minutos.
@@ -93,6 +99,7 @@ Bạn đọc hai khuông cùng lúc, nhưng thật ra chỉ cần nhớ một gi
 Bản Clementi ở đây được rút gọn còn tám ô nhịp, viết ở nhịp 4/4 thay vì 2/2, và ô cuối được viết lại để kết về Đô.	Aquí la pieza de Clementi se ha reducido a ocho compases, está escrita en 4/4 en lugar de 2/2, y el último compás se ha reescrito para terminar en Do.
 Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	Si la versión de prueba se queda en silencio en algunas notas o se silencia de vez en cuando, es un límite de la versión de prueba, no un error.
 Bản ghi	Grabación
+Bản nhạc	Partitura
 Bản nhạc của bạn	Tus partituras
 Bản thu của bạn	Tus grabaciones
 Bản đồ của các giọng nhạc	El mapa de las tonalidades
@@ -115,6 +122,7 @@ Bắt chéo tay	Cruce de manos
 Bắt đom đóm	Atrapa las luciérnagas
 Bắt được {0}/{1} con, để bay mất {2} con.	Atrapaste {0}/{1}, se escaparon {2}.
 Bắt đầu	Empezar
+Bắt đầu buổi tập	Empezar sesión de práctica
 Bắt đầu bằng ngón út	Empieza con el dedo meñique
 Bắt đầu lại	Empezar de nuevo
 Bắt đầu thật chậm ở chế độ Theo nhịp, rồi tăng tốc độ dần khi đã đều tay.	Empieza muy despacio en modo A tempo y sube la velocidad poco a poco cuando toques con regularidad.
@@ -157,6 +165,7 @@ Chú ếch nhảy qua	La rana salta
 Chúc mừng bạn đã đến bài cuối cùng của khóa học! Từ nốt Đô giữa đầu tiên, giờ bạn đọc được hai khuông nhạc, chơi ở nhiều giọng, dùng pedal và chơi nhạc của Bach, Clementi, Schumann.	¡Enhorabuena por llegar a la última lección del curso! Desde tu primer Do central, ahora sabes leer dos pentagramas, tocar en muchas tonalidades, usar el pedal y tocar música de Bach, Clementi y Schumann.
 Chúc mừng bạn đã đến bài cuối của chặng này! Bài biểu diễn là Minuet in G, một điệu nhảy nhịp ba thế kỷ 18. Bài từng được cho là của Bach, nay được biết là của Christian Petzold.	¡Enhorabuena, has llegado a la última lección de esta etapa! La pieza de concierto es el Minueto en Sol, una danza en tres tiempos del siglo XVIII. Durante mucho tiempo se atribuyó a Bach, pero hoy sabemos que es de Christian Petzold.
 Chơi	Tocar
+Chơi Nốt rơi	Jugar a Notas que caen
 Chơi Rê, Fa, La rồi Rê, Fa thăng, La: chỉ một phím đổi mà màu sắc khác hẳn.	Toca Re, Fa, La y luego Re, Fa sostenido, La: solo cambia una tecla, pero el color es totalmente distinto.
 Chơi bất kỳ	Toca lo que quieras
 Chơi chắc và đều. Thử tăng tốc độ nhé!	Firme y regular. ¡Prueba a subir la velocidad!
@@ -198,6 +207,7 @@ Chọn một plug-in ở bước 2 trước.	Primero elige un plug-in en el paso
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	Elige varios archivos. El primero va al C4 y los demás, uno a uno, a las siguientes teclas blancas.
 Chọn plug-in để chơi	Elige un plug-in para tocar
 Chọn tiếng và chơi thử	Elige un sonido y pruébalo
+Chỗ nhẹ và chỗ mạnh chưa khác nhau rõ. Chơi p thật nhẹ, f thật đầy.	Las partes suaves y fuertes aún no se distinguen bien. Toca p muy suave y f bien lleno.
 Chỗ đổi thế thuận tiện nhất là lúc có dấu lặng hoặc sau một nốt dài: tay có thời gian nhẹ nhàng dời đi.	El mejor momento para cambiar de posición es en un silencio o después de una nota larga: la mano tiene tiempo de moverse con calma.
 Chờ phím	Esperar tecla
 Chờ từng nốt	Esperar cada nota
@@ -295,6 +305,7 @@ Dễ, dân ca Pháp	Fácil, canción popular francesa
 Dội	Eco
 Dời bàn tay sang chỗ mới giữa bài	Mover la mano a otro sitio en mitad de la pieza
 Dừng	Parar
+Dừng buổi tập	Detener sesión de práctica
 Dừng ghi	Parar grabación
 Dừng và lưu	Parar y guardar
 Edvard Grieg là nhà soạn nhạc Na Uy. Năm 1875 ông viết nhạc cho vở kịch “Peer Gynt”, kể về chàng trai lạc vào cung điện của vua núi.	Edvard Grieg fue un compositor noruego. En 1875 escribió música para la obra de teatro “Peer Gynt”, que cuenta la historia de un joven que se pierde en la gruta del rey de la montaña.
@@ -315,7 +326,6 @@ Gam Đô trưởng có tám nốt, từ Đô đến Đô cao, nhiều hơn số 
 Gam Đô trưởng tay phải, đi lên	Escala de Do mayor, mano derecha, subiendo
 Gam đi xuống và gam tay trái	Escalas descendentes y escala con la mano izquierda
 Game	Juego
-Game: 1 lượt {0}	Juego: 1 partida de {0}
 Ghi	Grabar
 Ghi bản mới	Nueva grabación
 Ghi chồng	Superponer
@@ -398,6 +408,7 @@ Hanon số 1, tay phải	Hanon n.º 1, mano derecha
 Hanon số 1, tay trái	Hanon n.º 1, mano izquierda
 Harpsichord	Clavecín
 Hiện	Ver
+Hiện khuông nhạc phía trên	Mostrar el pentagrama arriba
 Hiện số ngón	Mostrar digitación
 Hiện số nửa cung (dễ hơn)	Mostrar el número de semitonos (más fácil)
 Hiện tên nốt	Mostrar nombres de notas
@@ -419,9 +430,11 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hóa biểu Si giáng trưởng có hai dấu giáng: Si giáng và Mi giáng. Đây là giọng đầu tiên bắt đầu trên một phím đen.	La armadura de Si bemol mayor tiene dos bemoles: Si bemol y Mi bemol. Es la primera tonalidad que empieza en una tecla negra.
 Hôm nay	Hoy
 Hôm nay nên tập	Para practicar hoy
+Hôm nay đã xong {0} buổi	Hoy has hecho {0} sesiones
 Hơi sớm	Un poco pronto
 Hơi trễ	Un poco tarde
 Họa mi	El ruiseñor
+Học bài mới	Aprender una lección nueva
 Học bài {0}	Estudiar la lección {0}
 Học piano cùng chú mèo tinh nghịch	Aprende piano con un gato travieso
 Học tiếp: {0}	Continúa: {0}
@@ -441,7 +454,6 @@ Hợp âm thuộc giọng này, click để nghe:	Acordes de esta tonalidad, haz
 Hợp âm trưởng gồm nốt gốc, cách 4 nửa cung và cách 7 nửa cung. Hạ nốt giữa xuống nửa cung thì thành hợp âm thứ, nghe buồn hơn.	Un acorde mayor se forma con la nota fundamental, otra a 4 semitonos y otra a 7 semitonos. Si bajas la nota del medio un semitono, se vuelve menor y suena más triste.
 Hợp âm và nhạc lý	Acordes y teoría
 Hợp âm Đô, Fa và Sol ở tay trái	Acordes de Do, Fa y Sol con la mano izquierda
-Hợp âm: bấm đúng 5 lần	Acordes: toca 5 correctos
 I – IV – V – I (cơ bản)	I – IV – V – I (básica)
 Jingle Bells	Cascabel
 Johann Pachelbel viết bản Canon ở Rê trưởng vào khoảng năm 1700. Tay trái lặp lại tám nốt trầm, tay phải hát giai điệu bằng nốt trắng. Bốn ô sau là biến tấu được viết lại cho dễ chơi.	Johann Pachelbel escribió su Canon en Re mayor hacia 1700. La mano izquierda repite ocho notas graves y la mano derecha canta la melodía en blancas. Los cuatro últimos compases son una variación reescrita para que sea fácil de tocar.
@@ -486,7 +498,7 @@ Khúc hoan ca	Himno de la alegría
 Khúc hoan ca là giai điệu trong Bản giao hưởng số 9 của Beethoven.	El Himno de la alegría es una melodía de la Novena Sinfonía de Beethoven.
 Khớp {0}	Coincide {0}
 Khởi động hôm nay	Calentamiento de hoy
-Khởi động: tìm đúng 15 nốt	Calentamiento: encuentra 15 notas
+Khởi động ngón	Calentar los dedos
 Kiểu đệm	Estilo de acompañamiento
 Kèn đồng diễu hành	Desfile de metales
 Kỷ lục mới!	¡Nuevo récord!
@@ -507,7 +519,6 @@ Luyện 3 ngày liên tiếp	Practica 3 días seguidos
 Luyện 7 ngày liên tiếp	Practica 7 días seguidos
 Luyện một đoạn (A–B)	Practicar un pasaje (A–B)
 Luyện ngón	Ejercicios de dedos
-Luyện ngón: 2 bài	Ejercicios de dedos: 2
 Luyện tập	Práctica
 Luyện tổng cộng 60 phút	Practica 60 minutos en total
 Luồn ngón 1 dưới ngón 3, không nhấc khuỷu tay	Pasa el dedo 1 por debajo del 3, sin levantar el codo
@@ -562,6 +573,7 @@ Mozart, dịch sang Sol trưởng	Mozart, transportado a Sol mayor
 Mozart: Sonata cho người mới học	Mozart: una sonata para principiantes
 Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái lặp đi lặp lại Rê và La như tiếng kèn ngân mãi. Bản gốc dùng quãng tám Rê; ở đây tay trái chơi Rê và La cho dễ với, và giai điệu được hạ xuống một quãng tám.	La musette imita la gaita de los pastores: la mano izquierda repite Re y La una y otra vez, como un bordón que no se apaga. El original usa octavas de Re; aquí la mano izquierda toca Re y La para que sea más fácil de alcanzar, y la melodía se ha bajado una octava.
 Màu buồn của giọng thứ	El color triste del modo menor
+Màu càng đậm, phím bấm càng mạnh. Dải dưới cùng: chấm trắng là độ to bản nhạc cần, chấm màu là bạn chơi.	Cuanto más oscuro el color, más fuerte pulsaste la tecla. Franja inferior: los puntos blancos son el volumen que pide la partitura; los de color, cómo tocaste tú.
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	El ordenador ve el teclado. Toca cualquier tecla para comprobar la señal.
 Máy đếm nhịp	Metrónomo
 Máy đếm nhịp vẫn gõ theo nốt đen; hãy chỉ nhấn nhẹ ở tiếng gõ thứ nhất và thứ ba của mỗi ô.	El metrónomo sigue marcando negras; acentúa solo un poco el primer y el tercer clic de cada compás.
@@ -577,6 +589,7 @@ Mạnh hay nhẹ	¿Fuerte o suave?
 Mẫu chạy ngón {0}	Patrón de dedos {0}
 Mẫu chạy ngón {0}, hai tay	Patrón de dedos {0}, ambas manos
 Mẫu khác	Otro patrón
+Mọi nốt đều to như nhau. Bản nhạc có chỗ nhẹ, chỗ mạnh: hãy làm rõ sự khác nhau.	Todas las notas suenan igual de fuerte. La música tiene partes suaves y fuertes: marca bien la diferencia.
 Mỗi bài một ý mới: đọc nốt, đếm phách, rồi chơi bằng cả hai tay. Đọc lý thuyết, nghe mẫu, rồi tự chơi để nhận sao.	Una idea nueva en cada lección: leer notas, contar tiempos y tocar con las dos manos. Lee la teoría, escucha el modelo y luego toca tú para ganar estrellas.
 Mỗi bài tập của bài trước cần ít nhất một sao.	Cada pieza de la lección anterior necesita al menos una estrella.
 Mỗi hợp âm đúng thêm một tầng	Cada acorde correcto añade un piso
@@ -592,6 +605,7 @@ Mỗi phím bốn lần với ngón 4-3-2-1, nhẹ và nhanh	Cada tecla cuatro v
 Mỗi phím một file…	Un archivo por tecla…
 Mỗi quãng đúng là một bước lên đỉnh	Cada intervalo correcto es un paso hacia la cima
 Mỗi “tiếng thở dài” là hai móc đơn nhẹ dẫn vào một nốt đen; đừng nhấn vào móc đơn.	Cada “suspiro” son dos corcheas suaves que llevan a una negra; no acentúes las corcheas.
+Một bài mới đến bài {0}	Una lección nueva, hasta la lección {0}
 Một bàn tay hát hai giọng	Una mano canta dos voces
 Một dấu giáng ở đầu khuông, trên dòng kẻ Si, là hóa biểu của Fa trưởng: mọi nốt Si trong bài đều là Si giáng.	Un bemol al principio del pentagrama, en la línea de Si, es la armadura de Fa mayor: todos los Si de la pieza son Si bemol.
 Một file cho cả đàn…	Un archivo para todo el teclado…
@@ -604,6 +618,7 @@ Một tuần	Una semana
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	¿Cuántas corcheas caben en un compás de 4/4?
 Mở bảng điều khiển của plug-in	Abrir la ventana del editor del plug-in
 Mở file MIDI hoặc MusicXML	Abrir un archivo MIDI o MusicXML
+Mở lại	Volver a abrir
 Mở rộng bàn tay	Abrir la mano
 Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo cả cánh tay.	Abre la mano como un abanico, desde el pulgar, en lugar de mover todo el brazo.
 Mở thư mục plug-in	Abrir la carpeta de plug-ins
@@ -755,6 +770,7 @@ Nốt trắng chấm dài 3 phách. Trong ô 4/4, nó thường đi cùng một 
 Nốt đen chấm dài một phách rưỡi, thường đi cùng một móc đơn ngay sau nó.	La negra con puntillo dura un tiempo y medio y suele ir seguida de una corchea.
 Nốt đen dài 1 phách, nốt trắng 2 phách, nốt tròn 4 phách. Dấu lặng đen là 1 phách im lặng.	La negra dura 1 tiempo, la blanca 2 tiempos y la redonda 4 tiempos. El silencio de negra es 1 tiempo callado.
 Nốt đi lên từng bậc thì các ngón cũng lần lượt đi theo: 1, 2, 3. Nốt đi xuống thì ngược lại: 3, 2, 1.	Cuando las notas suben paso a paso, los dedos las siguen por turno: 1, 2, 3. Cuando bajan, al revés: 3, 2, 1.
+Nốt đúng	Notas correctas
 Nốt đầu tiên	Primera nota
 Nửa phách và nốt đen chấm	Medio tiempo y la negra con puntillo
 Organ nhà thờ	Órgano de iglesia
@@ -779,6 +795,7 @@ Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh s
 Plug-in này trễ thêm khoảng {0} ms.	Este plug-in añade unos {0} ms de retraso.
 Prelude ở Đô trưởng mở đầu tập “Bình quân luật” của Bach, viết năm 1722. Tay trái giữ nốt trầm, nốt thứ hai đến sau một chút và cũng được giữ, còn tay phải rải ba nốt cao. Ở đây giữ bảy ô đầu, thêm một ô Sol bảy và một hợp âm Đô để kết; tay trái được hạ xuống một quãng tám.	El Preludio en Do mayor abre “El clave bien temperado” de Bach, escrito en 1722. La mano izquierda sostiene una nota grave, una segunda nota llega un poco después y también se sostiene, y la mano derecha arpegia tres notas agudas. Aquí se mantienen los siete primeros compases, más un compás de Sol7 y un acorde de Do para terminar; la mano izquierda se bajó una octava.
 Pyotr Ilyich Tchaikovsky viết vở ba lê “Hồ thiên nga” năm 1876. Giai điệu nổi tiếng nhất kể về nàng công chúa bị biến thành thiên nga. Ở đây chỉ giữ câu đầu, sáu ô nhịp.	Piotr Ilich Chaikovski escribió el ballet “El lago de los cisnes” en 1876. Su melodía más famosa cuenta la historia de una princesa convertida en cisne. Aquí solo se mantiene la primera frase, de seis compases.
+Quay lại màn hình của bước này	Volver a la pantalla de este paso
 Quay về tiếng có sẵn	Volver a los sonidos integrados
 Quãng ba kép	Terceras dobles
 Quãng tám	Octavas
@@ -810,6 +827,7 @@ Si giáng trưởng	Si bemol mayor
 Si giáng và Fa trưởng	Si bemol y Fa mayor
 Si thứ	Si menor
 Si thứ có hai dấu thăng như Rê trưởng: Fa thăng và Đô thăng. Nốt dẫn là La thăng, phím đen ngay dưới Si.	Si menor tiene dos sostenidos, como Re mayor: Fa sostenido y Do sostenido. La sensible es La sostenido, la tecla negra justo debajo de Si.
+So từng nốt bạn chơi với bản nhạc: sớm hay trễ, mạnh hay nhẹ.	Compara cada nota que tocaste con la partitura: antes o después, fuerte o suave.
 Sol	Sol
 Sol thấp, rồi hai tay cùng ở thế Sol	Sol grave, y luego las dos manos en posición de Sol
 Sol thứ	Sol menor
@@ -830,6 +848,10 @@ Sáng phím khi app chơi mẫu (dễ hơn)	Ilumina la tecla cuando la app toca 
 Sáng tạo	Creatividad
 Sáo	Flauta
 Sóng biển	Olas del mar
+Sót hoặc thừa	Fallada o de más
+Sắc thái	Dinámica
+Sắc thái to nhỏ rất đúng bản nhạc!	¡Tu dinámica coincide perfectamente con la partitura!
+Sắc thái to nhỏ: {0}	Dinámica: {0}
 Số 2 trên 2 nghĩa là mỗi ô có hai phách, mỗi phách là một nốt trắng. Ô nhịp dài bằng ô 4/4, nhưng ta chỉ đếm hai: “một, hai”.	El 2 sobre 2 significa que cada compás tiene dos tiempos y cada tiempo es una blanca. El compás dura lo mismo que uno de 4/4, pero solo contamos dos: “uno, dos”.
 Số 2 trên 4 ở đầu bài nghĩa là mỗi ô nhịp chỉ có 2 phách. Đếm: một, hai, một, hai, đều như tiếng bước chân.	El 2 sobre 4 al principio significa que cada compás tiene solo 2 tiempos. Cuenta: uno, dos, uno, dos, regular como el sonido de los pasos.
 Số 4 trên 4 ở đầu bài nghĩa là mỗi ô nhịp có 4 phách. Hãy đếm thành tiếng: một, hai, ba, bốn.	El 4 sobre 4 al principio significa que cada compás tiene 4 tiempos. Cuenta en voz alta: uno, dos, tres, cuatro.
@@ -838,7 +860,9 @@ Số phím trên màn hình	Teclas en pantalla
 Sổ liên lạc	Cuaderno de práctica
 Sổ liên lạc Keyra	Cuaderno de práctica de Keyra
 Sổ tay Anna Magdalena Bach	Cuaderno de Anna Magdalena Bach
+Sớm	Antes
 Sửa	Editar
+Sửa ô nhịp {0}	Arreglar el compás {0}
 Tai thính	Buen oído
 Tay	Mano
 Tay phải	Mano derecha
@@ -854,6 +878,7 @@ Tay trái thật nhẹ, để các móc đơn tay phải trôi như dòng nướ
 Tay trái thế Sol	Mano izquierda en posición de Sol
 Tay trái và khóa Fa	Mano izquierda y clave de fa
 Tay trái vắt qua tay phải	La mano izquierda pasa por encima de la derecha
+Tay trái đang to hơn giai điệu. Đệm nhẹ hơn để tay phải hát.	La mano izquierda suena más fuerte que la melodía. Toca el acompañamiento más suave para que la derecha cante.
 Tay trái đi bộ	La mano izquierda pasea
 Tay trái đi lên dùng đúng dãy số ấy: 5 4 3 2 1, rồi ngón 3 vắt qua lên La, tiếp 2, 1. Khi tay trái đi xuống, ngón cái luồn dưới: 1 2 3 1 2 3 4 5.	Al subir, la mano izquierda usa esa misma serie: 5 4 3 2 1, luego el dedo 3 cruza por encima hasta La, y después 2, 1. Al bajar con la mano izquierda, el pulgar pasa por debajo: 1 2 3 1 2 3 4 5.
 Tay trái đuổi theo tay phải	La mano izquierda persigue a la derecha
@@ -887,6 +912,7 @@ Thế Sol, tay trái	Posición de Sol, mano izquierda
 Thế Sol: tay phải đặt ngón 1 lên Sol, rồi La, Si giáng, Đô, Rê. Ngón 3 nằm trên phím đen Si giáng.	Posición de Sol: el dedo 1 de la mano derecha en Sol, y luego La, Si bemol, Do y Re. El dedo 3 está en la tecla negra Si bemol.
 Thế bấm	Posición
 Thế Đô của tay trái	Posición de Do de la mano izquierda
+Thời gian	Duración
 Thứ	Menor
 Thứ hòa âm	Menor armónica
 Thứ tự nhiên	Menor natural
@@ -911,6 +937,7 @@ Tiếng tù và	El cuerno de la montaña
 Tiếng vọng	El eco
 Tiếng đàn từ plug-in	Sonido de piano del plug-in
 Tiếp tục	Continuar
+Tiếp tục buổi tập	Continuar sesión de práctica
 Tiết tấu	Ritmo
 To dần không phải là đột nhiên đánh mạnh: mỗi nốt chỉ to hơn nốt trước một chút, như con sóng dâng lên rồi rút xuống.	Crecer no es golpear fuerte de repente: cada nota suena solo un poco más fuerte que la anterior, como una ola que sube y luego se retira.
 To dần, nhỏ dần	Más fuerte, más suave
@@ -949,6 +976,7 @@ Trước khi chơi, ngồi yên vài giây, thở chậm, rồi mới đặt tay
 Trước khi chơi, đọc to tên nốt một lượt: Sol, La, Si, Đô, Rê.	Antes de tocar, di en voz alta los nombres de las notas una vez: Sol, La, Si, Do, Re.
 Trường độ	Duración
 Trưởng	Mayor
+Trễ	Tarde
 Trống ballad	Batería balada
 Trống pop	Batería pop
 Trống valse	Batería vals
@@ -1001,6 +1029,7 @@ Từ một phím đến phím kề bên, trắng hay đen, là nửa cung. Thang
 Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên	De tu primera nota a tu primer concierto
 Từ phím có chấm, tìm nốt cách đúng một quãng. Đúng thì leo lên, sai thì trượt xuống một bậc.	Desde la tecla con el punto, encuentra la nota a ese intervalo. Si aciertas, subes; si fallas, bajas un escalón.
 Từ ô nhịp {0}	Desde el compás {0}
+Từ ô nhịp {0}, nốt dài bị nhấc tay sớm. Giữ phím đủ số phách.	Desde el compás {0}, levantas las notas largas demasiado pronto. Mantén la tecla todos sus tiempos.
 Từ đầu	Desde el principio
 Từng bước một, từ nốt đầu tiên	Paso a paso, desde la primera nota
 Từng cặp ngón	Parejas de dedos
@@ -1023,7 +1052,9 @@ Với “Frère Jacques”, tay trái vào sau hai ô nhịp, như khi cả lớ
 Vừa	Medio
 Vừa chơi vừa gõ nhẹ chân theo phách một, như đang đi đều bước.	Mientras tocas, marca suavemente con el pie el primer tiempo, como si desfilaras al paso.
 Vừa, điệp khúc	Medio, estribillo
+Xem lại lượt chơi	Revisar esta interpretación
 Xong	Listo
+Xong buổi tập!	¡Sesión de práctica terminada!
 Xong rồi!	¡Listo!
 Xong đoạn này!	¡Fragmento terminado!
 Xoá khỏi danh sách	Quitar de la lista
@@ -1050,6 +1081,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romántica)
 {0} ngày liên tiếp	{0} días seguidos
 {0} nốt	{0} notas
 {0} nốt, {1} giây	{0} notas, {1} segundos
+{0} phút	{0} min
+{0} phút · {1} bước	{0} min · {1} pasos
 {0} trưởng	{0} mayor
 {0} tầng	{0} pisos
 {0} ô nhịp / {1}	{0} compases / {1}
@@ -1078,8 +1111,16 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romántica)
 Ô cuối thường ngắn đi đúng bằng ô lấy đà, để hai ô ghép lại thành một ô đủ phách.	El último compás suele ser más corto justo lo que dura la anacrusa, para que entre los dos formen un compás completo.
 Ô nhịp hay sai: {0}	Compases con más fallos: {0}
 Ô nhịp {0}	Compás {0}
+Ô nhịp {0} bị chậm hơn nhịp. Nhìn trước nốt tiếp theo.	El compás {0} va atrasado. Mira la nota siguiente con antelación.
+Ô nhịp {0} bị nhanh hơn nhịp. Đếm thầm và chờ đúng phách.	El compás {0} va adelantado. Cuenta en silencio y espera el tiempo justo.
+Ô nhịp {0} bị sót {1} nốt. Tập riêng ô này thật chậm.	En el compás {0} faltan {1} notas. Practica este compás aparte, muy despacio.
 Ô nhịp {0} hay sai ({1} lỗi gần đây). Tập riêng ô này thật chậm.	El compás {0} suele fallar ({1} errores recientes). Practica este compás aparte, muy despacio.
 Ô nhịp {0} hay sai. Tập riêng ô này vài lượt.	El compás {0} suele fallar. Practica este compás aparte unas cuantas veces.
+Ô {0} có dấu nhỏ dần nhưng tiếng chưa nhỏ dần đi.	El compás {0} tiene un diminuendo, pero el sonido aún no se hace más suave.
+Ô {0} có dấu to dần nhưng tiếng chưa to dần lên.	El compás {0} tiene un crescendo, pero el sonido aún no se hace más fuerte.
+Ô {0}–{1} có dấu nhỏ dần nhưng tiếng chưa nhỏ dần đi.	Los compases {0}–{1} tienen un diminuendo, pero el sonido aún no se hace más suave.
+Ô {0}–{1} có dấu to dần nhưng tiếng chưa to dần lên.	Los compases {0}–{1} tienen un crescendo, pero el sonido aún no se hace más fuerte.
+Ôn bài cũ	Repasar una pieza
 Ôn lại hôm nay	Repasar lo de hoy
 Ý tưởng	Idea
 Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	Tocando con {0}. Pulsa algunas teclas de tu teclado para probarlo.
@@ -1107,6 +1148,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romántica)
 Đoán hợp âm	Adivina el acorde
 Đoán nốt	Adivina la nota
 Đoán quãng	Adivina el intervalo
+Đoạn nhẹ (ô {0}) chưa nhẹ hơn đoạn mạnh (ô {1}). Chơi p thật nhẹ, f thật đầy.	La parte suave (compás {0}) aún no es más suave que la fuerte (compás {1}). Toca p muy suave y f bien lleno.
 Đoạn này không có nốt nào cho {0}.	Este fragmento no tiene notas para {0}.
 Đu quay	Tiovivo
 Đu đưa	Vaivén
@@ -1126,6 +1168,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romántica)
 Đã xong	Completado
 Đã đặt mức bù {0} ms.	Compensación fijada en {0} ms.
 Đêm hội làng	Noche de fiesta en el pueblo
+Đóng	Cerrar
 Đô	Do
 Đô Rê Mi	Do Re Mi
 Đô giữa là phím trắng ngay bên trái nhóm hai phím đen ở giữa đàn. Trên khuông khóa Sol, nó nằm trên một dòng kẻ phụ ngay dưới khuông.	El Do central es la tecla blanca justo a la izquierda del grupo de dos teclas negras en el centro del teclado. En el pentagrama en clave de sol, está en una línea adicional justo debajo del pentagrama.
@@ -1142,6 +1185,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romántica)
 Đôi khi một tay phải vắt qua tay kia để chơi nốt ở xa. Trong bài này, tay phải giữ yên hợp âm, còn tay trái nhấc lên và vắt qua phía trên tay phải.	A veces una mano pasa por encima de la otra para tocar una nota lejana. En esta pieza, la mano derecha mantiene quieto su acorde y la mano izquierda se levanta y pasa por encima de ella.
 Đô♯	Do♯
 Đúng	Correcto
+Đúng lúc	A tiempo
+Đúng nhịp	A tempo
 Đúng rồi	¡Correcto!
 Đúng rồi, nghe vòng tiếp theo.	¡Correcto! Escucha la siguiente ronda.
 Đúng rồi. Nghe câu tiếp theo nhé.	¡Correcto! Escucha la siguiente pregunta.
@@ -1171,10 +1216,12 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romántica)
 Đếm: một-hai-ba, hai-hai-ba, ba-hai-ba, bốn-hai-ba. Phách một nhấn rõ nhất, phách ba nhấn vừa. Nốt trắng chấm dài nửa ô, bằng hai phách lớn.	Cuenta: uno-dos-tres, dos-dos-tres, tres-dos-tres, cuatro-dos-tres. El tiempo uno es el más fuerte; el tres, un poco menos. La blanca con puntillo dura medio compás, dos tiempos grandes.
 Đến giờ, thường chỉ một tay chuyển động còn tay kia giữ nốt dài. Bây giờ cả hai tay cùng đi, mỗi tay một đường riêng.	Hasta ahora, normalmente solo se movía una mano mientras la otra mantenía notas largas. Ahora las dos manos se mueven a la vez, cada una por su camino.
 Đến lượt bạn	Tu turno
+Đều và đúng nhịp. Thử tăng tốc độ nhé!	Regular y a tempo. ¡Prueba a subir la velocidad!
 Để vào đúng lúc, hãy đếm những phách còn thiếu. Bài “When the Saints Go Marching In” lấy đà ba phách: đếm “một” trong đầu, rồi chơi ở “hai, ba, bốn”.	Para entrar a tiempo, cuenta los tiempos que faltan. “When the Saints Go Marching In” tiene una anacrusa de tres tiempos: cuenta “uno” mentalmente y toca en “dos, tres, cuatro”.
 Đọc cả hai khuông cùng lúc: khuông trên cho tay phải, khuông dưới cho tay trái.	Lee los dos pentagramas a la vez: el de arriba es para la mano derecha y el de abajo para la izquierda.
 Đọc khuông nhạc	Lee el pentagrama
 Đọc nhạc nhanh	Lectura a primera vista
+Đọc nốt trên khuông trong lúc nốt rơi xuống.	Lee las notas en el pentagrama mientras caen.
 Đọc nốt trên lá sen để ếch nhảy qua	Lee las notas de los nenúfares para que salte la rana
 Đọc to các dấu thăng theo thứ tự: Fa, Đô, Sol. Thứ tự này không bao giờ thay đổi.	Di en voz alta los sostenidos en orden: Fa, Do, Sol. Este orden nunca cambia.
 Đọc đúng 20 nốt trên khuông nhạc	Lee bien 20 notas del pentagrama
@@ -1188,6 +1235,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romántica)
 Độ chính xác từng nốt	Precisión por nota
 Độ đều	Regularidad
 Độ đều {0}, {1} nốt mỗi giây.	Regularidad {0}, {1} notas por segundo.
+Đủ giờ!	¡Se acabó el tiempo!
 Đủ mười ngón	Los diez dedos
 đã học xong cả {0} bài: đọc nốt, đếm phách, hai tay, hóa biểu, thang âm, hợp âm, pedal và những bản nhạc đầu tiên của Bach, Clementi, Burgmüller, Schumann, Mozart.	por haber completado las {0} lecciones: lectura de notas, conteo de tiempos, las dos manos, armaduras, escalas, acordes, pedal y las primeras piezas de Bach, Clementi, Burgmüller, Schumann y Mozart.
 đã đủ tốc độ!	¡velocidad completa alcanzada!

@@ -19,6 +19,7 @@ App chơi phần còn lại cho bạn nghe.	बाकी हिस्सा ऐ�
 App chờ bạn nhấn đúng	ऐप सही की का इंतज़ार कर रहा है
 App hiện tên hợp âm bạn đang bấm.	ऐप आपके दबाए कॉर्ड का नाम दिखाता है।
 App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.	USB केबल लगाते ही ऐप खुद पहचान लेता है। तब तक आप माउस से बजा सकते हैं।
+App xếp sẵn các bước, bạn chỉ việc làm theo.	ऐप ने कदम पहले से तय कर दिए हैं, आप बस साथ चलते जाएँ।
 App đang nhận tín hiệu từ đàn.	ऐप को कीबोर्ड से सिग्नल मिल रहा है।
 BPM bạn giữ	आपने जो BPM रखा
 Ba bài ngắn trước khi vào học	पाठ से पहले तीन छोटे अभ्यास
@@ -49,6 +50,8 @@ Burgmüller: Sự trong sáng	बुर्गम्युलर: निश्छ
 Buổi biểu diễn cuối chặng	पड़ाव के अंत का कॉन्सर्ट
 Buổi biểu diễn nhỏ	छोटा-सा कॉन्सर्ट
 Buổi hòa nhạc tốt nghiệp	ग्रेजुएशन कॉन्सर्ट
+Buổi tập hôm nay	आज का अभ्यास सत्र
+Buổi tập · bước {0}/{1}	अभ्यास सत्र · स्टेप {0}/{1}
 Bài	पीस
 Bài Musette này từ lâu được in dưới tên Bach, nhưng ngày nay người ta không chắc ai đã viết nó. Câu thứ hai là tiếng vọng, chơi nhỏ hơn.	यह Musette लंबे समय तक बाख के नाम से छपती रही, पर आज कोई पक्के तौर पर नहीं जानता कि इसे किसने लिखा। दूसरा वाक्य एक गूँज है, जिसे और धीमा बजाया जाता है।
 Bài bạn nhập	आपके आयात किए गीत
@@ -59,7 +62,9 @@ Bài hát đầu tiên: Twinkle Twinkle	पहला गाना: Twinkle Twink
 Bài học	पाठ
 Bài khác	दूसरी धुन
 Bài nhạc bắt đầu trước phách một	पहली बीट से पहले शुरू होने वाले पीस
+Bài này không có bản nhạc viết sẵn.	इस पाठ का कोई लिखी हुई स्वरलिपि नहीं है।
 Bài này không có nốt nào cho {0}.	इस गाने में {0} के लिए कोई नोट नहीं है।
+Bài sau	अगला गीत
 Bài số 1, “La candeur”, nghĩa là sự trong sáng. Tay phải chơi các móc đơn liền tiếng, bốn nốt dưới một dấu luyến; tay trái giữ hợp âm dài và êm.	नंबर 1, “La candeur”, का मतलब है निश्छलता। दायाँ हाथ जुड़े हुए क्वेवर बजाता है, हर स्लर के नीचे चार नोट; बायाँ हाथ लंबे और कोमल कॉर्ड पकड़े रहता है।
 Bài thứ hai là Gymnopédie số 1 của Erik Satie, rất chậm và mơ màng. Tay trái chơi một nốt trầm rồi một hợp âm, pedal đổi ở mỗi ô nhịp. Hai ô đầu chỉ có tay trái, để tiếng đàn lắng lại.	दूसरा पीस एरिक साती का Gymnopédie नंबर 1 है, बहुत धीमा और सपनों जैसा। बायाँ हाथ पहले एक नीचा नोट और फिर एक कॉर्ड बजाता है, और हर बार में पेडल बदलता है। पहली दो बार सिर्फ़ बाएँ हाथ की हैं, ताकि आवाज़ ठहर जाए।
 Bài tiếp theo	अगली धुन
@@ -80,6 +85,7 @@ Bóng chiều trên sông	नदी पर शाम की परछाइय�
 Bóng ma tinh nghịch	नटखट भूत
 Bù độ trễ: {0} ms	लेटेंसी भरपाई: {0} ms
 Bước nhảy	छलांग
+Bước tiếp	अगला स्टेप
 Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	स्टेप {0}/{1}{2}। ऐप आपके सही दबाने का इंतज़ार कर रहा है।
 Bạn chơi	आपका बजाना
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	पिछले 5 मिनट में आपने कोई नोट नहीं बजाया।
@@ -93,6 +99,7 @@ Bạn đọc hai khuông cùng lúc, nhưng thật ra chỉ cần nhớ một gi
 Bản Clementi ở đây được rút gọn còn tám ô nhịp, viết ở nhịp 4/4 thay vì 2/2, và ô cuối được viết lại để kết về Đô.	यहाँ क्लेमेंटी का पीस छोटा करके आठ बार का किया गया है, 2/2 की जगह 4/4 में लिखा गया है, और आख़िरी बार को C पर ख़त्म करने के लिए दोबारा लिखा गया है।
 Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	अगर ट्रायल वर्शन कुछ नोट्स पर चुप हो जाए या बीच-बीच में आवाज़ बंद कर दे, तो यह ट्रायल वर्शन की सीमा है, कोई गड़बड़ी नहीं।
 Bản ghi	रिकॉर्डिंग
+Bản nhạc	स्वरलिपि
 Bản nhạc của bạn	आपके नोट्स
 Bản thu của bạn	आपकी रिकॉर्डिंग
 Bản đồ của các giọng nhạc	सुरों का नक्शा
@@ -115,6 +122,7 @@ Bắt chéo tay	हाथ क्रॉस करना
 Bắt đom đóm	जुगनू पकड़ो
 Bắt được {0}/{1} con, để bay mất {2} con.	{1} में से {0} पकड़े, {2} उड़ गए।
 Bắt đầu	शुरू करें
+Bắt đầu buổi tập	अभ्यास सत्र शुरू करें
 Bắt đầu bằng ngón út	छोटी उँगली से शुरू करें
 Bắt đầu lại	फिर से शुरू करें
 Bắt đầu thật chậm ở chế độ Theo nhịp, rồi tăng tốc độ dần khi đã đều tay.	“ताल के साथ” मोड में बहुत धीरे शुरू करें, फिर हाथ सधने पर धीरे-धीरे स्पीड बढ़ाएँ।
@@ -157,6 +165,7 @@ Chú ếch nhảy qua	मेंढक की छलाँग
 Chúc mừng bạn đã đến bài cuối cùng của khóa học! Từ nốt Đô giữa đầu tiên, giờ bạn đọc được hai khuông nhạc, chơi ở nhiều giọng, dùng pedal và chơi nhạc của Bach, Clementi, Schumann.	कोर्स के आख़िरी पाठ तक पहुँचने की बधाई! पहले मिडिल C से शुरू करके अब आप दो स्टाफ़ पढ़ सकते हैं, कई कीज़ में बजा सकते हैं, पेडल का इस्तेमाल कर सकते हैं, और बाख, क्लेमेंटी व शूमान का संगीत बजा सकते हैं।
 Chúc mừng bạn đã đến bài cuối của chặng này! Bài biểu diễn là Minuet in G, một điệu nhảy nhịp ba thế kỷ 18. Bài từng được cho là của Bach, nay được biết là của Christian Petzold.	बधाई हो, आप इस पड़ाव के आख़िरी पाठ तक पहुँच गए! परफ़ॉर्मेंस पीस है Minuet in G, 18वीं सदी का तीन बीट वाला एक नृत्य। इसे पहले बाख़ का माना जाता था, पर अब पता है कि यह क्रिश्चियन पेट्ज़ोल्ड का है।
 Chơi	बजाएँ
+Chơi Nốt rơi	गिरते नोट खेलें
 Chơi Rê, Fa, La rồi Rê, Fa thăng, La: chỉ một phím đổi mà màu sắc khác hẳn.	D, F, A बजाएँ, फिर D, F शार्प, A: सिर्फ़ एक की बदलती है, पर रंग बिल्कुल अलग हो जाता है।
 Chơi bất kỳ	कुछ भी बजाएँ
 Chơi chắc và đều. Thử tăng tốc độ nhé!	मज़बूत और एकसमान। अब स्पीड बढ़ाकर देखें!
@@ -198,6 +207,7 @@ Chọn một plug-in ở bước 2 trước.	पहले चरण 2 में 
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	कई फ़ाइलें चुनें। पहली फ़ाइल C4 को मिलेगी, बाकी अगली सफ़ेद कीज़ को क्रम से।
 Chọn plug-in để chơi	बजाने के लिए प्लग-इन चुनें
 Chọn tiếng và chơi thử	आवाज़ चुनें और आज़माएँ
+Chỗ nhẹ và chỗ mạnh chưa khác nhau rõ. Chơi p thật nhẹ, f thật đầy.	धीमे और ज़ोरदार हिस्सों में अभी साफ़ फ़र्क नहीं है। p बहुत धीमे बजाएँ, f भरपूर बजाएँ।
 Chỗ đổi thế thuận tiện nhất là lúc có dấu lặng hoặc sau một nốt dài: tay có thời gian nhẹ nhàng dời đi.	पोज़िशन बदलने की सबसे आसान जगह रेस्ट या किसी लंबे नोट के बाद होती है: हाथ को आराम से खिसकने का समय मिलता है।
 Chờ phím	कुंजी की प्रतीक्षा
 Chờ từng nốt	हर नोट का इंतज़ार
@@ -295,6 +305,7 @@ Dễ, dân ca Pháp	आसान, फ़्रेंच लोकगीत
 Dội	गूँज
 Dời bàn tay sang chỗ mới giữa bài	पीस के बीच में हाथ को नई जगह ले जाना
 Dừng	रोकें
+Dừng buổi tập	अभ्यास सत्र रोकें
 Dừng ghi	रिकॉर्डिंग रोकें
 Dừng và lưu	रोकें और सहेजें
 Edvard Grieg là nhà soạn nhạc Na Uy. Năm 1875 ông viết nhạc cho vở kịch “Peer Gynt”, kể về chàng trai lạc vào cung điện của vua núi.	एडवर्ड ग्रीग नॉर्वे के संगीतकार थे। 1875 में उन्होंने नाटक “पीर गिंट” के लिए संगीत लिखा, जो एक ऐसे युवक की कहानी है जो पहाड़ों के राजा के महल में भटक जाता है।
@@ -315,7 +326,6 @@ Gam Đô trưởng có tám nốt, từ Đô đến Đô cao, nhiều hơn số 
 Gam Đô trưởng tay phải, đi lên	C मेजर स्केल, दायाँ हाथ, ऊपर की ओर
 Gam đi xuống và gam tay trái	नीचे जाता स्केल और बाएँ हाथ का स्केल
 Game	गेम
-Game: 1 lượt {0}	गेम: {0} बार
 Ghi	रिकॉर्ड
 Ghi bản mới	नई रिकॉर्डिंग
 Ghi chồng	ओवरडब
@@ -398,6 +408,7 @@ Hanon số 1, tay phải	Hanon नंबर 1, दायाँ हाथ
 Hanon số 1, tay trái	Hanon नंबर 1, बायाँ हाथ
 Harpsichord	हार्प्सीकॉर्ड
 Hiện	दिखाएँ
+Hiện khuông nhạc phía trên	ऊपर स्टाफ़ दिखाएँ
 Hiện số ngón	उँगली संख्या दिखाएँ
 Hiện số nửa cung (dễ hơn)	सेमीटोन की गिनती दिखाएँ (आसान)
 Hiện tên nốt	नोट के नाम दिखाएँ
@@ -419,9 +430,11 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hóa biểu Si giáng trưởng có hai dấu giáng: Si giáng và Mi giáng. Đây là giọng đầu tiên bắt đầu trên một phím đen.	B फ़्लैट मेजर के की सिग्नेचर में दो फ़्लैट हैं: B फ़्लैट और E फ़्लैट। यह पहली की है जो काली की से शुरू होती है।
 Hôm nay	आज
 Hôm nay nên tập	आज का अभ्यास
+Hôm nay đã xong {0} buổi	आज {0} सत्र पूरे हुए
 Hơi sớm	थोड़ा जल्दी
 Hơi trễ	थोड़ा देर से
 Họa mi	बुलबुल
+Học bài mới	नया पाठ सीखें
 Học bài {0}	पाठ {0} सीखें
 Học piano cùng chú mèo tinh nghịch	एक नटखट बिल्ली के साथ पियानो सीखें
 Học tiếp: {0}	आगे सीखें: {0}
@@ -441,7 +454,6 @@ Hợp âm thuộc giọng này, click để nghe:	इस की के कॉर
 Hợp âm trưởng gồm nốt gốc, cách 4 nửa cung và cách 7 nửa cung. Hạ nốt giữa xuống nửa cung thì thành hợp âm thứ, nghe buồn hơn.	मेजर कॉर्ड में रूट नोट, उससे 4 सेमीटोन और 7 सेमीटोन ऊपर के नोट होते हैं। बीच का नोट सेमीटोन नीचे कर दें तो माइनर कॉर्ड बनता है, जो ज़्यादा उदास लगता है।
 Hợp âm và nhạc lý	कॉर्ड और म्यूज़िक थ्योरी
 Hợp âm Đô, Fa và Sol ở tay trái	बाएँ हाथ में C, F और G कॉर्ड
-Hợp âm: bấm đúng 5 lần	कॉर्ड: 5 बार सही दबाएँ
 I – IV – V – I (cơ bản)	I – IV – V – I (बेसिक)
 Jingle Bells	Jingle Bells
 Johann Pachelbel viết bản Canon ở Rê trưởng vào khoảng năm 1700. Tay trái lặp lại tám nốt trầm, tay phải hát giai điệu bằng nốt trắng. Bốn ô sau là biến tấu được viết lại cho dễ chơi.	योहान पाखेलबेल ने लगभग 1700 में D मेजर में अपना कैनन लिखा। बायाँ हाथ आठ बास नोट दोहराता है, दायाँ हाथ मिनिम में धुन गाता है। बाद की चार बार एक वेरिएशन है, जिसे बजाने में आसान बनाकर दोबारा लिखा गया है।
@@ -486,7 +498,7 @@ Khúc hoan ca	Ode to Joy
 Khúc hoan ca là giai điệu trong Bản giao hưởng số 9 của Beethoven.	Ode to Joy बीथोवेन की नौवीं सिम्फ़नी की एक धुन है।
 Khớp {0}	मैच {0}
 Khởi động hôm nay	आज का वार्म-अप
-Khởi động: tìm đúng 15 nốt	वार्म-अप: 15 नोट सही खोजें
+Khởi động ngón	उँगलियों का वार्म-अप
 Kiểu đệm	संगत की शैली
 Kèn đồng diễu hành	बैंड-बाजे की परेड
 Kỷ lục mới!	नया रिकॉर्ड!
@@ -507,7 +519,6 @@ Luyện 3 ngày liên tiếp	लगातार 3 दिन अभ्यास �
 Luyện 7 ngày liên tiếp	लगातार 7 दिन अभ्यास करें
 Luyện một đoạn (A–B)	एक हिस्से का अभ्यास (A–B)
 Luyện ngón	उँगली का अभ्यास
-Luyện ngón: 2 bài	उँगली अभ्यास: 2 पीस
 Luyện tập	अभ्यास
 Luyện tổng cộng 60 phút	कुल 60 मिनट अभ्यास करें
 Luồn ngón 1 dưới ngón 3, không nhấc khuỷu tay	उँगली 1 को उँगली 3 के नीचे से निकालें, कोहनी न उठाएँ
@@ -562,6 +573,7 @@ Mozart, dịch sang Sol trưởng	मोत्ज़ार्ट, G मेजर
 Mozart: Sonata cho người mới học	मोत्ज़ार्ट: शुरुआती लोगों के लिए सोनाटा
 Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái lặp đi lặp lại Rê và La như tiếng kèn ngân mãi. Bản gốc dùng quãng tám Rê; ở đây tay trái chơi Rê và La cho dễ với, và giai điệu được hạ xuống một quãng tám.	Musette चरवाहे की बैगपाइप की नकल करता है: बायाँ हाथ D और A को बार-बार दोहराता है, जैसे लगातार बजता हुआ सुर। मूल में D के ऑक्टेव हैं; यहाँ पहुँच आसान करने के लिए बायाँ हाथ D और A बजाता है, और धुन एक ऑक्टेव नीचे कर दी गई है।
 Màu buồn của giọng thứ	माइनर का उदास रंग
+Màu càng đậm, phím bấm càng mạnh. Dải dưới cùng: chấm trắng là độ to bản nhạc cần, chấm màu là bạn chơi.	रंग जितना गहरा, की उतनी ज़ोर से दबी। सबसे नीचे की पट्टी: सफ़ेद बिंदु वह आवाज़ है जो स्वरलिपि चाहती है, रंगीन बिंदु वह जो आपने बजाई।
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	कंप्यूटर को कीबोर्ड दिख गया है। सिग्नल जाँचने के लिए कोई भी की दबाएँ।
 Máy đếm nhịp	मेट्रोनोम
 Máy đếm nhịp vẫn gõ theo nốt đen; hãy chỉ nhấn nhẹ ở tiếng gõ thứ nhất và thứ ba của mỗi ô.	मेट्रोनोम अब भी क्रॉचेट पर टिक करता है; हर बार की पहली और तीसरी टिक पर बस हल्का ज़ोर दें।
@@ -577,6 +589,7 @@ Mạnh hay nhẹ	तेज़ या धीमा
 Mẫu chạy ngón {0}	उँगली रन पैटर्न {0}
 Mẫu chạy ngón {0}, hai tay	उँगली रन पैटर्न {0}, दोनों हाथ
 Mẫu khác	दूसरा पैटर्न
+Mọi nốt đều to như nhau. Bản nhạc có chỗ nhẹ, chỗ mạnh: hãy làm rõ sự khác nhau.	हर नोट एक जितना ज़ोर से बजा। संगीत में धीमे और ज़ोरदार हिस्से हैं: फ़र्क साफ़ दिखाएँ।
 Mỗi bài một ý mới: đọc nốt, đếm phách, rồi chơi bằng cả hai tay. Đọc lý thuyết, nghe mẫu, rồi tự chơi để nhận sao.	हर पाठ में एक नई बात: नोट पढ़ना, बीट गिनना, फिर दोनों हाथों से बजाना। थ्योरी पढ़ें, नमूना सुनें, फिर खुद बजाकर सितारे पाएँ।
 Mỗi bài tập của bài trước cần ít nhất một sao.	पिछले पाठ की हर धुन में कम से कम एक सितारा चाहिए।
 Mỗi hợp âm đúng thêm một tầng	हर सही कॉर्ड पर एक और मंज़िल
@@ -592,6 +605,7 @@ Mỗi phím bốn lần với ngón 4-3-2-1, nhẹ và nhanh	हर की च�
 Mỗi phím một file…	हर की के लिए एक फ़ाइल…
 Mỗi quãng đúng là một bước lên đỉnh	हर सही इंटरवल शिखर की ओर एक कदम है
 Mỗi “tiếng thở dài” là hai móc đơn nhẹ dẫn vào một nốt đen; đừng nhấn vào móc đơn.	हर “आह” में दो हल्के क्वेवर एक क्रॉचेट तक ले जाते हैं; क्वेवर पर ज़ोर न दें।
+Một bài mới đến bài {0}	एक नया पाठ, पाठ {0} तक
 Một bàn tay hát hai giọng	एक हाथ दो वॉइस गाता है
 Một dấu giáng ở đầu khuông, trên dòng kẻ Si, là hóa biểu của Fa trưởng: mọi nốt Si trong bài đều là Si giáng.	स्टाफ़ की शुरुआत में B लाइन पर एक फ़्लैट, F मेजर का की सिग्नेचर है: पीस का हर B, B फ़्लैट है।
 Một file cho cả đàn…	पूरे कीबोर्ड के लिए एक फ़ाइल…
@@ -604,6 +618,7 @@ Một tuần	एक सप्ताह
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	4/4 की एक बार में कितने क्वेवर (आठवें नोट) आते हैं?
 Mở bảng điều khiển của plug-in	प्लग-इन की एडिटर विंडो खोलें
 Mở file MIDI hoặc MusicXML	MIDI या MusicXML फ़ाइल खोलें
+Mở lại	फिर से खोलें
 Mở rộng bàn tay	हाथ फैलाना
 Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo cả cánh tay.	हाथ को पंखे की तरह अँगूठे से खोलें, पूरी बाँह को न खींचें।
 Mở thư mục plug-in	प्लग-इन फ़ोल्डर खोलें
@@ -755,6 +770,7 @@ Nốt trắng chấm dài 3 phách. Trong ô 4/4, nó thường đi cùng một 
 Nốt đen chấm dài một phách rưỡi, thường đi cùng một móc đơn ngay sau nó.	डॉटेड क्रॉचेट डेढ़ बीट का होता है, और अक्सर उसके ठीक बाद एक क्वेवर आता है।
 Nốt đen dài 1 phách, nốt trắng 2 phách, nốt tròn 4 phách. Dấu lặng đen là 1 phách im lặng.	क्रॉचेट 1 बीट, मिनिम 2 बीट, सेमिब्रेव 4 बीट का होता है। क्रॉचेट रेस्ट 1 बीट की चुप्पी है।
 Nốt đi lên từng bậc thì các ngón cũng lần lượt đi theo: 1, 2, 3. Nốt đi xuống thì ngược lại: 3, 2, 1.	जब नोट एक-एक कदम ऊपर जाते हैं, उँगलियाँ भी बारी-बारी से साथ चलती हैं: 1, 2, 3। नोट नीचे जाएँ तो उल्टा: 3, 2, 1।
+Nốt đúng	सही नोट
 Nốt đầu tiên	पहला नोट
 Nửa phách và nốt đen chấm	आधी बीट और डॉटेड क्रॉचेट
 Organ nhà thờ	चर्च ऑर्गन
@@ -779,6 +795,7 @@ Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh s
 Plug-in này trễ thêm khoảng {0} ms.	यह प्लग-इन लगभग {0} ms की देरी जोड़ता है।
 Prelude ở Đô trưởng mở đầu tập “Bình quân luật” của Bach, viết năm 1722. Tay trái giữ nốt trầm, nốt thứ hai đến sau một chút và cũng được giữ, còn tay phải rải ba nốt cao. Ở đây giữ bảy ô đầu, thêm một ô Sol bảy và một hợp âm Đô để kết; tay trái được hạ xuống một quãng tám.	C मेजर का प्रील्यूड बाख की “वेल-टेम्पर्ड क्लेवियर” की शुरुआत है, जो 1722 में लिखी गई। बायाँ हाथ एक बास नोट थामता है, दूसरा नोट थोड़ी देर बाद आता है और वह भी थमा रहता है, जबकि दायाँ हाथ तीन ऊँचे नोट बिखेरता है। यहाँ पहली सात बार रखी गई हैं, साथ में अंत के लिए एक G7 बार और एक C कॉर्ड; बायाँ हाथ एक ऑक्टेव नीचे किया गया है।
 Pyotr Ilyich Tchaikovsky viết vở ba lê “Hồ thiên nga” năm 1876. Giai điệu nổi tiếng nhất kể về nàng công chúa bị biến thành thiên nga. Ở đây chỉ giữ câu đầu, sáu ô nhịp.	प्योत्र इल्यिच चाइकोव्स्की ने 1876 में बैले “स्वान लेक” लिखा। इसकी सबसे मशहूर धुन एक राजकुमारी की कहानी कहती है जो हंस बन गई। यहाँ सिर्फ़ पहला वाक्य रखा गया है, छह बार का।
+Quay lại màn hình của bước này	इस स्टेप की स्क्रीन पर वापस जाएँ
 Quay về tiếng có sẵn	बिल्ट-इन आवाज़ों पर लौटें
 Quãng ba kép	डबल थर्ड
 Quãng tám	ऑक्टेव
@@ -810,6 +827,7 @@ Si giáng trưởng	B फ़्लैट मेजर
 Si giáng và Fa trưởng	B फ़्लैट और F मेजर
 Si thứ	B माइनर
 Si thứ có hai dấu thăng như Rê trưởng: Fa thăng và Đô thăng. Nốt dẫn là La thăng, phím đen ngay dưới Si.	B माइनर में D मेजर की तरह दो शार्प हैं: F शार्प और C शार्प। लीडिंग नोट A शार्प है, B के ठीक नीचे की काली की।
+So từng nốt bạn chơi với bản nhạc: sớm hay trễ, mạnh hay nhẹ.	आपके बजाए हर नोट की स्वरलिपि से तुलना: जल्दी या देर से, ज़ोर से या धीमे।
 Sol	सोल
 Sol thấp, rồi hai tay cùng ở thế Sol	लो G, फिर दोनों हाथ G पोज़िशन में
 Sol thứ	G माइनर
@@ -830,6 +848,10 @@ Sáng phím khi app chơi mẫu (dễ hơn)	ऐप के बजाते सम
 Sáng tạo	क्रिएटिव
 Sáo	बाँसुरी
 Sóng biển	समुद्र की लहरें
+Sót hoặc thừa	छूटे या फ़ालतू
+Sắc thái	डायनामिक्स
+Sắc thái to nhỏ rất đúng bản nhạc!	आपकी डायनामिक्स स्वरलिपि से बिल्कुल मेल खाती है!
+Sắc thái to nhỏ: {0}	डायनामिक्स: {0}
 Số 2 trên 2 nghĩa là mỗi ô có hai phách, mỗi phách là một nốt trắng. Ô nhịp dài bằng ô 4/4, nhưng ta chỉ đếm hai: “một, hai”.	2 के ऊपर 2 का मतलब है हर बार में दो बीट, और हर बीट एक मिनिम। बार 4/4 की बार जितनी लंबी है, पर हम सिर्फ़ दो गिनते हैं: “एक, दो”।
 Số 2 trên 4 ở đầu bài nghĩa là mỗi ô nhịp chỉ có 2 phách. Đếm: một, hai, một, hai, đều như tiếng bước chân.	शुरुआत में 4 के ऊपर 2 का मतलब है हर बार में सिर्फ़ 2 बीट। गिनें: एक, दो, एक, दो, कदमों की आवाज़ की तरह बराबर।
 Số 4 trên 4 ở đầu bài nghĩa là mỗi ô nhịp có 4 phách. Hãy đếm thành tiếng: một, hai, ba, bốn.	शुरुआत में 4 के ऊपर 4 का मतलब है हर बार में 4 बीट। ज़ोर से गिनें: एक, दो, तीन, चार।
@@ -838,7 +860,9 @@ Số phím trên màn hình	स्क्रीन पर कीज़ की स
 Sổ liên lạc	अभ्यास डायरी
 Sổ liên lạc Keyra	Keyra अभ्यास डायरी
 Sổ tay Anna Magdalena Bach	अन्ना मैग्डालेना बाख की नोटबुक
+Sớm	जल्दी
 Sửa	एडिट
+Sửa ô nhịp {0}	बार {0} सुधारें
 Tai thính	तेज़ कान
 Tay	हाथ
 Tay phải	दायाँ हाथ
@@ -854,6 +878,7 @@ Tay trái thật nhẹ, để các móc đơn tay phải trôi như dòng nướ
 Tay trái thế Sol	बायाँ हाथ G पोज़िशन में
 Tay trái và khóa Fa	बायाँ हाथ और बास क्लेफ़
 Tay trái vắt qua tay phải	बायाँ हाथ दाएँ के ऊपर से जाता है
+Tay trái đang to hơn giai điệu. Đệm nhẹ hơn để tay phải hát.	बायाँ हाथ धुन से ज़्यादा ज़ोर से बज रहा है। संगत धीमे बजाएँ ताकि दायाँ हाथ गा सके।
 Tay trái đi bộ	बायाँ हाथ टहलने चला
 Tay trái đi lên dùng đúng dãy số ấy: 5 4 3 2 1, rồi ngón 3 vắt qua lên La, tiếp 2, 1. Khi tay trái đi xuống, ngón cái luồn dưới: 1 2 3 1 2 3 4 5.	ऊपर जाते समय बायाँ हाथ यही क्रम इस्तेमाल करता है: 5 4 3 2 1, फिर उँगली 3 ऊपर से पार होकर A पर, फिर 2, 1। बायाँ हाथ नीचे जाते समय अँगूठा नीचे से निकलता है: 1 2 3 1 2 3 4 5।
 Tay trái đuổi theo tay phải	बायाँ हाथ दाएँ हाथ का पीछा करता है
@@ -887,6 +912,7 @@ Thế Sol, tay trái	G पोज़िशन, बायाँ हाथ
 Thế Sol: tay phải đặt ngón 1 lên Sol, rồi La, Si giáng, Đô, Rê. Ngón 3 nằm trên phím đen Si giáng.	G पोज़िशन: दाएँ हाथ की उँगली 1 को G पर रखें, फिर A, B फ़्लैट, C, D। उँगली 3 काली की B फ़्लैट पर रहती है।
 Thế bấm	फ़िंगरिंग
 Thế Đô của tay trái	बाएँ हाथ की C पोज़िशन
+Thời gian	समय
 Thứ	माइनर
 Thứ hòa âm	हार्मोनिक माइनर
 Thứ tự nhiên	नैचुरल माइनर
@@ -911,6 +937,7 @@ Tiếng tù và	पहाड़ी सींग की पुकार
 Tiếng vọng	गूँज
 Tiếng đàn từ plug-in	प्लग-इन की पियानो आवाज़
 Tiếp tục	जारी रखें
+Tiếp tục buổi tập	अभ्यास सत्र जारी रखें
 Tiết tấu	रिदम
 To dần không phải là đột nhiên đánh mạnh: mỗi nốt chỉ to hơn nốt trước một chút, như con sóng dâng lên rồi rút xuống.	धीरे-धीरे तेज़ करने का मतलब अचानक ज़ोर से बजाना नहीं है: हर नोट पिछले से बस थोड़ा तेज़ हो, जैसे लहर उठती है और फिर लौट जाती है।
 To dần, nhỏ dần	धीरे-धीरे तेज़, धीरे-धीरे धीमा
@@ -949,6 +976,7 @@ Trước khi chơi, ngồi yên vài giây, thở chậm, rồi mới đặt tay
 Trước khi chơi, đọc to tên nốt một lượt: Sol, La, Si, Đô, Rê.	बजाने से पहले नोटों के नाम एक बार ज़ोर से बोलें: G, A, B, C, D।
 Trường độ	नोट की अवधि
 Trưởng	मेजर
+Trễ	देर से
 Trống ballad	बैलाड ड्रम
 Trống pop	पॉप ड्रम
 Trống valse	वाल्ट्ज़ ड्रम
@@ -1001,6 +1029,7 @@ Từ một phím đến phím kề bên, trắng hay đen, là nửa cung. Thang
 Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên	पहले नोट से पहली परफ़ॉर्मेंस तक
 Từ phím có chấm, tìm nốt cách đúng một quãng. Đúng thì leo lên, sai thì trượt xuống một bậc.	बिंदु वाली की से ठीक एक इंटरवल दूर का नोट खोजें। सही हो तो चढ़ें, गलत हो तो एक पायदान फिसलें।
 Từ ô nhịp {0}	बार {0} से
+Từ ô nhịp {0}, nốt dài bị nhấc tay sớm. Giữ phím đủ số phách.	बार {0} से, लंबे नोट पर हाथ जल्दी उठ रहा है। की को पूरी बीट तक दबाए रखें।
 Từ đầu	शुरू से
 Từng bước một, từ nốt đầu tiên	एक-एक कदम, पहले नोट से
 Từng cặp ngón	उँगलियों की जोड़ियाँ
@@ -1023,7 +1052,9 @@ Với “Frère Jacques”, tay trái vào sau hai ô nhịp, như khi cả lớ
 Vừa	मध्यम
 Vừa chơi vừa gõ nhẹ chân theo phách một, như đang đi đều bước.	बजाते हुए पहली बीट पर पैर हल्के से थपथपाएँ, जैसे क़दम मिलाकर चल रहे हों।
 Vừa, điệp khúc	मध्यम, कोरस
+Xem lại lượt chơi	अपना बजाना दोबारा देखें
 Xong	हो गया
+Xong buổi tập!	अभ्यास सत्र पूरा!
 Xong rồi!	हो गया!
 Xong đoạn này!	यह हिस्सा पूरा हुआ!
 Xoá khỏi danh sách	सूची से हटाएँ
@@ -1050,6 +1081,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 {0} ngày liên tiếp	लगातार {0} दिन
 {0} nốt	{0} नोट
 {0} nốt, {1} giây	{0} नोट, {1} सेकंड
+{0} phút	{0} मिनट
+{0} phút · {1} bước	{0} मिनट · {1} स्टेप
 {0} trưởng	{0} मेजर
 {0} tầng	{0} मंज़िलें
 {0} ô nhịp / {1}	{0} बार / {1}
@@ -1078,8 +1111,16 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Ô cuối thường ngắn đi đúng bằng ô lấy đà, để hai ô ghép lại thành một ô đủ phách.	आख़िरी बार अक्सर ठीक पिकअप जितनी छोटी होती है, ताकि दोनों मिलकर एक पूरी बार बन जाएँ।
 Ô nhịp hay sai: {0}	अक्सर गलती वाली बार: {0}
 Ô nhịp {0}	बार {0}
+Ô nhịp {0} bị chậm hơn nhịp. Nhìn trước nốt tiếp theo.	बार {0} ताल से पीछे रह रहा है। अगला नोट पहले से देख लें।
+Ô nhịp {0} bị nhanh hơn nhịp. Đếm thầm và chờ đúng phách.	बार {0} ताल से आगे भाग रहा है। मन में गिनें और सही बीट का इंतज़ार करें।
+Ô nhịp {0} bị sót {1} nốt. Tập riêng ô này thật chậm.	बार {0} में {1} नोट छूट गए। इस बार को अलग से बहुत धीरे अभ्यास करें।
 Ô nhịp {0} hay sai ({1} lỗi gần đây). Tập riêng ô này thật chậm.	बार {0} में अक्सर गलती होती है (हाल में {1} गलतियाँ)। इस बार को अलग से बहुत धीरे अभ्यास करें।
 Ô nhịp {0} hay sai. Tập riêng ô này vài lượt.	बार {0} में अक्सर गलती होती है। इस बार का अलग से कुछ दफ़ा अभ्यास करें।
+Ô {0} có dấu nhỏ dần nhưng tiếng chưa nhỏ dần đi.	बार {0} में डिमिन्यूएंडो का निशान है, पर आवाज़ अभी धीरे-धीरे कम नहीं हो रही।
+Ô {0} có dấu to dần nhưng tiếng chưa to dần lên.	बार {0} में क्रेसेंडो का निशान है, पर आवाज़ अभी धीरे-धीरे तेज़ नहीं हो रही।
+Ô {0}–{1} có dấu nhỏ dần nhưng tiếng chưa nhỏ dần đi.	बार {0}–{1} में डिमिन्यूएंडो का निशान है, पर आवाज़ अभी धीरे-धीरे कम नहीं हो रही।
+Ô {0}–{1} có dấu to dần nhưng tiếng chưa to dần lên.	बार {0}–{1} में क्रेसेंडो का निशान है, पर आवाज़ अभी धीरे-धीरे तेज़ नहीं हो रही।
+Ôn bài cũ	पुराना गीत दोहराएँ
 Ôn lại hôm nay	आज का रिवीज़न
 Ý tưởng	आइडिया
 Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	{0} से बजा रहे हैं। आज़माने के लिए अपने कीबोर्ड की कुछ कीज़ दबाएँ।
@@ -1107,6 +1148,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Đoán hợp âm	कॉर्ड पहचानें
 Đoán nốt	नोट पहचानें
 Đoán quãng	इंटरवल पहचानें
+Đoạn nhẹ (ô {0}) chưa nhẹ hơn đoạn mạnh (ô {1}). Chơi p thật nhẹ, f thật đầy.	धीमा हिस्सा (बार {0}) अभी ज़ोरदार हिस्से (बार {1}) से धीमा नहीं है। p बहुत धीमे बजाएँ, f भरपूर बजाएँ।
 Đoạn này không có nốt nào cho {0}.	इस हिस्से में {0} के लिए कोई नोट नहीं है।
 Đu quay	चकरी झूला
 Đu đưa	झूला
@@ -1126,6 +1168,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Đã xong	पूरा
 Đã đặt mức bù {0} ms.	{0} ms की भरपाई सेट हो गई।
 Đêm hội làng	गाँव के मेले की रात
+Đóng	बंद करें
 Đô	डो
 Đô Rê Mi	डो रे मी
 Đô giữa là phím trắng ngay bên trái nhóm hai phím đen ở giữa đàn. Trên khuông khóa Sol, nó nằm trên một dòng kẻ phụ ngay dưới khuông.	मिडिल C कीबोर्ड के बीच में दो काली कीज़ के समूह के ठीक बाईं ओर की सफ़ेद की है। ट्रेबल क्लेफ़ वाले स्टाफ़ पर यह स्टाफ़ के ठीक नीचे एक लेजर लाइन पर होता है।
@@ -1142,6 +1185,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Đôi khi một tay phải vắt qua tay kia để chơi nốt ở xa. Trong bài này, tay phải giữ yên hợp âm, còn tay trái nhấc lên và vắt qua phía trên tay phải.	कभी-कभी एक हाथ दूर का नोट बजाने के लिए दूसरे हाथ के ऊपर से जाता है। इस पीस में दायाँ हाथ अपना कॉर्ड थामे रहता है, और बायाँ हाथ उठकर दाएँ हाथ के ऊपर से जाता है।
 Đô♯	डो♯
 Đúng	सही
+Đúng lúc	सही समय पर
+Đúng nhịp	ताल में
 Đúng rồi	सही!
 Đúng rồi, nghe vòng tiếp theo.	सही! अगला राउंड सुनें।
 Đúng rồi. Nghe câu tiếp theo nhé.	सही! अगला वाक्य सुनें।
@@ -1171,10 +1216,12 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Đếm: một-hai-ba, hai-hai-ba, ba-hai-ba, bốn-hai-ba. Phách một nhấn rõ nhất, phách ba nhấn vừa. Nốt trắng chấm dài nửa ô, bằng hai phách lớn.	गिनें: एक-दो-तीन, दो-दो-तीन, तीन-दो-तीन, चार-दो-तीन। पहली बीट पर सबसे ज़्यादा ज़ोर, तीसरी पर थोड़ा कम। डॉटेड मिनिम आधी बार, यानी दो बड़ी बीट जितना लंबा है।
 Đến giờ, thường chỉ một tay chuyển động còn tay kia giữ nốt dài. Bây giờ cả hai tay cùng đi, mỗi tay một đường riêng.	अब तक अक्सर एक हाथ चलता था और दूसरा लंबे नोट पकड़े रहता था। अब दोनों हाथ एक साथ चलते हैं, हर हाथ अपने रास्ते पर।
 Đến lượt bạn	आपकी बारी
+Đều và đúng nhịp. Thử tăng tốc độ nhé!	एकसार और ताल में। अब रफ़्तार बढ़ाकर देखें!
 Để vào đúng lúc, hãy đếm những phách còn thiếu. Bài “When the Saints Go Marching In” lấy đà ba phách: đếm “một” trong đầu, rồi chơi ở “hai, ba, bốn”.	सही समय पर शुरू करने के लिए छूटी हुई बीट गिनें। “When the Saints Go Marching In” में तीन बीट का पिकअप है: मन में “एक” गिनें, फिर “दो, तीन, चार” पर बजाएँ।
 Đọc cả hai khuông cùng lúc: khuông trên cho tay phải, khuông dưới cho tay trái.	दोनों स्टाफ़ एक साथ पढ़ें: ऊपर वाला दाएँ हाथ के लिए, नीचे वाला बाएँ हाथ के लिए।
 Đọc khuông nhạc	स्टाफ़ पढ़ना
 Đọc nhạc nhanh	साइट-रीडिंग
+Đọc nốt trên khuông trong lúc nốt rơi xuống.	नोट गिरते समय स्टाफ़ पर उन्हें पढ़ें।
 Đọc nốt trên lá sen để ếch nhảy qua	कमल के पत्ते के नोट पढ़ें और मेंढक को पार कराएँ
 Đọc to các dấu thăng theo thứ tự: Fa, Đô, Sol. Thứ tự này không bao giờ thay đổi.	शार्प को क्रम से ज़ोर से बोलें: F, C, G। यह क्रम कभी नहीं बदलता।
 Đọc đúng 20 nốt trên khuông nhạc	स्टाफ़ पर 20 नोट सही पढ़ें
@@ -1188,6 +1235,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Độ chính xác từng nốt	हर नोट की सटीकता
 Độ đều	बराबरी
 Độ đều {0}, {1} nốt mỗi giây.	बराबरी {0}, {1} नोट प्रति सेकंड।
+Đủ giờ!	समय पूरा!
 Đủ mười ngón	दसों उँगलियाँ
 đã học xong cả {0} bài: đọc nốt, đếm phách, hai tay, hóa biểu, thang âm, hợp âm, pedal và những bản nhạc đầu tiên của Bach, Clementi, Burgmüller, Schumann, Mozart.	ने सभी {0} पाठ पूरे कर लिए हैं: नोट पढ़ना, बीट गिनना, दोनों हाथ, की सिग्नेचर, स्केल, कॉर्ड, पेडल, और बाख, क्लेमेंटी, बुर्गम्युलर, शूमान व मोत्ज़ार्ट के पहले पीस।
 đã đủ tốc độ!	पूरी गति पहुँच गई!

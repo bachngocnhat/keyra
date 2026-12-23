@@ -31,8 +31,17 @@ Without a keyboard, click the on-screen keys with the mouse. Clicking near the f
 
 ## Features
 
-- **You:** a daily plan, a roadmap, statistics and badges.
-- **Practice:** a 40-lesson piano course (see below), finding notes, reading the staff, finger exercises, scales, songs and rhythm.
+- **You:** a practice session planner, a roadmap, statistics and badges.
+- **Practice sessions:** on the Today screen, pick 10, 20 or 30 minutes and "Start session". The app lays out the steps like a lesson with a teacher, from your notebook and progress:
+  1. a finger warm-up (Today's warm-up exercises);
+  2. a bar that keeps going wrong, looped from one bar before it;
+  3. an old piece to revisit, or one a star away from more;
+  4. the next lesson (new material gets more of the time);
+  5. sight-reading, in 30-minute sessions;
+  6. a round of Falling Notes on a piece you already know.
+
+  A bar above every screen shows the step, a countdown for it, "Next piece" in the warm-up, "Reopen" to go back to the step's screen, and "Next step". Finished sessions are counted per day.
+- **Practice:** a 60-lesson piano course (see below), finding notes, reading the staff, finger exercises, scales, songs and rhythm.
   - Over 100 finger exercises in 6 levels, each for the right and the left hand:
     1. five-finger patterns;
     2. independent fingers;
@@ -57,6 +66,7 @@ Without a keyboard, click the on-screen keys with the mouse. Clicking near the f
   - **Open a file:** drop a MIDI (`.mid`) or MusicXML (`.musicxml`, `.mxl`) file on the screen, or use the folder button next to the search box. The song goes on the "Opened from files" shelf and a copy is kept in the `songs/` folder of the data folder; right-click to remove it. MIDI files have no staves, so notes from middle C up go to the right hand.
   - **A–B practice:** turn on "Practise a passage (A–B)", choose the bars, and the round repeats them until you press Stop. With "Faster" on, each loop played at 90% or better speeds up by 5%, up to full speed.
   - The cat steps off the keyboard while a round is playing, so the notes land right on the keys.
+  - **Staff above the notes:** for course pieces and MusicXML files, the written music scrolls along above the falling notes with a moving line, so you can learn to read while you play. Turn it off with "Show the staff above".
 - **Other games:** Note Blaster, Copy Me, Chord Tower, Scale Race and Loud or Soft, plus four newer games:
   - **Catch the Fireflies:** a firefly lands on a key. Press that key before it flies away; the faster you are, the more points you get.
   - **Frog Crossing:** each lily pad shows a note on the staff (treble or bass clef). Press the right key in the right octave to make the frog jump. You have 60 seconds.
@@ -190,6 +200,10 @@ When you practise a piece:
 
   Click a trouble bar to practise just that bar. The "Practice notebook" button on the course page opens the notebook for every piece, and "Export PDF…" saves it as an A4 PDF to print or send to a teacher.
 - **Listen back:** after each run In time or Perform, "Hear your playing" plays exactly what you just played, pedal included, like a recording.
+- **Review this run:** after a run In time or Perform, "Review this run" lays every note you played over the score on a timeline: green on time, blue early, orange late, red missed or extra, brighter when struck harder, and held as long as you held it. Below, a loudness lane sets the dynamics the score asks for against how hard you played.
+  - Scores for right notes, timing and **dynamics** (how well loud and soft follow p, f, crescendo and diminuendo).
+  - Advice for this run: rushed or dragged bars, missed notes, long notes let go too soon, loud and soft not different enough, a crescendo that didn't grow, or a left hand louder than the tune.
+  - Dynamics are judged by relative loudness, so they work with any keyboard's touch, but need a touch-sensitive MIDI keyboard.
 - **Practice today:** the top of the course page suggests up to 3 things from the notebook:
   - a bar that often goes wrong (click it to loop just that bar);
   - a piece with stars that hasn't been played for 7 days;
@@ -264,6 +278,9 @@ How the translations work:
   | `KEYRA_COURSE=notebook` | the practice notebook |
   | `KEYRA_COURSE=certificate` | the certificate |
   | `KEYRA_COURSE=sight-12` | a sight-reading piece for lesson 12 |
+  | `KEYRA_SNAPSHOT_SIZE=1920x1050` | draws a larger window than the usual 1280×820 |
+  | `KEYRA_SESSION=20` | starts a 20-minute practice session (`done` shows the finished card) |
+  | `KEYRA_SNAPSHOT_REVIEW=course-25a` | writes `review.png`: the run review of a made-up run of that piece |
   | `KEYRA_SCREENS=fallingNotes KEYRA_FALLING=play` | a Falling Notes round (`wait` for the waiting level, `loop` for A–B practice, `setup` for the setup with A–B on, `result` for the result card) |
   | `KEYRA_COURSE=pdf` | writes sample `notebook.pdf` and `certificate.pdf` into the folder |
   | `KEYRA_IMPORT=/path/to.musicxml KEYRA_COURSE=import-sample` | a MusicXML score, not saved to your real data |

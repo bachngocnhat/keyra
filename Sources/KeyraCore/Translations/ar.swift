@@ -19,6 +19,7 @@ App chơi phần còn lại cho bạn nghe.	يعزف التطبيق لك بقي�
 App chờ bạn nhấn đúng	التطبيق ينتظر المفتاح الصحيح
 App hiện tên hợp âm bạn đang bấm.	يعرض التطبيق اسم الكورد الذي تضغط عليه.
 App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.	يتعرّف التطبيق تلقائيًا عند توصيل كابل USB. وفي هذه الأثناء يمكنك العزف بالفأرة.
+App xếp sẵn các bước, bạn chỉ việc làm theo.	يرتّب التطبيق الخطوات لك، وما عليك إلا أن تتبعها.
 App đang nhận tín hiệu từ đàn.	التطبيق يستقبل إشارة من البيانو.
 BPM bạn giữ	سرعة BPM التي حافظت عليها
 Ba bài ngắn trước khi vào học	ثلاثة تمارين قصيرة قبل الدرس
@@ -49,6 +50,8 @@ Burgmüller: Sự trong sáng	بورغمولر: البراءة
 Buổi biểu diễn cuối chặng	حفلة نهاية المرحلة
 Buổi biểu diễn nhỏ	حفلة صغيرة
 Buổi hòa nhạc tốt nghiệp	حفل التخرّج
+Buổi tập hôm nay	جلسة تدريب اليوم
+Buổi tập · bước {0}/{1}	جلسة التدريب · الخطوة {0}/{1}
 Bài	مقطوعة
 Bài Musette này từ lâu được in dưới tên Bach, nhưng ngày nay người ta không chắc ai đã viết nó. Câu thứ hai là tiếng vọng, chơi nhỏ hơn.	طُبعت هذه الموزيت طويلًا باسم باخ، لكن لا أحد اليوم متأكد من مؤلفها. الجملة الثانية صدى، تُعزف بصوت أخفض.
 Bài bạn nhập	المقطوعات التي استوردتها
@@ -59,7 +62,9 @@ Bài hát đầu tiên: Twinkle Twinkle	الأغنية الأولى: Twinkle Twi
 Bài học	الدرس
 Bài khác	مقطوعة أخرى
 Bài nhạc bắt đầu trước phách một	مقطوعات تبدأ قبل الزمن الأول
+Bài này không có bản nhạc viết sẵn.	لا توجد نوتة مكتوبة لهذا الدرس.
 Bài này không có nốt nào cho {0}.	لا توجد نوتات لـ {0} في هذه الأغنية.
+Bài sau	المقطوعة التالية
 Bài số 1, “La candeur”, nghĩa là sự trong sáng. Tay phải chơi các móc đơn liền tiếng, bốn nốt dưới một dấu luyến; tay trái giữ hợp âm dài và êm.	المقطوعة رقم 1، “La candeur”، تعني البراءة. تعزف اليد اليمنى ثُمنيات متصلة، أربع نوتات تحت كل علامة ربط؛ وتمسك اليد اليسرى كوردات طويلة وهادئة.
 Bài thứ hai là Gymnopédie số 1 của Erik Satie, rất chậm và mơ màng. Tay trái chơi một nốt trầm rồi một hợp âm, pedal đổi ở mỗi ô nhịp. Hai ô đầu chỉ có tay trái, để tiếng đàn lắng lại.	المقطوعة الثانية هي جيمنوبيدي رقم 1 لإريك ساتي، بطيئة جدًا وحالمة. تعزف اليد اليسرى نوتة منخفضة ثم كوردًا، وتتبدّل الدوّاسة في كل ميزان. الميزانان الأولان لليد اليسرى وحدها، ليهدأ الصوت.
 Bài tiếp theo	المقطوعة التالية
@@ -80,6 +85,7 @@ Bóng chiều trên sông	ظلال المساء على النهر
 Bóng ma tinh nghịch	الشبح المشاكس
 Bù độ trễ: {0} ms	تعويض التأخير: {0} ms
 Bước nhảy	القفزة
+Bước tiếp	الخطوة التالية
 Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	الخطوة {0}/{1}{2}. التطبيق ينتظر ضغطتك الصحيحة.
 Bạn chơi	عزفك
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	لم تعزف أي نوتة في آخر 5 دقائق.
@@ -93,6 +99,7 @@ Bạn đọc hai khuông cùng lúc, nhưng thật ra chỉ cần nhớ một gi
 Bản Clementi ở đây được rút gọn còn tám ô nhịp, viết ở nhịp 4/4 thay vì 2/2, và ô cuối được viết lại để kết về Đô.	اختُصرت مقطوعة كليمنتي هنا إلى ثمانية موازير، وكُتبت بميزان 4/4 بدلًا من 2/2، وأُعيدت كتابة الميزان الأخير لينتهي على دو.
 Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	إذا صمتت النسخة التجريبية عند بعض النوتات أو كتمت الصوت من حين لآخر، فهذا حدّ من حدود النسخة التجريبية وليس خطأً.
 Bản ghi	التسجيل
+Bản nhạc	النوتة
 Bản nhạc của bạn	نوتاتك الموسيقية
 Bản thu của bạn	تسجيلاتك
 Bản đồ của các giọng nhạc	خريطة السلالم الموسيقية
@@ -115,6 +122,7 @@ Bắt chéo tay	تقاطع اليدين
 Bắt đom đóm	اصطد اليراعات
 Bắt được {0}/{1} con, để bay mất {2} con.	اصطدت {0}/{1}، وهرب {2}.
 Bắt đầu	ابدأ
+Bắt đầu buổi tập	ابدأ جلسة التدريب
 Bắt đầu bằng ngón út	ابدأ بالإصبع الصغير
 Bắt đầu lại	ابدأ من جديد
 Bắt đầu thật chậm ở chế độ Theo nhịp, rồi tăng tốc độ dần khi đã đều tay.	ابدأ ببطء شديد في وضع «مع الإيقاع»، ثم زِد السرعة تدريجيًا عندما يصبح عزفك منتظمًا.
@@ -157,6 +165,7 @@ Chú ếch nhảy qua	الضفدع يقفز
 Chúc mừng bạn đã đến bài cuối cùng của khóa học! Từ nốt Đô giữa đầu tiên, giờ bạn đọc được hai khuông nhạc, chơi ở nhiều giọng, dùng pedal và chơi nhạc của Bach, Clementi, Schumann.	تهانينا على وصولك إلى الدرس الأخير من الدورة! منذ أول دو وسطى عزفتها، أصبحت تقرأ مدرجين، وتعزف في سلالم كثيرة، وتستخدم الدوّاسة، وتعزف موسيقى باخ وكليمنتي وشومان.
 Chúc mừng bạn đã đến bài cuối của chặng này! Bài biểu diễn là Minuet in G, một điệu nhảy nhịp ba thế kỷ 18. Bài từng được cho là của Bach, nay được biết là của Christian Petzold.	مبروك، وصلت إلى الدرس الأخير في هذه المرحلة! مقطوعة الأداء هي مينويت في صول، رقصة ثلاثية الإيقاع من القرن الثامن عشر. كان يُظنّ أنها لباخ، لكننا نعرف الآن أنها لكريستيان بيتسولد.
 Chơi	اعزف
+Chơi Nốt rơi	العب النوتات المتساقطة
 Chơi Rê, Fa, La rồi Rê, Fa thăng, La: chỉ một phím đổi mà màu sắc khác hẳn.	اعزف ري، فا، لا ثم ري، فا دييز، لا: مفتاح واحد فقط يتغيّر، لكن اللون يختلف تمامًا.
 Chơi bất kỳ	اعزف أي شيء
 Chơi chắc và đều. Thử tăng tốc độ nhé!	عزف ثابت ومنتظم. جرّب زيادة السرعة!
@@ -198,6 +207,7 @@ Chọn một plug-in ở bước 2 trước.	اختر إضافة في الخطو
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	اختر عدة ملفات. الملف الأول لـ C4 والباقي للمفاتيح البيضاء التالية بالترتيب.
 Chọn plug-in để chơi	اختر إضافة للعزف
 Chọn tiếng và chơi thử	اختر صوتًا وجرّبه
+Chỗ nhẹ và chỗ mạnh chưa khác nhau rõ. Chơi p thật nhẹ, f thật đầy.	الفرق بين المقاطع الهادئة والقوية لم يتضح بعد. اعزف p بهدوء شديد، وf بصوت ممتلئ.
 Chỗ đổi thế thuận tiện nhất là lúc có dấu lặng hoặc sau một nốt dài: tay có thời gian nhẹ nhàng dời đi.	أسهل مكان لتغيير الوضعية هو عند السكتة أو بعد نوتة طويلة: يكون لدى يدك وقت لتنتقل بهدوء.
 Chờ phím	انتظار المفتاح
 Chờ từng nốt	انتظار كل نوتة
@@ -295,6 +305,7 @@ Dễ, dân ca Pháp	سهل، فولكلور فرنسي
 Dội	صدى
 Dời bàn tay sang chỗ mới giữa bài	نقل اليد إلى مكان جديد في وسط المقطوعة
 Dừng	إيقاف
+Dừng buổi tập	أوقف جلسة التدريب
 Dừng ghi	إيقاف التسجيل
 Dừng và lưu	إيقاف وحفظ
 Edvard Grieg là nhà soạn nhạc Na Uy. Năm 1875 ông viết nhạc cho vở kịch “Peer Gynt”, kể về chàng trai lạc vào cung điện của vua núi.	إدفارد غريغ مؤلف موسيقي نرويجي. في عام 1875 كتب موسيقى مسرحية «بير جينت»، التي تحكي عن شاب يضلّ طريقه إلى قصر ملك الجبل.
@@ -315,7 +326,6 @@ Gam Đô trưởng có tám nốt, từ Đô đến Đô cao, nhiều hơn số 
 Gam Đô trưởng tay phải, đi lên	سلم دو الكبير، اليد اليمنى، صعودًا
 Gam đi xuống và gam tay trái	السلم الهابط وسلم اليد اليسرى
 Game	لعبة
-Game: 1 lượt {0}	لعبة: دور {0}
 Ghi	تسجيل
 Ghi bản mới	تسجيل جديد
 Ghi chồng	تسجيل فوق تسجيل
@@ -398,6 +408,7 @@ Hanon số 1, tay phải	هانون رقم 1، اليد اليمنى
 Hanon số 1, tay trái	هانون رقم 1، اليد اليسرى
 Harpsichord	هاربسيكورد
 Hiện	إظهار
+Hiện khuông nhạc phía trên	أظهر المدرج في الأعلى
 Hiện số ngón	إظهار أرقام الأصابع
 Hiện số nửa cung (dễ hơn)	إظهار عدد أنصاف النغمات (أسهل)
 Hiện tên nốt	إظهار أسماء النوتات
@@ -419,9 +430,11 @@ Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi
 Hóa biểu Si giáng trưởng có hai dấu giáng: Si giáng và Mi giáng. Đây là giọng đầu tiên bắt đầu trên một phím đen.	دليل سلم سي بيمول الكبير فيه علامتا بيمول: سي بيمول ومي بيمول. إنه أول سلم يبدأ على مفتاح أسود.
 Hôm nay	اليوم
 Hôm nay nên tập	تدريب اليوم
+Hôm nay đã xong {0} buổi	أنهيت {0} جلسات اليوم
 Hơi sớm	مبكر قليلًا
 Hơi trễ	متأخر قليلًا
 Họa mi	العندليب
+Học bài mới	تعلّم درسًا جديدًا
 Học bài {0}	تعلّم الدرس {0}
 Học piano cùng chú mèo tinh nghịch	تعلّم البيانو مع قطّ شقيّ
 Học tiếp: {0}	تابع التعلم: {0}
@@ -441,7 +454,6 @@ Hợp âm thuộc giọng này, click để nghe:	كوردات هذا السلم
 Hợp âm trưởng gồm nốt gốc, cách 4 nửa cung và cách 7 nửa cung. Hạ nốt giữa xuống nửa cung thì thành hợp âm thứ, nghe buồn hơn.	الكورد الكبير يتكوّن من النوتة الأساسية ثم نوتة تبعد 4 أنصاف نغمة وأخرى تبعد 7. اخفض النوتة الوسطى نصف نغمة فيصبح كوردًا صغيرًا بصوت أحزن.
 Hợp âm và nhạc lý	الكوردات ونظرية الموسيقى
 Hợp âm Đô, Fa và Sol ở tay trái	كوردات دو وفا وصول باليد اليسرى
-Hợp âm: bấm đúng 5 lần	الكورد: اضغط 5 مرات صحيحة
 I – IV – V – I (cơ bản)	I – IV – V – I (أساسي)
 Jingle Bells	Jingle Bells
 Johann Pachelbel viết bản Canon ở Rê trưởng vào khoảng năm 1700. Tay trái lặp lại tám nốt trầm, tay phải hát giai điệu bằng nốt trắng. Bốn ô sau là biến tấu được viết lại cho dễ chơi.	كتب يوهان باخلبل قانونه في ري الكبير نحو عام 1700. تكرر اليد اليسرى ثماني نوتات قرار، وتغني اليد اليمنى اللحن بنوتات بيضاء. الموازير الأربعة الأخيرة تنويع أُعيدت كتابته ليسهل عزفه.
@@ -486,7 +498,7 @@ Khúc hoan ca	نشيد الفرح
 Khúc hoan ca là giai điệu trong Bản giao hưởng số 9 của Beethoven.	نشيد الفرح لحن من السيمفونية التاسعة لبيتهوفن.
 Khớp {0}	مطابقة {0}
 Khởi động hôm nay	إحماء اليوم
-Khởi động: tìm đúng 15 nốt	إحماء: اعثر على 15 نوتة صحيحة
+Khởi động ngón	إحماء الأصابع
 Kiểu đệm	نمط المرافقة
 Kèn đồng diễu hành	استعراض الفرقة النحاسية
 Kỷ lục mới!	رقم قياسي جديد!
@@ -507,7 +519,6 @@ Luyện 3 ngày liên tiếp	تدرّب 3 أيام متتالية
 Luyện 7 ngày liên tiếp	تدرّب 7 أيام متتالية
 Luyện một đoạn (A–B)	تمرّن على مقطع (A–B)
 Luyện ngón	تمارين الأصابع
-Luyện ngón: 2 bài	تمارين الأصابع: مقطوعتان
 Luyện tập	التدريب
 Luyện tổng cộng 60 phút	تدرّب 60 دقيقة في المجموع
 Luồn ngón 1 dưới ngón 3, không nhấc khuỷu tay	مرّر الإصبع 1 تحت الإصبع 3 دون رفع المرفق
@@ -562,6 +573,7 @@ Mozart, dịch sang Sol trưởng	موتسارت، منقولًا إلى صول 
 Mozart: Sonata cho người mới học	موتسارت: سوناتا للمبتدئين
 Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái lặp đi lặp lại Rê và La như tiếng kèn ngân mãi. Bản gốc dùng quãng tám Rê; ở đây tay trái chơi Rê và La cho dễ với, và giai điệu được hạ xuống một quãng tám.	تحاكي الموزيت مزمار القربة لدى الرعاة: تكرر اليد اليسرى ري ولا مرارًا كصوت ممتد لا ينقطع. يستخدم الأصل أوكتافات ري؛ وهنا تعزف اليد اليسرى ري ولا ليسهل الوصول إليهما، ونُقل اللحن أوكتافًا إلى الأسفل.
 Màu buồn của giọng thứ	اللون الحزين للسلم الصغير
+Màu càng đậm, phím bấm càng mạnh. Dải dưới cùng: chấm trắng là độ to bản nhạc cần, chấm màu là bạn chơi.	كلما كان اللون أغمق، كانت الضغطة أقوى. الشريط السفلي: النقاط البيضاء هي الشدة التي تطلبها النوتة، والنقاط الملوّنة هي عزفك.
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	رأى الحاسوب البيانو. اضغط أي مفتاح لاختبار الإشارة.
 Máy đếm nhịp	المترونوم
 Máy đếm nhịp vẫn gõ theo nốt đen; hãy chỉ nhấn nhẹ ở tiếng gõ thứ nhất và thứ ba của mỗi ô.	المترونوم ما زال ينقر على السوداء؛ اضغط بلطف فقط على النقرة الأولى والثالثة من كل ميزان.
@@ -577,6 +589,7 @@ Mạnh hay nhẹ	قوي أم خافت
 Mẫu chạy ngón {0}	نمط جري الأصابع {0}
 Mẫu chạy ngón {0}, hai tay	نمط جري الأصابع {0}، اليدان معًا
 Mẫu khác	نمط آخر
+Mọi nốt đều to như nhau. Bản nhạc có chỗ nhẹ, chỗ mạnh: hãy làm rõ sự khác nhau.	كل النوتات بالقوة نفسها. في الموسيقى مقاطع هادئة وأخرى قوية: أظهر الفرق بوضوح.
 Mỗi bài một ý mới: đọc nốt, đếm phách, rồi chơi bằng cả hai tay. Đọc lý thuyết, nghe mẫu, rồi tự chơi để nhận sao.	فكرة جديدة في كل درس: قراءة النوتات، عدّ الأزمنة، ثم العزف باليدين. اقرأ الشرح، استمع للنموذج، ثم اعزف بنفسك لتربح النجوم.
 Mỗi bài tập của bài trước cần ít nhất một sao.	كل مقطوعة في الدرس السابق تحتاج إلى نجمة واحدة على الأقل.
 Mỗi hợp âm đúng thêm một tầng	كل كورد صحيح يضيف طابقًا
@@ -592,6 +605,7 @@ Mỗi phím bốn lần với ngón 4-3-2-1, nhẹ và nhanh	كل مفتاح أ�
 Mỗi phím một file…	ملف لكل مفتاح…
 Mỗi quãng đúng là một bước lên đỉnh	كل فاصلة صحيحة خطوة نحو القمة
 Mỗi “tiếng thở dài” là hai móc đơn nhẹ dẫn vào một nốt đen; đừng nhấn vào móc đơn.	كل «تنهيدة» ثُمنيتان خفيفتان تقودان إلى نوتة سوداء؛ لا تضغط على الثُّمنيتين.
+Một bài mới đến bài {0}	درس جديد، حتى الدرس {0}
 Một bàn tay hát hai giọng	يد واحدة تغني صوتين
 Một dấu giáng ở đầu khuông, trên dòng kẻ Si, là hóa biểu của Fa trưởng: mọi nốt Si trong bài đều là Si giáng.	بيمول واحد في بداية المدرج، على خط سي، هو دليل سلم فا الكبير: كل نوتات سي في المقطوعة هي سي بيمول.
 Một file cho cả đàn…	ملف واحد للبيانو كله…
@@ -604,6 +618,7 @@ Một tuần	أسبوع
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	كم نوتة ثُمنية في ميزان 4/4 واحد؟
 Mở bảng điều khiển của plug-in	افتح نافذة المحرّر الخاصة بالإضافة
 Mở file MIDI hoặc MusicXML	افتح ملف MIDI أو MusicXML
+Mở lại	أعد الفتح
 Mở rộng bàn tay	فتح اليد
 Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo cả cánh tay.	افتح يدك كالمروحة بدءًا من الإبهام، ولا تسحب ذراعك كلها.
 Mở thư mục plug-in	افتح مجلد الإضافات
@@ -755,6 +770,7 @@ Nốt trắng chấm dài 3 phách. Trong ô 4/4, nó thường đi cùng một 
 Nốt đen chấm dài một phách rưỡi, thường đi cùng một móc đơn ngay sau nó.	السوداء المنقوطة تدوم زمنًا ونصفًا، وغالبًا ما تتبعها ثُمنية مباشرة.
 Nốt đen dài 1 phách, nốt trắng 2 phách, nốt tròn 4 phách. Dấu lặng đen là 1 phách im lặng.	السوداء تدوم زمنًا واحدًا، والبيضاء زمنين، والدائرة 4 أزمنة. وسكتة السوداء زمن واحد من الصمت.
 Nốt đi lên từng bậc thì các ngón cũng lần lượt đi theo: 1, 2, 3. Nốt đi xuống thì ngược lại: 3, 2, 1.	عندما تصعد النوتات درجة درجة تتبعها الأصابع بالترتيب: 1، 2، 3. وعندما تهبط يكون العكس: 3، 2، 1.
+Nốt đúng	النوتات الصحيحة
 Nốt đầu tiên	النوتة الأولى
 Nửa phách và nốt đen chấm	نصف الزمن والسوداء المنقوطة
 Organ nhà thờ	أرغن الكنيسة
@@ -779,6 +795,7 @@ Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh s
 Plug-in này trễ thêm khoảng {0} ms.	تضيف هذه الإضافة تأخيرًا بحوالي {0} ms.
 Prelude ở Đô trưởng mở đầu tập “Bình quân luật” của Bach, viết năm 1722. Tay trái giữ nốt trầm, nốt thứ hai đến sau một chút và cũng được giữ, còn tay phải rải ba nốt cao. Ở đây giữ bảy ô đầu, thêm một ô Sol bảy và một hợp âm Đô để kết; tay trái được hạ xuống một quãng tám.	مقدمة دو الكبير هي فاتحة «الكلافير المعدّل» لباخ، المكتوب عام 1722. تمسك اليد اليسرى نوتة قرار، وتأتي نوتة ثانية بعد لحظة وتُمسك أيضًا، بينما تفكّك اليد اليمنى ثلاث نوتات عالية. هنا نحتفظ بالموازير السبعة الأولى، مع ميزان صول سابع وكورد دو للختام؛ وقد خُفّضت اليد اليسرى أوكتافًا.
 Pyotr Ilyich Tchaikovsky viết vở ba lê “Hồ thiên nga” năm 1876. Giai điệu nổi tiếng nhất kể về nàng công chúa bị biến thành thiên nga. Ở đây chỉ giữ câu đầu, sáu ô nhịp.	كتب بيوتر إيليتش تشايكوفسكي باليه «بحيرة البجع» عام 1876. لحنه الأشهر يحكي عن أميرة تحوّلت إلى بجعة. هنا نحتفظ بالجملة الأولى فقط، ستة موازير.
+Quay lại màn hình của bước này	ارجع إلى شاشة هذه الخطوة
 Quay về tiếng có sẵn	العودة إلى الأصوات المدمجة
 Quãng ba kép	ثالثات مزدوجة
 Quãng tám	الأوكتافات
@@ -810,6 +827,7 @@ Si giáng trưởng	سي بيمول الكبير
 Si giáng và Fa trưởng	سي بيمول وفا الكبير
 Si thứ	سي الصغير
 Si thứ có hai dấu thăng như Rê trưởng: Fa thăng và Đô thăng. Nốt dẫn là La thăng, phím đen ngay dưới Si.	في سي الصغير علامتا دييز مثل ري الكبير: فا دييز ودو دييز. النوتة الحساسة هي لا دييز، المفتاح الأسود تحت سي مباشرة.
+So từng nốt bạn chơi với bản nhạc: sớm hay trễ, mạnh hay nhẹ.	يقارن كل نوتة عزفتها بالنوتة المكتوبة: مبكرة أم متأخرة، قوية أم هادئة.
 Sol	صول
 Sol thấp, rồi hai tay cùng ở thế Sol	صول المنخفضة، ثم اليدان في وضعية صول
 Sol thứ	صول الصغير
@@ -830,6 +848,10 @@ Sáng phím khi app chơi mẫu (dễ hơn)	يضيء المفتاح حين يع�
 Sáng tạo	إبداع
 Sáo	ناي
 Sóng biển	أمواج البحر
+Sót hoặc thừa	فائتة أو زائدة
+Sắc thái	الديناميكية
+Sắc thái to nhỏ rất đúng bản nhạc!	ديناميكيتك مطابقة تمامًا للنوتة!
+Sắc thái to nhỏ: {0}	الديناميكية: {0}
 Số 2 trên 2 nghĩa là mỗi ô có hai phách, mỗi phách là một nốt trắng. Ô nhịp dài bằng ô 4/4, nhưng ta chỉ đếm hai: “một, hai”.	الرقم 2 فوق 2 يعني أن في كل ميزان زمنين، وكل زمن نوتة بيضاء. الميزان بطول ميزان 4/4، لكننا نعدّ اثنين فقط: «واحد، اثنان».
 Số 2 trên 4 ở đầu bài nghĩa là mỗi ô nhịp chỉ có 2 phách. Đếm: một, hai, một, hai, đều như tiếng bước chân.	الرقم 2 فوق 4 في بداية المقطوعة يعني أن كل ميزان فيه زمنان فقط. عُدّ: واحد، اثنان، واحد، اثنان، بانتظام مثل وقع الخطوات.
 Số 4 trên 4 ở đầu bài nghĩa là mỗi ô nhịp có 4 phách. Hãy đếm thành tiếng: một, hai, ba, bốn.	الرقم 4 فوق 4 في بداية المقطوعة يعني أن كل ميزان فيه 4 أزمنة. عُدّ بصوت عالٍ: واحد، اثنان، ثلاثة، أربعة.
@@ -838,7 +860,9 @@ Số phím trên màn hình	عدد المفاتيح على الشاشة
 Sổ liên lạc	دفتر التدريب
 Sổ liên lạc Keyra	دفتر التدريب في Keyra
 Sổ tay Anna Magdalena Bach	دفتر آنا ماغدالينا باخ
+Sớm	مبكر
 Sửa	تعديل
+Sửa ô nhịp {0}	أصلح الميزان {0}
 Tai thính	أذن حادة
 Tay	اليد
 Tay phải	اليد اليمنى
@@ -854,6 +878,7 @@ Tay trái thật nhẹ, để các móc đơn tay phải trôi như dòng nướ
 Tay trái thế Sol	اليد اليسرى في وضعية صول
 Tay trái và khóa Fa	اليد اليسرى ومفتاح فا
 Tay trái vắt qua tay phải	اليد اليسرى تعبر فوق اليمنى
+Tay trái đang to hơn giai điệu. Đệm nhẹ hơn để tay phải hát.	اليد اليسرى أعلى صوتًا من اللحن. اعزف المرافقة بهدوء أكبر لتغنّي اليد اليمنى.
 Tay trái đi bộ	اليد اليسرى تتمشّى
 Tay trái đi lên dùng đúng dãy số ấy: 5 4 3 2 1, rồi ngón 3 vắt qua lên La, tiếp 2, 1. Khi tay trái đi xuống, ngón cái luồn dưới: 1 2 3 1 2 3 4 5.	عند الصعود تستخدم اليد اليسرى الترتيب نفسه: 5 4 3 2 1، ثم يعبر الإصبع 3 إلى لا، ثم 2، 1. وعند نزول اليد اليسرى يمرّ الإبهام من تحت: 1 2 3 1 2 3 4 5.
 Tay trái đuổi theo tay phải	اليد اليسرى تلاحق اليمنى
@@ -887,6 +912,7 @@ Thế Sol, tay trái	وضعية صول، اليد اليسرى
 Thế Sol: tay phải đặt ngón 1 lên Sol, rồi La, Si giáng, Đô, Rê. Ngón 3 nằm trên phím đen Si giáng.	وضعية صول: ضع الإصبع 1 من اليد اليمنى على صول، ثم لا وسي بيمول ودو وري. الإصبع 3 يقع على المفتاح الأسود سي بيمول.
 Thế bấm	وضع الأصابع
 Thế Đô của tay trái	وضعية دو لليد اليسرى
+Thời gian	المدة
 Thứ	صغير
 Thứ hòa âm	صغير هارموني
 Thứ tự nhiên	صغير طبيعي
@@ -911,6 +937,7 @@ Tiếng tù và	نداء القرن الجبلي
 Tiếng vọng	الصدى
 Tiếng đàn từ plug-in	صوت البيانو من الإضافة
 Tiếp tục	متابعة
+Tiếp tục buổi tập	تابع جلسة التدريب
 Tiết tấu	الإيقاع
 To dần không phải là đột nhiên đánh mạnh: mỗi nốt chỉ to hơn nốt trước một chút, như con sóng dâng lên rồi rút xuống.	تقوية الصوت تدريجيًا لا تعني الضرب بقوة فجأة: كل نوتة أقوى قليلًا فقط من التي قبلها، مثل موجة ترتفع ثم تنحسر.
 To dần, nhỏ dần	يقوى تدريجيًا، يخفت تدريجيًا
@@ -949,6 +976,7 @@ Trước khi chơi, ngồi yên vài giây, thở chậm, rồi mới đặt tay
 Trước khi chơi, đọc to tên nốt một lượt: Sol, La, Si, Đô, Rê.	قبل العزف، اقرأ أسماء النوتات بصوت عالٍ مرة واحدة: صول، لا، سي، دو، ري.
 Trường độ	مدة النوتة
 Trưởng	كبير
+Trễ	متأخر
 Trống ballad	طبول بالاد
 Trống pop	طبول بوب
 Trống valse	طبول فالس
@@ -1001,6 +1029,7 @@ Từ một phím đến phím kề bên, trắng hay đen, là nửa cung. Thang
 Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên	من أول نوتة إلى أول عرض
 Từ phím có chấm, tìm nốt cách đúng một quãng. Đúng thì leo lên, sai thì trượt xuống một bậc.	من المفتاح الذي عليه نقطة، اعثر على النوتة التي تبعد فاصلة واحدة بالضبط. إن أصبت صعدت، وإن أخطأت نزلت درجة.
 Từ ô nhịp {0}	من الميزان {0}
+Từ ô nhịp {0}, nốt dài bị nhấc tay sớm. Giữ phím đủ số phách.	من الميزان {0}، ترفع يدك عن النوتات الطويلة مبكرًا. اضغط المفتاح طوال أزمنته.
 Từ đầu	من البداية
 Từng bước một, từ nốt đầu tiên	خطوة خطوة، من النوتة الأولى
 Từng cặp ngón	أزواج الأصابع
@@ -1023,7 +1052,9 @@ Với “Frère Jacques”, tay trái vào sau hai ô nhịp, như khi cả lớ
 Vừa	متوسط
 Vừa chơi vừa gõ nhẹ chân theo phách một, như đang đi đều bước.	أثناء العزف، انقر بقدمك برفق على الزمن الأول، كأنك تسير بخطى منتظمة.
 Vừa, điệp khúc	متوسط، لازمة
+Xem lại lượt chơi	راجع هذا العزف
 Xong	تم
+Xong buổi tập!	انتهت جلسة التدريب!
 Xong rồi!	انتهيت!
 Xong đoạn này!	انتهى هذا المقطع!
 Xoá khỏi danh sách	إزالة من القائمة
@@ -1050,6 +1081,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (عاطفي)
 {0} ngày liên tiếp	{0} أيام متتالية
 {0} nốt	{0} نوتات
 {0} nốt, {1} giây	{0} نوتات، {1} ثانية
+{0} phút	{0} دقيقة
+{0} phút · {1} bước	{0} دقيقة · {1} خطوات
 {0} trưởng	{0} الكبير
 {0} tầng	{0} طوابق
 {0} ô nhịp / {1}	{0} موازير / {1}
@@ -1078,8 +1111,16 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (عاطفي)
 Ô cuối thường ngắn đi đúng bằng ô lấy đà, để hai ô ghép lại thành một ô đủ phách.	يكون الميزان الأخير عادةً أقصر بمقدار النوتات التمهيدية تمامًا، ليكوّن الاثنان معًا ميزانًا كاملًا.
 Ô nhịp hay sai: {0}	الموازير كثيرة الأخطاء: {0}
 Ô nhịp {0}	الميزان {0}
+Ô nhịp {0} bị chậm hơn nhịp. Nhìn trước nốt tiếp theo.	الميزان {0} متأخر عن الإيقاع. انظر إلى النوتة التالية مسبقًا.
+Ô nhịp {0} bị nhanh hơn nhịp. Đếm thầm và chờ đúng phách.	الميزان {0} أسرع من الإيقاع. عُدّ في سرّك وانتظر الزمن الصحيح.
+Ô nhịp {0} bị sót {1} nốt. Tập riêng ô này thật chậm.	فاتتك {1} نوتات في الميزان {0}. تدرّب على هذا الميزان وحده ببطء شديد.
 Ô nhịp {0} hay sai ({1} lỗi gần đây). Tập riêng ô này thật chậm.	الميزان {0} تكثر فيه الأخطاء ({1} أخطاء مؤخرًا). تدرّب عليه وحده ببطء شديد.
 Ô nhịp {0} hay sai. Tập riêng ô này vài lượt.	الميزان {0} تكثر فيه الأخطاء. تدرّب عليه وحده بضع مرات.
+Ô {0} có dấu nhỏ dần nhưng tiếng chưa nhỏ dần đi.	في الميزان {0} علامة تخافت، لكن الصوت لم يخفت بعد.
+Ô {0} có dấu to dần nhưng tiếng chưa to dần lên.	في الميزان {0} علامة تصاعد، لكن الصوت لم يعلُ بعد.
+Ô {0}–{1} có dấu nhỏ dần nhưng tiếng chưa nhỏ dần đi.	في الموازير {0}–{1} علامة تخافت، لكن الصوت لم يخفت بعد.
+Ô {0}–{1} có dấu to dần nhưng tiếng chưa to dần lên.	في الموازير {0}–{1} علامة تصاعد، لكن الصوت لم يعلُ بعد.
+Ôn bài cũ	راجع مقطوعة قديمة
 Ôn lại hôm nay	مراجعة اليوم
 Ý tưởng	فكرة
 Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	تعزف الآن بـ {0}. اضغط بعض المفاتيح على لوحة المفاتيح لتجربتها.
@@ -1107,6 +1148,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (عاطفي)
 Đoán hợp âm	خمّن الكورد
 Đoán nốt	خمّن النوتة
 Đoán quãng	خمّن الفاصلة
+Đoạn nhẹ (ô {0}) chưa nhẹ hơn đoạn mạnh (ô {1}). Chơi p thật nhẹ, f thật đầy.	المقطع الهادئ (الميزان {0}) ليس أهدأ من المقطع القوي (الميزان {1}) بعد. اعزف p بهدوء شديد، وf بصوت ممتلئ.
 Đoạn này không có nốt nào cho {0}.	لا توجد نوتات لـ {0} في هذا المقطع.
 Đu quay	الدوّامة
 Đu đưa	تمايل
@@ -1126,6 +1168,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (عاطفي)
 Đã xong	تم
 Đã đặt mức bù {0} ms.	تم ضبط التعويض على {0} ms.
 Đêm hội làng	ليلة عيد القرية
+Đóng	إغلاق
 Đô	دو
 Đô Rê Mi	دو ري مي
 Đô giữa là phím trắng ngay bên trái nhóm hai phím đen ở giữa đàn. Trên khuông khóa Sol, nó nằm trên một dòng kẻ phụ ngay dưới khuông.	دو الوسطى هي المفتاح الأبيض الواقع مباشرة على يسار مجموعة المفتاحين الأسودين في منتصف البيانو. على مدرج مفتاح صول تقع على خط إضافي تحت المدرج مباشرة.
@@ -1142,6 +1185,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (عاطفي)
 Đôi khi một tay phải vắt qua tay kia để chơi nốt ở xa. Trong bài này, tay phải giữ yên hợp âm, còn tay trái nhấc lên và vắt qua phía trên tay phải.	أحيانًا تعبر يد فوق الأخرى لتعزف نوتة بعيدة. في هذه القطعة تبقى اليد اليمنى ممسكة بكوردها، بينما ترتفع اليد اليسرى وتعبر من فوقها.
 Đô♯	دو♯
 Đúng	صحيح
+Đúng lúc	في الوقت
+Đúng nhịp	على الإيقاع
 Đúng rồi	أحسنت
 Đúng rồi, nghe vòng tiếp theo.	أحسنت، استمع إلى الجولة التالية.
 Đúng rồi. Nghe câu tiếp theo nhé.	أحسنت. استمع إلى الجملة التالية.
@@ -1171,10 +1216,12 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (عاطفي)
 Đếm: một-hai-ba, hai-hai-ba, ba-hai-ba, bốn-hai-ba. Phách một nhấn rõ nhất, phách ba nhấn vừa. Nốt trắng chấm dài nửa ô, bằng hai phách lớn.	عُدّ: واحد-اثنان-ثلاثة، اثنان-اثنان-ثلاثة، ثلاثة-اثنان-ثلاثة، أربعة-اثنان-ثلاثة. الزمن الأول هو الأقوى، والثالث أقل قليلًا. البيضاء المنقوطة تدوم نصف ميزان، أي زمنين كبيرين.
 Đến giờ, thường chỉ một tay chuyển động còn tay kia giữ nốt dài. Bây giờ cả hai tay cùng đi, mỗi tay một đường riêng.	حتى الآن كانت يد واحدة تتحرك عادةً بينما تمسك الأخرى نوتات طويلة. الآن تتحرك اليدان معًا، ولكل يد طريقها.
 Đến lượt bạn	دورك
+Đều và đúng nhịp. Thử tăng tốc độ nhé!	منتظم وعلى الإيقاع. جرّب سرعة أعلى!
 Để vào đúng lúc, hãy đếm những phách còn thiếu. Bài “When the Saints Go Marching In” lấy đà ba phách: đếm “một” trong đầu, rồi chơi ở “hai, ba, bốn”.	لتدخل في الوقت الصحيح، عُدّ الأزمنة الناقصة. أغنية «When the Saints Go Marching In» تبدأ بثلاثة أزمنة تمهيدية: عُدّ «واحد» في ذهنك، ثم اعزف على «اثنان، ثلاثة، أربعة».
 Đọc cả hai khuông cùng lúc: khuông trên cho tay phải, khuông dưới cho tay trái.	اقرأ المدرجين معًا: المدرج العلوي لليد اليمنى، والسفلي لليد اليسرى.
 Đọc khuông nhạc	قراءة المدرج
 Đọc nhạc nhanh	القراءة الفورية
+Đọc nốt trên khuông trong lúc nốt rơi xuống.	اقرأ النوتات على المدرج وهي تتساقط.
 Đọc nốt trên lá sen để ếch nhảy qua	اقرأ النوتة على ورقة اللوتس ليقفز الضفدع
 Đọc to các dấu thăng theo thứ tự: Fa, Đô, Sol. Thứ tự này không bao giờ thay đổi.	اقرأ علامات الدييز بصوت عالٍ بالترتيب: فا، دو، صول. هذا الترتيب لا يتغيّر أبدًا.
 Đọc đúng 20 nốt trên khuông nhạc	اقرأ 20 نوتة على المدرج بشكل صحيح
@@ -1188,6 +1235,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (عاطفي)
 Độ chính xác từng nốt	دقة كل نوتة
 Độ đều	الانتظام
 Độ đều {0}, {1} nốt mỗi giây.	الانتظام {0}، {1} نوتات في الثانية.
+Đủ giờ!	انتهى الوقت!
 Đủ mười ngón	الأصابع العشرة
 đã học xong cả {0} bài: đọc nốt, đếm phách, hai tay, hóa biểu, thang âm, hợp âm, pedal và những bản nhạc đầu tiên của Bach, Clementi, Burgmüller, Schumann, Mozart.	لإتمام جميع الدروس الـ{0}: قراءة النوتات، وعدّ الأزمنة، والعزف باليدين، ودليل السلم، والسلالم، والكوردات، والدوّاسة، وأولى المقطوعات لباخ وكليمنتي وبورغمولر وشومان وموتسارت.
 đã đủ tốc độ!	بلغت السرعة الكاملة!

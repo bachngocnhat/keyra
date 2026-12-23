@@ -4,13 +4,6 @@ import SwiftUI
 struct TodayView: View {
     @Environment(AppModel.self) private var model
 
-    /// A balanced session of about 15 minutes.
-    private var plan: [(title: String, screen: Screen, goal: Int)] {
-        let game = Screen.sections[3].screens[Calendar.current.component(.day, from: Date()) % 6]
-        return [(L("Khởi động: tìm đúng 15 nốt"), .findNote, 15), (L("Luyện ngón: 2 bài"), .exercises, 2),
-                (L("Hợp âm: bấm đúng 5 lần"), .chords, 5), (L("Game: 1 lượt \(game.title)"), game, 1)]
-    }
-
     var body: some View {
         let day = model.data.day()
         let next = Milestone.all.first { !$0.isDone(model.data) }
@@ -42,7 +35,7 @@ struct TodayView: View {
                     .frame(width: 190)
                     .card()
                     VStack(spacing: 10) {
-                        ForEach(plan, id: \.title) { row($0, count: day.counts[$0.screen.rawValue] ?? 0) }
+                        SessionCard()
                         if !reviews.isEmpty { reviewCard }
                     }
                 }
@@ -103,31 +96,6 @@ struct TodayView: View {
             }
         }
         .card(padding: 12, radius: 18)
-    }
-
-    private func row(_ item: (title: String, screen: Screen, goal: Int), count: Int) -> some View {
-        Button { model.screen = item.screen } label: {
-            HStack(spacing: 14) {
-                IconTile(screen: item.screen, size: 36)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(item.title).font(.headline)
-                    GeometryReader { geometry in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(item.screen.palette.start.opacity(0.15))
-                            Capsule().fill(item.screen.palette.gradient).frame(width: geometry.size.width * min(Double(count) / Double(item.goal), 1))
-                        }
-                    }
-                    .frame(height: 7)
-                }
-                if count >= item.goal {
-                    Image(systemName: "checkmark.circle.fill").font(.title2).foregroundStyle(Color.green)
-                } else {
-                    Text("\(count)/\(item.goal)").monospacedDigit().foregroundStyle(.secondary)
-                }
-            }
-            .card(padding: 12, radius: 18)
-        }
-        .buttonStyle(CardButtonStyle())
     }
 
     private var greeting: String {

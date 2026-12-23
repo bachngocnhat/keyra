@@ -72,6 +72,13 @@ final class AppModel {
     @ObservationIgnored let songsFolder: URL
     /// True while a game round fills the screen, so the cat steps off the keyboard.
     var isRoundPlaying = false
+    /// The practice session under way, if any.
+    var session: SessionRun?
+    /// Asks the course screen to open something; `courseRequestID` changes each time.
+    @ObservationIgnored var courseRequest: CourseRequest?
+    private(set) var courseRequestID = 0
+    /// Changes each time `open(_:on:)` asks for a piece, so a screen already showing can follow.
+    private(set) var pieceRequestID = 0
     @ObservationIgnored private var requestedPiece: String?
 
     /// Screens that want key presses, newest last. Only the newest one hears them,
@@ -420,6 +427,12 @@ final class AppModel {
         scheduleSave()
     }
 
+    /// Counts a finished practice session for today.
+    func countSession() {
+        pendingCounts[SessionRun.countKey, default: 0] += 1
+        scheduleSave()
+    }
+
     func complete(_ id: String) {
         cat.finished(stars: 2, at: Self.now)
         flushProgress()
@@ -446,6 +459,19 @@ final class AppModel {
     func open(_ piece: Piece, on screen: Screen) {
         self.screen = screen
         requestedPiece = piece.id
+        pieceRequestID += 1
+    }
+
+    func openCourse(_ request: CourseRequest) {
+        courseRequest = request
+        courseRequestID += 1
+        screen = .course
+    }
+
+    /// Read once by the course screen.
+    func takeCourseRequest() -> CourseRequest? {
+        defer { courseRequest = nil }
+        return courseRequest
     }
 
     /// Read once by the piece list of the next screen.

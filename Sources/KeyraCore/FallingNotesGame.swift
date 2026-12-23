@@ -29,6 +29,10 @@ public struct FallingSong: Identifiable, Sendable {
     public var pickup = 0.0
     /// For a section, the bar it starts at in the whole song, from 0.
     public var firstBar = 0
+    /// The written score, when the song comes from one, to show above the falling notes.
+    public var score: Score?
+    /// For a section, the beat of the score where it starts.
+    public var scoreOffset = 0.0
 
     public init(id: String, title: String, detail: String = "", bpm: Double, beatsPerBar: Int = 4, notes: [SongNote], backing: [SongNote] = []) {
         self.id = id; self.title = title; self.detail = detail; self.bpm = bpm; self.beatsPerBar = beatsPerBar
@@ -70,6 +74,7 @@ public struct FallingSong: Identifiable, Sendable {
         self.init(id: score.id, title: title, detail: detail, bpm: score.bpm, beatsPerBar: score.beatsPerBar,
                   notes: notes(score.notes) { $0.staff == .upper ? 84 : 70 }, backing: notes(score.teacher) { _ in 58 })
         if score.barLines.count > 1, score.barLines[1] < Double(score.beatsPerBar) - 0.001 { pickup = score.barLines[1] }
+        self.score = score
     }
 
     /// How long the song lasts, in beats.
@@ -109,6 +114,8 @@ public struct FallingSong: Identifiable, Sendable {
         var part = FallingSong(id: id, title: title, detail: detail, bpm: bpm, beatsPerBar: beatsPerBar, notes: cut(notes), backing: cut(backing))
         part.pickup = bars.lowerBound == 0 ? pickup : 0
         part.firstBar = bars.lowerBound
+        part.score = score
+        part.scoreOffset = scoreOffset + from
         return part
     }
 }

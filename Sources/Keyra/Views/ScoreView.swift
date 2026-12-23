@@ -19,9 +19,11 @@ struct ScoreView: View {
     var marked: Set<Int> = []
     /// Bars being practised, tinted when it is not the whole piece.
     var section: ClosedRange<Int>?
+    /// Space between staff lines, for a smaller staff than `isCompact` gives.
+    var lineGap: Double?
 
-    private var gap: Double { isCompact ? 8 : 10 }
-    private var beatWidth: Double { isCompact ? 42 : 58 }
+    private var gap: Double { lineGap ?? (isCompact ? 8 : 10) }
+    private var beatWidth: Double { lineGap.map { $0 * 5.4 } ?? (isCompact ? 42 : 58) }
     private var barPadding: Double { gap * 1.6 }
     private var header: Double { gap * (9 + Double(abs(score.key)) * 1.1) }
     private var hasTwo: Bool { score.hasUpper && score.hasLower }

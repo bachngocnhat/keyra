@@ -306,6 +306,9 @@ struct PieceBrowser: View {
                 .padding(16)
             }
             .frame(width: 300)
+            .onChange(of: model.pieceRequestID) {
+                if let requested = model.takeRequestedPiece() { selection = requested }
+            }
             .onAppear {
                 if let requested = model.takeRequestedPiece() { selection = requested }
                 // Open the level being worked on, and the one holding the chosen exercise.
