@@ -30,6 +30,7 @@ Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	ステップ {0}/{1}{2}。正
 Bạn chơi	あなたの演奏
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	直近5分間は何も弾いていません。
 Bạn nghe thấy gì?	何が聞こえましたか？
+Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	お試し版で一部の音が鳴らなかったり、ときどき消音になったりするのは、お試し版の制限で、不具合ではありません。
 Bản ghi	録音
 Bản đồ của các giọng nhạc	調のマップ
 Bảy (7)	属七 (7)
@@ -67,21 +68,31 @@ Chơi lại	もう一度
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	弾いた曲を復習して忘れないようにしましょう。復習するたびに、次までの間隔が広がります。
 Chơi mà học	遊びながら学ぶ
 Chơi theo tiếng gõ	クリックに合わせて弾く
+Chơi thử	試してみる
 Chơi tự do	自由演奏
 Chưa có đàn	キーボードがありません
+Chưa thấy plug-in nhạc cụ nào trên máy. Làm bước 1 trước nhé.	このMacで楽器プラグインがまだ見つかりません。まずステップ1を行ってください。
 Chưa đúng, nghe lại thử xem.	ちがうようです。もう一度聴いてみましょう。
 Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.	データが足りません。クリックに合わせて6回以上押してください。
 Chặn hợp âm	コードをブロック
 Chỉnh đúng nhịp ({0} BPM)	テンポ調整 ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	SoundFont (.sf2, .dls) または音声ファイル (.wav, .aif, .mp3, .m4a) を選択
+Chọn một plug-in ở bước 2 trước.	先にステップ2でプラグインを選んでください。
 Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).	片手を選ぶと、もう片方をアプリが弾きます（中央Cで分けます）。
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	複数のファイルを選択します。最初のファイルがC4、残りは次の白鍵に順番に割り当てられます。
+Chọn plug-in để chơi	演奏するプラグインを選ぶ
+Chọn tiếng và chơi thử	音色を選んで試す
 Click lần lượt các phím có viền	枠のついた鍵を順にクリック
 Click từng phím để giữ, click lại để nhả.	鍵をクリックすると押したまま、もう一度クリックすると離します。
 Cung và nửa cung	全音と半音
+Cài một plug-in nhạc cụ	楽器プラグインをインストールする
+Cài rồi mà không thấy: plug-in có thể chỉ được cài định dạng VST. Chạy lại trình cài đặt và chọn Audio Unit (AU).	インストールしたのに表示されない場合:プラグインがVSTだけでインストールされた可能性があります。インストーラをもう一度実行し、Audio Unit(AU)を選んでください。
+Cài thêm plug-in khác	別のプラグインをインストール
+Cài xong, quay lại đây. Danh sách ở bước 2 tự cập nhật; nếu chưa thấy, bấm Tìm lại.	インストールが終わったらここに戻ってください。ステップ2のリストは自動で更新されます。まだ表示されない場合は「もう一度探す」を押してください。
 Cài đặt	設定
 Cách {0} nửa cung	半音{0}つ分
 Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen.	白鍵の音は7つ：C D E F G A B（ドレミファソラシ）で、そのあとはくり返しです。Cはいつも2つの黒鍵のグループのすぐ左にあります。
+Có bản dùng thử. Nhẹ, độ trễ thấp, chỉnh được rất nhiều.	お試し版があります。軽くて低レイテンシー、細かく調整できます。
 Công thức: cung, cung, nửa, cung, cung, cung, nửa. Bắt đầu từ C thì toàn phím trắng.	公式：全・全・半・全・全・全・半。Cから始めると白鍵だけになります。
 Cả hai tay	両手
 Cảm âm	聴音
@@ -97,6 +108,7 @@ Cặp nào cách nhau nửa cung?	半音ちがいのペアはどれ？
 Của bạn	マイページ
 Dàn dây	ストリングス
 Dàn hợp xướng	コーラス
+Dùng	使う
 Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.	データ通信できるUSBケーブルを使ってください。充電専用のものも多くあります。
 Dấu thăng và giáng	シャープとフラット
 Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.	シャープ ♯ は半音上げ、フラット ♭ は半音下げます。C♯ と D♭ は同じ鍵です。
@@ -128,6 +140,7 @@ Giữ nhịp tim	テンポキープ
 Guitar	ギター
 Guitar điện	エレキギター
 Gõ đúng 3 mẫu tiết tấu	3つのリズムパターンを正しく叩く
+Gặp sự cố?	困ったときは?
 Gốc	根音
 Gợi ý vị trí	位置のヒント
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	となり合う2つの調は1音しかちがわないので、行き来してもとても自然に聞こえます。
@@ -165,10 +178,14 @@ Khóa	音部記号
 Khóa Fa	ヘ音記号
 Khóa Sol	ト音記号
 Không có dấu hóa	調号なし
+Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	音が出ない場合:プラグインのエディタウィンドウを開いて、ピアノの音色を選んでください。プラグインによっては、先にエディタウィンドウでサインインやライセンス認証が必要です。
 Không khởi động được âm thanh	オーディオを開始できません
 Không lưu được dữ liệu: {0}	データを保存できません：{0}
 Không mở được file MIDI	MIDIファイルを開けません
 Không mở được file âm thanh	音声ファイルを開けません
+Không mở được plug-in {0}. Keyra dùng tiếng piano có sẵn. Bạn có thể chọn lại trong Plug-in nhạc cụ.	プラグイン{0}を開けませんでした。Keyraは内蔵のピアノ音を使っています。楽器プラグインからもう一度選べます。
+Không mở được {0}: {1}	{0}を開けませんでした:{1}
+Không tìm thấy plug-in đã chọn lần trước, có thể nó đã bị gỡ. Keyra dùng tiếng piano có sẵn.	前回選んだプラグインが見つかりません。削除された可能性があります。Keyraは内蔵のピアノ音を使っています。
 Không xuất được file	ファイルを書き出せません
 Không xuất được âm thanh	音声を書き出せません
 Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: {0}	保存済みのデータを読み込めないため、今回はアプリが上書きしません：{0}
@@ -204,6 +221,7 @@ Lặp lại	くり返し
 Lộ trình	ロードマップ
 Lực nhấn {0}/127	ベロシティ {0}/127
 Mi	ミ
+Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	無料。あたたかくやわらかいアコースティックピアノ(Soft Piano)が入っています。
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	キーボードを検出しました。好きな鍵を押して信号を確認しましょう。
 Mạng	ライフ
 Mạnh	強
@@ -219,6 +237,9 @@ Một giờ	1時間
 Một số đàn cần driver từ trang web của hãng.	メーカーのサイトからドライバーが必要なキーボードもあります。
 Một tuần	1週間
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	4/4拍の1小節に、8分音符はいくつ入る？
+Mở bảng điều khiển của plug-in	プラグインのエディタウィンドウを開く
+Mở thư mục plug-in	プラグインのフォルダを開く
+Mở trang web	ウェブサイトを開く
 Nghe	聴く
 Nghe lại	もう一度聴く
 Nghe mẫu	お手本を聴く
@@ -242,6 +263,7 @@ Ngẫu nhiên	ランダム
 Nhanh và đều thì về nhất	速くて安定していれば1位
 Nhìn lại quãng đường đã đi	これまでの歩みをふり返ろう
 Nhìn nốt trên khuông, nhấn đúng phím	五線譜の音を見て、正しい鍵を押そう
+Nhạc cụ có sẵn của macOS (để thử)	macOS内蔵の楽器(お試し用)
 Nhạc lý	音楽理論
 Nhạc lý dễ hiểu	わかる音楽理論
 Nhại theo	まねっこ
@@ -284,6 +306,12 @@ Phần đi lên, mở rộng bàn tay	上りのパート、手を広げて
 Piano	ピアノ
 Piano sáng	ブライトピアノ
 Piano điện	エレクトリックピアノ
+Plug-in bị treo hoặc mất tiếng: chọn lại plug-in ở bước 2, hoặc quay về tiếng có sẵn. Keyra chạy plug-in ở tiến trình riêng khi có thể, để app không bị tắt theo.	プラグインがフリーズしたり音が出なくなったりした場合:ステップ2でプラグインを選び直すか、内蔵の音に戻してください。Keyraは可能な場合、プラグインを別プロセスで動かすので、アプリは一緒に終了しません。
+Plug-in là phần mềm nhạc cụ của các hãng khác, cho tiếng piano thật hơn nhiều. Keyra gửi phím bạn bấm tới plug-in và phát tiếng của nó. Làm theo ba bước dưới đây.	プラグインは他社が作った楽器ソフトで、ずっとリアルなピアノの音が出せます。Keyraは弾いた鍵盤をプラグインに送り、その音を鳴らします。下の3つのステップに沿って進めましょう。
+Plug-in nhạc cụ (Audio Unit)…	楽器プラグイン(Audio Unit)…
+Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	このプラグインにはエディタウィンドウがありません。下のリストから音色を選んでください。
+Plug-in này trễ thêm khoảng {0} ms.	このプラグインは約{0} msの遅延があります。
+Quay về tiếng có sẵn	内蔵の音に戻す
 Quãng {0}	{0}
 Rê	レ
 Rê♯	レ♯
@@ -317,11 +345,15 @@ Thứ hòa âm	ハーモニック・マイナー
 Thứ tự nhiên	ナチュラル・マイナー
 Thử cổng khác trên máy, tránh hub USB.	パソコンの別のポートを試し、USBハブは避けましょう。
 Tiến bộ	上達
+Tiếng bị rè hoặc lụp bụp: plug-in đang dùng nhiều CPU. Đóng bớt app khác, hoặc chọn tiếng nhẹ hơn trong plug-in.	音が割れたりプツプツ鳴る場合:プラグインがCPUを多く使っています。他のアプリを閉じるか、プラグインでより軽い音色を選んでください。
+Tiếng có sẵn	内蔵の音
 Tiếng gõ tắt rồi, nhịp vẫn phải đều	クリック音が止まっても、テンポは安定させよう
 Tiếng gõ đã tắt, giữ nhịp!	クリック音が止まりました。テンポをキープ！
 Tiếng riêng ({0})	カスタム音色 ({0})
+Tiếng đàn từ plug-in	プラグインのピアノ音
 Tiết tấu	リズム
 Trong Sol trưởng, bậc I, IV, V là gì?	ト長調で、I・IV・V度は何？
+Trong bảng điều khiển, bạn chọn cây đàn, độ sáng của tiếng, vị trí micro… tùy plug-in. Keyra nhớ plug-in và các chỉnh sửa này cho lần sau.	エディタウィンドウでは、プラグインに応じてピアノの種類、音の明るさ、マイクの位置などを選べます。Keyraは次回のために、プラグインとこの設定を覚えています。
 Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.	4/4拍では、全音符は4拍、2分音符は2拍、4分音符は1拍、8分音符は半拍です。
 Trumpet	トランペット
 Trăm nốt	百音
@@ -341,6 +373,7 @@ Tìm phím thật nhanh, quãng tám nào cũng được	鍵をすばやく見�
 Tìm phím vừa nghe.	今聴いた鍵を見つけましょう。
 Tìm đúng 20 nốt trắng	白鍵の音を20個正解
 Tăng	増
+Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	メーカーのウェブサイトからプラグインをダウンロードしてインストールします。インストーラで形式を聞かれたら、必ずAudio Unit(AU)を選んでください。VSTやAAXは不要です。
 Tập các ngón di chuyển độc lập	指をそれぞれ独立して動かす練習
 Tắt	オフ
 Tốc độ theo ô BPM trên thanh công cụ.	テンポはツールバーのBPM欄に従います。
@@ -393,7 +426,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（叙情的）
 Âm thanh (.m4a)	音声 (.m4a)
 Ôn lại hôm nay	今日の復習
 Ý tưởng	アイデア
+Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	{0}で演奏中です。キーボードのキーをいくつか押して試してみましょう。
+Đang dùng	使用中
 Đang dùng chuột	マウスを使用中
+Đang dùng tiếng tự chọn	カスタム音を使用中
+Đang mở…	開いています…
 Đang xuất âm thanh	音声を書き出し中
 Đang đo…	測定中…
 Đi lên	上行
@@ -410,9 +447,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（叙情的）
 Đua âm giai	スケールレース
 Đàn piano	ピアノ鍵盤
 Đây không phải file MIDI.	MIDIファイルではありません。
+Đây không phải plug-in nhạc cụ.	これは楽器プラグインではありません。
 Đã kết nối	接続済み
 Đã kết nối {0}	{0}に接続しました
 Đã ngắt {0}	{0}との接続が切れました
+Đã thấy {0} plug-in nhạc cụ trên máy.	このMacで楽器プラグインが{0}個見つかりました。
 Đã thấy đàn	キーボードを検出
 Đã xong	完了
 Đã đặt mức bù {0} ms.	補正値を {0} ms に設定しました。

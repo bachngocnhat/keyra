@@ -5,7 +5,7 @@ import SwiftUI
 enum Artwork: Hashable {
     case hero, reading, listening, falling, monsters, echo, tower, race, dynamics, studio, chords, trophy
     case search, staff, hands, stairs, drum
-    case fireflies, frog, mountain, heartbeat
+    case fireflies, frog, mountain, heartbeat, plugin
     case unplugged, plugged
 }
 
@@ -586,6 +586,27 @@ extension Artwork {
             context.stroke(line, with: .color(.white), style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
             Draw.note(in: context, x: 206, y: 50, size: 26, color: Draw.sun)
             Draw.note(in: context, x: 34, y: 140, size: 22, color: .white, double: true)
+        case .plugin:
+            bubble(120, 90, 80)
+            // A sound module with knobs, plugged into a small keyboard.
+            context.fill(Draw.box(112, 26, 108, 70, 14), with: .color(Draw.ink))
+            context.fill(Draw.box(120, 34, 92, 22, 6), with: Draw.shade(Draw.sky, Draw.grape, from: 34, to: 56))
+            for (index, color) in [Draw.sun, Draw.mint, Draw.coral].enumerated() {
+                let x = 134 + Double(index) * 32
+                context.fill(Draw.circle(x, 74, 10), with: .color(color))
+                var mark = Path()
+                mark.move(to: CGPoint(x: x, y: 74))
+                mark.addLine(to: CGPoint(x: x + 5, y: 67))
+                context.stroke(mark, with: .color(Draw.ink), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+            }
+            Draw.note(in: context, x: 166, y: 46, size: 18, color: .white, tilt: 0)
+            context.stroke(Draw.curve(CGPoint(x: 112, y: 70), CGPoint(x: 80, y: 74), CGPoint(x: 96, y: 112), CGPoint(x: 70, y: 122)),
+                           with: .color(Draw.cream), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+            context.fill(Draw.box(18, 120, 150, 46, 10), with: .color(Draw.ink))
+            for index in 0..<7 { context.fill(Draw.box(24 + Double(index) * 20.4, 127, 18.6, 34, 4), with: .color(index == 2 ? Draw.sun : .white)) }
+            for index in [1, 2, 4, 5, 6] { context.fill(Draw.box(17.5 + Double(index) * 20.4, 127, 12, 19, 2), with: .color(Draw.ink)) }
+            Draw.sparkle(in: context, x: 206, y: 124, radius: 11, color: .white)
+            Draw.sparkle(in: context, x: 40, y: 50, radius: 8, color: Draw.sun)
         case .trophy:
             bubble(120, 88, 78)
             for side in [-1.0, 1.0] {

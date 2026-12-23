@@ -30,6 +30,7 @@ Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	स्टेप {0}/{1}{2}।
 Bạn chơi	आपका बजाना
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	पिछले 5 मिनट में आपने कोई नोट नहीं बजाया।
 Bạn nghe thấy gì?	आपको क्या सुनाई दिया?
+Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	अगर ट्रायल वर्शन कुछ नोट्स पर चुप हो जाए या बीच-बीच में आवाज़ बंद कर दे, तो यह ट्रायल वर्शन की सीमा है, कोई गड़बड़ी नहीं।
 Bản ghi	रिकॉर्डिंग
 Bản đồ của các giọng nhạc	सुरों का नक्शा
 Bảy (7)	डॉमिनेंट सेवेंथ (7)
@@ -67,21 +68,31 @@ Chơi lại	फिर बजाएँ
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	पुराने पीस दोहराएँ ताकि भूलें नहीं। हर रिवीज़न के बाद अगला रिवीज़न और दूर होगा।
 Chơi mà học	खेलते-खेलते सीखें
 Chơi theo tiếng gõ	टैप की आवाज़ के साथ बजाएँ
+Chơi thử	आज़माएँ
 Chơi tự do	फ़्री प्ले
 Chưa có đàn	कीबोर्ड नहीं मिला
+Chưa thấy plug-in nhạc cụ nào trên máy. Làm bước 1 trước nhé.	इस Mac पर अभी कोई इंस्ट्रूमेंट प्लग-इन नहीं मिला। पहले चरण 1 करें।
 Chưa đúng, nghe lại thử xem.	ठीक नहीं, फिर से सुनकर देखें।
 Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.	डेटा कम है, कम से कम 6 टैप के साथ दबाएँ।
 Chặn hợp âm	ब्लॉक कॉर्ड
 Chỉnh đúng nhịp ({0} BPM)	टेम्पो सही करें ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	SoundFont (.sf2, .dls) या कोई ऑडियो फ़ाइल (.wav, .aif, .mp3, .m4a) चुनें
+Chọn một plug-in ở bước 2 trước.	पहले चरण 2 में कोई प्लग-इन चुनें।
 Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).	एक हाथ चुनें, ऐप दूसरा हाथ बजाएगा (मिडिल C पर बँटवारा)।
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	कई फ़ाइलें चुनें। पहली फ़ाइल C4 को मिलेगी, बाकी अगली सफ़ेद कीज़ को क्रम से।
+Chọn plug-in để chơi	बजाने के लिए प्लग-इन चुनें
+Chọn tiếng và chơi thử	आवाज़ चुनें और आज़माएँ
 Click lần lượt các phím có viền	किनारे वाली कीज़ पर बारी-बारी से क्लिक करें
 Click từng phím để giữ, click lại để nhả.	की पकड़ने के लिए क्लिक करें, छोड़ने के लिए फिर क्लिक करें।
 Cung và nửa cung	टोन और सेमीटोन
+Cài một plug-in nhạc cụ	इंस्ट्रूमेंट प्लग-इन इंस्टॉल करें
+Cài rồi mà không thấy: plug-in có thể chỉ được cài định dạng VST. Chạy lại trình cài đặt và chọn Audio Unit (AU).	इंस्टॉल किया पर दिख नहीं रहा? हो सकता है प्लग-इन सिर्फ़ VST फ़ॉर्मैट में इंस्टॉल हुआ हो। इंस्टॉलर फिर से चलाएँ और Audio Unit (AU) चुनें।
+Cài thêm plug-in khác	एक और प्लग-इन इंस्टॉल करें
+Cài xong, quay lại đây. Danh sách ở bước 2 tự cập nhật; nếu chưa thấy, bấm Tìm lại.	इंस्टॉल हो गया? यहाँ वापस आएँ। चरण 2 की सूची अपने-आप अपडेट होती है; अगर अभी भी नहीं दिखे, तो दोबारा खोजें दबाएँ।
 Cài đặt	सेटिंग्स
 Cách {0} nửa cung	{0} सेमीटोन दूर
 Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen.	7 सफ़ेद नोट हैं: C D E F G A B, यानी डो रे मी फ़ा सोल ला सी, फिर यही दोहराते हैं। C हमेशा दो काली कीज़ के समूह के ठीक बाईं ओर होता है।
+Có bản dùng thử. Nhẹ, độ trễ thấp, chỉnh được rất nhiều.	ट्रायल वर्शन उपलब्ध है। हल्का, कम लेटेंसी वाला और बहुत कुछ एडजस्ट करने लायक।
 Công thức: cung, cung, nửa, cung, cung, cung, nửa. Bắt đầu từ C thì toàn phím trắng.	फ़ॉर्मूला: टोन, टोन, सेमीटोन, टोन, टोन, टोन, सेमीटोन। C से शुरू करें तो सब सफ़ेद कीज़ हैं।
 Cả hai tay	दोनों हाथ
 Cảm âm	कान की ट्रेनिंग
@@ -97,6 +108,7 @@ Cặp nào cách nhau nửa cung?	कौन-सी जोड़ी सेमी�
 Của bạn	आपका
 Dàn dây	स्ट्रिंग्स
 Dàn hợp xướng	कोयर
+Dùng	इस्तेमाल करें
 Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.	डेटा ट्रांसफ़र वाली USB केबल इस्तेमाल करें। कई केबल सिर्फ़ चार्जिंग की होती हैं।
 Dấu thăng và giáng	शार्प और फ़्लैट
 Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.	शार्प ♯ नोट को सेमीटोन ऊपर और फ़्लैट ♭ सेमीटोन नीचे करता है। C♯ और D♭ एक ही की हैं।
@@ -128,6 +140,7 @@ Giữ nhịp tim	धड़कन सँभालो
 Guitar	गिटार
 Guitar điện	इलेक्ट्रिक गिटार
 Gõ đúng 3 mẫu tiết tấu	3 रिदम पैटर्न सही टैप करें
+Gặp sự cố?	कोई दिक्कत?
 Gốc	रूट
 Gợi ý vị trí	जगह का संकेत
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	पास की दो कीज़ में बस एक नोट का फ़र्क होता है, इसलिए इनके बीच आना-जाना बहुत सहज लगता है।
@@ -165,10 +178,14 @@ Khóa	क्लेफ़
 Khóa Fa	बास क्लेफ़
 Khóa Sol	ट्रेबल क्लेफ़
 Không có dấu hóa	कोई शार्प या फ़्लैट नहीं
+Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	आवाज़ नहीं आ रही: प्लग-इन की एडिटर विंडो खोलें और पियानो की कोई आवाज़ चुनें। कुछ प्लग-इन में पहले एडिटर विंडो में साइन इन या लाइसेंस एक्टिवेट करना पड़ता है।
 Không khởi động được âm thanh	ऑडियो शुरू नहीं हो सका
 Không lưu được dữ liệu: {0}	डेटा सहेजा नहीं जा सका: {0}
 Không mở được file MIDI	MIDI फ़ाइल नहीं खुल सकी
 Không mở được file âm thanh	ऑडियो फ़ाइल नहीं खुल सकी
+Không mở được plug-in {0}. Keyra dùng tiếng piano có sẵn. Bạn có thể chọn lại trong Plug-in nhạc cụ.	प्लग-इन {0} नहीं खुल सका। Keyra बिल्ट-इन पियानो आवाज़ इस्तेमाल कर रहा है। आप इंस्ट्रूमेंट प्लग-इन में फिर से चुन सकते हैं।
+Không mở được {0}: {1}	{0} नहीं खुल सका: {1}
+Không tìm thấy plug-in đã chọn lần trước, có thể nó đã bị gỡ. Keyra dùng tiếng piano có sẵn.	पिछली बार चुना गया प्लग-इन नहीं मिला, शायद उसे हटा दिया गया है। Keyra बिल्ट-इन पियानो आवाज़ इस्तेमाल कर रहा है।
 Không xuất được file	फ़ाइल एक्सपोर्ट नहीं हो सकी
 Không xuất được âm thanh	ऑडियो एक्सपोर्ट नहीं हो सका
 Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: {0}	सहेजा गया डेटा पढ़ा नहीं जा सका, इसलिए ऐप इस बार उसे ओवरराइट नहीं करेगा: {0}
@@ -204,6 +221,7 @@ Lặp lại	दोहराएँ
 Lộ trình	सफ़र का रास्ता
 Lực nhấn {0}/127	वेलोसिटी {0}/127
 Mi	मी
+Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	मुफ़्त। इसमें गर्म और मुलायम अकूस्टिक पियानो (Soft Piano) है।
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	कंप्यूटर को कीबोर्ड दिख गया है। सिग्नल जाँचने के लिए कोई भी की दबाएँ।
 Mạng	जान
 Mạnh	तेज़
@@ -219,6 +237,9 @@ Một giờ	एक घंटा
 Một số đàn cần driver từ trang web của hãng.	कुछ कीबोर्ड को निर्माता की वेबसाइट से ड्राइवर चाहिए।
 Một tuần	एक सप्ताह
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	4/4 की एक बार में कितने क्वेवर (आठवें नोट) आते हैं?
+Mở bảng điều khiển của plug-in	प्लग-इन की एडिटर विंडो खोलें
+Mở thư mục plug-in	प्लग-इन फ़ोल्डर खोलें
+Mở trang web	वेबसाइट खोलें
 Nghe	सुनें
 Nghe lại	फिर सुनें
 Nghe mẫu	नमूना सुनें
@@ -242,6 +263,7 @@ Ngẫu nhiên	रैंडम
 Nhanh và đều thì về nhất	तेज़ और बराबर हो तो पहला स्थान
 Nhìn lại quãng đường đã đi	अब तक का सफ़र देखें
 Nhìn nốt trên khuông, nhấn đúng phím	स्टाफ़ पर नोट देखें, सही की दबाएँ
+Nhạc cụ có sẵn của macOS (để thử)	macOS के बिल्ट-इन इंस्ट्रूमेंट (आज़माने के लिए)
 Nhạc lý	म्यूज़िक थ्योरी
 Nhạc lý dễ hiểu	आसान म्यूज़िक थ्योरी
 Nhại theo	नकल करो
@@ -284,6 +306,12 @@ Phần đi lên, mở rộng bàn tay	ऊपर जाते हुए, हा�
 Piano	पियानो
 Piano sáng	ब्राइट पियानो
 Piano điện	इलेक्ट्रिक पियानो
+Plug-in bị treo hoặc mất tiếng: chọn lại plug-in ở bước 2, hoặc quay về tiếng có sẵn. Keyra chạy plug-in ở tiến trình riêng khi có thể, để app không bị tắt theo.	प्लग-इन अटक गया या आवाज़ चली गई: चरण 2 में प्लग-इन फिर से चुनें, या बिल्ट-इन आवाज़ों पर लौटें। Keyra जहाँ संभव हो प्लग-इन को अलग प्रोसेस में चलाता है, ताकि ऐप उसके साथ बंद न हो।
+Plug-in là phần mềm nhạc cụ của các hãng khác, cho tiếng piano thật hơn nhiều. Keyra gửi phím bạn bấm tới plug-in và phát tiếng của nó. Làm theo ba bước dưới đây.	प्लग-इन दूसरी कंपनियों के बनाए इंस्ट्रूमेंट सॉफ़्टवेयर हैं, जो पियानो की कहीं ज़्यादा असली आवाज़ देते हैं। Keyra आपके दबाए हुए कीज़ प्लग-इन को भेजता है और उसकी आवाज़ बजाता है। नीचे के तीन चरण अपनाएँ।
+Plug-in nhạc cụ (Audio Unit)…	इंस्ट्रूमेंट प्लग-इन (Audio Unit)…
+Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	इस प्लग-इन में एडिटर विंडो नहीं है। नीचे की सूची से कोई आवाज़ चुनें।
+Plug-in này trễ thêm khoảng {0} ms.	यह प्लग-इन लगभग {0} ms की देरी जोड़ता है।
+Quay về tiếng có sẵn	बिल्ट-इन आवाज़ों पर लौटें
 Quãng {0}	{0}
 Rê	रे
 Rê♯	रे♯
@@ -317,11 +345,15 @@ Thứ hòa âm	हार्मोनिक माइनर
 Thứ tự nhiên	नैचुरल माइनर
 Thử cổng khác trên máy, tránh hub USB.	कंप्यूटर का दूसरा पोर्ट आज़माएँ, USB हब से बचें।
 Tiến bộ	प्रगति
+Tiếng bị rè hoặc lụp bụp: plug-in đang dùng nhiều CPU. Đóng bớt app khác, hoặc chọn tiếng nhẹ hơn trong plug-in.	आवाज़ खरखराती या चटकती है: प्लग-इन बहुत CPU इस्तेमाल कर रहा है। दूसरे ऐप बंद करें, या प्लग-इन में कोई हल्की आवाज़ चुनें।
+Tiếng có sẵn	बिल्ट-इन आवाज़ें
 Tiếng gõ tắt rồi, nhịp vẫn phải đều	टैप की आवाज़ बंद है, फिर भी ताल बराबर रखें
 Tiếng gõ đã tắt, giữ nhịp!	टैप की आवाज़ बंद हो गई, ताल सँभालें!
 Tiếng riêng ({0})	अपना साउंड ({0})
+Tiếng đàn từ plug-in	प्लग-इन की पियानो आवाज़
 Tiết tấu	रिदम
 Trong Sol trưởng, bậc I, IV, V là gì?	G मेजर में डिग्री I, IV, V क्या हैं?
+Trong bảng điều khiển, bạn chọn cây đàn, độ sáng của tiếng, vị trí micro… tùy plug-in. Keyra nhớ plug-in và các chỉnh sửa này cho lần sau.	एडिटर विंडो में आप प्लग-इन के अनुसार पियानो, आवाज़ की चमक, माइक्रोफ़ोन की जगह… चुन सकते हैं। Keyra अगली बार के लिए प्लग-इन और ये सेटिंग याद रखता है।
 Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.	4/4 में: सेमिब्रेव 4 बीट, मिनिम 2 बीट, क्रॉचेट 1 बीट, क्वेवर आधी बीट।
 Trumpet	ट्रम्पेट
 Trăm nốt	सौ नोट
@@ -341,6 +373,7 @@ Tìm phím thật nhanh, quãng tám nào cũng được	की तुरंत 
 Tìm phím vừa nghe.	अभी सुनी हुई की खोजें।
 Tìm đúng 20 nốt trắng	20 सफ़ेद नोट सही खोजें
 Tăng	ऑगमेंटेड
+Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	निर्माता की वेबसाइट से प्लग-इन डाउनलोड करके इंस्टॉल करें। जब इंस्टॉलर फ़ॉर्मैट पूछे, तो Audio Unit (AU) ज़रूर चुनें। VST या AAX फ़ॉर्मैट की ज़रूरत नहीं है।
 Tập các ngón di chuyển độc lập	उँगलियों को अलग-अलग चलाने का अभ्यास
 Tắt	बंद
 Tốc độ theo ô BPM trên thanh công cụ.	गति टूलबार के BPM बॉक्स के अनुसार है।
@@ -393,7 +426,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Âm thanh (.m4a)	ऑडियो (.m4a)
 Ôn lại hôm nay	आज का रिवीज़न
 Ý tưởng	आइडिया
+Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	{0} से बजा रहे हैं। आज़माने के लिए अपने कीबोर्ड की कुछ कीज़ दबाएँ।
+Đang dùng	इस्तेमाल में है
 Đang dùng chuột	माउस का उपयोग
+Đang dùng tiếng tự chọn	अपनी चुनी आवाज़ इस्तेमाल हो रही है
+Đang mở…	खुल रहा है…
 Đang xuất âm thanh	ऑडियो एक्सपोर्ट हो रहा है
 Đang đo…	नाप रहा है…
 Đi lên	ऊपर जाएँ
@@ -410,9 +447,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (भावुक)
 Đua âm giai	स्केल रेस
 Đàn piano	पियानो
 Đây không phải file MIDI.	यह MIDI फ़ाइल नहीं है।
+Đây không phải plug-in nhạc cụ.	यह इंस्ट्रूमेंट प्लग-इन नहीं है।
 Đã kết nối	जुड़ गया
 Đã kết nối {0}	{0} जुड़ गया
 Đã ngắt {0}	{0} हट गया
+Đã thấy {0} plug-in nhạc cụ trên máy.	इस Mac पर {0} इंस्ट्रूमेंट प्लग-इन मिले।
 Đã thấy đàn	कीबोर्ड दिख गया
 Đã xong	पूरा
 Đã đặt mức bù {0} ms.	{0} ms की भरपाई सेट हो गई।

@@ -30,6 +30,7 @@ Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	Шаг {0}/{1}{2}. Прило
 Bạn chơi	Ты играешь
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	За последние 5 минут ты не сыграл(а) ни одной ноты.
 Bạn nghe thấy gì?	Что ты слышишь?
+Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	Если пробная версия молчит на некоторых нотах или время от времени пропадает звук, это ограничение пробной версии, а не ошибка.
 Bản ghi	Записи
 Bản đồ của các giọng nhạc	Карта тональностей
 Bảy (7)	Септаккорд (7)
@@ -67,21 +68,31 @@ Chơi lại	Сыграть ещё
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	Повторяй старые пьесы, чтобы не забыть. После каждого повтора следующий будет через всё больший срок.
 Chơi mà học	Учись, играя
 Chơi theo tiếng gõ	Играй вслед за щелчками
+Chơi thử	Попробовать
 Chơi tự do	Свободная игра
 Chưa có đàn	Нет клавиатуры
+Chưa thấy plug-in nhạc cụ nào trên máy. Làm bước 1 trước nhé.	На этом Mac пока не найдено ни одного плагина-инструмента. Сначала выполните шаг 1.
 Chưa đúng, nghe lại thử xem.	Пока не то, послушай ещё раз.
 Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.	Данных мало, повтори хотя бы 6 щелчков.
 Chặn hợp âm	Блок-аккорд
 Chỉnh đúng nhịp ({0} BPM)	Выставить темп ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	Выбери SoundFont (.sf2, .dls) или аудиофайл (.wav, .aif, .mp3, .m4a)
+Chọn một plug-in ở bước 2 trước.	Сначала выберите плагин на шаге 2.
 Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).	Если выбрать одну руку, приложение сыграет другую (граница — до первой октавы).
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	Выбери несколько файлов. Первый назначится на C4, остальные — на следующие белые клавиши.
+Chọn plug-in để chơi	Выберите плагин для игры
+Chọn tiếng và chơi thử	Выберите звук и попробуйте
 Click lần lượt các phím có viền	Нажимай по очереди клавиши с рамкой
 Click từng phím để giữ, click lại để nhả.	Нажми на клавишу, чтобы удержать, и ещё раз — чтобы отпустить.
 Cung và nửa cung	Тоны и полутоны
+Cài một plug-in nhạc cụ	Установите плагин-инструмент
+Cài rồi mà không thấy: plug-in có thể chỉ được cài định dạng VST. Chạy lại trình cài đặt và chọn Audio Unit (AU).	Установили, но не видите? Возможно, плагин установлен только в формате VST. Запустите установщик снова и выберите Audio Unit (AU).
+Cài thêm plug-in khác	Установить ещё один плагин
+Cài xong, quay lại đây. Danh sách ở bước 2 tự cập nhật; nếu chưa thấy, bấm Tìm lại.	Установили? Возвращайтесь сюда. Список на шаге 2 обновится сам; если плагина всё ещё нет, нажмите «Искать снова».
 Cài đặt	Настройки
 Cách {0} nửa cung	На {0} полутонов
 Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen.	Белых нот семь: C D E F G A B, то есть до ре ми фа соль ля си, а потом всё повторяется. Нота C всегда стоит слева от группы из двух чёрных клавиш.
+Có bản dùng thử. Nhẹ, độ trễ thấp, chỉnh được rất nhiều.	Есть пробная версия. Лёгкий, с низкой задержкой и очень гибкими настройками.
 Công thức: cung, cung, nửa, cung, cung, cung, nửa. Bắt đầu từ C thì toàn phím trắng.	Формула: тон, тон, полутон, тон, тон, тон, полутон. Если начать от C, получатся одни белые клавиши.
 Cả hai tay	Обе руки
 Cảm âm	Слух
@@ -97,6 +108,7 @@ Cặp nào cách nhau nửa cung?	Какая пара звучит на расс
 Của bạn	Твоё
 Dàn dây	Струнные
 Dàn hợp xướng	Хор
+Dùng	Использовать
 Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.	Используй USB-кабель с передачей данных. Многие кабели только заряжают.
 Dấu thăng và giáng	Диезы и бемоли
 Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.	Диез ♯ повышает ноту на полутон, бемоль ♭ понижает на полутон. C♯ и D♭ — это одна и та же клавиша.
@@ -128,6 +140,7 @@ Giữ nhịp tim	Держи пульс
 Guitar	Гитара
 Guitar điện	Электрогитара
 Gõ đúng 3 mẫu tiết tấu	Повтори верно 3 ритма
+Gặp sự cố?	Проблемы?
 Gốc	Основной тон
 Gợi ý vị trí	Подсказка позиции
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	Две соседние тональности отличаются всего одной нотой, поэтому переходить из одной в другую звучит очень естественно.
@@ -165,10 +178,14 @@ Khóa	Ключ
 Khóa Fa	Басовый ключ
 Khóa Sol	Скрипичный ключ
 Không có dấu hóa	Без знаков
+Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	Нет звука: откройте окно редактора плагина и выберите звук пианино. Некоторым плагинам сначала нужно войти в аккаунт или активировать лицензию в окне редактора.
 Không khởi động được âm thanh	Не удалось запустить звук
 Không lưu được dữ liệu: {0}	Не удалось сохранить данные: {0}
 Không mở được file MIDI	Не удалось открыть файл MIDI
 Không mở được file âm thanh	Не удалось открыть аудиофайл
+Không mở được plug-in {0}. Keyra dùng tiếng piano có sẵn. Bạn có thể chọn lại trong Plug-in nhạc cụ.	Не удалось открыть плагин {0}. Keyra использует встроенный звук пианино. Вы можете выбрать заново в разделе «Плагины-инструменты».
+Không mở được {0}: {1}	Не удалось открыть {0}: {1}
+Không tìm thấy plug-in đã chọn lần trước, có thể nó đã bị gỡ. Keyra dùng tiếng piano có sẵn.	Плагин, выбранный в прошлый раз, не найден, возможно, его удалили. Keyra использует встроенный звук пианино.
 Không xuất được file	Не удалось экспортировать файл
 Không xuất được âm thanh	Не удалось экспортировать звук
 Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: {0}	Не удалось прочитать сохранённые данные, поэтому в этот раз приложение не станет их перезаписывать: {0}
@@ -204,6 +221,7 @@ Lặp lại	Повтор
 Lộ trình	Путь
 Lực nhấn {0}/127	Сила нажатия {0}/127
 Mi	Ми
+Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	Бесплатно. Тёплое мягкое акустическое пианино (Soft Piano).
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	Компьютер видит клавиатуру. Нажми любую клавишу, чтобы проверить сигнал.
 Mạng	Жизни
 Mạnh	Громко
@@ -219,6 +237,9 @@ Một giờ	Один час
 Một số đàn cần driver từ trang web của hãng.	Некоторым клавиатурам нужен драйвер с сайта производителя.
 Một tuần	Одна неделя
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	Сколько восьмых нот в такте 4/4?
+Mở bảng điều khiển của plug-in	Открыть окно редактора плагина
+Mở thư mục plug-in	Открыть папку плагинов
+Mở trang web	Открыть сайт
 Nghe	Слушать
 Nghe lại	Послушать снова
 Nghe mẫu	Послушать образец
@@ -242,6 +263,7 @@ Ngẫu nhiên	Случайно
 Nhanh và đều thì về nhất	Быстро и ровно — и ты первый
 Nhìn lại quãng đường đã đi	Оглянись на пройденный путь
 Nhìn nốt trên khuông, nhấn đúng phím	Смотри на ноту на нотном стане и жми нужную клавишу
+Nhạc cụ có sẵn của macOS (để thử)	Встроенные инструменты macOS (для пробы)
 Nhạc lý	Теория
 Nhạc lý dễ hiểu	Теория без сложностей
 Nhại theo	Повтори за мной
@@ -284,6 +306,12 @@ Phần đi lên, mở rộng bàn tay	Подъём: раскрывай ладо�
 Piano	Пианино
 Piano sáng	Светлое пианино
 Piano điện	Электропианино
+Plug-in bị treo hoặc mất tiếng: chọn lại plug-in ở bước 2, hoặc quay về tiếng có sẵn. Keyra chạy plug-in ở tiến trình riêng khi có thể, để app không bị tắt theo.	Плагин завис или пропал звук: выберите плагин заново на шаге 2 или вернитесь к встроенным звукам. Keyra по возможности запускает плагины в отдельном процессе, чтобы приложение не закрывалось вместе с ними.
+Plug-in là phần mềm nhạc cụ của các hãng khác, cho tiếng piano thật hơn nhiều. Keyra gửi phím bạn bấm tới plug-in và phát tiếng của nó. Làm theo ba bước dưới đây.	Плагины — это программные инструменты от других компаний, дающие гораздо более реалистичный звук пианино. Keyra отправляет нажатые вами клавиши в плагин и воспроизводит его звук. Выполните три шага ниже.
+Plug-in nhạc cụ (Audio Unit)…	Плагин-инструмент (Audio Unit)…
+Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	У этого плагина нет окна редактора. Выберите звук в списке ниже.
+Plug-in này trễ thêm khoảng {0} ms.	Этот плагин добавляет задержку около {0} ms.
+Quay về tiếng có sẵn	Вернуться к встроенным звукам
 Quãng {0}	{0}
 Rê	Ре
 Rê♯	Ре♯
@@ -317,11 +345,15 @@ Thứ hòa âm	Гармонический минор
 Thứ tự nhiên	Натуральный минор
 Thử cổng khác trên máy, tránh hub USB.	Попробуй другой порт компьютера, не используй USB-хабы.
 Tiến bộ	Прогресс
+Tiếng bị rè hoặc lụp bụp: plug-in đang dùng nhiều CPU. Đóng bớt app khác, hoặc chọn tiếng nhẹ hơn trong plug-in.	Звук хрипит или потрескивает: плагин сильно нагружает CPU. Закройте другие приложения или выберите в плагине более лёгкий звук.
+Tiếng có sẵn	Встроенные звуки
 Tiếng gõ tắt rồi, nhịp vẫn phải đều	Щелчки стихли, а ритм всё равно ровный
 Tiếng gõ đã tắt, giữ nhịp!	Щелчки стихли — держи темп!
 Tiếng riêng ({0})	Свой звук ({0})
+Tiếng đàn từ plug-in	Звук пианино из плагина
 Tiết tấu	Ритм
 Trong Sol trưởng, bậc I, IV, V là gì?	Какие аккорды образуют ступени I, IV, V в соль мажоре?
+Trong bảng điều khiển, bạn chọn cây đàn, độ sáng của tiếng, vị trí micro… tùy plug-in. Keyra nhớ plug-in và các chỉnh sửa này cho lần sau.	В окне редактора вы выбираете пианино, яркость звука, положение микрофона… в зависимости от плагина. Keyra запомнит плагин и эти настройки на следующий раз.
 Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.	В размере 4/4: целая нота — 4 доли, половинная — 2 доли, четвертная — 1 доля, восьмая — полдоли.
 Trumpet	Труба
 Trăm nốt	Сто нот
@@ -341,6 +373,7 @@ Tìm phím thật nhanh, quãng tám nào cũng được	Быстро найди
 Tìm phím vừa nghe.	Найди клавишу, которую только что услышал(а).
 Tìm đúng 20 nốt trắng	Найди 20 белых клавиш
 Tăng	Увелич.
+Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	Скачайте плагин с сайта производителя и установите. Когда установщик спросит о формате, обязательно выберите Audio Unit (AU). Форматы VST и AAX не нужны.
 Tập các ngón di chuyển độc lập	Тренируй независимые движения пальцев
 Tắt	Выкл.
 Tốc độ theo ô BPM trên thanh công cụ.	Темп задаётся полем BPM на панели инструментов.
@@ -393,7 +426,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Âm thanh (.m4a)	Аудио (.m4a)
 Ôn lại hôm nay	Повторение за сегодня
 Ý tưởng	Идея
+Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	Играете через {0}. Нажмите несколько клавиш на пианино, чтобы попробовать.
+Đang dùng	Используется
 Đang dùng chuột	Используется мышь
+Đang dùng tiếng tự chọn	Используется свой звук
+Đang mở…	Открывается…
 Đang xuất âm thanh	Экспорт звука
 Đang đo…	Измерение…
 Đi lên	Вверх
@@ -410,9 +447,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Đua âm giai	Гонка гамм
 Đàn piano	Фортепиано
 Đây không phải file MIDI.	Это не файл MIDI.
+Đây không phải plug-in nhạc cụ.	Это не плагин-инструмент.
 Đã kết nối	Подключено
 Đã kết nối {0}	{0} подключена
 Đã ngắt {0}	{0} отключена
+Đã thấy {0} plug-in nhạc cụ trên máy.	Найдено плагинов-инструментов на этом Mac: {0}.
 Đã thấy đàn	Клавиатура найдена
 Đã xong	Готово
 Đã đặt mức bù {0} ms.	Компенсация установлена: {0} мс.

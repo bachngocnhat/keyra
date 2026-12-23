@@ -30,6 +30,7 @@ Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	Pas {0}/{1}{2}. L’appli att
 Bạn chơi	Tu joues
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	Tu n’as joué aucune note ces 5 dernières minutes.
 Bạn nghe thấy gì?	Qu’entends-tu ?
+Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	Si la version d'essai reste muette sur quelques notes ou se coupe de temps en temps, c'est une limite de la version d'essai, pas un bug.
 Bản ghi	Enregistrements
 Bản đồ của các giọng nhạc	La carte des tonalités
 Bảy (7)	Septième (7)
@@ -67,21 +68,31 @@ Chơi lại	Rejouer
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	Rejoue les anciens morceaux pour ne pas les oublier. Plus tu révises, plus la prochaine révision sera espacée.
 Chơi mà học	Apprendre en jouant
 Chơi theo tiếng gõ	Joue en suivant les clics
+Chơi thử	Essayer
 Chơi tự do	Jeu libre
 Chưa có đàn	Pas de clavier
+Chưa thấy plug-in nhạc cụ nào trên máy. Làm bước 1 trước nhé.	Aucun plug-in d'instrument trouvé sur ce Mac. Fais d'abord l'étape 1.
 Chưa đúng, nghe lại thử xem.	Pas encore ça, réécoute pour voir.
 Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.	Pas assez de données, tape au moins 6 clics.
 Chặn hợp âm	Accord plaqué
 Chỉnh đúng nhịp ({0} BPM)	Régler le tempo ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	Choisis une SoundFont (.sf2, .dls) ou un fichier audio (.wav, .aif, .mp3, .m4a)
+Chọn một plug-in ở bước 2 trước.	Choisis d'abord un plug-in à l'étape 2.
 Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).	Si tu choisis une main, l’appli joue l’autre (séparation au do central).
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	Choisis plusieurs fichiers. Le premier va sur C4, les suivants sur les touches blanches suivantes.
+Chọn plug-in để chơi	Choisir un plug-in pour jouer
+Chọn tiếng và chơi thử	Choisir un son et l'essayer
 Click lần lượt các phím có viền	Clique sur les touches encadrées, une à une
 Click từng phím để giữ, click lại để nhả.	Clique sur chaque touche pour la tenir, reclique pour la relâcher.
 Cung và nửa cung	Tons et demi-tons
+Cài một plug-in nhạc cụ	Installer un plug-in d'instrument
+Cài rồi mà không thấy: plug-in có thể chỉ được cài định dạng VST. Chạy lại trình cài đặt và chọn Audio Unit (AU).	Installé mais introuvable ? Le plug-in a peut-être été installé uniquement au format VST. Relance l'installateur et choisis Audio Unit (AU).
+Cài thêm plug-in khác	Installer un autre plug-in
+Cài xong, quay lại đây. Danh sách ở bước 2 tự cập nhật; nếu chưa thấy, bấm Tìm lại.	Installation terminée ? Reviens ici. La liste de l'étape 2 se met à jour toute seule ; si tu ne le vois pas encore, appuie sur Chercher à nouveau.
 Cài đặt	Réglages
 Cách {0} nửa cung	À {0} demi-tons
 Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen.	Il y a 7 notes blanches : C D E F G A B, soit Do Ré Mi Fa Sol La Si, puis ça recommence. Le C est toujours juste à gauche du groupe de deux touches noires.
+Có bản dùng thử. Nhẹ, độ trễ thấp, chỉnh được rất nhiều.	Une version d'essai est disponible. Léger, faible latence et très réglable.
 Công thức: cung, cung, nửa, cung, cung, cung, nửa. Bắt đầu từ C thì toàn phím trắng.	La formule : ton, ton, demi-ton, ton, ton, ton, demi-ton. En partant de C, ce ne sont que des touches blanches.
 Cả hai tay	Les deux mains
 Cảm âm	Oreille
@@ -97,6 +108,7 @@ Cặp nào cách nhau nửa cung?	Quelle paire est séparée d’un demi-ton ?
 Của bạn	À toi
 Dàn dây	Cordes
 Dàn hợp xướng	Chœur
+Dùng	Utiliser
 Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.	Utilise un câble USB qui transmet les données. Beaucoup ne font que charger.
 Dấu thăng và giáng	Dièses et bémols
 Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.	Le dièse ♯ monte la note d’un demi-ton, le bémol ♭ la descend d’un demi-ton. C♯ et D♭ sont la même touche.
@@ -128,6 +140,7 @@ Giữ nhịp tim	Garder le tempo
 Guitar	Guitare
 Guitar điện	Guitare électrique
 Gõ đúng 3 mẫu tiết tấu	Tape correctement 3 rythmes
+Gặp sự cố?	Un problème ?
 Gốc	Fondamentale
 Gợi ý vị trí	Indice de position
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	Deux tonalités voisines ne diffèrent que d’une note, donc passer de l’une à l’autre sonne très naturel.
@@ -165,10 +178,14 @@ Khóa	Clé
 Khóa Fa	Clé de fa
 Khóa Sol	Clé de sol
 Không có dấu hóa	Aucune altération
+Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	Pas de son : ouvre la fenêtre de l'éditeur du plug-in et choisis un son de piano. Certains plug-ins demandent de se connecter ou d'activer une licence dans cette fenêtre au préalable.
 Không khởi động được âm thanh	Impossible de démarrer le son
 Không lưu được dữ liệu: {0}	Impossible d’enregistrer les données : {0}
 Không mở được file MIDI	Impossible d’ouvrir le fichier MIDI
 Không mở được file âm thanh	Impossible d’ouvrir le fichier audio
+Không mở được plug-in {0}. Keyra dùng tiếng piano có sẵn. Bạn có thể chọn lại trong Plug-in nhạc cụ.	Impossible d'ouvrir le plug-in {0}. Keyra utilise le son de piano intégré. Tu peux choisir à nouveau dans Plug-ins d'instrument.
+Không mở được {0}: {1}	Impossible d'ouvrir {0} : {1}
+Không tìm thấy plug-in đã chọn lần trước, có thể nó đã bị gỡ. Keyra dùng tiếng piano có sẵn.	Le plug-in choisi la dernière fois est introuvable, il a peut-être été supprimé. Keyra utilise le son de piano intégré.
 Không xuất được file	Impossible d’exporter le fichier
 Không xuất được âm thanh	Impossible d’exporter l’audio
 Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: {0}	Impossible de lire les données enregistrées, l’appli ne les écrasera donc pas cette fois : {0}
@@ -204,6 +221,7 @@ Lặp lại	Répéter
 Lộ trình	Parcours
 Lực nhấn {0}/127	Vélocité {0}/127
 Mi	Mi
+Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	Gratuit. Avec un piano acoustique chaleureux et doux (Soft Piano).
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	L’ordinateur voit ton clavier. Appuie sur une touche pour tester le signal.
 Mạng	Vies
 Mạnh	Fort
@@ -219,6 +237,9 @@ Một giờ	Une heure
 Một số đàn cần driver từ trang web của hãng.	Certains claviers demandent un pilote sur le site du fabricant.
 Một tuần	Une semaine
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	Combien de croches contient une mesure à 4/4 ?
+Mở bảng điều khiển của plug-in	Ouvrir la fenêtre de l'éditeur du plug-in
+Mở thư mục plug-in	Ouvrir le dossier des plug-ins
+Mở trang web	Ouvrir le site web
 Nghe	Écouter
 Nghe lại	Réécouter
 Nghe mẫu	Écouter le modèle
@@ -242,6 +263,7 @@ Ngẫu nhiên	Aléatoire
 Nhanh và đều thì về nhất	Rapide et régulier, tu finis premier
 Nhìn lại quãng đường đã đi	Regarde le chemin parcouru
 Nhìn nốt trên khuông, nhấn đúng phím	Lis la note sur la portée, joue la bonne touche
+Nhạc cụ có sẵn của macOS (để thử)	Instruments intégrés de macOS (pour essayer)
 Nhạc lý	Théorie
 Nhạc lý dễ hiểu	La théorie facile
 Nhại theo	Copie-moi
@@ -284,6 +306,12 @@ Phần đi lên, mở rộng bàn tay	Montée, ouvre la main
 Piano	Piano
 Piano sáng	Piano clair
 Piano điện	Piano électrique
+Plug-in bị treo hoặc mất tiếng: chọn lại plug-in ở bước 2, hoặc quay về tiếng có sẵn. Keyra chạy plug-in ở tiến trình riêng khi có thể, để app không bị tắt theo.	Le plug-in est bloqué ou n'émet plus de son : choisis-le à nouveau à l'étape 2, ou reviens aux sons intégrés. Keyra exécute les plug-ins dans un processus séparé quand c'est possible, pour que l'app ne se ferme pas avec eux.
+Plug-in là phần mềm nhạc cụ của các hãng khác, cho tiếng piano thật hơn nhiều. Keyra gửi phím bạn bấm tới plug-in và phát tiếng của nó. Làm theo ba bước dưới đây.	Les plug-ins sont des logiciels d'instruments d'autres éditeurs, au son de piano bien plus réaliste. Keyra envoie les touches que tu appuies au plug-in et joue son son. Suis les trois étapes ci-dessous.
+Plug-in nhạc cụ (Audio Unit)…	Plug-in d'instrument (Audio Unit)…
+Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	Ce plug-in n'a pas de fenêtre d'éditeur. Choisis un son dans la liste ci-dessous.
+Plug-in này trễ thêm khoảng {0} ms.	Ce plug-in ajoute environ {0} ms de retard.
+Quay về tiếng có sẵn	Revenir aux sons intégrés
 Quãng {0}	{0}
 Rê	Ré
 Rê♯	Ré♯
@@ -317,11 +345,15 @@ Thứ hòa âm	Mineur harmonique
 Thứ tự nhiên	Mineur naturel
 Thử cổng khác trên máy, tránh hub USB.	Essaie un autre port de l’ordinateur, évite les hubs USB.
 Tiến bộ	Progrès
+Tiếng bị rè hoặc lụp bụp: plug-in đang dùng nhiều CPU. Đóng bớt app khác, hoặc chọn tiếng nhẹ hơn trong plug-in.	Son qui grésille ou craque : le plug-in utilise beaucoup de CPU. Ferme d'autres apps, ou choisis un son plus léger dans le plug-in.
+Tiếng có sẵn	Sons intégrés
 Tiếng gõ tắt rồi, nhịp vẫn phải đều	Les clics se sont arrêtés, garde un rythme régulier
 Tiếng gõ đã tắt, giữ nhịp!	Les clics se sont arrêtés, garde le tempo !
 Tiếng riêng ({0})	Son perso ({0})
+Tiếng đàn từ plug-in	Son de piano du plug-in
 Tiết tấu	Rythme
 Trong Sol trưởng, bậc I, IV, V là gì?	En sol majeur, que sont les degrés I, IV, V ?
+Trong bảng điều khiển, bạn chọn cây đàn, độ sáng của tiếng, vị trí micro… tùy plug-in. Keyra nhớ plug-in và các chỉnh sửa này cho lần sau.	Dans la fenêtre de l'éditeur, tu choisis le piano, la brillance du son, la position du micro… selon le plug-in. Keyra mémorise le plug-in et ces réglages pour la prochaine fois.
 Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.	À 4/4 : la ronde dure 4 temps, la blanche 2 temps, la noire 1 temps, la croche un demi-temps.
 Trumpet	Trompette
 Trăm nốt	Cent notes
@@ -341,6 +373,7 @@ Tìm phím thật nhanh, quãng tám nào cũng được	Trouve vite la touche, 
 Tìm phím vừa nghe.	Trouve la touche que tu viens d’entendre.
 Tìm đúng 20 nốt trắng	Trouve 20 touches blanches
 Tăng	Augmenté
+Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	Télécharge le plug-in depuis le site de l'éditeur, puis installe-le. Quand l'installateur demande le format, choisis bien Audio Unit (AU). Les formats VST ou AAX ne sont pas nécessaires.
 Tập các ngón di chuyển độc lập	Fais bouger tes doigts de façon indépendante
 Tắt	Désactivé
 Tốc độ theo ô BPM trên thanh công cụ.	Le tempo suit la case BPM de la barre d’outils.
@@ -393,7 +426,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romantique)
 Âm thanh (.m4a)	Audio (.m4a)
 Ôn lại hôm nay	Révision du jour
 Ý tưởng	Idée
+Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	Tu joues avec {0}. Appuie sur quelques touches de ton clavier pour l'essayer.
+Đang dùng	Utilisé
 Đang dùng chuột	Souris en cours d’utilisation
+Đang dùng tiếng tự chọn	Son personnalisé utilisé
+Đang mở…	Ouverture…
 Đang xuất âm thanh	Export audio en cours
 Đang đo…	Mesure en cours…
 Đi lên	Montant
@@ -410,9 +447,11 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romantique)
 Đua âm giai	Course de gammes
 Đàn piano	Piano
 Đây không phải file MIDI.	Ce n’est pas un fichier MIDI.
+Đây không phải plug-in nhạc cụ.	Ce n'est pas un plug-in d'instrument.
 Đã kết nối	Connecté
 Đã kết nối {0}	{0} connecté
 Đã ngắt {0}	{0} déconnecté
+Đã thấy {0} plug-in nhạc cụ trên máy.	{0} plug-ins d'instrument trouvés sur ce Mac.
 Đã thấy đàn	Clavier détecté
 Đã xong	Terminé
 Đã đặt mức bù {0} ms.	Compensation réglée à {0} ms.
