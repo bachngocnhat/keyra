@@ -95,7 +95,7 @@ public struct Evenness: Sendable {
 public enum Dynamic: Int, CaseIterable, Sendable {
     case soft, medium, loud
 
-    public var title: String { ["Nhẹ", "Vừa", "Mạnh"][rawValue] }
+    public var title: String { [L("Nhẹ"), L("Vừa"), L("Mạnh")][rawValue] }
     public var range: ClosedRange<Int> { [1...55, 56...90, 91...127][rawValue] }
 }
 
@@ -130,10 +130,10 @@ public enum Rhythm {
 public struct EarQuestion: Equatable, Sendable {
     public enum Mode: String, CaseIterable, Sendable { case note, interval, chord }
 
-    public static let intervals: [(semitones: Int, title: String)] = [
-        (1, "2 thứ"), (2, "2 trưởng"), (3, "3 thứ"), (4, "3 trưởng"),
-        (5, "4 đúng"), (7, "5 đúng"), (9, "6 trưởng"), (12, "8 đúng"),
-    ]
+    public static var intervals: [(semitones: Int, title: String)] { [
+        (1, L("2 thứ")), (2, L("2 trưởng")), (3, L("3 thứ")), (4, L("3 trưởng")),
+        (5, L("4 đúng")), (7, L("5 đúng")), (9, L("6 trưởng")), (12, L("8 đúng")),
+    ] }
     public static let chords: [Chord.Quality] = [.major, .minor, .diminished, .dominant7]
 
     public let mode: Mode

@@ -12,12 +12,12 @@ struct GameCover: View {
 
     var body: some View {
         HeroCard(palette: model.screen.palette, artwork: score == nil ? model.screen.artwork : .trophy) {
-            Text(score.map { "\($0) điểm" } ?? title).font(.system(size: 40, weight: .bold, design: .rounded))
+            Text(score.map { L("\($0) điểm") } ?? title).font(.system(size: 40, weight: .bold, design: .rounded))
             Text(detail).font(.title3)
             HStack(spacing: 16) {
-                Button(score == nil ? "Bắt đầu" : "Chơi lại", action: start)
+                Button(score == nil ? L("Bắt đầu") : L("Chơi lại"), action: start)
                     .buttonStyle(PillButtonStyle(palette: model.screen.palette, isInverted: true))
-                Label("Kỷ lục \(model.best)", systemImage: "crown.fill").font(.headline)
+                Label(L("Kỷ lục \(model.best)"), systemImage: "crown.fill").font(.headline)
             }
         }
         .overlay { if score != nil { Confetti() } }
@@ -48,7 +48,7 @@ struct FallingNotesView: View {
                 HStack(spacing: 30) {
                     Stat(title: "Điểm", value: "\(game.score)")
                     Stat(title: "Liên tiếp", value: "\(game.combo)")
-                    Button("Dừng") { stop() }
+                    Button(L("Dừng")) { stop() }
                 }
                 .padding(.vertical, 8)
                 TimelineView(.animation) { timeline in
@@ -60,19 +60,19 @@ struct FallingNotesView: View {
                 .padding(.horizontal, 12)
                 .stage(model.screen.palette)
             } else {
-                GameCover(title: "Nốt rơi", detail: summary, score: game?.score, start: start)
+                GameCover(title: L("Nốt rơi"), detail: summary, score: game?.score, start: start)
                 HStack(spacing: 16) {
-                    Picker("Bài", selection: $pieceID) {
-                        Text("Ngẫu nhiên").tag("random")
+                    Picker(L("Bài"), selection: $pieceID) {
+                        Text(L("Ngẫu nhiên")).tag("random")
                         ForEach(pieces) { Text($0.title).tag($0.id) }
                     }
                     .frame(width: 260)
-                    Picker("Bạn chơi", selection: $part) { ForEach(Hand.allCases, id: \.self) { Text($0.title).tag($0) } }
+                    Picker(L("Bạn chơi"), selection: $part) { ForEach(Hand.allCases, id: \.self) { Text($0.title).tag($0) } }
                         .frame(width: 200)
                     Stepper("\(Int(bpm)) BPM", value: $bpm, in: 30...200, step: 5)
-                    Toggle("Tự chỉnh tốc độ", isOn: $adapts)
+                    Toggle(L("Tự chỉnh tốc độ"), isOn: $adapts)
                 }
-                Text("Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).").foregroundStyle(.secondary).padding(.top, 8)
+                Text(L("Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).")).foregroundStyle(.secondary).padding(.top, 8)
             }
         }
         .onPianoKey { played in
@@ -85,8 +85,8 @@ struct FallingNotesView: View {
     }
 
     private var summary: String {
-        guard let game else { return "Nhấn đúng phím khi nốt chạm vạch ngay trên đàn." }
-        return "Chuẩn \(game.count(.perfect)), được \(game.count(.good)), lỡ \(game.count(.missed)). Chuỗi dài nhất \(game.bestCombo)."
+        guard let game else { return L("Nhấn đúng phím khi nốt chạm vạch ngay trên đàn.") }
+        return L("Chuẩn \(game.count(.perfect)), được \(game.count(.good)), lỡ \(game.count(.missed)). Chuỗi dài nhất \(game.bestCombo).")
     }
 
     private func start() {
@@ -94,7 +94,7 @@ struct FallingNotesView: View {
         let leadIn = 3.0
         let next = FallingNotesGame(piece: piece, bpm: bpm, leadIn: leadIn, includes: part.includes)
         guard !next.items.isEmpty else {
-            model.errorMessage = "Bài này không có nốt nào cho \(part.title.lowercased())."
+            model.errorMessage = L("Bài này không có nốt nào cho \(part.title.lowercased()).")
             return
         }
         model.focus(on: piece.steps.flatMap(\.notes))
@@ -193,7 +193,7 @@ struct ShooterView: View {
                 }
                 .stage(model.screen.palette)
             } else {
-                GameCover(title: "Bắn nốt", detail: "Nhấn phím trùng tên để bắn trước khi chúng chạm đàn. Quãng tám nào cũng được.",
+                GameCover(title: L("Bắn nốt"), detail: L("Nhấn phím trùng tên để bắn trước khi chúng chạm đàn. Quãng tám nào cũng được."),
                           score: game?.score) {
                     game = ShooterGame()
                     started = AppModel.now
@@ -225,7 +225,7 @@ struct EchoView: View {
         VStack(spacing: 14) {
             if let game, lives > 0 {
                 Companion(size: 120)
-                Heading(title: "\(game.melody.count) nốt", detail: message)
+                Heading(title: L("\(game.melody.count) nốt"), detail: message)
                 HStack(spacing: 8) {
                     ForEach(game.melody.indices, id: \.self) { index in
                         Circle().fill(index < game.position ? Color.green : Color.primary.opacity(0.15)).frame(width: 18, height: 18)
@@ -235,15 +235,15 @@ struct EchoView: View {
                     Stat(title: "Vòng", value: "\(game.score)")
                     Stat(title: "Mạng", value: String(repeating: "♥", count: lives))
                 }
-                Button("Nghe lại") { listen() }
+                Button(L("Nghe lại")) { listen() }
             } else {
-                GameCover(title: "Nhại theo", detail: "Nghe rồi chơi lại y hệt. Mỗi vòng thêm một nốt.", score: game?.score) {
+                GameCover(title: L("Nhại theo"), detail: L("Nghe rồi chơi lại y hệt. Mỗi vòng thêm một nốt."), score: game?.score) {
                     game = EchoGame()
                     lives = 3
                     listen()
                 }
             }
-            Toggle("Sáng phím khi app chơi mẫu (dễ hơn)", isOn: $showsKeys)
+            Toggle(L("Sáng phím khi app chơi mẫu (dễ hơn)"), isOn: $showsKeys)
         }
         .onPianoKey { played in
             guard lives > 0, model.playingID == nil, var next = game else { return }
@@ -253,18 +253,18 @@ struct EchoView: View {
             switch answer {
             case .correct: break
             case .roundComplete:
-                message = "Đúng rồi, nghe vòng tiếp theo."
+                message = L("Đúng rồi, nghe vòng tiếp theo.")
                 listen(after: 0.9)
             case .wrong:
                 lives -= 1
-                if lives == 0 { model.submit(score: next.score) } else { message = "Sai rồi, nghe lại từ đầu."; listen(after: 0.9) }
+                if lives == 0 { model.submit(score: next.score) } else { message = L("Sai rồi, nghe lại từ đầu."); listen(after: 0.9) }
             }
         }
     }
 
     private func listen(after delay: Double = 0.2) {
         guard let game else { return }
-        if delay < 0.5 { message = "Nghe, rồi chơi lại." }
+        if delay < 0.5 { message = L("Nghe, rồi chơi lại.") }
         model.play(game.melody.enumerated().map {
             RecordedNote(note: $0.element, velocity: 85, start: delay + Double($0.offset) * 0.55, duration: 0.45)
         }, id: "echo", hidden: !showsKeys)
@@ -283,10 +283,10 @@ struct ChordTowerView: View {
         HStack(spacing: 50) {
             if let endsAt {
                 VStack(spacing: 18) {
-                    Text("Bấm hợp âm").font(.title2).foregroundStyle(.secondary)
+                    Text(L("Bấm hợp âm")).font(.title2).foregroundStyle(.secondary)
                     Text(chord.symbol).font(.system(size: 100, weight: .bold, design: .rounded)).foregroundStyle(model.screen.palette.gradient)
                     Text(endsAt, style: .timer).font(.title).monospacedDigit()
-                    if model.latchesMouse { Text("Click từng phím để giữ, click lại để nhả.").foregroundStyle(.secondary) }
+                    if model.latchesMouse { Text(L("Click từng phím để giữ, click lại để nhả.")).foregroundStyle(.secondary) }
                 }
                 VStack(spacing: 3) {
                     Spacer(minLength: 0)
@@ -296,7 +296,7 @@ struct ChordTowerView: View {
                             .frame(width: 150, height: 28)
                             .background([Palette.orange, .pink, .violet, .blue, .teal][index % 5].gradient, in: RoundedRectangle(cornerRadius: 9))
                     }
-                    Text("\(floors.count) tầng").font(.headline).foregroundStyle(Color.white)
+                    Text(L("\(floors.count) tầng")).font(.headline).foregroundStyle(Color.white)
                         .frame(width: 280, height: 40)
                         .background(Color(hex: 0x1E8A62), in: Capsule())
                 }
@@ -304,7 +304,7 @@ struct ChordTowerView: View {
                 .frame(width: 320, height: 330)
                 .background(LinearGradient(colors: [Draw.sky, Color(hex: 0xCDE9FF)], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 28))
             } else {
-                GameCover(title: "Xây tháp hợp âm", detail: "Bấm đúng hợp âm để đặt một tầng. Bạn có 90 giây.", score: finalScore, start: start)
+                GameCover(title: L("Xây tháp hợp âm"), detail: L("Bấm đúng hợp âm để đặt một tầng. Bạn có 90 giây."), score: finalScore, start: start)
             }
         }
         .onChange(of: model.userHeld) { check() }
@@ -348,7 +348,7 @@ struct ScaleRaceView: View {
     var body: some View {
         VStack(spacing: 22) {
             if let lesson, !lesson.isFinished {
-                Heading(title: "\(model.name(root)) trưởng", detail: "Chơi lên rồi xuống, nhanh và thật đều.")
+                Heading(title: L("\(model.name(root)) trưởng"), detail: L("Chơi lên rồi xuống, nhanh và thật đều."))
                 RaceTrack(progress: Double(lesson.index) / Double(lesson.steps.count)).frame(maxWidth: 820).frame(height: 170)
                 HStack(spacing: 30) {
                     Stat(title: "Nốt mỗi giây", value: String(format: "%.1f", evenness.notesPerSecond))
@@ -356,8 +356,8 @@ struct ScaleRaceView: View {
                     Stat(title: "Sai", value: "\(lesson.mistakes)")
                 }
             } else {
-                GameCover(title: "Đua âm giai", detail: lesson == nil ? "Điểm tính theo tốc độ và độ đều, mỗi lỗi trừ 20."
-                            : "Độ đều \(percent(evenness.value)), \(String(format: "%.1f", evenness.notesPerSecond)) nốt mỗi giây.",
+                GameCover(title: L("Đua âm giai"), detail: lesson == nil ? L("Điểm tính theo tốc độ và độ đều, mỗi lỗi trừ 20.")
+                            : L("Độ đều \(percent(evenness.value)), \(String(format: "%.1f", evenness.notesPerSecond)) nốt mỗi giây."),
                           score: lesson == nil ? nil : score) {
                     let steps = ScaleKind.major.piece(root: 60 + root).steps
                     lesson = SequenceLesson(steps: steps)
@@ -440,7 +440,7 @@ struct DynamicsView: View {
         VStack(spacing: 20) {
             if round > 0, round <= rounds {
                 Companion(size: 110)
-                Heading(title: "Nhấn \(target.title.lowercased())", detail: "Lượt \(round)/\(rounds)")
+                Heading(title: L("Nhấn \(target.title.lowercased())"), detail: L("Lượt \(round)/\(rounds)"))
                 GeometryReader { geometry in
                     let width = geometry.size.width
                     ZStack(alignment: .leading) {
@@ -456,13 +456,13 @@ struct DynamicsView: View {
                 .frame(width: 560, height: 30)
                 Stat(title: "Điểm", value: "\(score)")
             } else {
-                GameCover(title: "Mạnh hay nhẹ", detail: "Đưa bóng vào vùng xanh bằng lực nhấn.", score: round > rounds ? score : nil) {
+                GameCover(title: L("Mạnh hay nhẹ"), detail: L("Đưa bóng vào vùng xanh bằng lực nhấn."), score: round > rounds ? score : nil) {
                     round = 1
                     score = 0
                     last = nil
                 }
             }
-            Text(model.hasMIDI ? "Cần đàn có cảm ứng lực." : "Khi dùng chuột: click gần mép dưới phím sẽ mạnh hơn.").foregroundStyle(.secondary)
+            Text(model.hasMIDI ? L("Cần đàn có cảm ứng lực.") : L("Khi dùng chuột: click gần mép dưới phím sẽ mạnh hơn.")).foregroundStyle(.secondary)
         }
         .onPianoKey { played in
             guard round > 0, round <= rounds else { return }

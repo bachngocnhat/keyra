@@ -49,7 +49,7 @@ final class Studio {
     private func finishRecording() {
         let now = AppModel.now
         guard let base = overdubBase else {
-            addTake(recorder.notes(at: now), prefix: "Bản ghi")
+            addTake(recorder.notes(at: now), prefix: L("Bản ghi"))
             return
         }
         overdubBase = nil
@@ -57,16 +57,16 @@ final class Studio {
         let layer = recorder.notes(at: now, origin: recordingStart)
         guard !layer.isEmpty else { return }
         let merged = (base.notes + layer).sorted { $0.start < $1.start }
-        model.changeTakes { $0.insert(Take(name: "\(base.name) + lớp mới", notes: merged), at: 0) }
+        model.changeTakes { $0.insert(Take(name: L("\(base.name) + lớp mới"), notes: merged), at: 0) }
     }
 
     /// Saves the last five minutes, even if recording was never started.
     func saveJournal() {
         let notes = journal.notes(at: AppModel.now)
         if notes.isEmpty {
-            model.errorMessage = "Bạn chưa chơi nốt nào trong 5 phút vừa qua."
+            model.errorMessage = L("Bạn chưa chơi nốt nào trong 5 phút vừa qua.")
         } else {
-            addTake(notes, prefix: "Ý tưởng")
+            addTake(notes, prefix: L("Ý tưởng"))
         }
     }
 
@@ -92,7 +92,7 @@ final class Studio {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.midi]
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        model.attempt("Không mở được file MIDI") {
+        model.attempt(L("Không mở được file MIDI")) {
             let notes = try MIDIFile.read(Data(contentsOf: url))
             model.changeTakes { $0.insert(Take(name: url.deletingPathExtension().lastPathComponent, notes: notes), at: 0) }
         }
@@ -100,14 +100,14 @@ final class Studio {
 
     func exportMIDI(_ take: Take) {
         guard let url = askWhereToSave(take, extension: "mid") else { return }
-        model.attempt("Không xuất được file") { try MIDIFile.data(for: take.notes).write(to: url, options: .atomic) }
+        model.attempt(L("Không xuất được file")) { try MIDIFile.data(for: take.notes).write(to: url, options: .atomic) }
     }
 
     /// Plays the take once in real time while writing what is heard.
     func exportAudio(_ take: Take) {
         guard let url = askWhereToSave(take, extension: "m4a") else { return }
         model.stopPlayback()
-        model.attempt("Không xuất được âm thanh") {
+        model.attempt(L("Không xuất được âm thanh")) {
             // `play` ends any running capture, so start capturing right after it.
             playback.play(take.notes, id: take.id.uuidString) { [weak self] in
                 Task { [weak self] in

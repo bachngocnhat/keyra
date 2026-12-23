@@ -75,6 +75,6 @@ public struct FallingNotesGame: Equatable, Sendable {
             }
             return Step([scale[position]])
         }
-        return Piece(id: "random", title: "Ngẫu nhiên", steps: steps)
+        return Piece(id: "random", title: L("Ngẫu nhiên"), steps: steps)
     }
 }

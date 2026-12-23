@@ -46,7 +46,7 @@ public struct Piece: Identifiable, Equatable, Sendable {
             let end = index + 1 < groups.count ? groups[index + 1].start : group.start + (group.notes.map(\.duration).max() ?? 0.5)
             return Step(Array(Set(group.notes.map(\.note))).sorted(), beats: max((end - group.start) * 2, 0.05))
         }
-        self.init(id: id, title: title, detail: "\(steps.count) bước", steps: steps)
+        self.init(id: id, title: title, detail: L("\(steps.count) bước"), steps: steps)
     }
 }
 
@@ -70,61 +70,61 @@ public enum Library {
     }
 
     /// Finger exercises. Fingers: 1 = thumb, 5 = little finger.
-    public static let exercises: [Piece] = {
+    public static var exercises: [Piece] {
         let up = [0, 1, 2, 3, 4, 3, 2, 1]
         let hanon = [0, 2, 3, 4, 5, 4, 3, 2]
         let thirds = [0, 2, 1, 3, 2, 4, 3, 1]
         return [
-            Piece(id: "five-right", title: "Năm ngón, tay phải", detail: "Giữ bàn tay cong tròn, mỗi ngón một phím",
+            Piece(id: "five-right", title: L("Năm ngón, tay phải"), detail: L("Giữ bàn tay cong tròn, mỗi ngón một phím"),
                   steps: line(shifted(up, over: [0, 0], base: 60) + [60], repeated([1, 2, 3, 4, 5, 4, 3, 2], 2) + [1])),
-            Piece(id: "five-left", title: "Năm ngón, tay trái", detail: "Bắt đầu bằng ngón út",
+            Piece(id: "five-left", title: L("Năm ngón, tay trái"), detail: L("Bắt đầu bằng ngón út"),
                   steps: line(shifted(up, over: [0, 0], base: 48) + [48], repeated([5, 4, 3, 2, 1, 2, 3, 4], 2) + [5])),
-            Piece(id: "thirds-right", title: "Nhảy quãng ba, tay phải", detail: "Tập các ngón di chuyển độc lập",
+            Piece(id: "thirds-right", title: L("Nhảy quãng ba, tay phải"), detail: L("Tập các ngón di chuyển độc lập"),
                   steps: line(shifted(thirds, over: [0, 0], base: 60) + [60], repeated([1, 3, 2, 4, 3, 5, 4, 2], 2) + [1])),
-            Piece(id: "weak-right", title: "Ngón 4 và 5, tay phải", detail: "Hai ngón yếu nhất, chơi chậm và nhẹ",
+            Piece(id: "weak-right", title: L("Ngón 4 và 5, tay phải"), detail: L("Hai ngón yếu nhất, chơi chậm và nhẹ"),
                   steps: line([65, 67, 65, 67, 65, 67, 64, 67, 64, 67, 65, 67, 65, 64, 62, 60], [4, 5, 4, 5, 4, 5, 3, 5, 3, 5, 4, 5, 4, 3, 2, 1])),
-            Piece(id: "weak-left", title: "Ngón 4 và 5, tay trái", detail: "Thả lỏng cổ tay",
+            Piece(id: "weak-left", title: L("Ngón 4 và 5, tay trái"), detail: L("Thả lỏng cổ tay"),
                   steps: line([50, 48, 50, 48, 50, 48, 52, 48, 52, 48, 50, 48, 50, 52, 53, 55], [4, 5, 4, 5, 4, 5, 3, 5, 3, 5, 4, 5, 4, 3, 2, 1])),
-            Piece(id: "thumb-under", title: "Luồn ngón cái, tay phải", detail: "Luồn ngón 1 dưới ngón 3, không nhấc khuỷu tay",
+            Piece(id: "thumb-under", title: L("Luồn ngón cái, tay phải"), detail: L("Luồn ngón 1 dưới ngón 3, không nhấc khuỷu tay"),
                   steps: line([60, 62, 64, 65, 64, 62, 60, 62, 64, 65, 67, 65, 64, 62, 60], [1, 2, 3, 1, 3, 2, 1, 2, 3, 1, 2, 1, 3, 2, 1])),
-            Piece(id: "hanon-right", title: "Hanon số 1, tay phải", detail: "Phần đi lên, mở rộng bàn tay",
+            Piece(id: "hanon-right", title: L("Hanon số 1, tay phải"), detail: L("Phần đi lên, mở rộng bàn tay"),
                   steps: line(shifted(hanon, over: Array(0..<7), base: 60) + [72], repeated([1, 2, 3, 4, 5, 4, 3, 2], 7) + [1], beats: 0.25)),
-            Piece(id: "hanon-left", title: "Hanon số 1, tay trái", detail: "Phần đi lên, giữ đều từng ngón",
+            Piece(id: "hanon-left", title: L("Hanon số 1, tay trái"), detail: L("Phần đi lên, giữ đều từng ngón"),
                   steps: line(shifted(hanon, over: Array(0..<7), base: 48) + [60], repeated([5, 4, 3, 2, 1, 2, 3, 4], 7) + [5], beats: 0.25)),
-            Piece(id: "arpeggio-right", title: "Hợp âm rải, tay phải", detail: "Đô trưởng, một quãng tám",
+            Piece(id: "arpeggio-right", title: L("Hợp âm rải, tay phải"), detail: L("Đô trưởng, một quãng tám"),
                   steps: line([60, 64, 67, 72, 67, 64, 60], [1, 2, 3, 5, 3, 2, 1])),
-            Piece(id: "arpeggio-left", title: "Hợp âm rải, tay trái", detail: "Đô trưởng, một quãng tám",
+            Piece(id: "arpeggio-left", title: L("Hợp âm rải, tay trái"), detail: L("Đô trưởng, một quãng tám"),
                   steps: line([48, 52, 55, 60, 55, 52, 48], [5, 4, 2, 1, 2, 4, 5])),
-            Piece(id: "both-hands", title: "Hai tay cùng lúc", detail: "Hai tay cùng nốt, cách một quãng tám",
+            Piece(id: "both-hands", title: L("Hai tay cùng lúc"), detail: L("Hai tay cùng nốt, cách một quãng tám"),
                   steps: zip([0, 2, 4, 5, 7, 5, 4, 2, 0], zip([5, 4, 3, 2, 1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 4, 3, 2, 1])).map {
                       Step([48 + $0, 60 + $0], fingers: [$1.0, $1.1])
                   }),
         ]
-    }()
+    }
 
     private static func melody(_ notes: [(Int, Double)]) -> [Step] { notes.map { Step([$0.0], beats: $0.1) } }
 
     /// Traditional or long out-of-copyright melodies.
-    public static let songs: [Piece] = [
-        Piece(id: "twinkle", title: "Twinkle Twinkle", detail: "Dễ, dân ca Pháp", steps: melody([
+    public static var songs: [Piece] { [
+        Piece(id: "twinkle", title: L("Twinkle Twinkle"), detail: L("Dễ, dân ca Pháp"), steps: melody([
             (60, 1), (60, 1), (67, 1), (67, 1), (69, 1), (69, 1), (67, 2), (65, 1), (65, 1), (64, 1), (64, 1), (62, 1), (62, 1), (60, 2),
             (67, 1), (67, 1), (65, 1), (65, 1), (64, 1), (64, 1), (62, 2), (67, 1), (67, 1), (65, 1), (65, 1), (64, 1), (64, 1), (62, 2),
             (60, 1), (60, 1), (67, 1), (67, 1), (69, 1), (69, 1), (67, 2), (65, 1), (65, 1), (64, 1), (64, 1), (62, 1), (62, 1), (60, 2),
         ])),
-        Piece(id: "ode", title: "Khúc hoan ca", detail: "Dễ, Beethoven", steps: melody([
+        Piece(id: "ode", title: L("Khúc hoan ca"), detail: L("Dễ, Beethoven"), steps: melody([
             (64, 1), (64, 1), (65, 1), (67, 1), (67, 1), (65, 1), (64, 1), (62, 1), (60, 1), (60, 1), (62, 1), (64, 1), (64, 1.5), (62, 0.5), (62, 2),
             (64, 1), (64, 1), (65, 1), (67, 1), (67, 1), (65, 1), (64, 1), (62, 1), (60, 1), (60, 1), (62, 1), (64, 1), (62, 1.5), (60, 0.5), (60, 2),
         ])),
-        Piece(id: "frere", title: "Frère Jacques", detail: "Dễ, dân ca Pháp", steps: melody([
+        Piece(id: "frere", title: L("Frère Jacques"), detail: L("Dễ, dân ca Pháp"), steps: melody([
             (60, 1), (62, 1), (64, 1), (60, 1), (60, 1), (62, 1), (64, 1), (60, 1), (64, 1), (65, 1), (67, 2), (64, 1), (65, 1), (67, 2),
             (67, 0.5), (69, 0.5), (67, 0.5), (65, 0.5), (64, 1), (60, 1), (67, 0.5), (69, 0.5), (67, 0.5), (65, 0.5), (64, 1), (60, 1),
             (60, 1), (55, 1), (60, 2), (60, 1), (55, 1), (60, 2),
         ])),
-        Piece(id: "jingle", title: "Jingle Bells", detail: "Vừa, điệp khúc", steps: melody([
+        Piece(id: "jingle", title: L("Jingle Bells"), detail: L("Vừa, điệp khúc"), steps: melody([
             (64, 1), (64, 1), (64, 2), (64, 1), (64, 1), (64, 2), (64, 1), (67, 1), (60, 1.5), (62, 0.5), (64, 4),
             (65, 1), (65, 1), (65, 1.5), (65, 0.5), (65, 1), (64, 1), (64, 1), (64, 0.5), (64, 0.5), (64, 1), (62, 1), (62, 1), (64, 1), (62, 2), (67, 2),
         ])),
-    ]
+    ] }
 }
 
 /// Which hand plays. Notes from middle C up belong to the right hand.

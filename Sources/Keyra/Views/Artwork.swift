@@ -5,6 +5,7 @@ import SwiftUI
 enum Artwork: Hashable {
     case hero, reading, listening, falling, monsters, echo, tower, race, dynamics, studio, chords, trophy
     case search, staff, hands, stairs, drum
+    case fireflies, frog, mountain, heartbeat
     case unplugged, plugged
 }
 
@@ -503,6 +504,88 @@ extension Artwork {
             Draw.sparkle(in: context, x: 122, y: 40, radius: 12, color: .white)
             Draw.note(in: context, x: 30, y: 120, size: 26, color: Draw.sun)
             Draw.note(in: context, x: 212, y: 116, size: 24, color: Draw.mint, double: true)
+        case .fireflies:
+            context.fill(Draw.circle(196, 34, 16), with: .color(Draw.cream.opacity(0.9)))
+            context.fill(Draw.circle(203, 29, 14), with: .color(Color(hex: 0x2A2160).opacity(0.9)))
+            // A glass jar full of light.
+            context.fill(Draw.box(84, 62, 72, 92, 18), with: .color(.white.opacity(0.18)))
+            context.stroke(Draw.box(84, 62, 72, 92, 18), with: .color(.white.opacity(0.7)), lineWidth: 3)
+            context.fill(Draw.box(90, 50, 60, 14, 5), with: .color(Color(hex: 0xC8742A)))
+            for (x, y) in [(104.0, 92.0), (132, 110), (112, 132), (138, 82)] {
+                context.fill(Draw.circle(x, y, 14), with: .color(Draw.sun.opacity(0.3)))
+                context.fill(Draw.circle(x, y, 5), with: .color(Draw.sun))
+            }
+            for (x, y) in [(40.0, 60.0), (58, 120), (190, 100), (206, 142), (30, 150)] {
+                context.fill(Draw.circle(x, y, 10), with: .color(Draw.sun.opacity(0.25)))
+                context.fill(Draw.circle(x, y, 3.5), with: .color(Draw.sun))
+            }
+            at(200, 140, 0.4) { Draw.bird(in: $0, mood: .happy) }
+        case .frog:
+            context.fill(Path(ellipseIn: CGRect(x: 0, y: 112, width: 240, height: 90)), with: .color(Draw.sky.opacity(0.55)))
+            for (x, y, r) in [(54.0, 140.0, 34.0), (150, 150, 30), (214, 132, 22)] {
+                context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r * 0.35, width: r * 2, height: r * 0.7)), with: .color(Draw.mint))
+            }
+            at(54, 118, 1) { FrogView.frog(in: $0, x: 0, y: 0, size: 40) }
+            context.fill(Draw.box(118, 34, 92, 62, 12), with: .color(.white))
+            for line in 0..<5 {
+                var path = Path()
+                path.move(to: CGPoint(x: 126, y: 46 + Double(line) * 9))
+                path.addLine(to: CGPoint(x: 202, y: 46 + Double(line) * 9))
+                context.stroke(path, with: .color(Draw.ink.opacity(0.6)), lineWidth: 1.2)
+            }
+            context.fill(Path(ellipseIn: CGRect(x: 158, y: 59, width: 13, height: 9)), with: .color(Draw.ink))
+            var arc = Path()
+            arc.move(to: CGPoint(x: 70, y: 96))
+            arc.addQuadCurve(to: CGPoint(x: 140, y: 128), control: CGPoint(x: 100, y: 40))
+            context.stroke(arc, with: .color(.white.opacity(0.8)), style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [4, 7]))
+        case .mountain:
+            bubble(196, 36, 18, Draw.sun, 1)
+            var back = Path()
+            back.move(to: CGPoint(x: 110, y: 180))
+            back.addLine(to: CGPoint(x: 190, y: 70))
+            back.addLine(to: CGPoint(x: 260, y: 180))
+            context.fill(back, with: .color(.white.opacity(0.3)))
+            var peak = Path()
+            peak.move(to: CGPoint(x: 10, y: 180))
+            peak.addLine(to: CGPoint(x: 110, y: 28))
+            peak.addLine(to: CGPoint(x: 210, y: 180))
+            context.fill(peak, with: .color(.white.opacity(0.85)))
+            var snow = Path()
+            snow.move(to: CGPoint(x: 110, y: 28))
+            snow.addLine(to: CGPoint(x: 132, y: 62))
+            snow.addLine(to: CGPoint(x: 110, y: 54))
+            snow.addLine(to: CGPoint(x: 88, y: 62))
+            snow.closeSubpath()
+            context.fill(snow, with: .color(Draw.sky))
+            let ledges = [CGPoint(x: 70, y: 160), CGPoint(x: 134, y: 136), CGPoint(x: 90, y: 110), CGPoint(x: 124, y: 84)]
+            for (index, point) in ledges.enumerated() {
+                context.fill(Draw.box(point.x - 16, point.y - 7, 32, 14, 7), with: .color([Draw.coral, Draw.sun, Draw.mint, Draw.grape][index]))
+            }
+            var pole = Path()
+            pole.move(to: CGPoint(x: 110, y: 30))
+            pole.addLine(to: CGPoint(x: 110, y: 4))
+            context.stroke(pole, with: .color(Draw.ink), lineWidth: 3)
+            var flag = Path()
+            flag.move(to: CGPoint(x: 110, y: 4))
+            flag.addLine(to: CGPoint(x: 132, y: 11))
+            flag.addLine(to: CGPoint(x: 110, y: 18))
+            context.fill(flag, with: .color(Draw.coral))
+            at(124, 66, 0.4) { Draw.bird(in: $0, mood: .happy) }
+        case .heartbeat:
+            bubble(120, 90, 80)
+            var heart = Path()
+            heart.move(to: CGPoint(x: 120, y: 150))
+            heart.addCurve(to: CGPoint(x: 62, y: 70), control1: CGPoint(x: 100, y: 130), control2: CGPoint(x: 62, y: 104))
+            heart.addCurve(to: CGPoint(x: 120, y: 56), control1: CGPoint(x: 62, y: 30), control2: CGPoint(x: 112, y: 30))
+            heart.addCurve(to: CGPoint(x: 178, y: 70), control1: CGPoint(x: 128, y: 30), control2: CGPoint(x: 178, y: 30))
+            heart.addCurve(to: CGPoint(x: 120, y: 150), control1: CGPoint(x: 178, y: 104), control2: CGPoint(x: 140, y: 130))
+            context.fill(heart, with: Draw.shade(Color(hex: 0xFF8AA0), Color(hex: 0xE0335E), from: 40, to: 150))
+            var line = Path()
+            line.move(to: CGPoint(x: 14, y: 96))
+            for point in [(70.0, 96.0), (86, 70), (100, 124), (114, 60), (128, 110), (140, 96), (226, 96)] { line.addLine(to: CGPoint(x: point.0, y: point.1)) }
+            context.stroke(line, with: .color(.white), style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+            Draw.note(in: context, x: 206, y: 50, size: 26, color: Draw.sun)
+            Draw.note(in: context, x: 34, y: 140, size: 22, color: .white, double: true)
         case .trophy:
             bubble(120, 88, 78)
             for side in [-1.0, 1.0] {

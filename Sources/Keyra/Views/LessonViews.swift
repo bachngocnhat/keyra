@@ -49,21 +49,21 @@ struct LessonPlayer: View {
                 strip
             }
             HStack(spacing: 14) {
-                Button(model.playingID == piece.id ? "Dừng" : "Nghe mẫu",
+                Button(model.playingID == piece.id ? L("Dừng") : L("Nghe mẫu"),
                        systemImage: model.playingID == piece.id ? "stop.fill" : "play.fill") {
                     if model.playingID == piece.id { model.stopPlayback() } else { model.play(section, bpm: model.bpm) }
                 }
-                Button("Từ đầu", systemImage: "arrow.counterclockwise") { restart() }
-                Toggle("Lặp lại", isOn: $loops)
-                Stepper("Từ bước \(first)", value: $first, in: 1...last)
-                Stepper("đến \(last)", value: $last, in: first...piece.steps.count)
+                Button(L("Từ đầu"), systemImage: "arrow.counterclockwise") { restart() }
+                Toggle(L("Lặp lại"), isOn: $loops)
+                Stepper(L("Từ bước \(first)"), value: $first, in: 1...last)
+                Stepper(L("đến \(last)"), value: $last, in: first...piece.steps.count)
             }
             HStack(spacing: 14) {
-                Picker("Bạn chơi", selection: $hand) { ForEach(Hand.allCases, id: \.self) { Text($0.title).tag($0) } }
+                Picker(L("Bạn chơi"), selection: $hand) { ForEach(Hand.allCases, id: \.self) { Text($0.title).tag($0) } }
                     .pickerStyle(.segmented).frame(width: 300)
-                Picker("Hiện", selection: $showsStaff) {
-                    Text("Tên nốt").tag(false)
-                    Text("Khuông nhạc").tag(true)
+                Picker(L("Hiện"), selection: $showsStaff) {
+                    Text(L("Tên nốt")).tag(false)
+                    Text(L("Khuông nhạc")).tag(true)
                 }
                 .pickerStyle(.segmented).frame(width: 230)
             }
@@ -86,12 +86,12 @@ struct LessonPlayer: View {
     }
 
     private var status: String {
-        if lesson.steps.isEmpty { return "Đoạn này không có nốt nào cho \(hand.title.lowercased())." }
+        if lesson.steps.isEmpty { return L("Đoạn này không có nốt nào cho \(hand.title.lowercased()).") }
         if lesson.isFinished {
-            return lesson.mistakes == 0 ? "Hoàn thành, không sai nốt nào." : "Hoàn thành, sai \(lesson.mistakes) lần. Thử lại chậm hơn nhé."
+            return lesson.mistakes == 0 ? L("Hoàn thành, không sai nốt nào.") : L("Hoàn thành, sai \(lesson.mistakes) lần. Thử lại chậm hơn nhé.")
         }
-        let round = rounds > 0 ? ", đã xong \(rounds) lượt" : ""
-        return "Bước \(lesson.index + 1)/\(lesson.steps.count)\(round). App chờ bạn nhấn đúng."
+        let round = rounds > 0 ? L(", đã xong \(rounds) lượt") : ""
+        return L("Bước \(lesson.index + 1)/\(lesson.steps.count)\(round). App chờ bạn nhấn đúng.")
     }
 
     private var strip: some View {
@@ -233,12 +233,12 @@ struct ScalesView: View {
         VStack(spacing: 12) {
             HStack {
                 RootPicker(root: $root)
-                Picker("Loại", selection: $kind) { ForEach(ScaleKind.allCases, id: \.self) { Text($0.title).tag($0) } }
+                Picker(L("Loại"), selection: $kind) { ForEach(ScaleKind.allCases, id: \.self) { Text($0.title).tag($0) } }
                     .frame(width: 230)
             }
             LessonPlayer(piece: piece).id(piece.id)
             if piece.steps[0].fingers.isEmpty {
-                Text("Âm giai này chưa có gợi ý số ngón.").foregroundStyle(.secondary)
+                Text(L("Âm giai này chưa có gợi ý số ngón.")).foregroundStyle(.secondary)
             }
         }
     }
@@ -249,7 +249,7 @@ struct RootPicker: View {
     @Binding var root: Int
 
     var body: some View {
-        Picker("Nốt gốc", selection: $root) { ForEach(0..<12, id: \.self) { Text(model.name($0)).tag($0) } }
+        Picker(L("Nốt gốc"), selection: $root) { ForEach(0..<12, id: \.self) { Text(model.name($0)).tag($0) } }
             .frame(width: 160)
     }
 }
@@ -261,8 +261,8 @@ struct SongsView: View {
         VStack(spacing: 0) {
             PieceBrowser(pieces: Library.songs + model.takePieces)
             HStack {
-                Button("Nhập file .mid", systemImage: "square.and.arrow.down") { model.studio.importMIDI() }
-                Text("File nhập và bản ghi của bạn đều thành bài để luyện.").foregroundStyle(.secondary)
+                Button(L("Nhập file .mid"), systemImage: "square.and.arrow.down") { model.studio.importMIDI() }
+                Text(L("File nhập và bản ghi của bạn đều thành bài để luyện.")).foregroundStyle(.secondary)
             }
             .padding(.bottom, 14)
         }
@@ -277,7 +277,7 @@ struct FindNoteView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("Nhấn phím").font(.title2).foregroundStyle(.secondary)
+            Text(L("Nhấn phím")).font(.title2).foregroundStyle(.secondary)
             HStack(spacing: 30) {
                 Companion(size: 150)
                 Text(model.name(quiz.target))
@@ -296,9 +296,9 @@ struct FindNoteView: View {
                 Stat(title: "Chính xác", value: percent(quiz.accuracy))
             }
             HStack(spacing: 20) {
-                Toggle("Gợi ý vị trí", isOn: $showHint)
-                Toggle("Thêm phím đen", isOn: $includeBlackKeys)
-                Button("Làm lại") { restart() }
+                Toggle(L("Gợi ý vị trí"), isOn: $showHint)
+                Toggle(L("Thêm phím đen"), isOn: $includeBlackKeys)
+                Button(L("Làm lại")) { restart() }
             }
         }
         .onAppear { restart() }
@@ -340,9 +340,9 @@ struct StaffView: View {
             HStack(spacing: 30) {
                 Stat(title: "Đúng", value: "\(correct)")
                 Stat(title: "Sai", value: "\(wrong)")
-                Picker("Khóa", selection: $clef) {
-                    Text("Khóa Sol").tag(Staff.Clef.treble)
-                    Text("Khóa Fa").tag(Staff.Clef.bass)
+                Picker(L("Khóa"), selection: $clef) {
+                    Text(L("Khóa Sol")).tag(Staff.Clef.treble)
+                    Text(L("Khóa Fa")).tag(Staff.Clef.bass)
                 }
                 .pickerStyle(.segmented).labelsHidden().frame(width: 190)
             }
@@ -402,8 +402,8 @@ struct RhythmView: View {
     var body: some View {
         VStack(spacing: 18) {
             Companion(size: 90)
-            Heading(title: phase == .playing ? "Đến lượt bạn" : phase == .listening ? "Nghe" : "Tiết tấu",
-                    detail: "Nghe một ô nhịp, rồi gõ lại đúng nhịp bằng một phím bất kỳ.")
+            Heading(title: phase == .playing ? L("Đến lượt bạn") : phase == .listening ? L("Nghe") : L("Tiết tấu"),
+                    detail: L("Nghe một ô nhịp, rồi gõ lại đúng nhịp bằng một phím bất kỳ."))
             HStack(spacing: 5) {
                 ForEach(0..<16, id: \.self) { step in
                     RoundedRectangle(cornerRadius: 15)
@@ -413,14 +413,14 @@ struct RhythmView: View {
             }
             .card()
             if let result {
-                Text(result >= 0.99 ? "Chính xác" : "Khớp \(percent(result))").font(.title2.bold())
+                Text(result >= 0.99 ? L("Chính xác") : L("Khớp \(percent(result))")).font(.title2.bold())
                     .foregroundStyle(result >= 0.8 ? Color.green : Color.red)
             }
             HStack(spacing: 14) {
-                MainButton(title: phase == .idle ? "Bắt đầu" : "Bắt đầu lại") { start() }
-                Button("Mẫu khác") { level += 1; pattern = Rhythm.patterns[level % Rhythm.patterns.count]; result = nil }
+                MainButton(title: phase == .idle ? L("Bắt đầu") : L("Bắt đầu lại")) { start() }
+                Button(L("Mẫu khác")) { level += 1; pattern = Rhythm.patterns[level % Rhythm.patterns.count]; result = nil }
             }
-            Text("Tốc độ theo ô BPM trên thanh công cụ.").foregroundStyle(.secondary)
+            Text(L("Tốc độ theo ô BPM trên thanh công cụ.")).foregroundStyle(.secondary)
         }
         .onPianoKey { played in
             if phase == .playing { taps.append((played.time - barStart - model.latencyMs / 1000) * model.bpm / 60) }
@@ -516,7 +516,7 @@ struct StaffStrip: View {
                 }
             }
         }
-        .accessibilityLabel("Khuông nhạc")
+        .accessibilityLabel(L("Khuông nhạc"))
         .accessibilityValue(steps.indices.contains(index) ? steps[index].notes.map { model.name($0) }.joined(separator: ", ") : "")
     }
 }

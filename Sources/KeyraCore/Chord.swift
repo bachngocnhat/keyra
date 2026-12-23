@@ -4,15 +4,15 @@ public struct Chord: Equatable, Sendable {
 
         public var title: String {
             switch self {
-            case .major: return "Trưởng"
-            case .minor: return "Thứ"
-            case .diminished: return "Giảm"
-            case .augmented: return "Tăng"
+            case .major: return L("Trưởng")
+            case .minor: return L("Thứ")
+            case .diminished: return L("Giảm")
+            case .augmented: return L("Tăng")
             case .sus2: return "Sus2"
             case .sus4: return "Sus4"
-            case .dominant7: return "Bảy (7)"
-            case .major7: return "Bảy trưởng (maj7)"
-            case .minor7: return "Bảy thứ (m7)"
+            case .dominant7: return L("Bảy (7)")
+            case .major7: return L("Bảy trưởng (maj7)")
+            case .minor7: return L("Bảy thứ (m7)")
             }
         }
 
