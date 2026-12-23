@@ -14,10 +14,12 @@ extension Localization {
 6 trưởng	6te majeure
 8 đúng	8ve juste
 Accordion	Accordéon
+App chơi phần còn lại cho bạn nghe.	L’app joue le reste pour toi.
 App chờ bạn nhấn đúng	L’appli attend la bonne note
 App hiện tên hợp âm bạn đang bấm.	L’appli affiche le nom de l’accord que tu joues.
 App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.	L’appli te détecte dès que tu branches le câble USB. En attendant, tu peux utiliser la souris.
 App đang nhận tín hiệu từ đàn.	L’appli reçoit les signaux du clavier.
+BPM bạn giữ	BPM tenu
 Ba bài ngắn trước khi vào học	Trois petits exercices avant la leçon
 Ba chú chim	Trois petits oiseaux
 Ba hợp âm	Trois accords
@@ -42,6 +44,7 @@ Buổi biểu diễn nhỏ	Petit concert
 Buổi hòa nhạc tốt nghiệp	Le concert du diplôme
 Bài	Morceau
 Bài Musette này từ lâu được in dưới tên Bach, nhưng ngày nay người ta không chắc ai đã viết nó. Câu thứ hai là tiếng vọng, chơi nhỏ hơn.	Cette musette a longtemps été publiée sous le nom de Bach, mais aujourd’hui on ne sait plus vraiment qui l’a écrite. La deuxième phrase est un écho : joue-la plus doucement.
+Bài bạn nhập	Morceaux importés
 Bài ca không lời	Romance sans paroles
 Bài hát	Chansons
 Bài hát đầu	Première chanson
@@ -71,24 +74,29 @@ Bước nhảy	Bonds
 Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	Pas {0}/{1}{2}. L’appli attend que tu joues juste.
 Bạn chơi	Tu joues
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	Tu n’as joué aucune note ces 5 dernières minutes.
+Bạn chậm dần về cuối. Chơi chậm hơn ngay từ đầu để giữ được đến hết.	Tu ralentis vers la fin. Commence plus lentement pour tenir jusqu’au bout.
 Bạn hay chậm nhịp, nhất là ở ô nhịp {0}. Nhìn trước nốt tiếp theo.	Tu as tendance à ralentir, surtout à la mesure {0}. Lis la note suivante en avance.
 Bạn hay vội, nhất là ở ô nhịp {0}. Nghe tiếng gõ và chờ đúng phách.	Tu as tendance à te précipiter, surtout à la mesure {0}. Écoute les clics et attends le bon temps.
 Bạn nghe thấy gì?	Qu’entends-tu ?
+Bạn nhanh dần về cuối. Giữ tốc độ như lúc bắt đầu.	Tu accélères vers la fin. Garde le tempo du début.
 Bạn đọc hai khuông cùng lúc, nhưng thật ra chỉ cần nhớ một giai điệu.	Tu lis deux portées à la fois, mais en réalité il n’y a qu’une seule mélodie à retenir.
 Bản Clementi ở đây được rút gọn còn tám ô nhịp, viết ở nhịp 4/4 thay vì 2/2, và ô cuối được viết lại để kết về Đô.	Le Clementi est ici réduit à huit mesures, écrit à 4/4 au lieu de 2/2, et la dernière mesure est réécrite pour conclure sur do.
 Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	Si la version d'essai reste muette sur quelques notes ou se coupe de temps en temps, c'est une limite de la version d'essai, pas un bug.
 Bản ghi	Enregistrements
 Bản nhạc của bạn	Tes partitions
+Bản thu của bạn	Tes enregistrements
 Bản đồ của các giọng nhạc	La carte des tonalités
 Bản “Für Elise” của Beethoven mở đầu bằng Mi và Rê thăng đi qua đi lại. Vài nốt sau, Rê trở về phím trắng, nên bản nhạc ghi dấu bình.	« La Lettre à Élise » de Beethoven commence par mi et ré dièse qui alternent. Quelques notes plus loin, le ré revient sur la touche blanche, alors la partition indique un bécarre.
 Bảy (7)	Septième (7)
 Bảy thứ (m7)	Septième mineure (m7)
 Bảy trưởng (maj7)	Septième majeure (maj7)
 Bấm hợp âm	Joue l’accord
+Bấm nhầm	Fausses notes
 Bấm đúng 10 hợp âm	Joue 10 accords justes
 Bấm đúng hợp âm để đặt một tầng. Bạn có 90 giây.	Joue le bon accord pour poser un étage. Tu as 90 secondes.
 Bậc I, IV, V	Degrés I, IV, V
 Bậc thang	L'escalier
+Bậc thầy	Maître
 Bật nguồn đàn, nếu đàn có công tắc.	Allume ton clavier, s’il a un interrupteur.
 Bật nhịp trống ở thanh công cụ để chơi cùng.	Active le rythme de batterie dans la barre d’outils pour jouer avec.
 Bắn hạ quái vật bằng tên nốt	Terrasse les monstres avec le nom des notes
@@ -113,8 +121,10 @@ Chiều mưa	Soir de pluie
 Chiều yên tĩnh	Soir paisible
 Cho mèo ra đàn	Faire revenir le chat sur le piano
 Chuông chiều	Cloches du soir
-Chuẩn {0}, được {1}, lỡ {2}. Chuỗi dài nhất {3}.	Précision {0}, {1} juste(s), {2} raté(s). Meilleure série : {3}.
+Chuẩn	Parfait
+Chuẩn!	Parfait !
 Chuỗi	Série
+Chuỗi dài nhất	Meilleur combo
 Chào buổi chiều	Bon après-midi
 Chào buổi sáng	Bonjour
 Chào buổi trưa	Bon midi
@@ -125,11 +135,13 @@ Chú lính chì	Le petit soldat de plomb
 Chú ong vo ve	L’abeille qui bourdonne
 Chúc mừng bạn đã đến bài cuối cùng của khóa học! Từ nốt Đô giữa đầu tiên, giờ bạn đọc được hai khuông nhạc, chơi ở nhiều giọng, dùng pedal và chơi nhạc của Bach, Clementi, Schumann.	Bravo, te voici à la toute dernière leçon du cours ! Depuis ton premier do central, tu as appris à lire deux portées, à jouer dans plusieurs tonalités, à utiliser la pédale et à jouer de la musique de Bach, Clementi et Schumann.
 Chúc mừng bạn đã đến bài cuối của chặng này! Bài biểu diễn là Minuet in G, một điệu nhảy nhịp ba thế kỷ 18. Bài từng được cho là của Bach, nay được biết là của Christian Petzold.	Bravo, te voici à la dernière leçon de cette étape ! Le morceau de concert est le Menuet en sol majeur, une danse à trois temps du XVIIIe siècle. On l’a longtemps attribué à Bach ; on sait aujourd’hui qu’il est de Christian Petzold.
+Chơi	Jouer
 Chơi bất kỳ	Jouer au choix
 Chơi chắc và đều. Thử tăng tốc độ nhé!	Jeu sûr et régulier. Essaie d’accélérer !
 Chơi câu thứ hai thật nhỏ, để hợp âm cuối càng bất ngờ.	Joue la deuxième phrase très doucement, pour que l’accord final surprenne encore plus.
 Chơi giai điệu quen, app chờ bạn từng nốt	Joue une mélodie connue, l’appli attend chaque note
 Chơi gì cũng được, app đoán hợp âm	Joue ce que tu veux, l’appli devine l’accord
+Chơi hết bài một lượt, app sẽ chấm độ đều của nhịp và lực tay.	Joue tout l’exercice une fois : l’app évaluera la régularité du rythme et du toucher.
 Chơi lên rồi xuống, nhanh và thật đều.	Monte puis descends, vite et très régulièrement.
 Chơi lại	Rejouer
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	Rejoue les anciens morceaux pour ne pas les oublier. Plus tu révises, plus la prochaine révision sera espacée.
@@ -151,17 +163,19 @@ Chưa thấy plug-in nhạc cụ nào trên máy. Làm bước 1 trước nhé.	
 Chưa đúng, nghe lại thử xem.	Pas encore ça, réécoute pour voir.
 Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.	Pas assez de données, tape au moins 6 clics.
 Chạy nhảy	Sautillons
+Chậm hơn bài gốc, nốt rơi từ từ, dễ được điểm.	Plus lent que l’original, les notes tombent doucement, facile de marquer des points.
 Chặn hợp âm	Accord plaqué
 Chế độ Chờ cho một sao. Chơi Theo nhịp để có thêm sao.	Le mode Note par note donne une étoile. Joue En rythme pour en gagner plus.
 Chỉnh đúng nhịp ({0} BPM)	Régler le tempo ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	Choisis une SoundFont (.sf2, .dls) ou un fichier audio (.wav, .aif, .mp3, .m4a)
+Chọn bài khác	Choisir un autre morceau
 Chọn bản nhạc MusicXML (.musicxml, .mxl hoặc .xml), ví dụ xuất từ MuseScore.	Choisis une partition MusicXML (.musicxml, .mxl ou .xml), par exemple exportée depuis MuseScore.
 Chọn một plug-in ở bước 2 trước.	Choisis d'abord un plug-in à l'étape 2.
-Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).	Si tu choisis une main, l’appli joue l’autre (séparation au do central).
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	Choisis plusieurs fichiers. Le premier va sur C4, les suivants sur les touches blanches suivantes.
 Chọn plug-in để chơi	Choisir un plug-in pour jouer
 Chọn tiếng và chơi thử	Choisir un son et l'essayer
 Chỗ đổi thế thuận tiện nhất là lúc có dấu lặng hoặc sau một nốt dài: tay có thời gian nhẹ nhàng dời đi.	Le meilleur moment pour changer de position, c’est pendant un silence ou après une note longue : la main a le temps de se déplacer en douceur.
+Chờ phím	Attente
 Chờ từng nốt	Note par note
 Chứng nhận	Certificat
 Chứng nhận Keyra	Certificat Keyra
@@ -239,6 +253,7 @@ Dấu thăng và giáng	Dièses et bémols
 Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.	Le dièse ♯ monte la note d’un demi-ton, le bémol ♭ la descend d’un demi-ton. C♯ et D♭ sont la même touche.
 Dấu thăng ♯ nâng nốt lên nửa cung. Fa thăng là phím đen ngay bên phải Fa.	Le dièse ♯ monte la note d’un demi-ton. Fa dièse est la touche noire juste à droite de fa.
 Dấu thăng, phím đen và hóa biểu	Dièses, touches noires et armure
+Dễ	Facile
 Dễ, Beethoven	Facile, Beethoven
 Dễ, dân ca Pháp	Facile, chanson populaire française
 Dội	Écho
@@ -289,6 +304,7 @@ Guitar điện	Guitare électrique
 Gõ cửa	On frappe à la porte
 Gõ từng ngón	Frapper chaque doigt
 Gõ đúng 3 mẫu tiết tấu	Tape correctement 3 rythmes
+Gần đúng tốc độ, chấm điểm vừa phải.	Presque au tempo, notation modérée.
 Gần được rồi, thử lại nhé	Presque ! Essaie encore
 Gặp một dấu hóa, hãy nhìn tiếp đến hết ô nhịp: nốt cùng tên phía sau cũng bị ảnh hưởng.	Quand tu vois une altération, regarde jusqu’à la fin de la mesure : les notes de même nom qui suivent sont aussi concernées.
 Gặp sự cố?	Un problème ?
@@ -326,8 +342,10 @@ Hanon số 1, tay phải	Hanon n° 1, main droite
 Hanon số 1, tay trái	Hanon n° 1, main gauche
 Harpsichord	Clavecin
 Hiện	Afficher
+Hiện số ngón	Afficher les doigtés
 Hiện số nửa cung (dễ hơn)	Afficher le nombre de demi-tons (plus facile)
 Hiện tên nốt	Afficher le nom des notes
+Hiện tên nốt trên nốt rơi	Afficher le nom des notes qui tombent
 Hoàn thành	Terminé
 Hoàn thành 11 bài luyện ngón đầu tiên	Termine les 11 premiers exercices de doigts
 Hoàn thành mọi bài luyện ngón	Termine tous les exercices de doigts
@@ -343,6 +361,8 @@ Hình dung một chiếc xe chạy lại gần rồi đi xa: tiếng to dần r�
 Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi nốt Fa và mọi nốt Đô trong bài đều là phím đen.	L’armure de ré majeur a deux dièses : fa dièse et do dièse. Tous les fa et tous les do du morceau sont des touches noires.
 Hôm nay	Aujourd’hui
 Hôm nay nên tập	À travailler aujourd’hui
+Hơi sớm	Un peu tôt
+Hơi trễ	Un peu tard
 Học bài {0}	Commencer la leçon {0}
 Học piano cùng chú mèo tinh nghịch	Apprends le piano avec un chat espiègle
 Học tiếp: {0}	Continuer : {0}
@@ -373,7 +393,10 @@ Khi mọi bài tập của cả {0} bài đều có ít nhất một sao, chứn
 Khi một tay chơi, tay kia vẫn đặt sẵn trên phím để vào đúng lúc.	Quand une main joue, l’autre reste posée sur les touches, prête à entrer au bon moment.
 Khi đã thuộc, hãy chơi cho người thân nghe: biểu diễn cũng là một phần của việc học đàn.	Quand tu connais le morceau, joue-le pour tes proches : jouer devant les autres fait aussi partie de l’apprentissage du piano.
 Khi đổi hợp âm, nhìn xem hợp âm mới cao hơn hay thấp hơn, rồi dời cả bàn tay như một khối.	Pour changer d’accord, regarde si le nouvel accord est plus haut ou plus bas, puis déplace toute la main d’un seul bloc.
+Khoá học piano	Cours de piano
 Khuông nhạc	Portée
+Khá đều rồi. Thêm vài lượt nữa ở tốc độ này.	C’est assez régulier. Encore quelques tours à ce tempo.
+Khó	Difficile
 Khóa	Clé
 Khóa Fa	Clé de fa
 Khóa Sol	Clé de sol
@@ -381,6 +404,7 @@ Khóa học piano	Cours de piano
 Khóa học piano Keyra	Cours de piano Keyra
 Không có dấu hóa	Aucune altération
 Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	Pas de son : ouvre la fenêtre de l'éditeur du plug-in et choisis un son de piano. Certains plug-ins demandent de se connecter ou d'activer une licence dans cette fenêtre au préalable.
+Không giới hạn	Illimité
 Không khởi động được âm thanh	Impossible de démarrer le son
 Không lưu được dữ liệu: {0}	Impossible d’enregistrer les données : {0}
 Không mở được bản nhạc	Impossible d’ouvrir la partition
@@ -402,6 +426,7 @@ Khởi động hôm nay	Échauffement du jour
 Khởi động: tìm đúng 15 nốt	Échauffement : trouve 15 notes justes
 Kiểu đệm	Style d’accompagnement
 Kèn đồng diễu hành	La fanfare défile
+Kỷ lục mới!	Nouveau record !
 Kỷ lục {0}	Record {0}
 La	La
 La thứ	La mineur
@@ -446,7 +471,10 @@ Lắng nghe chỗ ngón vắt qua: các nốt phải đều, không có khoảng
 Lặp lại	Répéter
 Lặp lại sau giây lát…	On recommence dans un instant…
 Lộ trình	Parcours
+Lỡ	Raté
 Lực nhấn {0}/127	Vélocité {0}/127
+Lực tay chưa đều: có nốt to, có nốt nhỏ. Thử chơi tất cả thật nhẹ và đều.	Toucher inégal : certaines notes sont fortes, d’autres faibles. Essaie de tout jouer doucement et régulièrement.
+Lực tay đều	Toucher régulier
 Mi	Mi
 Mi thứ	Mi mineur
 Mi thứ có cùng hóa biểu với Sol trưởng: một dấu thăng, Fa thăng. Nhưng giai điệu xoay quanh nốt Mi, nên nghe trầm và buồn như La thứ.	Mi mineur a la même armure que sol majeur : un dièse, fa dièse. Mais la mélodie tourne autour de mi, ce qui lui donne un son grave et triste, comme la mineur.
@@ -500,6 +528,8 @@ Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo 
 Mở thư mục plug-in	Ouvrir le dossier des plug-ins
 Mở trang web	Ouvrir le site web
 Mở và khép bàn tay	Ouvrir et fermer la main
+Mức {0} · đúng {1}	Niveau {0} · {1} justes
+Mức độ	Niveau
 Nghe	Écouter
 Nghe lại	Réécouter
 Nghe lại bạn chơi	Réécouter ton jeu
@@ -510,6 +540,7 @@ Nghe một ô nhịp, rồi gõ lại đúng nhịp bằng một phím bất k�
 Nghe nốt đầu	Écouter la première note
 Nghe rồi chơi lại y hệt	Écoute, puis rejoue à l’identique
 Nghe rồi chơi lại y hệt. Mỗi vòng thêm một nốt.	Écoute, puis rejoue à l’identique. Chaque manche ajoute une note.
+Nghe thử	Écouter
 Nghe tiếng gõ và nhấn một phím bất kỳ theo nhịp. Khi tiếng gõ tắt, hãy tự giữ nhịp. Mỗi vòng nhanh hơn một chút.	Écoute les clics et appuie sur n’importe quelle touche en rythme. Quand les clics s’arrêtent, garde le tempo tout seul. Chaque manche est un peu plus rapide.
 Nghe ví dụ	Écouter l’exemple
 Nghe Đô giữa để so sánh	Écoute le do central pour comparer
@@ -532,6 +563,7 @@ Ngón cái đi sẵn dưới lòng bàn tay trước khi tới phím	Le pouce se
 Ngón lẻ, ngón chẵn	Doigts impairs, doigts pairs
 Ngón tay đi lên là: 1 2 3 1 2 3 4 5. Giữ cổ tay ngang, không nhô lên khi ngón cái luồn qua, để các nốt đều như những bậc thang.	En montant, le doigté est : 1 2 3 1 2 3 4 5. Garde le poignet à l’horizontale, sans le soulever quand le pouce passe dessous, pour que les notes soient régulières comme les marches d’un escalier.
 Ngón tay ở sát phím và chỉ nhấc lên rất ít, để các nốt chạy đều như những hạt mưa.	Les doigts restent près des touches et ne se lèvent que très peu, pour que les notes coulent régulièrement comme des gouttes de pluie.
+Ngón {0} nhẹ hơn các ngón khác. Chơi chậm và ấn ngón {1} chắc tay hơn.	Le doigt {0} est plus faible que les autres. Joue lentement et appuie plus fermement avec le doigt {1}.
 Ngón út làm trụ	L'auriculaire comme pivot
 Ngón út đứng vững, không gập khớp đầu	L'auriculaire reste solide, la dernière phalange ne plie pas
 Ngôn ngữ	Langue
@@ -540,6 +572,7 @@ Ngũ cung trưởng	Pentatonique majeure
 Ngẫu nhiên	Aléatoire
 Ngồi giữa đàn, ngang với Đô giữa. Ghế cao vừa đủ để cẳng tay nằm ngang với phím đàn. Lưng thẳng, vai thả lỏng.	Assieds-toi au milieu du clavier, face au do central. Le siège doit être assez haut pour que tes avant-bras soient à l’horizontale du clavier. Dos droit, épaules détendues.
 Ngồi đẹp, tay tròn	Bien assis, mains rondes
+Nhanh hơn bài gốc, nốt rơi rất nhanh, chấm rất chặt.	Plus rapide que l’original, les notes tombent très vite, notation très stricte.
 Nhanh và đều thì về nhất	Rapide et régulier, tu finis premier
 Nhìn bản nhạc, không nhìn tay. Các ngón đã nằm sẵn đúng chỗ rồi.	Regarde la partition, pas tes mains. Tes doigts sont déjà à la bonne place.
 Nhìn hóa biểu trước khi chơi: có một dấu thăng thì mọi nốt Fa đều là phím đen.	Regarde l’armure avant de jouer : avec un dièse, tous les fa sont des touches noires.
@@ -567,6 +600,7 @@ Nhấn Bắt đầu, nghe đếm một ô nhịp rồi chơi theo vạch	Appuie 
 Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.	Appuie sur Nouvel enregistrement, puis joue. Si tu as oublié d’enregistrer, tu peux quand même garder les 5 dernières minutes.
 Nhấn Nghe để bắt đầu.	Appuie sur Écouter pour commencer.
 Nhấn bằng sức nặng của cánh tay rơi xuống phím, không phải bằng cú đập của ngón tay. Nốt ngay sau đó trở lại nhẹ nhàng.	Accentue avec le poids du bras qui tombe sur la touche, pas avec un coup de doigt. La note suivante redevient légère.
+Nhấn các phím đang sáng	Appuie sur les touches allumées
 Nhấn cùng lúc các phím có viền	Appuie en même temps sur les touches encadrées
 Nhấn cả ba phím cùng lúc như một tiếng duy nhất. Giữ ba ngón cong và đều tay để không nốt nào lạc ra trước.	Enfonce les trois touches en même temps, comme un seul son. Garde les trois doigts arrondis et bien égaux pour qu’aucune note ne parte avant les autres.
 Nhấn một phím đàn theo từng tiếng gõ. App lấy độ lệch của bạn làm mức bù.	Appuie sur une touche à chaque clic. L’appli prend ton décalage comme compensation.
@@ -579,7 +613,6 @@ Nhấn đúng 1 nốt	Joue 1 note juste
 Nhấn đúng 1.000 nốt	Joue 1 000 notes justes
 Nhấn đúng 100 nốt	Joue 100 notes justes
 Nhấn đúng lúc nốt chạm vạch	Appuie pile quand la note touche la ligne
-Nhấn đúng phím khi nốt chạm vạch ngay trên đàn.	Joue la bonne touche quand la note touche la ligne, juste sur le clavier.
 Nhập .mid	Importer .mid
 Nhập MusicXML…	Importer MusicXML…
 Nhập file .mid	Importer un fichier .mid
@@ -590,7 +623,9 @@ Nhịp 2/4, mỗi ô hai phách	Mesure à 2/4, deux temps par mesure
 Nhịp 3/4 và nốt trắng chấm	La mesure à 3/4 et la blanche pointée
 Nhịp 6/8	La mesure à 6/8
 Nhịp ba	À trois temps
+Nhịp còn chưa đều. Bật máy đếm nhịp thật chậm và chơi khớp từng tiếng.	Le rythme n’est pas encore régulier. Mets le métronome très lent et joue pile sur chaque clic.
 Nhịp hai: hành khúc	À deux temps : la marche
+Nhịp đều	Rythme régulier
 Nhớ được 6 vòng Nhại theo	Retiens 6 manches de Copie-moi
 Năm 1725, Johann Sebastian Bach tặng vợ là Anna Magdalena một cuốn sổ chép nhạc. Cả nhà chép vào đó những bài nhỏ để học đàn. Minuet in G ở bài 30 cũng nằm trong cuốn sổ này.	En 1725, Jean-Sébastien Bach offrit à sa femme, Anna Magdalena, un cahier de musique. Toute la famille y recopiait de petits morceaux pour apprendre à jouer. Le Menuet en sol majeur de la leçon 30 vient lui aussi de ce cahier.
 Năm bậc thang	Cinq marches
@@ -601,6 +636,7 @@ Năm ngón, tay phải	Cinq doigts, main droite
 Năm ngón, tay trái	Cinq doigts, main gauche
 Nếu quên đổi pedal, hai hợp âm trộn vào nhau nghe đục. Trong “Chiều yên tĩnh”, hai ô đầu cùng một hợp âm nên pedal giữ nguyên.	Si tu oublies de changer de pédale, deux accords se mélangent et le son devient brouillé. Dans « Soir paisible », les deux premières mesures ont le même accord, alors la pédale reste enfoncée.
 Nốt cần ôn thêm: {0}	Notes à réviser : {0}
+Nốt dừng ở vạch, chờ bạn nhấn đúng. Không lo bị lỡ.	Les notes s’arrêtent sur la ligne et attendent la bonne touche. Impossible de rater.
 Nốt gốc	Fondamentale
 Nốt lấy đà	L’anacrouse
 Nốt lặp đổi ngón	Note répétée, doigts changés
@@ -654,6 +690,7 @@ Rải {0}, tay trái	Arpège de {0}, main gauche
 Rải Đô trưởng, hai tay	Arpège de do majeur, à deux mains
 Rất nhiều bài hát quen thuộc chỉ cần ba hợp âm này.	Beaucoup de chansons connues n’ont besoin que de ces trois accords.
 Rất tốt!	Très bien !
+Rất đều! Lần sau thử nhanh hơn 5 BPM.	Très régulier ! La prochaine fois, essaie 5 BPM plus vite.
 Rừng thu	Forêt d’automne
 Sai	Faux
 Sai rồi, nghe lại từ đầu.	Raté, réécoute depuis le début.
@@ -730,6 +767,7 @@ Thứ tự nhiên	Mineur naturel
 Thử	Essayer
 Thử chế độ Theo nhịp: app gõ phách, bạn nhấn phím đúng lúc vạch chạy tới nốt.	Essaie le mode En rythme : l’appli marque les temps, et tu joues la touche au moment où la barre arrive sur la note.
 Thử cổng khác trên máy, tránh hub USB.	Essaie un autre port de l’ordinateur, évite les hubs USB.
+Thử mức khó hơn	Essayer un niveau plus dur
 Thử theo nhịp	Essayer En rythme
 Tiến bộ	Progrès
 Tiến bộ rõ: từ {0} lên {1} nốt đúng.	Net progrès : de {0} à {1} de notes justes.
@@ -743,6 +781,7 @@ Tiếng riêng ({0})	Son perso ({0})
 Tiếng trống	Le tambour
 Tiếng vọng	L’écho
 Tiếng đàn từ plug-in	Son de piano du plug-in
+Tiếp tục	Continuer
 Tiết tấu	Rythme
 To dần không phải là đột nhiên đánh mạnh: mỗi nốt chỉ to hơn nốt trước một chút, như con sóng dâng lên rồi rút xuống.	Crescendo ne veut pas dire taper fort d’un coup : chaque note est juste un peu plus forte que la précédente, comme une vague qui monte puis redescend.
 To dần, nhỏ dần	De plus en plus fort, de plus en plus doux
@@ -781,6 +820,7 @@ Tám ý ngắn, mỗi ý một câu đố.	Huit idées courtes, chacune avec une
 Tên	Nom
 Tên của bạn	Ton nom
 Tên nốt	Nom des notes
+Tìm bài	Chercher un morceau
 Tìm lại	Chercher à nouveau
 Tìm nốt	Trouve la note
 Tìm phím thật nhanh, quãng tám nào cũng được	Trouve vite la touche, quelle que soit l’octave
@@ -788,6 +828,7 @@ Tìm phím vừa nghe.	Trouve la touche que tu viens d’entendre.
 Tìm đúng 20 nốt trắng	Trouve 20 touches blanches
 Tăng	Augmenté
 Tư thế, số ngón và Đô giữa	La posture, les numéros des doigts et le do central
+Tạm dừng	Pause
 Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	Télécharge le plug-in depuis le site de l'éditeur, puis installe-le. Quand l'installateur demande le format, choisis bien Audio Unit (AU). Les formats VST ou AAX ne sont pas nécessaires.
 Tất cả bài	Toutes les leçons
 Tập	S’entraîner
@@ -801,12 +842,17 @@ Tập riêng động tác: Mi bằng ngón 3, rồi Fa bằng ngón 1, thật ch
 Tập riêng:	À travailler :
 Tập tay trái một mình cho vững, rồi mới ghép hai tay ở tốc độ chậm.	Travaille la main gauche seule jusqu’à ce qu’elle soit solide, puis assemble les deux mains lentement.
 Tập tay trái một mình đến khi các móc đơn đều như tiếng đồng hồ, rồi mới ghép tay phải.	Travaille la main gauche seule jusqu’à ce que les croches soient régulières comme le tic-tac d’une horloge, puis ajoute la main droite.
+Tập theo máy đếm nhịp {0} BPM	S’entraîner avec le métronome à {0} BPM
 Tập theo đoạn chưa tính sao. Chơi cả bài để nhận sao.	Travailler un passage ne donne pas d’étoiles. Joue tout le morceau pour en gagner.
 Tập từng tay cho vững, rồi ghép từng ô nhịp một ở tốc độ chậm.	Travaille chaque main jusqu’à ce qu’elle soit solide, puis assemble-les mesure par mesure, lentement.
 Tập từng tay trước (chọn Tay phải hoặc Tay trái), rồi mới ghép hai tay ở tốc độ chậm.	Travaille d’abord chaque main seule (choisis Main droite ou Main gauche), puis assemble les deux mains lentement.
 Tắt	Désactivé
+Tắt máy đếm nhịp	Couper le métronome
 Tốc độ theo ô BPM trên thanh công cụ.	Le tempo suit la case BPM de la barre d’outils.
+Tốc độ {0}	Vitesse {0}
+Tốc độ đều nhất: {0} BPM	Tempo le plus régulier : {0} BPM
 Tối	Sombre
+Tốt	Bien
 Từ bước {0}	À partir du pas {0}
 Từ lúc nhấn phím đến lúc màn hình vẽ: thường {0} ms, chậm nhất {1} ms ({2} lần gần nhất).	Entre l’appui sur la touche et l’affichage à l’écran : généralement {0} ms, au pire {1} ms ({2} dernières mesures).
 Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên	De la première note au premier concert
@@ -814,7 +860,6 @@ Từ phím có chấm, tìm nốt cách đúng một quãng. Đúng thì leo lê
 Từ đầu	Depuis le début
 Từng bước một, từ nốt đầu tiên	Pas à pas, dès la toute première note
 Từng cặp ngón	Doigts deux par deux
-Tự chỉnh tốc độ	Régler le tempo tout seul
 Tự đo	Mesure auto
 Valse nhỏ	Petite valse
 Valse tốt nghiệp	La valse du diplôme
@@ -944,6 +989,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (romantique)
 Đúng rồi	Exact
 Đúng rồi, nghe vòng tiếp theo.	Bravo, écoute la manche suivante.
 Đúng rồi. Nghe câu tiếp theo nhé.	Exact. Écoute la question suivante !
+Đúng tốc độ bài, phải nhấn thật đúng lúc.	Au tempo de l’original, il faut appuyer pile au bon moment.
 Đúng {0} nốt, đúng nhịp {1}, {2} phím thừa.	Notes justes : {0}, rythme juste : {1}, {2} touche(s) en trop.
 Đưa bóng vào vùng xanh bằng lực nhấn.	Amène la balle dans la zone verte avec la vélocité.
 Đạt 1.500 điểm Nốt rơi	Atteins 1 500 points aux Notes qui tombent

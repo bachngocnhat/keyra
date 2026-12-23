@@ -12,7 +12,9 @@ struct StrollingCat: View {
     @State private var walkingUntil = Date.distantPast
     @State private var wander: Task<Void, Never>?
 
-    static let size = 66.0
+    static let size = 54.0
+    /// How far the cat sits down into the top edge of the keyboard case.
+    static let overlap = 12.0
     /// Points a second.
     static let pace = 150.0
 

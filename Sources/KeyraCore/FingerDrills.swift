@@ -4,6 +4,8 @@ public struct DrillLevel: Identifiable, Sendable {
     public let title: String
     public let detail: String
     public let pieces: [Piece]
+    /// Its patterns can be played in other keys with the same fingers.
+    public var transposes = false
 }
 
 /// Builds the finger exercises. Notes are scale degrees of a key, so a pattern can be written once
@@ -139,7 +141,7 @@ public enum FingerDrills {
             Piece(id: "alternate-five", title: L("Hai tay thay phiên"), detail: L("Tay trái một nốt, tay phải một nốt, cùng số ngón"),
                   steps: zip(fingers([1, 2, 3, 4, 5, 4, 3, 2, 1], side: .left, beats: 0.5), fingers([1, 2, 3, 4, 5, 4, 3, 2, 1], side: .right, beats: 0.5))
                       .flatMap { [$0, $1] }),
-        ])
+        ], transposes: true)
 
         let second = DrillLevel(id: "level-2", title: L("Cấp 2: Ngón độc lập"), detail: L("Mỗi ngón tự đi một mình, các ngón khác không bị kéo theo"), pieces: [
             old("thirds-right"),
@@ -160,7 +162,7 @@ public enum FingerDrills {
             mirrored([[(0, 1), (2, 3)], [(1, 2), (3, 4)], [(2, 3), (4, 5)], [(1, 2), (3, 4)]] + [[(0, 1), (2, 3)], [(1, 2), (3, 4)], [(2, 3), (4, 5)], [(1, 2), (3, 4)], [(0, 1), (2, 3)]], side: $0, beats: 1)
         } + pair("open-close", L("Mở và khép bàn tay"), L("Ngón 1 và 5 cùng lúc, rồi khép dần vào giữa")) {
             mirrored([[(0, 1), (4, 5)], [(1, 2), (3, 4)], [(2, 3)], [(1, 2), (3, 4)], [(0, 1), (4, 5)], [(1, 2), (3, 4)], [(2, 3)], [(1, 2), (3, 4)], [(0, 1), (4, 5)]], side: $0, beats: 1)
-        })
+        }, transposes: true)
 
         let patterns: [[Int]] = [
             [0, 2, 5, 4, 3, 4, 3, 2], [0, 2, 3, 5, 4, 3, 2, 3], [0, 2, 0, 3, 0, 4, 0, 5], [0, 5, 4, 5, 3, 4, 2, 3],
@@ -171,7 +173,7 @@ public enum FingerDrills {
                 pair("run-\(index + 2)", L("Mẫu chạy ngón \(index + 2)"), L("Đi lên rồi đi xuống, mỗi ngón chạm phím rõ ràng")) {
                     climbing(pattern, side: $0)
                 }
-            })
+            }, transposes: true)
 
         // Id, name, right-hand and left-hand starting notes, scale, and right-hand fingers going up.
         let scales: [(String, String, Int, Int, [Int], [Int])] = [

@@ -20,6 +20,9 @@ final class Playback {
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private var layers: [Task<Void, Never>] = []
     @ObservationIgnored private var grooveTask: Task<Void, Never>?
+    @ObservationIgnored private var strikes: [Int: Task<Void, Never>] = [:]
+    @ObservationIgnored private var strikeNotes: [Int: Int] = [:]
+    @ObservationIgnored private var strikeID = 0
 
     init(audio: AudioEngine) { self.audio = audio }
 
@@ -79,11 +82,37 @@ final class Playback {
         })
     }
 
+    /// Sounds one note now and lets it go after `duration` seconds, for games that keep their own clock.
+    /// Unlike `layer`, nothing is ever cut short to make room, so no note is left hanging.
+    func strike(_ note: Int, velocity: Int, duration: Double) {
+        notes.insert(note)
+        audio.noteOn(note, velocity: velocity, by: .playback)
+        strikeID += 1
+        let id = strikeID
+        strikes[id] = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(duration))
+            guard let self else { return }
+            self.strikes[id] = nil
+            // A later strike of the same key keeps it sounding.
+            if !Task.isCancelled { self.release(note, unless: id) }
+        }
+        strikeNotes[id] = note
+    }
+
+    private func release(_ note: Int, unless id: Int) {
+        strikeNotes[id] = nil
+        guard !strikeNotes.values.contains(note) else { return }
+        end(note)
+    }
+
     func stop() {
         task?.cancel()
         task = nil
         for layer in layers { layer.cancel() }
         layers = []
+        for strike in strikes.values { strike.cancel() }
+        strikes = [:]
+        strikeNotes = [:]
         for note in notes { end(note) }
         playingID = nil
         onStop()

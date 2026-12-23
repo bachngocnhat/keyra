@@ -23,6 +23,21 @@ public struct Review: Codable, Equatable, Sendable {
     public static let intervals = [1, 3, 7, 14, 30, 60]
 }
 
+/// The best Falling Notes result for one song.
+public struct SongBest: Codable, Equatable, Sendable {
+    public var score: Int
+    public var stars: Int
+    /// Share of notes hit, 0 to 100.
+    public var accuracy: Int
+
+    public init(score: Int, stars: Int, accuracy: Int) { self.score = score; self.stars = stars; self.accuracy = accuracy }
+
+    /// Keeps the better of each value, so a high score and three stars can come from different rounds.
+    public func merged(with other: SongBest) -> SongBest {
+        SongBest(score: max(score, other.score), stars: max(stars, other.stars), accuracy: max(accuracy, other.accuracy))
+    }
+}
+
 /// Everything saved between launches.
 public struct PlayerData: Codable, Equatable, Sendable {
     public var weakness: [Int: Int] = [:]
@@ -37,10 +52,14 @@ public struct PlayerData: Codable, Equatable, Sendable {
     public var stars: [String: Int] = [:]
     /// The practice log of each course piece, for the notebook.
     public var journal: [String: PieceLog] = [:]
+    /// The fastest even tempo reached in each finger exercise, in BPM.
+    public var drillTempo: [String: Int] = [:]
+    /// The best Falling Notes round per song.
+    public var songBests: [String: SongBest] = [:]
 
     public init() {}
 
-    private enum CodingKeys: String, CodingKey { case weakness, noteStats, scores, completed, days, takes, reviews, stars, journal }
+    private enum CodingKeys: String, CodingKey { case weakness, noteStats, scores, completed, days, takes, reviews, stars, journal, drillTempo, songBests }
     private enum OldKeys: String, CodingKey { case bestGameScore }
 
     /// Tolerates missing fields, so files from earlier versions still load.
@@ -55,6 +74,8 @@ public struct PlayerData: Codable, Equatable, Sendable {
         reviews = try box.decodeIfPresent([String: Review].self, forKey: .reviews) ?? [:]
         stars = try box.decodeIfPresent([String: Int].self, forKey: .stars) ?? [:]
         journal = try box.decodeIfPresent([String: PieceLog].self, forKey: .journal) ?? [:]
+        drillTempo = try box.decodeIfPresent([String: Int].self, forKey: .drillTempo) ?? [:]
+        songBests = try box.decodeIfPresent([String: SongBest].self, forKey: .songBests) ?? [:]
         let old = try decoder.container(keyedBy: OldKeys.self)
         if scores["fallingNotes"] == nil, let best = try old.decodeIfPresent(Int.self, forKey: .bestGameScore), best > 0 {
             scores["fallingNotes"] = best

@@ -106,6 +106,8 @@ struct ScreenDetail: View {
                 }
                 content.frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            // Room for the cat, so it never sits on top of the screen's content.
+            .padding(.bottom, showsCat ? StrollingCat.size - StrollingCat.overlap : 0)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .entrance()
             .id(model.screen)
@@ -115,7 +117,7 @@ struct ScreenDetail: View {
                 // The cat lives on top of the keyboard.
                 .overlay(alignment: .top) {
                     if showsCat {
-                        StrollingCat().padding(.horizontal, 24).offset(y: -StrollingCat.size + 6)
+                        StrollingCat().padding(.horizontal, 24).offset(y: -StrollingCat.size + StrollingCat.overlap)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }

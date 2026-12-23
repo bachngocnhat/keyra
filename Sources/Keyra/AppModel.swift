@@ -454,6 +454,24 @@ final class AppModel {
 
     var best: Int { data.scores[screen.rawValue] ?? 0 }
 
+    /// Keeps the best Falling Notes round of a song. True when something improved.
+    @discardableResult
+    func saveSong(_ id: String, result: SongBest) -> Bool {
+        let old = data.songBests[id]
+        let merged = old.map { $0.merged(with: result) } ?? result
+        guard merged != old else { return false }
+        data.songBests[id] = merged
+        scheduleSave()
+        return true
+    }
+
+    /// Remembers the fastest even tempo of a finger exercise.
+    func saveDrillTempo(_ id: String, bpm: Int) {
+        guard bpm > (data.drillTempo[id] ?? 0) else { return }
+        data.drillTempo[id] = bpm
+        scheduleSave()
+    }
+
     func saveWeakness(_ weakness: [Int: Int]) {
         pendingWeakness = weakness
         scheduleSave()
@@ -498,6 +516,7 @@ final class AppModel {
     }
 
     func stopPlayback() { playback.stop() }
+    func strike(_ note: RecordedNote) { playback.strike(note.note, velocity: note.velocity, duration: note.duration) }
     func layer(_ notes: [RecordedNote]) { playback.layer(notes) }
     func startGroove(_ groove: Groove) { playback.startGroove(groove, bpm: bpm) }
     func stopGroove() { playback.stopGroove() }

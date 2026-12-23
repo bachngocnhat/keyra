@@ -12,16 +12,29 @@ struct LessonPlayer: View {
     @State private var rounds = 0
     @State private var hand = Hand.both
     @State private var showsStaff = false
+    /// Finger exercises are judged for evenness and tempo.
+    private let isDrill: Bool
+    /// The exercise can be moved to another key.
+    private let transposes: Bool
+    @State private var shift = 0
+    /// What was heard at each step of the current run.
+    @State private var onsets: [Int: DrillEvenness.Onset] = [:]
+    @State private var report: DrillEvenness?
 
-    init(piece: Piece) {
+    init(piece: Piece, isDrill: Bool = false, transposes: Bool = false) {
         self.piece = piece
+        self.isDrill = isDrill
+        self.transposes = transposes
         _lesson = State(initialValue: SequenceLesson(steps: piece.steps))
         _first = State(initialValue: 1)
         _last = State(initialValue: piece.steps.count)
     }
 
+    /// The piece in the chosen key.
+    private var source: Piece { piece.transposed(by: shift) }
+
     private var section: Piece {
-        Piece(id: piece.id, title: piece.title, steps: Array(piece.steps[(first - 1)..<last]))
+        Piece(id: piece.id, title: piece.title, steps: Array(source.steps[(first - 1)..<last]))
     }
 
     /// What the player presses: the section, for the chosen hand.
@@ -66,7 +79,14 @@ struct LessonPlayer: View {
                     Text(L("Khuông nhạc")).tag(true)
                 }
                 .pickerStyle(.segmented).frame(width: 230)
+                if transposes {
+                    Picker(L("Giọng"), selection: $shift) {
+                        ForEach([0, 2, 4, 5, 7, 9], id: \.self) { Text(L("\(model.name(60 + $0)) trưởng")).tag($0) }
+                    }
+                    .frame(width: 170)
+                }
             }
+            if isDrill { drillPanel }
         }
         .card()
         .overlay { if lesson.isFinished { Confetti() } }
@@ -74,11 +94,20 @@ struct LessonPlayer: View {
         .onChange(of: first) { restart() }
         .onChange(of: last) { restart() }
         .onChange(of: hand) { restart() }
-        .onAppear { model.focus(on: piece.steps.flatMap(\.notes)) }
+        .onChange(of: shift) {
+            restart()
+            model.focus(on: source.steps.flatMap(\.notes))
+        }
+        .onAppear { model.focus(on: source.steps.flatMap(\.notes)) }
         .onPianoKey { played in
             guard !lesson.isFinished else { return }
             let expected = lesson.current?.notes.first
+            let index = lesson.index, isFirstOfStep = lesson.collected.isEmpty
             let correct = lesson.answer(played.note)
+            if correct, isFirstOfStep, onsets[index] == nil, let step = lesson.steps.indices.contains(index) ? lesson.steps[index] : nil {
+                let finger = step.notes.firstIndex(of: played.note).flatMap { step.fingers.indices.contains($0) ? step.fingers[$0] : nil }
+                onsets[index] = DrillEvenness.Onset(time: played.time, velocity: played.velocity, finger: finger)
+            }
             model.mark(played.note, correct: correct, expected: correct ? nil : expected)
             if lesson.isFinished { finish() }
         }
@@ -123,14 +152,89 @@ struct LessonPlayer: View {
     private func restart() {
         lesson = SequenceLesson(steps: practised.steps)
         rounds = 0
+        onsets = [:]
     }
 
     private func finish() {
+        if isDrill {
+            let steps = lesson.steps
+            report = DrillEvenness.measure(beats: steps.map(\.beats), onsets: steps.indices.map { onsets[$0] })
+            if let report, report.isEven, first == 1, last == piece.steps.count {
+                model.saveDrillTempo(piece.id, bpm: Int(report.tempo.rounded()))
+            }
+            onsets = [:]
+        }
         // Only the whole piece with both hands counts as completed.
         if first == 1, last == piece.steps.count, hand == .both { model.complete(piece.id) }
         if loops {
             rounds += 1
             lesson = SequenceLesson(steps: practised.steps)
+        }
+    }
+}
+
+extension LessonPlayer {
+    /// After a run: how even it was, the best tempo so far, and the next tempo to aim for.
+    @ViewBuilder private var drillPanel: some View {
+        let best = model.data.drillTempo[piece.id]
+        let goal = DrillEvenness.goal(best: best, measured: report?.tempo)
+        VStack(spacing: 10) {
+            if let report {
+                HStack(spacing: 16) {
+                    EvennessMeter(title: L("Nhịp đều"), value: report.timing)
+                    if let touch = report.touch { EvennessMeter(title: L("Lực tay đều"), value: touch) }
+                    VStack(spacing: 0) {
+                        Text("\(Int(report.tempo.rounded()))").font(.system(size: 24, weight: .bold, design: .rounded)).monospacedDigit()
+                        Text(L("BPM bạn giữ")).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Text(advice(report)).font(.callout).frame(maxWidth: 320, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                }
+            } else {
+                Text(L("Chơi hết bài một lượt, app sẽ chấm độ đều của nhịp và lực tay.")).font(.callout).foregroundStyle(.secondary)
+            }
+            HStack(spacing: 14) {
+                if let best { Label(L("Tốc độ đều nhất: \(best) BPM"), systemImage: "flag.checkered").font(.callout) }
+                if let goal {
+                    Button(L("Tập theo máy đếm nhịp \(goal) BPM"), systemImage: "metronome") {
+                        model.bpm = Double(goal)
+                        model.startGroove(Groove.all[0])
+                    }
+                    if model.groove != nil {
+                        Button(L("Tắt máy đếm nhịp")) { model.stopGroove() }
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity)
+        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func advice(_ report: DrillEvenness) -> String {
+        if report.timing < 0.6 { return L("Nhịp còn chưa đều. Bật máy đếm nhịp thật chậm và chơi khớp từng tiếng.") }
+        if report.drift > 0.1 { return L("Bạn nhanh dần về cuối. Giữ tốc độ như lúc bắt đầu.") }
+        if report.drift < -0.1 { return L("Bạn chậm dần về cuối. Chơi chậm hơn ngay từ đầu để giữ được đến hết.") }
+        if let finger = report.weakFinger { return L("Ngón \(finger) nhẹ hơn các ngón khác. Chơi chậm và ấn ngón \(finger) chắc tay hơn.") }
+        if (report.touch ?? 1) < 0.6 { return L("Lực tay chưa đều: có nốt to, có nốt nhỏ. Thử chơi tất cả thật nhẹ và đều.") }
+        if report.timing < 0.8 { return L("Khá đều rồi. Thêm vài lượt nữa ở tốc độ này.") }
+        return L("Rất đều! Lần sau thử nhanh hơn 5 BPM.")
+    }
+}
+
+/// A small ring with a percentage, for evenness.
+private struct EvennessMeter: View {
+    @Environment(AppModel.self) private var model
+    let title: String
+    let value: Double
+
+    var body: some View {
+        VStack(spacing: 4) {
+            ZStack {
+                ProgressRing(value: value, palette: value >= 0.8 ? .leaf : value >= 0.6 ? .sunrise : .pink, width: 6)
+                Text(percent(value)).font(.caption.bold()).monospacedDigit()
+            }
+            .frame(width: 50, height: 50)
+            Text(title).font(.caption).foregroundStyle(.secondary)
         }
     }
 }
@@ -209,7 +313,9 @@ struct PieceBrowser: View {
                 openLevels = Set([current?.id, levels.first { $0.pieces.contains { $0.id == selection } }?.id].compactMap { $0 })
             }
             if let piece {
-                LessonPlayer(piece: piece).id(piece.id).frame(maxWidth: .infinity)
+                let level = levels.first { $0.pieces.contains { $0.id == piece.id } }
+                LessonPlayer(piece: piece, isDrill: level != nil, transposes: level?.transposes ?? false)
+                    .id(piece.id).frame(maxWidth: .infinity)
             }
         }
     }

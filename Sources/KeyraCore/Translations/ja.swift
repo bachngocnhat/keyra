@@ -14,10 +14,12 @@ extension Localization {
 6 trưởng	長6度
 8 đúng	完全8度
 Accordion	アコーディオン
+App chơi phần còn lại cho bạn nghe.	残りはアプリが弾いて聴かせます。
 App chờ bạn nhấn đúng	正しい鍵を押すまでアプリが待ちます
 App hiện tên hợp âm bạn đang bấm.	押したコードの名前がアプリに表示されます。
 App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.	USBケーブルをつなぐと自動で認識します。待っている間はマウスでも弾けます。
 App đang nhận tín hiệu từ đàn.	キーボードからの信号を受信しています。
+BPM bạn giữ	キープしたBPM
 Ba bài ngắn trước khi vào học	レッスン前の短い3つの練習
 Ba chú chim	3羽の小鳥
 Ba hợp âm	3つのコード
@@ -42,6 +44,7 @@ Buổi biểu diễn nhỏ	小さな発表会
 Buổi hòa nhạc tốt nghiệp	卒業コンサート
 Bài	曲
 Bài Musette này từ lâu được in dưới tên Bach, nhưng ngày nay người ta không chắc ai đã viết nó. Câu thứ hai là tiếng vọng, chơi nhỏ hơn.	このミュゼットは長いあいだバッハの名前で出版されてきましたが、今では本当はだれが書いたのか、はっきりわかっていません。2つ目のフレーズはこだまなので、小さく弾きます。
+Bài bạn nhập	読み込んだ曲
 Bài ca không lời	無言歌
 Bài hát	曲
 Bài hát đầu	はじめての曲
@@ -71,24 +74,29 @@ Bước nhảy	ジャンプ
 Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	ステップ {0}/{1}{2}。正しく押すのを待っています。
 Bạn chơi	あなたの演奏
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	直近5分間は何も弾いていません。
+Bạn chậm dần về cuối. Chơi chậm hơn ngay từ đầu để giữ được đến hết.	最後に向かって遅くなっています。最後まで保てるよう、最初からゆっくり弾きましょう。
 Bạn hay chậm nhịp, nhất là ở ô nhịp {0}. Nhìn trước nốt tiếp theo.	遅れがちです。特に{0}小節目。次の音符を先に見ておきましょう。
 Bạn hay vội, nhất là ở ô nhịp {0}. Nghe tiếng gõ và chờ đúng phách.	急ぎがちです。特に{0}小節目。クリック音をよく聴いて、拍を待ちましょう。
 Bạn nghe thấy gì?	何が聞こえましたか？
+Bạn nhanh dần về cuối. Giữ tốc độ như lúc bắt đầu.	最後に向かって速くなっています。最初のテンポを保ちましょう。
 Bạn đọc hai khuông cùng lúc, nhưng thật ra chỉ cần nhớ một giai điệu.	2段の五線を同時に読みますが、実は覚えるメロディは1つだけです。
 Bản Clementi ở đây được rút gọn còn tám ô nhịp, viết ở nhịp 4/4 thay vì 2/2, và ô cuối được viết lại để kết về Đô.	ここでのクレメンティは8小節に短くし、2/2拍子ではなく4/4拍子で書いてあります。最後の小節はドで終わるように書きかえています。
 Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	お試し版で一部の音が鳴らなかったり、ときどき消音になったりするのは、お試し版の制限で、不具合ではありません。
 Bản ghi	録音
 Bản nhạc của bạn	あなたの楽譜
+Bản thu của bạn	あなたの録音
 Bản đồ của các giọng nhạc	調のマップ
 Bản “Für Elise” của Beethoven mở đầu bằng Mi và Rê thăng đi qua đi lại. Vài nốt sau, Rê trở về phím trắng, nên bản nhạc ghi dấu bình.	ベートーヴェンの「エリーゼのために」は、ミとレ♯を行ったり来たりして始まります。数音あとでレが白鍵にもどるので、楽譜にはナチュラルが書かれています。
 Bảy (7)	属七 (7)
 Bảy thứ (m7)	短7 (m7)
 Bảy trưởng (maj7)	長7 (maj7)
 Bấm hợp âm	コードを押そう
+Bấm nhầm	ミスタッチ
 Bấm đúng 10 hợp âm	コードを10回正解
 Bấm đúng hợp âm để đặt một tầng. Bạn có 90 giây.	正しいコードを押すと1段積めます。制限時間は90秒です。
 Bậc I, IV, V	I・IV・V度
 Bậc thang	階段
+Bậc thầy	マスター
 Bật nguồn đàn, nếu đàn có công tắc.	キーボードに電源スイッチがあれば、オンにしてください。
 Bật nhịp trống ở thanh công cụ để chơi cùng.	ツールバーのドラムをオンにして、一緒に弾きましょう。
 Bắn hạ quái vật bằng tên nốt	音名でモンスターを撃退
@@ -113,8 +121,10 @@ Chiều mưa	雨の夕暮れ
 Chiều yên tĩnh	静かな夕暮れ
 Cho mèo ra đàn	猫をピアノに呼ぶ
 Chuông chiều	夕べの鐘
-Chuẩn {0}, được {1}, lỡ {2}. Chuỗi dài nhất {3}.	正確 {0}、成功 {1}、ミス {2}。最長連続 {3}。
+Chuẩn	パーフェクト
+Chuẩn!	パーフェクト！
 Chuỗi	連続
+Chuỗi dài nhất	最大コンボ
 Chào buổi chiều	こんにちは
 Chào buổi sáng	おはようございます
 Chào buổi trưa	こんにちは
@@ -125,11 +135,13 @@ Chú lính chì	すずの兵隊
 Chú ong vo ve	ぶんぶんみつばち
 Chúc mừng bạn đã đến bài cuối cùng của khóa học! Từ nốt Đô giữa đầu tiên, giờ bạn đọc được hai khuông nhạc, chơi ở nhiều giọng, dùng pedal và chơi nhạc của Bach, Clementi, Schumann.	おめでとうございます。いよいよコース最後のレッスンです！はじめての真ん中のドから、今では2段の楽譜を読み、いろいろな調で弾き、ペダルを使い、バッハ、クレメンティ、シューマンの音楽を弾けるようになりました。
 Chúc mừng bạn đã đến bài cuối của chặng này! Bài biểu diễn là Minuet in G, một điệu nhảy nhịp ba thế kỷ 18. Bài từng được cho là của Bach, nay được biết là của Christian Petzold.	おめでとうございます。このステージ最後のレッスンです！本番の曲は「メヌエット ト長調」、18世紀の3拍子の踊りの曲です。かつてはバッハの作品とされていましたが、今ではクリスティアン・ペツォールトの作品とわかっています。
+Chơi	プレイ
 Chơi bất kỳ	自由に弾く
 Chơi chắc và đều. Thử tăng tốc độ nhé!	しっかり均等に弾けています。テンポを上げてみましょう！
 Chơi câu thứ hai thật nhỏ, để hợp âm cuối càng bất ngờ.	2つ目のフレーズはとても小さく弾いて、最後の和音がもっと驚くように。
 Chơi giai điệu quen, app chờ bạn từng nốt	おなじみのメロディを弾くと、アプリが一音ずつ待ってくれます
 Chơi gì cũng được, app đoán hợp âm	好きに弾けば、アプリがコードを当てます
+Chơi hết bài một lượt, app sẽ chấm độ đều của nhịp và lực tay.	最後まで一度弾くと、アプリがリズムとタッチのそろい具合を採点します。
 Chơi lên rồi xuống, nhanh và thật đều.	上って下りて、速く、そして均等に。
 Chơi lại	もう一度
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	弾いた曲を復習して忘れないようにしましょう。復習するたびに、次までの間隔が広がります。
@@ -151,17 +163,19 @@ Chưa thấy plug-in nhạc cụ nào trên máy. Làm bước 1 trước nhé.	
 Chưa đúng, nghe lại thử xem.	ちがうようです。もう一度聴いてみましょう。
 Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.	データが足りません。クリックに合わせて6回以上押してください。
 Chạy nhảy	ぴょんぴょん
+Chậm hơn bài gốc, nốt rơi từ từ, dễ được điểm.	原曲よりゆっくり。音符がゆっくり落ちてきて、点数を取りやすいです。
 Chặn hợp âm	コードをブロック
 Chế độ Chờ cho một sao. Chơi Theo nhịp để có thêm sao.	「1音ずつ」モードでは星1つ。「テンポに合わせて」で弾くと、もっと星がもらえます。
 Chỉnh đúng nhịp ({0} BPM)	テンポ調整 ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	SoundFont (.sf2, .dls) または音声ファイル (.wav, .aif, .mp3, .m4a) を選択
+Chọn bài khác	別の曲を選ぶ
 Chọn bản nhạc MusicXML (.musicxml, .mxl hoặc .xml), ví dụ xuất từ MuseScore.	MusicXMLの楽譜（.musicxml、.mxl、.xml）を選んでください。MuseScoreから書き出したものなどが使えます。
 Chọn một plug-in ở bước 2 trước.	先にステップ2でプラグインを選んでください。
-Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).	片手を選ぶと、もう片方をアプリが弾きます（中央Cで分けます）。
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	複数のファイルを選択します。最初のファイルがC4、残りは次の白鍵に順番に割り当てられます。
 Chọn plug-in để chơi	演奏するプラグインを選ぶ
 Chọn tiếng và chơi thử	音色を選んで試す
 Chỗ đổi thế thuận tiện nhất là lúc có dấu lặng hoặc sau một nốt dài: tay có thời gian nhẹ nhàng dời đi.	ポジション移動にいちばん向いているのは、休符のところや長い音のあとです。手を落ち着いて動かす時間があります。
+Chờ phím	キー待ち
 Chờ từng nốt	1音ずつ
 Chứng nhận	修了証
 Chứng nhận Keyra	Keyra 修了証
@@ -239,6 +253,7 @@ Dấu thăng và giáng	シャープとフラット
 Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.	シャープ ♯ は半音上げ、フラット ♭ は半音下げます。C♯ と D♭ は同じ鍵です。
 Dấu thăng ♯ nâng nốt lên nửa cung. Fa thăng là phím đen ngay bên phải Fa.	シャープ ♯ は音を半音上げます。ファ♯は、ファのすぐ右の黒鍵です。
 Dấu thăng, phím đen và hóa biểu	シャープ、黒鍵と調号
+Dễ	やさしい
 Dễ, Beethoven	やさしい・ベートーヴェン
 Dễ, dân ca Pháp	やさしい・フランス民謡
 Dội	エコー
@@ -289,6 +304,7 @@ Guitar điện	エレキギター
 Gõ cửa	ノックの音
 Gõ từng ngón	1本ずつ打鍵
 Gõ đúng 3 mẫu tiết tấu	3つのリズムパターンを正しく叩く
+Gần đúng tốc độ, chấm điểm vừa phải.	ほぼ原曲のテンポ。判定はふつうです。
 Gần được rồi, thử lại nhé	あと少し！もう一度やってみよう
 Gặp một dấu hóa, hãy nhìn tiếp đến hết ô nhịp: nốt cùng tên phía sau cũng bị ảnh hưởng.	臨時記号を見つけたら、小節の終わりまで見ましょう。あとに出てくる同じ名前の音にも効きます。
 Gặp sự cố?	困ったときは?
@@ -326,8 +342,10 @@ Hanon số 1, tay phải	ハノン1番・右手
 Hanon số 1, tay trái	ハノン1番・左手
 Harpsichord	チェンバロ
 Hiện	表示
+Hiện số ngón	指番号を表示
 Hiện số nửa cung (dễ hơn)	半音の数を表示（やさしい）
 Hiện tên nốt	音名を表示
+Hiện tên nốt trên nốt rơi	落ちてくる音符に音名を表示
 Hoàn thành	完了
 Hoàn thành 11 bài luyện ngón đầu tiên	最初の11の指の練習をクリア
 Hoàn thành mọi bài luyện ngón	すべての指の練習をクリア
@@ -343,6 +361,8 @@ Hình dung một chiếc xe chạy lại gần rồi đi xa: tiếng to dần r�
 Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi nốt Fa và mọi nốt Đô trong bài đều là phím đen.	ニ長調の調号はシャープ2つ、ファ♯とド♯です。曲中のファとドはすべて黒鍵になります。
 Hôm nay	今日
 Hôm nay nên tập	今日のおすすめ練習
+Hơi sớm	少し早い
+Hơi trễ	少し遅い
 Học bài {0}	レッスン{0}を始める
 Học piano cùng chú mèo tinh nghịch	いたずら好きなネコとピアノを習おう
 Học tiếp: {0}	続きを学ぶ：{0}
@@ -373,7 +393,10 @@ Khi mọi bài tập của cả {0} bài đều có ít nhất một sao, chứn
 Khi một tay chơi, tay kia vẫn đặt sẵn trên phím để vào đúng lúc.	片方の手が弾いているあいだも、もう片方は鍵盤の上で準備して、ちょうどよいタイミングで入ります。
 Khi đã thuộc, hãy chơi cho người thân nghe: biểu diễn cũng là một phần của việc học đàn.	弾けるようになったら、家族に聴いてもらいましょう。人前で弾くことも、ピアノの練習の一部です。
 Khi đổi hợp âm, nhìn xem hợp âm mới cao hơn hay thấp hơn, rồi dời cả bàn tay như một khối.	コードを替えるときは、新しいコードが高いか低いかを見て、手全体をひとかたまりで動かしましょう。
+Khoá học piano	ピアノコース
 Khuông nhạc	五線譜
+Khá đều rồi. Thêm vài lượt nữa ở tốc độ này.	かなりそろってきました。このテンポであと数回弾きましょう。
+Khó	むずかしい
 Khóa	音部記号
 Khóa Fa	ヘ音記号
 Khóa Sol	ト音記号
@@ -381,6 +404,7 @@ Khóa học piano	ピアノコース
 Khóa học piano Keyra	Keyra ピアノコース
 Không có dấu hóa	調号なし
 Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	音が出ない場合:プラグインのエディタウィンドウを開いて、ピアノの音色を選んでください。プラグインによっては、先にエディタウィンドウでサインインやライセンス認証が必要です。
+Không giới hạn	無制限
 Không khởi động được âm thanh	オーディオを開始できません
 Không lưu được dữ liệu: {0}	データを保存できません：{0}
 Không mở được bản nhạc	楽譜を開けませんでした
@@ -402,6 +426,7 @@ Khởi động hôm nay	今日のウォームアップ
 Khởi động: tìm đúng 15 nốt	ウォームアップ：15個の音を見つけよう
 Kiểu đệm	伴奏スタイル
 Kèn đồng diễu hành	ラッパの行進
+Kỷ lục mới!	ベスト更新！
 Kỷ lục {0}	ベスト {0}
 La	ラ
 La thứ	イ短調
@@ -446,7 +471,10 @@ Lắng nghe chỗ ngón vắt qua: các nốt phải đều, không có khoảng
 Lặp lại	くり返し
 Lặp lại sau giây lát…	まもなくくり返します…
 Lộ trình	ロードマップ
+Lỡ	ミス
 Lực nhấn {0}/127	ベロシティ {0}/127
+Lực tay chưa đều: có nốt to, có nốt nhỏ. Thử chơi tất cả thật nhẹ và đều.	タッチがそろっていません。大きい音と小さい音があります。全部をやさしく均等に弾いてみましょう。
+Lực tay đều	タッチの均一さ
 Mi	ミ
 Mi thứ	ホ短調
 Mi thứ có cùng hóa biểu với Sol trưởng: một dấu thăng, Fa thăng. Nhưng giai điệu xoay quanh nốt Mi, nên nghe trầm và buồn như La thứ.	ホ短調の調号はト長調と同じ、シャープ1つのファ♯です。でもメロディはミを中心にしているので、イ短調のように低く悲しげに聞こえます。
@@ -500,6 +528,8 @@ Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo 
 Mở thư mục plug-in	プラグインのフォルダを開く
 Mở trang web	ウェブサイトを開く
 Mở và khép bàn tay	手を開いて閉じる
+Mức {0} · đúng {1}	レベル {0} · 正解 {1}
+Mức độ	レベル
 Nghe	聴く
 Nghe lại	もう一度聴く
 Nghe lại bạn chơi	自分の演奏を聴き返す
@@ -510,6 +540,7 @@ Nghe một ô nhịp, rồi gõ lại đúng nhịp bằng một phím bất k�
 Nghe nốt đầu	最初の音を聴く
 Nghe rồi chơi lại y hệt	聴いたとおりに弾き返す
 Nghe rồi chơi lại y hệt. Mỗi vòng thêm một nốt.	聴いたとおりに弾き返しましょう。1ラウンドごとに音が1つふえます。
+Nghe thử	試聴
 Nghe tiếng gõ và nhấn một phím bất kỳ theo nhịp. Khi tiếng gõ tắt, hãy tự giữ nhịp. Mỗi vòng nhanh hơn một chút.	クリック音を聴いて、リズムに合わせて好きな鍵を押します。クリック音が止まったら、自分でテンポを保ちましょう。ラウンドごとに少しずつ速くなります。
 Nghe ví dụ	例を聴く
 Nghe Đô giữa để so sánh	中央Cを聴いて比べる
@@ -532,6 +563,7 @@ Ngón cái đi sẵn dưới lòng bàn tay trước khi tới phím	鍵盤に�
 Ngón lẻ, ngón chẵn	奇数の指、偶数の指
 Ngón tay đi lên là: 1 2 3 1 2 3 4 5. Giữ cổ tay ngang, không nhô lên khi ngón cái luồn qua, để các nốt đều như những bậc thang.	上りの指使いは 1 2 3 1 2 3 4 5 です。親指をくぐらせるときも手首は水平に保ち、持ち上げないこと。音が階段のように均等に並びます。
 Ngón tay ở sát phím và chỉ nhấc lên rất ít, để các nốt chạy đều như những hạt mưa.	指は鍵盤の近くに置き、ほんの少しだけ上げます。雨つぶのように音が均等に流れます。
+Ngón {0} nhẹ hơn các ngón khác. Chơi chậm và ấn ngón {1} chắc tay hơn.	{0}の指がほかの指より弱いです。ゆっくり弾いて、{1}の指でしっかり押しましょう。
 Ngón út làm trụ	小指を軸に
 Ngón út đứng vững, không gập khớp đầu	小指をしっかり立てて、第1関節を曲げない
 Ngôn ngữ	言語
@@ -540,6 +572,7 @@ Ngũ cung trưởng	メジャー・ペンタトニック
 Ngẫu nhiên	ランダム
 Ngồi giữa đàn, ngang với Đô giữa. Ghế cao vừa đủ để cẳng tay nằm ngang với phím đàn. Lưng thẳng, vai thả lỏng.	鍵盤の真ん中、真ん中のドの前に座りましょう。いすは、ひじから先が鍵盤と水平になる高さにします。背すじをのばし、肩の力をぬきます。
 Ngồi đẹp, tay tròn	よい姿勢、まるい手
+Nhanh hơn bài gốc, nốt rơi rất nhanh, chấm rất chặt.	原曲より速く、音符がとても速く落ちてきます。判定はとても厳しいです。
 Nhanh và đều thì về nhất	速くて安定していれば1位
 Nhìn bản nhạc, không nhìn tay. Các ngón đã nằm sẵn đúng chỗ rồi.	手ではなく楽譜を見ましょう。指はもう正しい場所にあります。
 Nhìn hóa biểu trước khi chơi: có một dấu thăng thì mọi nốt Fa đều là phím đen.	弾く前に調号を見ましょう。シャープが1つなら、ファはすべて黒鍵です。
@@ -567,6 +600,7 @@ Nhấn Bắt đầu, nghe đếm một ô nhịp rồi chơi theo vạch	スタ�
 Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.	「新しく録音」を押してから弾きましょう。押し忘れても、直前の5分間は保存できます。
 Nhấn Nghe để bắt đầu.	「聴く」を押してスタート。
 Nhấn bằng sức nặng của cánh tay rơi xuống phím, không phải bằng cú đập của ngón tay. Nốt ngay sau đó trở lại nhẹ nhàng.	アクセントは指でたたくのではなく、腕の重みを鍵盤に落として弾きます。そのすぐあとの音は、また軽くもどしましょう。
+Nhấn các phím đang sáng	光っている鍵を押しましょう
 Nhấn cùng lúc các phím có viền	枠のついた鍵を同時に押す
 Nhấn cả ba phím cùng lúc như một tiếng duy nhất. Giữ ba ngón cong và đều tay để không nốt nào lạc ra trước.	3つの鍵を同時に押して、1つの音のように鳴らします。3本の指を丸く、そろえて保ち、どの音も先に飛び出さないようにしましょう。
 Nhấn một phím đàn theo từng tiếng gõ. App lấy độ lệch của bạn làm mức bù.	クリック音ごとにキーボードを1回押します。ずれの大きさが補正値になります。
@@ -579,7 +613,6 @@ Nhấn đúng 1 nốt	1音正解
 Nhấn đúng 1.000 nốt	1,000音正解
 Nhấn đúng 100 nốt	100音正解
 Nhấn đúng lúc nốt chạm vạch	音符が線に触れた瞬間に押す
-Nhấn đúng phím khi nốt chạm vạch ngay trên đàn.	音符が鍵盤の上の線に触れたら、正しい鍵を押しましょう。
 Nhập .mid	.midを読込
 Nhập MusicXML…	MusicXMLを読み込む…
 Nhập file .mid	.midファイルを読み込む
@@ -590,7 +623,9 @@ Nhịp 2/4, mỗi ô hai phách	2/4拍子：1小節に2拍
 Nhịp 3/4 và nốt trắng chấm	3/4拍子と付点2分音符
 Nhịp 6/8	8分の6拍子
 Nhịp ba	3拍子
+Nhịp còn chưa đều. Bật máy đếm nhịp thật chậm và chơi khớp từng tiếng.	リズムがまだそろっていません。メトロノームをとてもゆっくりにして、一拍ずつ合わせて弾きましょう。
 Nhịp hai: hành khúc	2拍子：行進曲
+Nhịp đều	リズムの均一さ
 Nhớ được 6 vòng Nhại theo	「まねっこ」を6ラウンド覚える
 Năm 1725, Johann Sebastian Bach tặng vợ là Anna Magdalena một cuốn sổ chép nhạc. Cả nhà chép vào đó những bài nhỏ để học đàn. Minuet in G ở bài 30 cũng nằm trong cuốn sổ này.	1725年、ヨハン・ゼバスティアン・バッハは妻のアンナ・マグダレーナに楽譜帳を贈りました。家族みんなで、練習用の小さな曲をそこに書きこみました。レッスン30の「メヌエット ト長調」も、この音楽帳に入っています。
 Năm bậc thang	5つのかいだん
@@ -601,6 +636,7 @@ Năm ngón, tay phải	5本指・右手
 Năm ngón, tay trái	5本指・左手
 Nếu quên đổi pedal, hai hợp âm trộn vào nhau nghe đục. Trong “Chiều yên tĩnh”, hai ô đầu cùng một hợp âm nên pedal giữ nguyên.	ペダルを踏みかえ忘れると、2つの和音がまざって音がにごります。「静かな夕暮れ」でははじめの2小節が同じ和音なので、ペダルは踏んだままです。
 Nốt cần ôn thêm: {0}	復習したい音：{0}
+Nốt dừng ở vạch, chờ bạn nhấn đúng. Không lo bị lỡ.	音符はラインで止まり、正しく押すまで待ちます。ミスの心配はありません。
 Nốt gốc	根音
 Nốt lấy đà	弱起（アウフタクト）
 Nốt lặp đổi ngón	同音連打の指替え
@@ -654,6 +690,7 @@ Rải {0}, tay trái	{0}の分散和音・左手
 Rải Đô trưởng, hai tay	ハ長調の分散和音・両手
 Rất nhiều bài hát quen thuộc chỉ cần ba hợp âm này.	よく知られた歌の多くは、この3つのコードだけで弾けます。
 Rất tốt!	とてもよくできました！
+Rất đều! Lần sau thử nhanh hơn 5 BPM.	とてもそろっています！次は5 BPM速くしてみましょう。
 Rừng thu	秋の森
 Sai	ミス
 Sai rồi, nghe lại từ đầu.	ちがいます。最初からもう一度聴きましょう。
@@ -730,6 +767,7 @@ Thứ tự nhiên	ナチュラル・マイナー
 Thử	やってみる
 Thử chế độ Theo nhịp: app gõ phách, bạn nhấn phím đúng lúc vạch chạy tới nốt.	「テンポに合わせて」モードをためしてみましょう。アプリが拍を刻むので、線が音符に来たときに鍵盤を押します。
 Thử cổng khác trên máy, tránh hub USB.	パソコンの別のポートを試し、USBハブは避けましょう。
+Thử mức khó hơn	上のレベルに挑戦
 Thử theo nhịp	テンポに合わせて弾く
 Tiến bộ	上達
 Tiến bộ rõ: từ {0} lên {1} nốt đúng.	はっきり上達：正しい音が{0}から{1}になりました。
@@ -743,6 +781,7 @@ Tiếng riêng ({0})	カスタム音色 ({0})
 Tiếng trống	たいこの音
 Tiếng vọng	やまびこ
 Tiếng đàn từ plug-in	プラグインのピアノ音
+Tiếp tục	続ける
 Tiết tấu	リズム
 To dần không phải là đột nhiên đánh mạnh: mỗi nốt chỉ to hơn nốt trước một chút, như con sóng dâng lên rồi rút xuống.	だんだん強くとは、急に強くたたくことではありません。1音ごとに前の音より少しだけ大きくし、波が寄せては返すように弾きます。
 To dần, nhỏ dần	だんだん強く、だんだん弱く
@@ -781,6 +820,7 @@ Tám ý ngắn, mỗi ý một câu đố.	8つの小さなポイント、それ
 Tên	名前
 Tên của bạn	お名前
 Tên nốt	音名
+Tìm bài	曲を検索
 Tìm lại	再検出
 Tìm nốt	音さがし
 Tìm phím thật nhanh, quãng tám nào cũng được	鍵をすばやく見つけよう。どのオクターブでもOK
@@ -788,6 +828,7 @@ Tìm phím vừa nghe.	今聴いた鍵を見つけましょう。
 Tìm đúng 20 nốt trắng	白鍵の音を20個正解
 Tăng	増
 Tư thế, số ngón và Đô giữa	姿勢、指番号と真ん中のド
+Tạm dừng	一時停止
 Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	メーカーのウェブサイトからプラグインをダウンロードしてインストールします。インストーラで形式を聞かれたら、必ずAudio Unit(AU)を選んでください。VSTやAAXは不要です。
 Tất cả bài	レッスン一覧
 Tập	練習する
@@ -801,12 +842,17 @@ Tập riêng động tác: Mi bằng ngón 3, rồi Fa bằng ngón 1, thật ch
 Tập riêng:	重点練習：
 Tập tay trái một mình cho vững, rồi mới ghép hai tay ở tốc độ chậm.	まず左手だけでしっかり弾けるようにしてから、ゆっくりの速さで両手を合わせましょう。
 Tập tay trái một mình đến khi các móc đơn đều như tiếng đồng hồ, rồi mới ghép tay phải.	左手だけで、8分音符が時計の音のように均等になるまで練習してから、右手を合わせましょう。
+Tập theo máy đếm nhịp {0} BPM	メトロノーム {0} BPM で練習
 Tập theo đoạn chưa tính sao. Chơi cả bài để nhận sao.	部分練習では星はもらえません。星をもらうには曲全体を弾きましょう。
 Tập từng tay cho vững, rồi ghép từng ô nhịp một ở tốc độ chậm.	片手ずつしっかり練習してから、ゆっくりの速さで1小節ずつ両手を合わせましょう。
 Tập từng tay trước (chọn Tay phải hoặc Tay trái), rồi mới ghép hai tay ở tốc độ chậm.	まず片手ずつ練習して（「右手」か「左手」を選びます）、それからゆっくりの速さで両手を合わせましょう。
 Tắt	オフ
+Tắt máy đếm nhịp	メトロノームを止める
 Tốc độ theo ô BPM trên thanh công cụ.	テンポはツールバーのBPM欄に従います。
+Tốc độ {0}	速さ {0}
+Tốc độ đều nhất: {0} BPM	いちばんそろったテンポ：{0} BPM
 Tối	ダーク
+Tốt	グッド
 Từ bước {0}	ステップ{0}から
 Từ lúc nhấn phím đến lúc màn hình vẽ: thường {0} ms, chậm nhất {1} ms ({2} lần gần nhất).	鍵を押してから画面に描かれるまで：通常 {0} ms、最大 {1} ms（直近 {2} 回）。
 Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên	はじめての音から、はじめての本番まで
@@ -814,7 +860,6 @@ Từ phím có chấm, tìm nốt cách đúng một quãng. Đúng thì leo lê
 Từ đầu	最初から
 Từng bước một, từ nốt đầu tiên	一歩ずつ、最初の音から
 Từng cặp ngón	2本ずつの指
-Tự chỉnh tốc độ	自動テンポ調整
 Tự đo	自動測定
 Valse nhỏ	小さなワルツ
 Valse tốt nghiệp	卒業ワルツ
@@ -944,6 +989,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（叙情的）
 Đúng rồi	正解です
 Đúng rồi, nghe vòng tiếp theo.	正解！次のラウンドを聴きましょう。
 Đúng rồi. Nghe câu tiếp theo nhé.	正解です。次の問題を聴きましょう。
+Đúng tốc độ bài, phải nhấn thật đúng lúc.	原曲どおりのテンポ。ぴったりのタイミングで押す必要があります。
 Đúng {0} nốt, đúng nhịp {1}, {2} phím thừa.	正しい音 {0}、リズムの正確さ {1}、余分な鍵 {2}回。
 Đưa bóng vào vùng xanh bằng lực nhấn.	打鍵の強さでボールを緑のゾーンに入れましょう。
 Đạt 1.500 điểm Nốt rơi	音符シャワーで1,500点

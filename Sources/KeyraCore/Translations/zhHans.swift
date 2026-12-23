@@ -14,10 +14,12 @@ extension Localization {
 6 trưởng	大六度
 8 đúng	纯八度
 Accordion	手风琴
+App chơi phần còn lại cho bạn nghe.	其余部分由 App 弹给你听。
 App chờ bạn nhấn đúng	应用在等你按对
 App hiện tên hợp âm bạn đang bấm.	应用会显示你按下的和弦名称。
 App tự nhận khi bạn cắm cáp USB. Trong lúc chờ, bạn vẫn dùng chuột được.	插上 USB 线后应用会自动识别。等待时也可以用鼠标。
 App đang nhận tín hiệu từ đàn.	应用正在接收来自键盘的信号。
+BPM bạn giữ	你保持的 BPM
 Ba bài ngắn trước khi vào học	上课前的三个小练习
 Ba chú chim	三只小鸟
 Ba hợp âm	三个和弦
@@ -42,6 +44,7 @@ Buổi biểu diễn nhỏ	小小音乐会
 Buổi hòa nhạc tốt nghiệp	毕业音乐会
 Bài	曲目
 Bài Musette này từ lâu được in dưới tên Bach, nhưng ngày nay người ta không chắc ai đã viết nó. Câu thứ hai là tiếng vọng, chơi nhỏ hơn.	这首风笛舞曲（Musette）长期以巴赫的名义出版，但如今人们已不能确定它的作者是谁。第二句是回声，要弹得更轻。
+Bài bạn nhập	你导入的乐曲
 Bài ca không lời	无词歌
 Bài hát	歌曲
 Bài hát đầu	第一首歌
@@ -71,24 +74,29 @@ Bước nhảy	跳跃
 Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	第 {0}/{1} 步{2}。应用在等你按对。
 Bạn chơi	你弹
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	过去 5 分钟你没有弹任何音符。
+Bạn chậm dần về cuối. Chơi chậm hơn ngay từ đầu để giữ được đến hết.	你越弹越慢。从一开始就弹慢一点，才能保持到最后。
 Bạn hay chậm nhịp, nhất là ở ô nhịp {0}. Nhìn trước nốt tiếp theo.	你常常拖拍，尤其是在第 {0} 小节。提前看好下一个音。
 Bạn hay vội, nhất là ở ô nhịp {0}. Nghe tiếng gõ và chờ đúng phách.	你常常抢拍，尤其是在第 {0} 小节。听着节拍声，等准了拍子再弹。
 Bạn nghe thấy gì?	你听到了什么？
+Bạn nhanh dần về cuối. Giữ tốc độ như lúc bắt đầu.	你越弹越快。保持开始时的速度。
 Bạn đọc hai khuông cùng lúc, nhưng thật ra chỉ cần nhớ một giai điệu.	你同时读两行谱，但其实只需要记住一条旋律。
 Bản Clementi ở đây được rút gọn còn tám ô nhịp, viết ở nhịp 4/4 thay vì 2/2, và ô cuối được viết lại để kết về Đô.	这里的克莱门蒂作品缩减为八小节，用 4/4 拍代替 2/2 拍记谱，最后一小节也改写为结束在 C 上。
 Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	试用版如果在个别音符上无声,或偶尔静音,这是试用版的限制,不是故障。
 Bản ghi	录音
 Bản nhạc của bạn	你的乐谱
+Bản thu của bạn	你的录音
 Bản đồ của các giọng nhạc	调式地图
 Bản “Für Elise” của Beethoven mở đầu bằng Mi và Rê thăng đi qua đi lại. Vài nốt sau, Rê trở về phím trắng, nên bản nhạc ghi dấu bình.	贝多芬的《致爱丽丝》开头是 E 和升D 来回交替。几个音之后，D 回到白键，所以乐谱上标了还原号。
 Bảy (7)	属七 (7)
 Bảy thứ (m7)	小七 (m7)
 Bảy trưởng (maj7)	大七 (maj7)
 Bấm hợp âm	按和弦
+Bấm nhầm	按错
 Bấm đúng 10 hợp âm	答对 10 个和弦
 Bấm đúng hợp âm để đặt một tầng. Bạn có 90 giây.	按对和弦就能垒上一层。你有 90 秒。
 Bậc I, IV, V	I、IV、V 级
 Bậc thang	阶梯
+Bậc thầy	大师
 Bật nguồn đàn, nếu đàn có công tắc.	如果键盘有电源开关，请打开键盘电源。
 Bật nhịp trống ở thanh công cụ để chơi cùng.	打开工具栏里的鼓点，一起演奏吧。
 Bắn hạ quái vật bằng tên nốt	用音名击退怪物
@@ -113,8 +121,10 @@ Chiều mưa	雨天的午后
 Chiều yên tĩnh	宁静的黄昏
 Cho mèo ra đàn	让小猫回到钢琴上
 Chuông chiều	黄昏的钟声
-Chuẩn {0}, được {1}, lỡ {2}. Chuỗi dài nhất {3}.	准确 {0}，命中 {1}，漏掉 {2}。最长连击 {3}。
+Chuẩn	完美
+Chuẩn!	完美！
 Chuỗi	连击
+Chuỗi dài nhất	最长连击
 Chào buổi chiều	下午好
 Chào buổi sáng	早上好
 Chào buổi trưa	中午好
@@ -125,11 +135,13 @@ Chú lính chì	小锡兵
 Chú ong vo ve	嗡嗡小蜜蜂
 Chúc mừng bạn đã đến bài cuối cùng của khóa học! Từ nốt Đô giữa đầu tiên, giờ bạn đọc được hai khuông nhạc, chơi ở nhiều giọng, dùng pedal và chơi nhạc của Bach, Clementi, Schumann.	恭喜你来到课程的最后一课！从第一个中央C开始，现在你已经能读大谱表的两行谱，用多个调弹奏，使用踏板，还能弹巴赫、克莱门蒂和舒曼的音乐。
 Chúc mừng bạn đã đến bài cuối của chặng này! Bài biểu diễn là Minuet in G, một điệu nhảy nhịp ba thế kỷ 18. Bài từng được cho là của Bach, nay được biết là của Christian Petzold.	恭喜你来到这一阶段的最后一课！演奏曲目是 G大调小步舞曲，一首 18 世纪的三拍子舞曲。它曾被认为是巴赫的作品，现在已知作者是克里斯蒂安·佩措尔德。
+Chơi	开始弹
 Chơi bất kỳ	随便弹
 Chơi chắc và đều. Thử tăng tốc độ nhé!	弹得又稳又匀。试着加快速度吧！
 Chơi câu thứ hai thật nhỏ, để hợp âm cuối càng bất ngờ.	第二句弹得非常轻，让最后的和弦更出人意料。
 Chơi giai điệu quen, app chờ bạn từng nốt	弹熟悉的旋律，应用会等你弹每个音
 Chơi gì cũng được, app đoán hợp âm	随便弹，应用来猜和弦
+Chơi hết bài một lượt, app sẽ chấm độ đều của nhịp và lực tay.	完整弹一遍，App 会评估你节奏和力度是否均匀。
 Chơi lên rồi xuống, nhanh và thật đều.	先向上再向下，要快而均匀。
 Chơi lại	再玩一次
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	重温旧曲以免遗忘。每复习一次，下次的间隔就更长。
@@ -151,17 +163,19 @@ Chưa thấy plug-in nhạc cụ nào trên máy. Làm bước 1 trước nhé.	
 Chưa đúng, nghe lại thử xem.	还不对，再听一遍试试。
 Chưa đủ dữ liệu, hãy nhấn theo ít nhất 6 tiếng gõ.	数据不足，请至少跟着 6 下敲击声按键。
 Chạy nhảy	蹦蹦跳跳
+Chậm hơn bài gốc, nốt rơi từ từ, dễ được điểm.	比原曲慢，音符缓缓落下，容易得分。
 Chặn hợp âm	挡住和弦
 Chế độ Chờ cho một sao. Chơi Theo nhịp để có thêm sao.	“逐音等待”模式可得一颗星。用“跟节拍”模式弹可以得更多星。
 Chỉnh đúng nhịp ({0} BPM)	校准节拍 ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	选择 SoundFont (.sf2, .dls) 或音频文件 (.wav, .aif, .mp3, .m4a)
+Chọn bài khác	换一首
 Chọn bản nhạc MusicXML (.musicxml, .mxl hoặc .xml), ví dụ xuất từ MuseScore.	选择一份 MusicXML 乐谱（.musicxml、.mxl 或 .xml），比如从 MuseScore 导出的文件。
 Chọn một plug-in ở bước 2 trước.	请先在第 2 步选择一个插件。
-Chọn một tay thì app chơi tay còn lại (chia ở Đô giữa).	选一只手，应用会弹另一只手（以中央C分界）。
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	选择多个文件。第一个对应 C4，其余依次对应后面的白键。
 Chọn plug-in để chơi	选择要弹奏的插件
 Chọn tiếng và chơi thử	选择音色并试弹
 Chỗ đổi thế thuận tiện nhất là lúc có dấu lặng hoặc sau một nốt dài: tay có thời gian nhẹ nhàng dời đi.	最方便换把位的地方是休止符处或长音之后：手有时间从容地移过去。
+Chờ phím	等待按键
 Chờ từng nốt	逐音等待
 Chứng nhận	证书
 Chứng nhận Keyra	Keyra 证书
@@ -239,6 +253,7 @@ Dấu thăng và giáng	升号和降号
 Dấu thăng ♯ nâng nốt lên nửa cung, dấu giáng ♭ hạ xuống nửa cung. C♯ và D♭ là cùng một phím.	升号 ♯ 把音升高半音，降号 ♭ 把音降低半音。C♯ 和 D♭ 是同一个键。
 Dấu thăng ♯ nâng nốt lên nửa cung. Fa thăng là phím đen ngay bên phải Fa.	升号 ♯ 把音升高半音。升F 就是紧挨在 F 右边的黑键。
 Dấu thăng, phím đen và hóa biểu	升号、黑键和调号
+Dễ	简单
 Dễ, Beethoven	简单，贝多芬
 Dễ, dân ca Pháp	简单，法国民谣
 Dội	回声
@@ -289,6 +304,7 @@ Guitar điện	电吉他
 Gõ cửa	敲门
 Gõ từng ngón	逐指敲击
 Gõ đúng 3 mẫu tiết tấu	敲对 3 种节奏型
+Gần đúng tốc độ, chấm điểm vừa phải.	接近原速，评分适中。
 Gần được rồi, thử lại nhé	差一点点，再试一次吧
 Gặp một dấu hóa, hãy nhìn tiếp đến hết ô nhịp: nốt cùng tên phía sau cũng bị ảnh hưởng.	看到一个变音记号，要一直看到小节末尾：后面同名的音也会受影响。
 Gặp sự cố?	遇到问题?
@@ -326,8 +342,10 @@ Hanon số 1, tay phải	哈农第 1 首，右手
 Hanon số 1, tay trái	哈农第 1 首，左手
 Harpsichord	羽管键琴
 Hiện	显示
+Hiện số ngón	显示指法
 Hiện số nửa cung (dễ hơn)	显示半音数（更简单）
 Hiện tên nốt	显示音名
+Hiện tên nốt trên nốt rơi	在落音上显示音名
 Hoàn thành	完成
 Hoàn thành 11 bài luyện ngón đầu tiên	完成前 11 个指法练习
 Hoàn thành mọi bài luyện ngón	完成所有指法练习
@@ -343,6 +361,8 @@ Hình dung một chiếc xe chạy lại gần rồi đi xa: tiếng to dần r�
 Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi nốt Fa và mọi nốt Đô trong bài đều là phím đen.	D大调的调号有两个升号：升F 和升C。曲中所有的 F 和 C 都是黑键。
 Hôm nay	今天
 Hôm nay nên tập	今日练习建议
+Hơi sớm	稍早
+Hơi trễ	稍晚
 Học bài {0}	学习第 {0} 课
 Học piano cùng chú mèo tinh nghịch	和调皮的小猫一起学钢琴
 Học tiếp: {0}	继续学习：{0}
@@ -373,7 +393,10 @@ Khi mọi bài tập của cả {0} bài đều có ít nhất một sao, chứn
 Khi một tay chơi, tay kia vẫn đặt sẵn trên phím để vào đúng lúc.	一只手弹的时候，另一只手也放在琴键上准备好，按时进入。
 Khi đã thuộc, hãy chơi cho người thân nghe: biểu diễn cũng là một phần của việc học đàn.	弹熟以后，弹给家人听吧：演奏也是学琴的一部分。
 Khi đổi hợp âm, nhìn xem hợp âm mới cao hơn hay thấp hơn, rồi dời cả bàn tay như một khối.	换和弦时，先看新和弦是更高还是更低，然后把整只手作为一个整体移过去。
+Khoá học piano	钢琴课程
 Khuông nhạc	五线谱
+Khá đều rồi. Thêm vài lượt nữa ở tốc độ này.	已经比较均匀了。用这个速度再练几遍。
+Khó	困难
 Khóa	谱号
 Khóa Fa	低音谱号
 Khóa Sol	高音谱号
@@ -381,6 +404,7 @@ Khóa học piano	钢琴课程
 Khóa học piano Keyra	Keyra 钢琴课程
 Không có dấu hóa	无升降号
 Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	没有声音:打开插件的编辑窗口,选择一个钢琴音色。有些插件需要先在编辑窗口中登录或激活许可证。
+Không giới hạn	不限
 Không khởi động được âm thanh	无法启动音频
 Không lưu được dữ liệu: {0}	无法保存数据：{0}
 Không mở được bản nhạc	无法打开乐谱
@@ -402,6 +426,7 @@ Khởi động hôm nay	今日热身
 Khởi động: tìm đúng 15 nốt	热身：找出 15 个音
 Kiểu đệm	伴奏风格
 Kèn đồng diễu hành	铜管乐队进行曲
+Kỷ lục mới!	新纪录！
 Kỷ lục {0}	纪录 {0}
 La	La
 La thứ	a小调
@@ -446,7 +471,10 @@ Lắng nghe chỗ ngón vắt qua: các nốt phải đều, không có khoảng
 Lặp lại	重复
 Lặp lại sau giây lát…	稍后重复…
 Lộ trình	学习路线
+Lỡ	错过
 Lực nhấn {0}/127	力度 {0}/127
+Lực tay chưa đều: có nốt to, có nốt nhỏ. Thử chơi tất cả thật nhẹ và đều.	力度不均：有的音重，有的音轻。试着把每个音都弹得轻而均匀。
+Lực tay đều	力度均匀
 Mi	Mi
 Mi thứ	e小调
 Mi thứ có cùng hóa biểu với Sol trưởng: một dấu thăng, Fa thăng. Nhưng giai điệu xoay quanh nốt Mi, nên nghe trầm và buồn như La thứ.	e小调和 G大调的调号相同：一个升号，升F。但旋律围绕 E 展开，所以听起来像 a小调一样低沉、忧伤。
@@ -500,6 +528,8 @@ Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo 
 Mở thư mục plug-in	打开插件文件夹
 Mở trang web	打开网站
 Mở và khép bàn tay	张开与合拢手掌
+Mức {0} · đúng {1}	{0}难度 · 正确 {1}
+Mức độ	难度
 Nghe	听
 Nghe lại	重听
 Nghe lại bạn chơi	回放你的演奏
@@ -510,6 +540,7 @@ Nghe một ô nhịp, rồi gõ lại đúng nhịp bằng một phím bất k�
 Nghe nốt đầu	听第一个音
 Nghe rồi chơi lại y hệt	听完再原样弹出来
 Nghe rồi chơi lại y hệt. Mỗi vòng thêm một nốt.	听完再原样弹出来。每一轮多一个音。
+Nghe thử	试听
 Nghe tiếng gõ và nhấn một phím bất kỳ theo nhịp. Khi tiếng gõ tắt, hãy tự giữ nhịp. Mỗi vòng nhanh hơn một chút.	听敲击声，按节奏按任意一个键。敲击声停止后，要自己保持节奏。每一轮都会快一点。
 Nghe ví dụ	听例子
 Nghe Đô giữa để so sánh	听中央C作对比
@@ -532,6 +563,7 @@ Ngón cái đi sẵn dưới lòng bàn tay trước khi tới phím	拇指提�
 Ngón lẻ, ngón chẵn	单数指，双数指
 Ngón tay đi lên là: 1 2 3 1 2 3 4 5. Giữ cổ tay ngang, không nhô lên khi ngón cái luồn qua, để các nốt đều như những bậc thang.	上行的指法是：1 2 3 1 2 3 4 5。手腕保持水平，拇指穿过时不要抬起来，让音像台阶一样均匀。
 Ngón tay ở sát phím và chỉ nhấc lên rất ít, để các nốt chạy đều như những hạt mưa.	手指贴近琴键，只抬起一点点，让音像雨滴一样均匀地流动。
+Ngón {0} nhẹ hơn các ngón khác. Chơi chậm và ấn ngón {1} chắc tay hơn.	{0} 指比其他手指弱。慢慢弹，{1} 指按得更扎实些。
 Ngón út làm trụ	小指做支点
 Ngón út đứng vững, không gập khớp đầu	小指站稳，指尖关节不折
 Ngôn ngữ	语言
@@ -540,6 +572,7 @@ Ngũ cung trưởng	大调五声音阶
 Ngẫu nhiên	随机
 Ngồi giữa đàn, ngang với Đô giữa. Ghế cao vừa đủ để cẳng tay nằm ngang với phím đàn. Lưng thẳng, vai thả lỏng.	坐在钢琴中间，正对中央C。琴凳的高度要让前臂与琴键齐平。背挺直，肩膀放松。
 Ngồi đẹp, tay tròn	坐端正，手要圆
+Nhanh hơn bài gốc, nốt rơi rất nhanh, chấm rất chặt.	比原曲快，音符落得很快，评分很严格。
 Nhanh và đều thì về nhất	又快又稳就能得第一
 Nhìn bản nhạc, không nhìn tay. Các ngón đã nằm sẵn đúng chỗ rồi.	看乐谱，不要看手。手指已经放在正确的位置上了。
 Nhìn hóa biểu trước khi chơi: có một dấu thăng thì mọi nốt Fa đều là phím đen.	弹之前先看调号：有一个升号，所有的 F 都是黑键。
@@ -567,6 +600,7 @@ Nhấn Bắt đầu, nghe đếm một ô nhịp rồi chơi theo vạch	按“�
 Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.	点“录新的一段”再弹。就算忘了录，也能保存刚才弹的 5 分钟。
 Nhấn Nghe để bắt đầu.	点“听”开始。
 Nhấn bằng sức nặng của cánh tay rơi xuống phím, không phải bằng cú đập của ngón tay. Nốt ngay sau đó trở lại nhẹ nhàng.	重音要靠手臂的重量落到琴键上，而不是用手指去敲。紧接着的下一个音要恢复轻柔。
+Nhấn các phím đang sáng	按下亮起的键
 Nhấn cùng lúc các phím có viền	同时按下带边框的键
 Nhấn cả ba phím cùng lúc như một tiếng duy nhất. Giữ ba ngón cong và đều tay để không nốt nào lạc ra trước.	三个键同时按下，像一个声音。三根手指保持弯曲、力度均匀，别让哪个音抢先出来。
 Nhấn một phím đàn theo từng tiếng gõ. App lấy độ lệch của bạn làm mức bù.	每听到一声敲击就按一下键盘。应用会把你的偏差作为补偿值。
@@ -579,7 +613,6 @@ Nhấn đúng 1 nốt	答对 1 个音
 Nhấn đúng 1.000 nốt	答对 1,000 个音
 Nhấn đúng 100 nốt	答对 100 个音
 Nhấn đúng lúc nốt chạm vạch	音符碰到线时按下
-Nhấn đúng phím khi nốt chạm vạch ngay trên đàn.	音符一碰到琴键上方的线，就按对应的键。
 Nhập .mid	导入 .mid
 Nhập MusicXML…	导入 MusicXML…
 Nhập file .mid	导入 .mid 文件
@@ -590,7 +623,9 @@ Nhịp 2/4, mỗi ô hai phách	2/4 拍，每小节两拍
 Nhịp 3/4 và nốt trắng chấm	3/4 拍和附点二分音符
 Nhịp 6/8	6/8 拍
 Nhịp ba	三拍子
+Nhịp còn chưa đều. Bật máy đếm nhịp thật chậm và chơi khớp từng tiếng.	节奏还不够均匀。把节拍器调得很慢，每一声都对齐着弹。
 Nhịp hai: hành khúc	二拍子：进行曲
+Nhịp đều	节奏均匀
 Nhớ được 6 vòng Nhại theo	记住 6 轮“跟着学”
 Năm 1725, Johann Sebastian Bach tặng vợ là Anna Magdalena một cuốn sổ chép nhạc. Cả nhà chép vào đó những bài nhỏ để học đàn. Minuet in G ở bài 30 cũng nằm trong cuốn sổ này.	1725 年，约翰·塞巴斯蒂安·巴赫送给妻子安娜·玛格达莱娜一本乐谱本。全家人把学琴用的小曲抄在里面。第 30 课的《G大调小步舞曲》也在这本笔记本里。
 Năm bậc thang	五级台阶
@@ -601,6 +636,7 @@ Năm ngón, tay phải	右手五指
 Năm ngón, tay trái	左手五指
 Nếu quên đổi pedal, hai hợp âm trộn vào nhau nghe đục. Trong “Chiều yên tĩnh”, hai ô đầu cùng một hợp âm nên pedal giữ nguyên.	如果忘了换踏板，两个和弦会混在一起，听起来很浑浊。在《宁静的黄昏》里，前两小节是同一个和弦，所以踏板保持不动。
 Nốt cần ôn thêm: {0}	需要复习的音：{0}
+Nốt dừng ở vạch, chờ bạn nhấn đúng. Không lo bị lỡ.	音符停在线上，等你按对。不用担心错过。
 Nốt gốc	根音
 Nốt lấy đà	弱起音
 Nốt lặp đổi ngón	同音换指
@@ -654,6 +690,7 @@ Rải {0}, tay trái	{0}分解和弦，左手
 Rải Đô trưởng, hai tay	C大调分解和弦，双手
 Rất nhiều bài hát quen thuộc chỉ cần ba hợp âm này.	很多熟悉的歌曲只需要这三个和弦。
 Rất tốt!	非常好！
+Rất đều! Lần sau thử nhanh hơn 5 BPM.	非常均匀！下次试试加快 5 BPM。
 Rừng thu	秋林
 Sai	错误
 Sai rồi, nghe lại từ đầu.	错了，从头再听一遍。
@@ -730,6 +767,7 @@ Thứ tự nhiên	自然小调
 Thử	试试
 Thử chế độ Theo nhịp: app gõ phách, bạn nhấn phím đúng lúc vạch chạy tới nốt.	试试“跟节拍”模式：应用打拍子，线走到音符时你正好按下琴键。
 Thử cổng khác trên máy, tránh hub USB.	换电脑上另一个端口试试，避开 USB 集线器。
+Thử mức khó hơn	试试更高难度
 Thử theo nhịp	试试跟节拍
 Tiến bộ	进步
 Tiến bộ rõ: từ {0} lên {1} nốt đúng.	进步明显：正确音符从 {0} 提高到 {1}。
@@ -743,6 +781,7 @@ Tiếng riêng ({0})	自定义音色 ({0})
 Tiếng trống	咚咚鼓声
 Tiếng vọng	回声
 Tiếng đàn từ plug-in	插件的钢琴音色
+Tiếp tục	继续
 Tiết tấu	节奏
 To dần không phải là đột nhiên đánh mạnh: mỗi nốt chỉ to hơn nốt trước một chút, như con sóng dâng lên rồi rút xuống.	渐强不是突然用力弹：每个音只比前一个音响一点点，就像海浪涌起又退下。
 To dần, nhỏ dần	渐强，渐弱
@@ -781,6 +820,7 @@ Tám ý ngắn, mỗi ý một câu đố.	八个小要点，每个配一道小�
 Tên	名称
 Tên của bạn	你的名字
 Tên nốt	音名
+Tìm bài	搜索乐曲
 Tìm lại	重新查找
 Tìm nốt	找音
 Tìm phím thật nhanh, quãng tám nào cũng được	飞快找到琴键，任何八度都可以
@@ -788,6 +828,7 @@ Tìm phím vừa nghe.	找出刚才听到的键。
 Tìm đúng 20 nốt trắng	找对 20 个白键音
 Tăng	增
 Tư thế, số ngón và Đô giữa	坐姿、指法编号和中央C
+Tạm dừng	暂停
 Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	从厂商网站下载插件并安装。安装程序询问格式时,请务必选择 Audio Unit (AU)。VST 或 AAX 格式不需要。
 Tất cả bài	全部课程
 Tập	练习
@@ -801,12 +842,17 @@ Tập riêng động tác: Mi bằng ngón 3, rồi Fa bằng ngón 1, thật ch
 Tập riêng:	单独练习：
 Tập tay trái một mình cho vững, rồi mới ghép hai tay ở tốc độ chậm.	先把左手单独练稳，再用慢速双手合起来弹。
 Tập tay trái một mình đến khi các móc đơn đều như tiếng đồng hồ, rồi mới ghép tay phải.	左手单独练到八分音符像钟表滴答声一样均匀，再加上右手。
+Tập theo máy đếm nhịp {0} BPM	跟着节拍器 {0} BPM 练习
 Tập theo đoạn chưa tính sao. Chơi cả bài để nhận sao.	分段练习不计星。弹完整首曲子才能得星。
 Tập từng tay cho vững, rồi ghép từng ô nhịp một ở tốc độ chậm.	先把每只手练稳，再用慢速一个小节一个小节地合手。
 Tập từng tay trước (chọn Tay phải hoặc Tay trái), rồi mới ghép hai tay ở tốc độ chậm.	先分手练习（选择“右手”或“左手”），再用慢速双手合起来弹。
 Tắt	关
+Tắt máy đếm nhịp	关闭节拍器
 Tốc độ theo ô BPM trên thanh công cụ.	速度跟随工具栏里的 BPM 框。
+Tốc độ {0}	速度 {0}
+Tốc độ đều nhất: {0} BPM	最均匀的速度：{0} BPM
 Tối	暗
+Tốt	不错
 Từ bước {0}	从第 {0} 步开始
 Từ lúc nhấn phím đến lúc màn hình vẽ: thường {0} ms, chậm nhất {1} ms ({2} lần gần nhất).	从按键到屏幕绘制：通常 {0} 毫秒，最慢 {1} 毫秒（最近 {2} 次）。
 Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên	从第一个音符到第一次演奏
@@ -814,7 +860,6 @@ Từ phím có chấm, tìm nốt cách đúng một quãng. Đúng thì leo lê
 Từ đầu	从头开始
 Từng bước một, từ nốt đầu tiên	一步一步，从第一个音开始
 Từng cặp ngón	成对手指
-Tự chỉnh tốc độ	自动调速
 Tự đo	自动测量
 Valse nhỏ	小圆舞曲
 Valse tốt nghiệp	毕业圆舞曲
@@ -944,6 +989,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 Đúng rồi	答对了
 Đúng rồi, nghe vòng tiếp theo.	答对了，听下一轮。
 Đúng rồi. Nghe câu tiếp theo nhé.	答对了。再听下一题吧。
+Đúng tốc độ bài, phải nhấn thật đúng lúc.	原曲速度，必须准时按下。
 Đúng {0} nốt, đúng nhịp {1}, {2} phím thừa.	音准 {0}，节奏 {1}，多按了 {2} 个键。
 Đưa bóng vào vùng xanh bằng lực nhấn.	用力度把小球送进绿色区域。
 Đạt 1.500 điểm Nốt rơi	落音得 1,500 分

@@ -41,11 +41,20 @@ Without a keyboard, click the on-screen keys with the mouse. Clicking near the f
     5. arpeggios, chord inversions, Alberti bass, octaves and double thirds;
     6. trills, repeated notes, the chromatic scale and hands-together runs.
   - "Today's warm-up" suggests three short exercises before a lesson: the next new ones at your level and one to review.
+  - After each run the app scores how steady the beat and how even the touch were, names a weak finger, and says if you sped up or slowed down. Touch needs a MIDI keyboard.
+  - It keeps your fastest even tempo per exercise and offers the next goal with the metronome, 5 BPM faster.
+  - Exercises in levels 1 to 3 can be played in other keys with the same fingers.
   - In the exercises you can play the right hand, the left hand or both.
   - You can read the music as note names or on the staff.
 - **Review:** finished lessons come back on the Today screen after 1, 3, 7, 14, 30 and then 60 days.
 - **Chords and theory:** a chord library with hand pictures, chord progressions with accompaniment patterns, the circle of fifths, ear training and theory lessons.
-- **Games:** Falling Notes, Note Blaster, Copy Me, Chord Tower, Scale Race and Loud or Soft, plus four newer games:
+- **Falling Notes:** play any song, course piece, imported score, recording or finger exercise as notes falling onto the keys.
+  - Each note is as long as it sounds, shows its name and finger, and is blue for the right hand and orange for the left.
+  - Five levels: "Wait for key" (notes stop at the line until you press them), Easy, Normal, Hard and Master. Harder levels play faster and judge timing more strictly.
+  - Slightly early or late presses still count as "Good", and a long note counts while it is still sounding.
+  - Choose a hand and the app plays the rest. Set the speed, pause with Space, and listen to a song first.
+  - Combos multiply the points (×2 from 10, ×3 from 25, ×4 from 50). Each song keeps its best score and stars.
+- **Other games:** Note Blaster, Copy Me, Chord Tower, Scale Race and Loud or Soft, plus four newer games:
   - **Catch the Fireflies:** a firefly lands on a key. Press that key before it flies away; the faster you are, the more points you get.
   - **Frog Crossing:** each lily pad shows a note on the staff (treble or bass clef). Press the right key in the right octave to make the frog jump. You have 60 seconds.
   - **Interval Climb:** starting from the marked key, find the note a given interval away. Right answers climb; wrong ones slide back down.
@@ -228,6 +237,7 @@ How the translations work:
   | `KEYRA_COURSE=notebook` | the practice notebook |
   | `KEYRA_COURSE=certificate` | the certificate |
   | `KEYRA_COURSE=sight-12` | a sight-reading piece for lesson 12 |
+  | `KEYRA_SCREENS=fallingNotes KEYRA_FALLING=play` | a Falling Notes round (`wait` for the waiting level, `result` for the result card) |
   | `KEYRA_COURSE=pdf` | writes sample `notebook.pdf` and `certificate.pdf` into the folder |
   | `KEYRA_IMPORT=/path/to.musicxml KEYRA_COURSE=import-sample` | a MusicXML score, not saved to your real data |
 
