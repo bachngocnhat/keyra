@@ -7,10 +7,20 @@ struct CourseView: View {
     @State private var lessonID: String?
     @State private var pieceID: String?
     @State private var showsNotebook = Snapshots.coursePage == "notebook"
+    @State private var showsCertificate = Snapshots.coursePage == "certificate"
+    /// A piece made up for sight-reading, while it is open.
+    @State private var sight: Score?
+    /// A bar to start practising on, when a piece is opened from today's suggestions.
+    @State private var focusBar: Int?
 
     init() {
-        // Development aid: `KEYRA_COURSE=course-3` or `course-3a` opens that page for snapshots.
+        // Development aid: `KEYRA_COURSE=course-3` or `course-3a` opens that page for snapshots,
+        // `sight-12` a sight-reading piece for lesson 12.
         guard let page = Snapshots.coursePage else { return }
+        if page.hasPrefix(SightReading.prefix), let lesson = Int(page.dropFirst(SightReading.prefix.count)) {
+            _sight = State(initialValue: SightReading.make(lesson: lesson, seed: 1))
+            return
+        }
         if let lesson = Course.lessons.first(where: { $0.id == page || $0.pieces.contains { $0.id == page } }) {
             _lessonID = State(initialValue: lesson.id)
             if lesson.id != page { _pieceID = State(initialValue: page) }
@@ -22,17 +32,35 @@ struct CourseView: View {
     var body: some View {
         let lessons = Course.lessons
         Group {
-            if let pieceID, let piece = Course.scores[pieceID] ?? model.courseImports.first(where: { $0.id == pieceID }) {
-                ScorePlayer(score: piece, back: { self.pieceID = nil }, next: next(after: piece, in: lessons))
+            if let sight {
+                ScorePlayer(score: sight, back: { self.sight = nil }, next: { self.sight = Self.sightPiece(after: sight) })
+                    .id(sight.id)
+            } else if let pieceID, let piece = Course.scores[pieceID] ?? model.courseImports.first(where: { $0.id == pieceID }) {
+                ScorePlayer(score: piece, back: { self.pieceID = nil; focusBar = nil }, next: next(after: piece, in: lessons), focusBar: focusBar)
                     .id(piece.id)
             } else if let lesson = lessons.first(where: { $0.id == lessonID }) {
-                CourseLessonView(lesson: lesson, back: { lessonID = nil }, open: { pieceID = $0.id })
+                CourseLessonView(lesson: lesson, back: { lessonID = nil }, open: { pieceID = $0.id },
+                                 sightRead: { sight = SightReading.make(lesson: lesson.number, seed: UInt64.random(in: 0...UInt64.max)) })
                     .id(lesson.id)
             } else {
                 CourseMap(lessons: lessons, open: { lessonID = $0.id }, openPiece: { pieceID = $0.id },
-                          showNotebook: { showsNotebook = true })
+                          showNotebook: { showsNotebook = true }, showCertificate: { showsCertificate = true },
+                          review: { item in
+                              switch item {
+                              case let .nextLesson(id):
+                                  lessonID = id
+                              case let .troubleBar(id, bar):
+                                  focusBar = bar
+                                  lessonID = lessons.first { $0.pieces.contains { $0.id == id } }?.id
+                                  pieceID = id
+                              default:
+                                  lessonID = lessons.first { $0.pieces.contains { $0.id == item.pieceID } }?.id
+                                  pieceID = item.pieceID
+                              }
+                          })
             }
         }
+        .sheet(isPresented: $showsCertificate) { CertificateView().environment(model) }
         .sheet(isPresented: $showsNotebook) {
             NotebookView { piece in
                 lessonID = lessons.first { $0.pieces.contains { $0.id == piece.id } }?.id
@@ -42,6 +70,13 @@ struct CourseView: View {
         }
         .onChange(of: lessonID) { model.stopPlayback() }
         .onChange(of: pieceID) { model.stopPlayback() }
+        .onChange(of: sight?.id) { model.stopPlayback() }
+    }
+
+    /// Another sight-reading piece at the same level.
+    private static func sightPiece(after piece: Score) -> Score {
+        let lesson = Int(piece.id.dropFirst(SightReading.prefix.count).prefix { $0.isNumber }) ?? 1
+        return SightReading.make(lesson: lesson, seed: UInt64.random(in: 0...UInt64.max))
     }
 
     /// The following piece of the lesson, or the first of the next lesson once it is open.
@@ -92,9 +127,13 @@ private struct CourseMap: View {
     let open: (CourseLesson) -> Void
     let openPiece: (Score) -> Void
     let showNotebook: () -> Void
+    let showCertificate: () -> Void
+    let review: (CourseReview.Item) -> Void
 
     var body: some View {
         let stars = model.data.stars
+        let today = CourseReview.today(lessons: lessons, stars: stars, journal: model.data.journal)
+        let isFinished = CourseReview.isFinished(lessons: lessons, stars: stars)
         let earned = lessons.flatMap(\.pieces).reduce(0) { $0 + (stars[$1.id] ?? 0) }
         let total = lessons.flatMap(\.pieces).count * 3
         let nextIndex = lessons.indices.last { Course.isOpen($0, lessons: lessons, stars: stars) } ?? 0
@@ -109,9 +148,14 @@ private struct CourseMap: View {
                             .buttonStyle(PillButtonStyle(palette: Screen.course.palette, isInverted: true))
                         Button(L("Sổ liên lạc"), systemImage: "book.closed.fill", action: showNotebook)
                             .buttonStyle(PillButtonStyle(palette: Screen.course.palette, isInverted: true))
+                        if isFinished {
+                            Button(L("Chứng nhận"), systemImage: "rosette", action: showCertificate)
+                                .buttonStyle(PillButtonStyle(palette: Screen.course.palette, isInverted: true))
+                        }
                         Label(L("\(earned)/\(total) sao"), systemImage: "star.fill").font(.headline)
                     }
                 }
+                if !today.isEmpty { suggestions(today) }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 250), spacing: 14)], spacing: 14) {
                     ForEach(lessons.indices, id: \.self) { index in
                         card(lessons[index], isOpen: Course.isOpen(index, lessons: lessons, stars: stars), stars: stars)
@@ -120,6 +164,47 @@ private struct CourseMap: View {
                 imports
             }
             .padding(24)
+        }
+    }
+
+    /// Today's suggestions from the notebook, side by side.
+    private func suggestions(_ items: [CourseReview.Item]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L("Hôm nay nên tập")).font(.title2.bold())
+            HStack(alignment: .top, spacing: 14) {
+                ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                    let (icon, title, detail) = describe(item)
+                    Button { review(item) } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Image(systemName: icon).font(.system(size: 20, weight: .bold)).foregroundStyle(Screen.course.palette.gradient)
+                            Text(title).font(.headline).lineLimit(1)
+                            Text(detail).font(.callout).foregroundStyle(.secondary).lineLimit(2, reservesSpace: true)
+                        }
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 18))
+                        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.primary.opacity(0.06)))
+                    }
+                    .buttonStyle(CardButtonStyle())
+                }
+            }
+        }
+    }
+
+    private func describe(_ item: CourseReview.Item) -> (String, String, String) {
+        let piece = item.pieceID.flatMap { id in Course.scores[id] ?? model.courseImports.first { $0.id == id } }
+        let title = piece.map { tr($0.title) } ?? ""
+        switch item {
+        case let .troubleBar(_, bar):
+            return ("scope", title, L("Ô nhịp \(piece?.barNumber(bar) ?? bar + 1) hay sai. Tập riêng ô này vài lượt."))
+        case let .revisit(_, days):
+            return ("clock.arrow.circlepath", title, L("\(days) ngày chưa chơi lại. Ôn một lượt cho khỏi quên."))
+        case let .polish(_, stars):
+            return ("star.leadinghalf.filled", title, stars == 1 ? L("Đang có 1 sao. Thử Theo nhịp để có thêm sao.")
+                                                                 : L("Đang có 2 sao. Chơi đủ tốc độ để có 3 sao."))
+        case let .nextLesson(id):
+            let lesson = lessons.first { $0.id == id }
+            return ("arrow.right.circle.fill", L("Bài \(lesson?.number ?? 0): \(lesson?.title ?? "")"), L("Bài tiếp theo của bạn."))
         }
     }
 
@@ -197,6 +282,7 @@ private struct CourseLessonView: View {
     let lesson: CourseLesson
     let back: () -> Void
     let open: (Score) -> Void
+    let sightRead: () -> Void
 
     var body: some View {
         ScrollView {
@@ -226,6 +312,7 @@ private struct CourseLessonView: View {
                 }
                 Text(L("Bài tập")).font(.title2.bold())
                 ForEach(lesson.pieces) { piece in row(piece) }
+                sightRow
             }
             .padding(24)
         }
@@ -262,6 +349,25 @@ private struct CourseLessonView: View {
         case let .score(score):
             score.recorded(bpm: score.bpm)
         }
+    }
+
+    /// A new piece each time, made from what has been learnt so far.
+    private var sightRow: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "eye.fill")
+                .font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(Palette.sky.gradient, in: RoundedRectangle(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(L("Đọc nhạc nhanh")).font(.headline)
+                Text(L("Mỗi lần một bài mới chỉ dùng những gì bạn đã học. Nhìn qua một lượt rồi chơi luôn."))
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button(L("Thử"), systemImage: "sparkles", action: sightRead)
+                .buttonStyle(PillButtonStyle(palette: .sky))
+        }
+        .card(padding: 12, radius: 18)
     }
 
     private func row(_ piece: Score) -> some View {
@@ -323,14 +429,22 @@ struct ScorePlayer: View {
     @State private var hintBeat = 0.0
     @State private var earned: Int?
     @State private var run: Task<Void, Never>?
+    /// What was played in the last run in time, to listen back to.
+    @State private var lastTake: [RecordedNote] = []
 
     private enum Phase { case ready, counting, playing, done }
 
-    init(score: Score, back: @escaping () -> Void, next: (() -> Void)?) {
+    init(score: Score, back: @escaping () -> Void, next: (() -> Void)?, focusBar: Int? = nil) {
         self.score = score
         self.back = back
         self.next = next
         _lastBar = State(initialValue: max(score.bars - 1, 0))
+        if let bar = focusBar, bar < score.bars {
+            // Straight to a trouble spot, with a bar of run-up, over and over.
+            _firstBar = State(initialValue: max(bar - 1, 0))
+            _lastBar = State(initialValue: bar)
+            _loops = State(initialValue: true)
+        }
         _practice = State(initialValue: ScorePractice(score: score, hand: .both, mode: .wait))
         guard Snapshots.showsDemo else { return }
         // Halfway through in time, with a couple of slips, so the colours can be checked.
@@ -351,6 +465,7 @@ struct ScorePlayer: View {
     private var secondsPerBeat: Double { 60 / bpm }
     private var listenID: String { "\(score.id)-demo" }
     private var accompanimentID: String { "\(score.id)-band" }
+    private var takeID: String { "\(score.id)-take" }
     private var isListening: Bool { model.playingID == listenID }
     private var isRunning: Bool { mode.isTimed && (phase == .counting || phase == .playing) }
     /// The performance keeps its secrets until the end.
@@ -364,6 +479,8 @@ struct ScorePlayer: View {
         isWhole && (hand == .both || (hand == .right && !score.hasLower) || (hand == .left && !score.hasUpper))
     }
     private var log: PieceLog? { model.data.journal[score.id] }
+    /// Sight-reading pieces are played once and forgotten: no stars, no notebook.
+    private var isSight: Bool { score.id.hasPrefix(SightReading.prefix) }
 
     var body: some View {
         VStack(spacing: 12) {
@@ -407,6 +524,15 @@ struct ScorePlayer: View {
                 Text(status).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer()
+            if isSight, let next {
+                Button(L("Bài khác"), systemImage: "sparkles") { next() }
+            }
+            if !isSight { journalAndStars }
+        }
+    }
+
+    private var journalAndStars: some View {
+        HStack(spacing: 14) {
             Button(L("Sổ liên lạc"), systemImage: "book.closed") { showsJournal.toggle() }
                 .popover(isPresented: $showsJournal, arrowEdge: .bottom) {
                     JournalPage(score: score, log: log) { bar in
@@ -489,7 +615,7 @@ struct ScorePlayer: View {
 
     private func result(_ stars: Int) -> some View {
         VStack(spacing: 12) {
-            if countsForStars { StarRow(count: stars, size: 40) }
+            if countsForStars, !isSight { StarRow(count: stars, size: 40) }
             Text(resultTitle(stars)).font(.title2.bold())
             Text(resultDetail(stars)).foregroundStyle(.secondary).multilineTextAlignment(.center)
             ForEach(Array((log?.advice ?? []).prefix(2).enumerated()), id: \.offset) { _, advice in
@@ -500,11 +626,21 @@ struct ScorePlayer: View {
                 Text(L("Lặp lại sau giây lát…")).font(.callout).foregroundStyle(.secondary)
             }
             HStack(spacing: 12) {
+                if !lastTake.isEmpty {
+                    let isPlaying = model.playingID == takeID
+                    Button(isPlaying ? L("Dừng") : L("Nghe lại bạn chơi"), systemImage: isPlaying ? "stop.fill" : "ear") {
+                        if isPlaying { model.stopPlayback() } else { model.play(lastTake, id: takeID) }
+                    }
+                    .help(L("Nghe lại đúng những gì bạn vừa chơi, như một bản thu âm."))
+                }
                 Button(L("Chơi lại"), systemImage: "arrow.counterclockwise") { mode.isTimed ? startTimed() : reset() }
                 if mode == .wait {
                     Button(L("Thử theo nhịp"), systemImage: "metronome") { mode = .timed }
                 }
-                if let next, stars > 0, countsForStars {
+                if isSight, let next {
+                    Button(L("Bài khác"), systemImage: "sparkles") { next() }
+                        .buttonStyle(PillButtonStyle(palette: Screen.course.palette))
+                } else if let next, stars > 0, countsForStars {
                     Button(L("Bài tiếp theo"), systemImage: "arrow.right") { next() }
                         .buttonStyle(PillButtonStyle(palette: Screen.course.palette))
                 }
@@ -533,6 +669,10 @@ struct ScorePlayer: View {
             lines.append(L("Đúng \(percent(practice.accuracy)) nốt, đúng nhịp \(percent(practice.timing)), \(practice.wrong) phím thừa."))
         } else if practice.wrong > 0 {
             lines.append(L("Nhấn nhầm \(practice.wrong) lần."))
+        }
+        if isSight {
+            lines.append(L("Bài đọc nhanh không tính sao. Bấm Bài khác để đọc tiếp."))
+            return lines.joined(separator: "\n")
         }
         if !isWhole {
             lines.append(L("Tập theo đoạn chưa tính sao. Chơi cả bài để nhận sao."))
@@ -624,9 +764,11 @@ struct ScorePlayer: View {
     }
 
     private func stop() {
+        // A run stopped halfway is not kept.
+        if run != nil, mode.isTimed { _ = model.finishTake() }
         run?.cancel()
         run = nil
-        if [accompanimentID, listenID].contains(model.playingID) { model.stopPlayback() }
+        if [accompanimentID, listenID, takeID].contains(model.playingID) { model.stopPlayback() }
     }
 
     private func startTimed() {
@@ -636,6 +778,8 @@ struct ScorePlayer: View {
         let from = sectionStart, to = sectionEnd
         let band = score.accompaniment(bpm: bpm, for: hand, from: from, to: to)
         begin = AppModel.now + 0.3 + (Double(countIn) - from) * spb
+        lastTake = []
+        model.startTake(at: begin + from * spb)
         phase = .counting
         run = Task {
             // Quarter-beat steps: clicks on the beats, missed notes checked in between.
@@ -649,9 +793,9 @@ struct ScorePlayer: View {
                     phase = .playing
                     if !band.isEmpty { model.play(band, id: accompanimentID) }
                 }
-                if step % 4 == 0, beat < to, beat < from || metronome {
-                    let accent = beat < from ? (step - first) % (countIn * 4) == 0 : score.barLines.contains(beat)
-                    model.click(accent: accent)
+                // Clicks on each felt beat: quarters, or dotted quarters in 6/8.
+                if score.isPulse(beat), beat < to, beat < from || metronome {
+                    model.click(accent: score.isDownbeat(beat))
                 }
                 hintBeat = beat
                 practice.expire(atBeat: beat)
@@ -663,12 +807,13 @@ struct ScorePlayer: View {
     }
 
     private func finish() {
+        if mode.isTimed { lastTake = model.finishTake() }
         let stars = countsForStars ? practice.stars(tempo: tempo) : 0
         earned = stars
         phase = .done
         run = nil
-        model.log(practice, score: score, tempo: tempo, hand: hand, isSection: !isWhole, stars: stars)
-        if stars > 0 {
+        if !isSight { model.log(practice, score: score, tempo: tempo, hand: hand, isSection: !isWhole, stars: stars) }
+        if stars > 0, !isSight {
             model.saveStars(stars, for: score.id)
             model.complete(score.id)
         }

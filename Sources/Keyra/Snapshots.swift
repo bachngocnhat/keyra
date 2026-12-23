@@ -67,6 +67,17 @@ enum Snapshots {
             return
         }
 
+        if coursePage == "pdf" {
+            // `KEYRA_COURSE=pdf` writes the notebook and the certificate as PDF files, as saving them would.
+            let pieces = Course.lessons.flatMap(\.pieces).filter { model.data.journal[$0.id] != nil }
+            writePDF(notebookPages(pieces: pieces, journal: model.data.journal, stars: model.data.stars), to: folder.appending(path: "notebook.pdf"))
+            let lessons = Course.lessons
+            writePDF([AnyView(CertificatePage(name: "Keyra", stars: 87, total: lessons.flatMap(\.pieces).count * 3, lessons: lessons.count,
+                                              date: .now, scale: 1))], to: folder.appending(path: "certificate.pdf"))
+            NSApp.terminate(nil)
+            return
+        }
+
         let size = NSSize(width: 1280, height: 820)
         let window = OffscreenWindow(contentRect: NSRect(origin: .zero, size: size),
                               styleMask: [.titled, .closable, .resizable, .miniaturizable, .fullSizeContentView],

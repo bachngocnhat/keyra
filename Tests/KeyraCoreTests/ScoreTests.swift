@@ -39,12 +39,12 @@ final class ScoreTests: XCTestCase {
     }
 
     func testEveryCoursePieceReads() throws {
-        let scores = try Course.makeScores() + Course.makeSecondScores()
+        let scores = try Course.makeScores() + Course.makeSecondScores() + Course.makeThirdScores()
         XCTAssertEqual(Set(scores.map(\.id)).count, scores.count)
         let lessons = Course.lessons
-        XCTAssertEqual(lessons.count, 30)
-        XCTAssertEqual(lessons.map(\.number), Array(1...30))
-        XCTAssertEqual(Set(lessons.map(\.id)).count, 30)
+        XCTAssertEqual(lessons.count, 40)
+        XCTAssertEqual(lessons.map(\.number), Array(1...40))
+        XCTAssertEqual(Set(lessons.map(\.id)).count, 40)
         for lesson in lessons {
             XCTAssertFalse(lesson.pieces.isEmpty)
             for piece in lesson.pieces {
@@ -117,6 +117,36 @@ final class ScoreTests: XCTestCase {
 }
 
 final class ScoreNotationTests: XCTestCase {
+    func testCompoundMeterCountsDottedQuarters() throws {
+        let score = try Score(id: "six", title: "", meter: (6, 8), pickup: 0.5,
+                              upper: "c4e | e4q g4e c5q. | g4q. e4q")
+        XCTAssertEqual(score.beatsPerBar, 3)
+        XCTAssertTrue(score.isCompound)
+        XCTAssertEqual(score.pulsesPerBar, 2)
+        XCTAssertEqual(score.barLines, [0, 0.5, 3.5, 6])
+        // The upbeat is the last eighth of its bar: clicks fall on 0.5 and 2, not on 0.
+        XCTAssertFalse(score.isPulse(0))
+        XCTAssertTrue(score.isPulse(0.5))
+        XCTAssertTrue(score.isPulse(2))
+        XCTAssertFalse(score.isPulse(1.5))
+        XCTAssertTrue(score.isDownbeat(0.5))
+        XCTAssertTrue(score.isDownbeat(-2.5))
+        XCTAssertThrowsError(try Score(id: "five", title: "", meter: (5, 8), upper: "c4q. d4q"))
+    }
+
+    func testPedalSustainsAndAccentsAreLouder() throws {
+        let score = try Score(id: "ped", title: "", bpm: 60, upper: "c4q^ e4q g4h | c5w",
+                              lower: "ped c3h g3h * ped | c3w")
+        XCTAssertEqual(score.pedals, [Score.Pedal(from: 0, to: 4), Score.Pedal(from: 4, to: 8)])
+        let sounds = score.recorded(bpm: 60)
+        let low = try XCTUnwrap(sounds.first { $0.note == 48 })
+        XCTAssertEqual(low.duration, 4 * 0.98, accuracy: 0.01)
+        let accented = try XCTUnwrap(sounds.first { $0.note == 60 })
+        let plain = try XCTUnwrap(sounds.first { $0.note == 64 })
+        XCTAssertGreaterThan(accented.velocity, plain.velocity)
+        XCTAssertTrue(score.notes.first { $0.pitch == 60 }?.isAccented == true)
+    }
+
     func testKeySignatureHidesItsOwnAccidentals() throws {
         // G major: F sharp is in the key; an F natural later in the bar needs a natural sign.
         let score = try Score(id: "g", title: "", key: 1, upper: "g4q f#4q f4q f4q | f#4w")

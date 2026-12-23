@@ -35,7 +35,7 @@ Cắm đàn MIDI qua USB, app tự nhận. Đèn trên thân đàn và nút trê
 
 ## Khóa học piano
 
-Mục **Khóa học piano** (đầu nhóm Luyện tập) là một khóa cho người mới bắt đầu do Keyra tự soạn, đi theo trình tự của các giáo trình piano cổ điển kiểu Pháp: mỗi bài chỉ thêm một ý mới. Khóa có 30 bài, mỗi bài gồm một trang lý thuyết (có hình bàn tay hoặc vài ô nhịp, nút "Nghe ví dụ") và 2 bài tập, tổng cộng 60 bản nhạc. Ngoài bài tập tự viết còn có các bài dân ca và nhạc đã hết bản quyền, do Keyra tự soạn lại cho dễ chơi: Au clair de la lune, Frère Jacques, Khúc hoan ca (Beethoven), Jingle Bells, Mary Had a Little Lamb, When the Saints Go Marching In, Hänschen klein, Für Elise (rút gọn), London Bridge, Amazing Grace, Joy to the World, Twinkle Twinkle, Oh! Susanna, Largo (Dvořák), Greensleeves, Old MacDonald, Minuet in G (Petzold).
+Mục **Khóa học piano** (đầu nhóm Luyện tập) là một khóa cho người mới bắt đầu do Keyra tự soạn, đi theo trình tự của các giáo trình piano cổ điển kiểu Pháp: mỗi bài chỉ thêm một ý mới. Khóa có 40 bài, mỗi bài gồm một trang lý thuyết (có hình bàn tay hoặc vài ô nhịp, nút "Nghe ví dụ") và 2 bài tập, tổng cộng 80 bản nhạc. Ngoài bài tập tự viết còn có các bài dân ca và nhạc đã hết bản quyền, do Keyra tự soạn lại cho dễ chơi: Au clair de la lune, Frère Jacques, Khúc hoan ca (Beethoven), Jingle Bells, Mary Had a Little Lamb, When the Saints Go Marching In, Hänschen klein, Für Elise (rút gọn), London Bridge, Amazing Grace, Joy to the World, Twinkle Twinkle, Oh! Susanna, Largo (Dvořák), Greensleeves, Old MacDonald, Minuet in G (Petzold), Row Row Row Your Boat, Go Tell Aunt Rhody, God Rest Ye Merry Gentlemen, chủ đề giao hưởng "Bất ngờ" (Haydn), Musette in D (Bach), Sonatina op. 36 số 1 (Clementi), La candeur (Burgmüller), Melodie (Schumann), chủ đề Sonata K. 331 (Mozart) và Gymnopédie số 1 (Satie).
 
 1. Ngồi đẹp, tay tròn: tư thế, số ngón, Đô giữa
 2. Đô, Rê, Mi
@@ -67,20 +67,34 @@ Mục **Khóa học piano** (đầu nhóm Luyện tập) là một khóa cho ng�
 28. Hai tay độc lập
 29. Canon
 30. Buổi biểu diễn nhỏ: Minuet in G
+31. Nhịp 6/8
+32. Rê trưởng
+33. Mi thứ
+34. Pedal ngân
+35. Nốt nhấn
+36. Bach và cuốn sổ của Anna Magdalena
+37. Clementi và sonatina
+38. Burgmüller: Sự trong sáng
+39. Schumann và nhạc lãng mạn
+40. Buổi hòa nhạc tốt nghiệp: Mozart và Satie
 
 Khi tập một bản nhạc:
 
-- **Khuông nhạc đầy đủ:** ô nhịp có đánh số, số chỉ nhịp, hóa biểu, dấu hóa bất thường, nhịp lấy đà, độ dài nốt đến móc kép, dấu lặng, dấu nối, số ngón, lời bài hát, sắc thái và dấu to dần, nhỏ dần (phần nghe mẫu cũng to nhỏ theo); nốt đúng chuyển xanh, nốt lỡ chuyển đỏ, trang tự lật theo vạch chạy
+- **Khuông nhạc đầy đủ:** ô nhịp có đánh số, số chỉ nhịp, hóa biểu, dấu hóa bất thường, nhịp lấy đà, nhịp 6/8 (máy đếm nhịp gõ 2 phách chấm mỗi ô), độ dài nốt đến móc kép, pedal (phần nghe mẫu ngân theo pedal), dấu nhấn, dấu lặng, dấu nối, số ngón, lời bài hát, sắc thái và dấu to dần, nhỏ dần (phần nghe mẫu cũng to nhỏ theo); nốt đúng chuyển xanh, nốt lỡ chuyển đỏ, trang tự lật theo vạch chạy
 - **Nghe mẫu:** app chơi cả bài hoặc một tay, phím sáng lên và vạch chạy theo nhạc
 - **Gợi ý:** phím cần nhấn được viền trên đàn kèm số ngón; bật "Hiện tên nốt" để thấy tên nốt dưới mỗi nốt
 - **Chờ từng nốt:** app chờ bạn nhấn đúng mới đi tiếp; khi tập một tay, app chơi tay kia sau mỗi phách bạn nhấn xong
 - **Theo nhịp:** đếm vào một ô nhịp, máy đếm nhịp gõ theo, chỉnh tốc độ từ 40% đến 120%; khi tập một tay, app chơi tay kia và phần đệm
 - **Biểu diễn:** chơi một lèo như trên sân khấu, không có gợi ý hay màu đúng sai, chấm điểm ở cuối bài
 - **Tập theo đoạn:** chọn từ ô nhịp nào đến ô nhịp nào, bật "Lặp lại" để app tự chơi lại đoạn đó
-- **Sổ liên lạc:** mỗi bản nhạc lưu các lượt chơi gần đây, có biểu đồ độ chính xác, những ô nhịp hay sai (được tô màu trên khuông) và lời khuyên như "bạn hay vội ở ô nhịp 3"; bấm vào một ô nhịp hay sai là tập riêng đoạn đó. Nút "Sổ liên lạc" ở trang khóa học mở sổ của mọi bản nhạc
+- **Sổ liên lạc:** mỗi bản nhạc lưu các lượt chơi gần đây, có biểu đồ độ chính xác, những ô nhịp hay sai (được tô màu trên khuông) và lời khuyên như "bạn hay vội ở ô nhịp 3"; bấm vào một ô nhịp hay sai là tập riêng đoạn đó. Nút "Sổ liên lạc" ở trang khóa học mở sổ của mọi bản nhạc; nút "Xuất PDF…" lưu sổ thành file PDF khổ A4 để in hoặc gửi giáo viên
+- **Nghe lại bạn chơi:** sau mỗi lượt Theo nhịp hoặc Biểu diễn, nút "Nghe lại bạn chơi" phát lại đúng những gì bạn vừa chơi (kể cả pedal), như một bản thu âm
+- **Hôm nay nên tập:** đầu trang khóa học gợi ý tối đa 3 việc từ sổ liên lạc: ô nhịp hay sai (bấm vào là tập riêng ô đó, tự lặp lại), bài có sao nhưng đã 7 ngày chưa chơi, bài còn thiếu sao, và bài tiếp theo
+- **Đọc nhạc nhanh:** cuối mỗi trang bài học, nút "Thử" tạo một bài 4 ô nhịp mới chỉ dùng thế tay, hóa biểu, số chỉ nhịp và độ dài nốt đã học đến bài đó; "Bài khác" để đọc tiếp. Bài đọc nhanh không tính sao và không ghi vào sổ
+- **Chứng nhận:** khi mọi bài tập đều có ít nhất một sao, nút "Chứng nhận" hiện ở đầu trang khóa học; điền tên rồi "Lưu PDF…"
 - **Sao:** Chờ từng nốt cho 1 sao; Theo nhịp cho đến 2 sao, và 3 sao khi chơi đủ 100% tốc độ, gần như không sai. Tập một tay của bài hai tay thì chưa tính sao. Bài sau mở khi mọi bài tập của bài trước có ít nhất 1 sao. Tập theo đoạn thì chưa tính sao
 
-**Bản nhạc của bạn (MusicXML):** ở cuối trang khóa học, bấm "Nhập MusicXML…" để mở file `.musicxml`, `.xml` hoặc `.mxl` (ví dụ xuất từ MuseScore) và tập như mọi bài khác, có sao và sổ liên lạc. File được chép vào thư mục dữ liệu của Keyra trên máy bạn, không gửi đi đâu. App đọc được bản piano hai khuông hoặc hai phần (tay phải, tay trái), hóa biểu, nhịp lấy đà, dấu nối, dấu luyến, staccato, số ngón, sắc thái và lời bài hát (lời thứ nhất); nốt hoa mỹ được bỏ qua, nhịp có nửa phách lẻ như 5/8 hay 7/8 chưa hỗ trợ
+**Bản nhạc của bạn (MusicXML):** ở cuối trang khóa học, bấm "Nhập MusicXML…" để mở file `.musicxml`, `.xml` hoặc `.mxl` (ví dụ xuất từ MuseScore) và tập như mọi bài khác, có sao và sổ liên lạc. File được chép vào thư mục dữ liệu của Keyra trên máy bạn, không gửi đi đâu. App đọc được bản piano hai khuông hoặc hai phần (tay phải, tay trái), hóa biểu, nhịp lấy đà, nhịp 6/8, dấu nối, dấu luyến, staccato, dấu nhấn, số ngón, sắc thái, pedal và lời bài hát (lời thứ nhất); nốt hoa mỹ được bỏ qua, nhịp có nửa phách lẻ như 5/8 hay 7/8 chưa hỗ trợ
 
 ## Tiếng đàn từ plug-in (Audio Unit)
 
@@ -111,7 +125,7 @@ App có 11 ngôn ngữ: Tiếng Việt, English, 简体中文, Español, हि�
 
 - Mỗi màn hình có một cặp màu, một dòng giới thiệu và một hình minh họa riêng, khai báo trong `Views/Theme.swift`
 - Hình minh họa, chú chim Nốt, bàn tay ở màn hình hợp âm và các hình vẽ nhỏ trên nền đều vẽ bằng code (`Views/Artwork.swift`, `Views/HarmonyViews.swift`), không cần file ảnh
-- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm, `KEYRA_LANGUAGE=ja` để chụp bằng một ngôn ngữ khác (không đổi lựa chọn đã lưu), `KEYRA_SNAPSHOT_DEMO=1` để bốn game mới mở sẵn giữa ván, `KEYRA_SCREENS=plugins` để chụp cửa sổ hướng dẫn plug-in, `KEYRA_SCREENS=course KEYRA_COURSE=course-3` (một bài) hoặc `KEYRA_COURSE=course-3a` (một bản nhạc) để chụp khóa học, `KEYRA_COURSE=notebook` để chụp sổ liên lạc, `KEYRA_IMPORT=/đường/dẫn.musicxml KEYRA_COURSE=import-sample` để chụp một bản MusicXML (không lưu vào dữ liệu thật)
+- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm, `KEYRA_LANGUAGE=ja` để chụp bằng một ngôn ngữ khác (không đổi lựa chọn đã lưu), `KEYRA_SNAPSHOT_DEMO=1` để bốn game mới mở sẵn giữa ván, `KEYRA_SCREENS=plugins` để chụp cửa sổ hướng dẫn plug-in, `KEYRA_SCREENS=course KEYRA_COURSE=course-3` (một bài) hoặc `KEYRA_COURSE=course-3a` (một bản nhạc) để chụp khóa học, `KEYRA_COURSE=notebook` để chụp sổ liên lạc, `KEYRA_COURSE=certificate` để chụp chứng nhận, `KEYRA_COURSE=sight-12` để chụp một bài đọc nhanh của bài 12, `KEYRA_COURSE=pdf` để ghi `notebook.pdf` và `certificate.pdf` mẫu vào thư mục chụp, `KEYRA_IMPORT=/đường/dẫn.musicxml KEYRA_COURSE=import-sample` để chụp một bản MusicXML (không lưu vào dữ liệu thật)
 
 ## Cấu trúc
 

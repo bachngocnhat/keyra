@@ -5,13 +5,16 @@
 /// - pitch `c4`, `f#3`, `bb4` (middle C is `c4`), or `r` for a rest; several pitches joined by `+` sound together
 /// - length `w` whole, `h` half, `q` quarter, `e` eighth, with `.` for a dotted note
 /// - then any of: `'3` finger (one digit per pitch in a chord), `~` tied to the next note, `!` staccato,
-///   `(` slur starts, `)` slur ends
+///   `^` accent, `(` slur starts, `)` slur ends
 /// - a dynamic on its own (`pp p mp mf f ff`) applies to the note after it
 /// - `<` or `>` on its own starts a crescendo or diminuendo at the next note; `/`, the next dynamic or the end closes it
+/// - `ped` on its own presses the sustain pedal at the next note; `*` lets it up at the next note (or the end),
+///   so `* ped` changes the pedal
 ///
 /// `key` is the key signature: sharps above zero, flats below. Pitches are always written as they sound
 /// (`f#4` in G major), and the drawing leaves out what the key signature already says.
 /// `pickup` is the length of an upbeat bar before the first full bar; the last bar may then be short by as much.
+/// `meter` sets a time signature other than `beats`/4, such as 6/8; lengths are still counted in quarter notes.
 public struct Score: Identifiable, Equatable, Sendable {
     public enum Staff: Int, Sendable { case upper, lower }
 
@@ -28,6 +31,8 @@ public struct Score: Identifiable, Equatable, Sendable {
         /// Continues the sound of the tied note before it, so it is not played again.
         public internal(set) var isTiedFromPrevious = false
         public let isStaccato: Bool
+        /// Played a little louder, marked `>`.
+        public let isAccented: Bool
         /// Line or space counted in letter names, C0 = 7: tells F♯ from G♭. nil for a rest.
         public let step: Int?
         /// -1 flat, 0 natural, 1 sharp, as spelled.
@@ -35,7 +40,7 @@ public struct Score: Identifiable, Equatable, Sendable {
 
         public init(pitch: Int?, start: Double, length: Double, staff: Staff, finger: Int? = nil, isDotted: Bool = false,
                     tiedToNext: Bool = false, isTiedFromPrevious: Bool = false, isStaccato: Bool = false,
-                    step: Int? = nil, alter: Int? = nil) {
+                    isAccented: Bool = false, step: Int? = nil, alter: Int? = nil) {
             self.pitch = pitch
             self.start = start
             self.length = length
@@ -45,6 +50,7 @@ public struct Score: Identifiable, Equatable, Sendable {
             self.tiedToNext = tiedToNext
             self.isTiedFromPrevious = isTiedFromPrevious
             self.isStaccato = isStaccato
+            self.isAccented = isAccented
             if let pitch, step == nil {
                 // Spelled with sharps unless told otherwise.
                 let letters = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6]
@@ -89,6 +95,14 @@ public struct Score: Identifiable, Equatable, Sendable {
         }
     }
 
+    /// The sustain pedal held down from one beat to another.
+    public struct Pedal: Equatable, Sendable {
+        public let from: Double
+        public let to: Double
+
+        public init(from: Double, to: Double) { self.from = from; self.to = to }
+    }
+
     public enum ParseError: Error, Equatable, CustomStringConvertible {
         case badToken(String)
         case barLength(staff: Staff, bar: Int, beats: Double)
@@ -120,6 +134,7 @@ public struct Score: Identifiable, Equatable, Sendable {
     public private(set) var marks: [Mark] = []
     public private(set) var slurs: [Slur] = []
     public private(set) var hairpins: [Hairpin] = []
+    public private(set) var pedals: [Pedal] = []
     /// Syllables under the upper staff, by beat.
     public private(set) var lyrics: [Double: String] = [:]
     /// Played by the app alongside the learner, like a teacher's part; never graded.
@@ -131,13 +146,13 @@ public struct Score: Identifiable, Equatable, Sendable {
     public static func == (a: Score, b: Score) -> Bool {
         a.id == b.id && a.title == b.title && a.beatsPerBar == b.beatsPerBar && a.meter == b.meter && a.key == b.key
             && a.bpm == b.bpm && a.notes == b.notes && a.marks == b.marks && a.slurs == b.slurs && a.hairpins == b.hairpins
-            && a.lyrics == b.lyrics && a.teacher == b.teacher && a.barLines == b.barLines
+            && a.pedals == b.pedals && a.lyrics == b.lyrics && a.teacher == b.teacher && a.barLines == b.barLines
     }
 
     /// For scores read from elsewhere, such as MusicXML.
     public init(id: String, title: String, detail: String = "", beats: Int, meter: (top: Int, bottom: Int)? = nil, key: Int = 0,
                 bpm: Double, notes: [Note], marks: [Mark] = [], slurs: [Slur] = [], hairpins: [Hairpin] = [],
-                lyrics: [Double: String] = [:], barLines: [Double]) {
+                pedals: [Pedal] = [], lyrics: [Double: String] = [:], barLines: [Double]) {
         self.id = id
         self.title = title
         self.detail = detail
@@ -149,17 +164,25 @@ public struct Score: Identifiable, Equatable, Sendable {
         self.marks = marks
         self.slurs = slurs
         self.hairpins = hairpins
+        self.pedals = pedals
         self.lyrics = lyrics
         self.barLines = barLines
     }
 
-    public init(id: String, title: String, detail: String = "", beats: Int = 4, key: Int = 0, pickup: Double = 0, bpm: Double = 80,
+    public init(id: String, title: String, detail: String = "", beats: Int = 4, meter: (top: Int, bottom: Int)? = nil, key: Int = 0,
+                pickup: Double = 0, bpm: Double = 80,
                 upper: String? = nil, lower: String? = nil, lyrics: String? = nil, teacher: String? = nil) throws {
+        var beats = beats
+        if let meter {
+            let quarters = Double(meter.top) * 4 / Double(meter.bottom)
+            guard quarters == quarters.rounded(), quarters > 0 else { throw ParseError.unsupported("\(meter.top)/\(meter.bottom)") }
+            beats = Int(quarters)
+        }
         self.id = id
         self.title = title
         self.detail = detail
         beatsPerBar = beats
-        meter = (beats, 4)
+        self.meter = meter ?? (beats, 4)
         self.key = key
         self.bpm = bpm
         var lines: [Double]?
@@ -172,6 +195,7 @@ public struct Score: Identifiable, Equatable, Sendable {
             marks += part.marks
             slurs += part.slurs
             hairpins += part.hairpins
+            pedals += part.pedals
         }
         if let teacher {
             let part = try Self.parse(teacher, staff: .lower, beatsPerBar: Double(beats), pickup: pickup)
@@ -191,6 +215,24 @@ public struct Score: Identifiable, Equatable, Sendable {
 
     public var hasUpper: Bool { notes.contains { $0.staff == .upper } }
     public var hasLower: Bool { notes.contains { $0.staff == .lower } }
+    /// True for 6/8, 9/8 and 12/8, felt in dotted quarters.
+    public var isCompound: Bool { meter.bottom == 8 && meter.top % 3 == 0 && meter.top > 3 }
+    /// Length of one felt beat in quarter notes: a dotted quarter in compound time.
+    public var pulse: Double { isCompound ? 1.5 : 1 }
+    /// Felt beats in a full bar, as a conductor would count them.
+    public var pulsesPerBar: Int { Int((Double(beatsPerBar) / pulse).rounded()) }
+    /// Where a full bar would begin before the first bar line, so an upbeat is counted from the end of its bar.
+    public var meterOrigin: Double { hasPickup ? barLines[1] - Double(beatsPerBar) : 0 }
+    /// True when a felt beat falls on `beat`, also before the piece starts, for clicks and the count-in.
+    public func isPulse(_ beat: Double) -> Bool {
+        let count = (beat - meterOrigin) / pulse
+        return abs(count - count.rounded()) < 0.001
+    }
+    /// True on the first beat of a bar, also before the piece starts.
+    public func isDownbeat(_ beat: Double) -> Bool {
+        let count = (beat - meterOrigin) / Double(beatsPerBar)
+        return abs(count - count.rounded()) < 0.001
+    }
     public var length: Double { barLines.last ?? 0 }
     /// True when the piece starts with an upbeat.
     public var hasPickup: Bool { barLines.count > 1 && barLines[1] < Double(beatsPerBar) - 0.001 }
@@ -252,6 +294,7 @@ public struct Score: Identifiable, Equatable, Sendable {
                 level += (target - level) * share
             }
             if note.staff == .lower, !staffMarks.isEmpty { level -= 8 }
+            if note.isAccented { level += 14 }
             result[index] = Int(min(max(level, 20), 120).rounded())
         }
         return result
@@ -295,8 +338,13 @@ public struct Score: Identifiable, Equatable, Sendable {
                     next = following
                 }
                 let held = note.isStaccato ? 0.45 : 0.95
+                var duration = length * beat * held
+                // The pedal keeps the string sounding until it is let up.
+                if let pedal = pedals.first(where: { $0.from <= note.start + 0.0001 && note.start < $0.to - 0.0001 }) {
+                    duration = max(duration, (pedal.to - note.start) * beat * 0.98)
+                }
                 return RecordedNote(note: pitch, velocity: loudness[index] ?? (note.staff == .upper ? 84 : 70), start: (note.start - from) * beat,
-                                    duration: length * beat * held)
+                                    duration: duration)
             }
         }
         return sounds(notes, loudness: loudness, keep: keep) + (withTeacher ? sounds(teacher, loudness: [:], keep: { _ in true }).map {
@@ -313,6 +361,7 @@ public struct Score: Identifiable, Equatable, Sendable {
         var marks: [Mark] = []
         var slurs: [Slur] = []
         var hairpins: [Hairpin] = []
+        var pedals: [Pedal] = []
         var barLines: [Double] = [0]
     }
 
@@ -327,6 +376,8 @@ public struct Score: Identifiable, Equatable, Sendable {
         var slurFrom: Double?
         var wedge: (from: Double?, isCrescendo: Bool)?
         var tiedPitches: Set<Int> = []
+        var pedalFrom: Double?
+        var pedalDown = false, pedalUp = false
         func closeWedge() {
             if let open = wedge, let from = open.from, time > from {
                 part.hairpins.append(Hairpin(staff: staff, from: from, to: time, isCrescendo: open.isCrescendo))
@@ -362,7 +413,18 @@ public struct Score: Identifiable, Equatable, Sendable {
                 closeWedge()
                 continue
             }
+            if token == "ped" { pedalDown = true; continue }
+            if token == "*" { pedalUp = true; continue }
             let parsed = try parseNote(token)
+            if pedalUp {
+                if let from = pedalFrom, time > from { part.pedals.append(Pedal(from: from, to: time)) }
+                pedalFrom = nil
+                pedalUp = false
+            }
+            if pedalDown {
+                pedalFrom = time
+                pedalDown = false
+            }
             if let mark = pendingMark {
                 part.marks.append(Mark(start: time, staff: staff, text: mark))
                 pendingMark = nil
@@ -381,7 +443,8 @@ public struct Score: Identifiable, Equatable, Sendable {
                 part.notes.append(Note(pitch: pitch, start: time, length: parsed.length, staff: staff,
                                        finger: parsed.fingers[safe: index], isDotted: parsed.isDotted,
                                        tiedToNext: parsed.isTied, isTiedFromPrevious: isTiedFromPrevious,
-                                       isStaccato: parsed.isStaccato, step: spelled?.1, alter: spelled?.2 ?? 0))
+                                       isStaccato: parsed.isStaccato, isAccented: parsed.isAccented,
+                                       step: spelled?.1, alter: spelled?.2 ?? 0))
                 if let pitch, parsed.isTied { nowTied.insert(pitch) }
             }
             tiedPitches = nowTied
@@ -390,6 +453,7 @@ public struct Score: Identifiable, Equatable, Sendable {
         // The last bar may end without a bar line.
         if time > barStart + 0.001 { try closeBar(isLast: true) }
         closeWedge()
+        if let from = pedalFrom, time > from { part.pedals.append(Pedal(from: from, to: time)) }
         return part
     }
 
@@ -401,6 +465,7 @@ public struct Score: Identifiable, Equatable, Sendable {
         var fingers: [Int] = []
         var isTied = false
         var isStaccato = false
+        var isAccented = false
         var opensSlur = false
         var closesSlur = false
     }
@@ -443,6 +508,7 @@ public struct Score: Identifiable, Equatable, Sendable {
                 guard !result.fingers.isEmpty else { throw ParseError.badToken(token) }
             case "~": result.isTied = true
             case "!": result.isStaccato = true
+            case "^": result.isAccented = true
             case "(": result.opensSlur = true
             case ")": result.closesSlur = true
             default: throw ParseError.badToken(token)

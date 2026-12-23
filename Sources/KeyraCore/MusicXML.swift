@@ -4,7 +4,7 @@ import FoundationXML
 #endif
 
 /// Reads a piano score saved as MusicXML (for example from MuseScore) into a `Score`, keeping bars,
-/// lengths, ties, slurs, staccato, fingers, dynamics, wedges, lyrics, key and time signature.
+/// lengths, ties, slurs, staccato, accents, fingers, dynamics, wedges, the sustain pedal, lyrics, key and time signature.
 /// The first two staves become the right and left hand.
 public enum MusicXML {
     public enum ReadError: Error, Equatable, CustomStringConvertible {
@@ -50,7 +50,7 @@ public enum MusicXML {
             reader.notes = reader.notes.map { note in
                 Score.Note(pitch: note.pitch, start: note.start, length: note.length, staff: .lower, finger: note.finger,
                            isDotted: note.isDotted, tiedToNext: note.tiedToNext, isTiedFromPrevious: note.isTiedFromPrevious,
-                           isStaccato: note.isStaccato, step: note.step, alter: note.alter)
+                           isStaccato: note.isStaccato, isAccented: note.isAccented, step: note.step, alter: note.alter)
             }
             reader.marks = reader.marks.map { Score.Mark(start: $0.start, staff: .lower, text: $0.text) }
             reader.slurs = reader.slurs.map { Score.Slur(staff: .lower, from: $0.from, to: $0.to) }
@@ -63,7 +63,7 @@ public enum MusicXML {
         guard quarterBeats == quarterBeats.rounded(), quarterBeats >= 1 else { throw ReadError.unsupported("\(top)/\(bottom)") }
         return Score(id: id, title: title, detail: composer, beats: Int(quarterBeats), meter: (top, bottom), key: reader.key,
                      bpm: reader.bpm ?? 80, notes: reader.notes, marks: reader.marks, slurs: reader.slurs,
-                     hairpins: reader.hairpins, lyrics: reader.lyrics, barLines: reader.barLines)
+                     hairpins: reader.hairpins, pedals: reader.pedals, lyrics: reader.lyrics, barLines: reader.barLines)
     }
 
     // MARK: Walking the parts
@@ -73,6 +73,9 @@ public enum MusicXML {
         var marks: [Score.Mark] = []
         var slurs: [Score.Slur] = []
         var hairpins: [Score.Hairpin] = []
+        var pedals: [Score.Pedal] = []
+        /// Where the sustain pedal went down, while it is down.
+        var pedalFrom: Double?
         var lyrics: [Double: String] = [:]
         var barLines: [Double] = [0]
         var key = 0
@@ -135,6 +138,14 @@ public enum MusicXML {
                                     openWedges[staff] = (at, type == "crescendo")
                                 }
                             }
+                            if let pedal = kind.child("pedal"), let type = pedal.attributes["type"] {
+                                // `change` lifts and presses again at once.
+                                if ["stop", "change"].contains(type), let from = pedalFrom, at > from {
+                                    pedals.append(Score.Pedal(from: from, to: at))
+                                    pedalFrom = nil
+                                }
+                                if ["start", "change"].contains(type) { pedalFrom = at }
+                            }
                             if bpm == nil, let metronome = kind.child("metronome"), let perMinute = metronome.child("per-minute")?.number {
                                 let unit = metronome.child("beat-unit")?.text ?? "quarter"
                                 let dotted = metronome.child("beat-unit-dot") != nil
@@ -162,6 +173,7 @@ public enum MusicXML {
                             + notations.flatMap { $0.all("tied") }.compactMap { $0.attributes["type"] }
                         let finger = notations.lazy.compactMap { $0.child("technical")?.child("fingering")?.number }.first.map { Int($0) }
                         let isStaccato = notations.contains { $0.child("articulations")?.children.contains { ["staccato", "staccatissimo"].contains($0.name) } == true }
+                        let isAccented = notations.contains { $0.child("articulations")?.children.contains { ["accent", "strong-accent"].contains($0.name) } == true }
                         let isDotted = item.child("dot") != nil
                         let beginning = measureStart + start
                         var isTiedFromPrevious = false
@@ -169,7 +181,7 @@ public enum MusicXML {
                         notes.append(Score.Note(pitch: pitch, start: beginning, length: length, staff: staff,
                                                 finger: finger.flatMap { (1...5).contains($0) ? $0 : nil }, isDotted: isDotted,
                                                 tiedToNext: ties.contains("start"), isTiedFromPrevious: isTiedFromPrevious,
-                                                isStaccato: isStaccato, step: step, alter: pitch == nil ? nil : alter))
+                                                isStaccato: isStaccato, isAccented: isAccented, step: step, alter: pitch == nil ? nil : alter))
                         if let pitch {
                             if ties.contains("start") { tiedPitches[staff, default: []].insert(pitch) } else if ties.contains("stop") {
                                 tiedPitches[staff, default: []].remove(pitch)
@@ -211,6 +223,10 @@ public enum MusicXML {
             }
             for (staff, open) in openWedges where measureStart > open.0 {
                 hairpins.append(Score.Hairpin(staff: staff, from: open.0, to: measureStart, isCrescendo: open.1))
+            }
+            if let from = pedalFrom, measureStart > from {
+                pedals.append(Score.Pedal(from: from, to: measureStart))
+                pedalFrom = nil
             }
         }
 

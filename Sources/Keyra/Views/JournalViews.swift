@@ -76,6 +76,12 @@ struct NotebookView: View {
             HStack {
                 Label(L("Sổ liên lạc"), systemImage: "book.closed.fill").font(.title.bold())
                 Spacer()
+                Button(L("Xuất PDF…"), systemImage: "square.and.arrow.up") {
+                    savePDF(named: L("Sổ liên lạc Keyra"),
+                            pages: notebookPages(pieces: pieces, journal: model.data.journal, stars: model.data.stars))
+                }
+                .disabled(pieces.isEmpty)
+                .help(L("Lưu sổ liên lạc thành file PDF để in hoặc gửi cho giáo viên."))
                 Button(L("Xong")) { dismiss() }.keyboardShortcut(.defaultAction)
             }
             Text(L("Mỗi lần bạn chơi xong một bài, app ghi lại độ chính xác, ô nhịp hay sai, và bạn hay vội hay chậm."))

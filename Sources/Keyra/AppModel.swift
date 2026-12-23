@@ -95,6 +95,8 @@ final class AppModel {
     }
 
     private var held = HeldKeys()
+    /// What the player plays during a performance, for listening back.
+    @ObservationIgnored private var take: TakeRecorder?
 
     @ObservationIgnored let playback: Playback
     @ObservationIgnored private(set) var studio: Studio!
@@ -301,6 +303,7 @@ final class AppModel {
             held.press(note, from: source)
             if source == .mouse { audio.noteOn(note, velocity: velocity, by: .mouse) }
             if source == .midi, undrawnKeyTime == nil { undrawnKeyTime = time }
+            take?.handle(event, at: time)
             listeners.last?.action(PlayedNote(note: note, velocity: velocity, time: time))
             studio.record(event, at: time)
             addSpark(note)
@@ -312,10 +315,20 @@ final class AppModel {
         case let .off(note):
             if source == .mouse, held.contains(note, from: .mouse) { audio.noteOff(note, by: .mouse) }
             guard held.release(note, from: source) else { return }
+            take?.handle(event, at: time)
             studio.record(event, at: time)
         case .pedal:
-            break
+            take?.handle(event, at: time)
         }
+    }
+
+    /// Starts recording what is played from `time`, for `finishTake()`.
+    func startTake(at time: Double) { take = TakeRecorder(start: time) }
+
+    /// The notes played since `startTake`, timed from its start.
+    func finishTake() -> [RecordedNote] {
+        defer { take = nil }
+        return take?.finished(at: Self.now) ?? []
     }
 
     /// Called by the on-screen keyboard each time it draws pressed keys.

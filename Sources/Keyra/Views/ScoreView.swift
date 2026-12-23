@@ -33,6 +33,8 @@ struct ScoreView: View {
     }
     /// Extra room for note names stacked under a chord.
     private var chordRoom: Double { showsNames ? Double(largestChord { _ in true } - 1) * gap * 1.3 : 0 }
+    /// Room under the lowest staff for pedal marks.
+    private var pedalRoom: Double { score.pedals.isEmpty ? 0 : gap * 3 }
     /// Extra room for fingers stacked over or under a chord.
     private var fingerRoom: Double { Double(largestChord { $0.finger != nil } - 1) * gap * 1.35 }
 
@@ -41,9 +43,9 @@ struct ScoreView: View {
         let top = gap * 4.5 + chordRoom + fingerRoom
         let between = gap * (showsNames || !score.lyrics.isEmpty ? 10.5 : 8) + chordRoom * 2
         switch (score.hasUpper || !score.hasLower, score.hasLower) {
-        case (true, true): return (top, top + gap * 4 + between, top + gap * 8 + between + gap * 4.5 + fingerRoom)
-        case (true, false): return (top, nil, top + gap * 4 + between * 0.85)
-        default: return (nil, top, top + gap * 4 + gap * 6 + fingerRoom)
+        case (true, true): return (top, top + gap * 4 + between, top + gap * 8 + between + gap * 4.5 + fingerRoom + pedalRoom)
+        case (true, false): return (top, nil, top + gap * 4 + between * 0.85 + pedalRoom)
+        default: return (nil, top, top + gap * 4 + gap * 6 + fingerRoom + pedalRoom)
         }
     }
 
@@ -162,7 +164,8 @@ struct ScoreView: View {
         func y(_ position: Int) -> Double { top + gap * 4 - Double(position) * gap / 2 }
         func stroke(_ path: Path, _ color: Color, _ width: Double = 1.4) { context.stroke(path, with: .color(color), lineWidth: width) }
 
-        // Eighths and sixteenths within one beat share beams.
+        // Eighths and sixteenths within one felt beat share beams: a quarter, or a dotted quarter in 6/8.
+        func pulseIndex(_ beat: Double) -> Int { Int(floor((beat - score.meterOrigin) / score.pulse + 0.0001)) }
         var groups: [[Int]] = []
         var group: [Int] = []
         func closeGroup() {
@@ -178,7 +181,7 @@ struct ScoreView: View {
             guard note.baseLength <= 0.5, !note.isRest else { closeGroup(); continue }
             if let last = group.last {
                 let previous = score.notes[last]
-                if floor(previous.start + 0.0001) != floor(note.start + 0.0001) || abs(previous.start + previous.length - note.start) > 0.001 { closeGroup() }
+                if pulseIndex(previous.start) != pulseIndex(note.start) || abs(previous.start + previous.length - note.start) > 0.001 { closeGroup() }
             }
             group.append(index)
         }
@@ -255,6 +258,15 @@ struct ScoreView: View {
             }
             if note.isStaccato {
                 context.fill(Draw.circle(noteX, headY + (stemUp ? gap * 1.1 : -gap * 1.1), gap * 0.17), with: .color(tint))
+            }
+            if note.isAccented, rank == 0 || chord.count == 1 {
+                // An accent sits on the side away from the stem, past any staccato dot.
+                let edge = stemUp ? y(position(chord.first ?? index)) + gap * 2 : y(position(chord.last ?? index)) - gap * 2
+                var accent = Path()
+                accent.move(to: CGPoint(x: noteX - gap * 0.7, y: edge - gap * 0.4))
+                accent.addLine(to: CGPoint(x: noteX + gap * 0.7, y: edge))
+                accent.addLine(to: CGPoint(x: noteX - gap * 0.7, y: edge + gap * 0.4))
+                stroke(accent, tint, 1.4)
             }
             if let finger = note.finger {
                 let highY = y(position(chord.last ?? index)), lowY = y(position(chord.first ?? index))
@@ -338,8 +350,26 @@ struct ScoreView: View {
                              control: CGPoint(x: (fromX + toX) / 2, y: arcY + (staff == .upper ? -gap * 1.2 : gap * 1.2)))
             stroke(arc, .primary.opacity(0.75), 1.4)
         }
+        // The sustain pedal, under the lowest staff: “Ped.” then a line to where it is let up.
+        if staff == (score.hasLower ? .lower : .upper) {
+            let pedalY = top + gap * (staff == .lower ? 9.6 : (showsNames ? 10.2 : 8.4))
+            for pedal in score.pedals {
+                let fromX = x(pedal.from), toX = x(pedal.to) - gap * 0.9
+                context.draw(Text("Ped.").font(.system(size: gap * 1.25, weight: .semibold, design: .serif).italic()).foregroundStyle(Color.primary),
+                             at: CGPoint(x: fromX + gap * 1.3, y: pedalY))
+                if toX > fromX + gap * 3.2 {
+                    var line = Path()
+                    line.move(to: CGPoint(x: fromX + gap * 2.9, y: pedalY + gap * 0.5))
+                    line.addLine(to: CGPoint(x: toX, y: pedalY + gap * 0.5))
+                    line.addLine(to: CGPoint(x: toX, y: pedalY - gap * 0.6))
+                    stroke(line, .primary.opacity(0.7), 1.2)
+                }
+            }
+        }
         for mark in score.marks where mark.staff == staff {
-            let markY = staff == .upper ? top + gap * (showsNames ? 8.4 : 6.2) : top + gap * 7
+            // Lower when an accent hangs under the note it marks.
+            let accented = score.notes.contains { $0.staff == staff && $0.isAccented && abs($0.start - mark.start) < 0.001 }
+            let markY = (staff == .upper ? top + gap * (showsNames ? 8.4 : 6.2) : top + gap * 7) + (accented ? gap * 1.4 : 0)
             context.draw(Text(mark.text).font(.system(size: gap * 1.7, weight: .bold, design: .serif).italic()).foregroundStyle(Color.primary),
                          at: CGPoint(x: x(mark.start) - gap * 0.4, y: markY))
         }
@@ -354,10 +384,12 @@ struct ScoreView: View {
 
     private func drawRest(_ note: Score.Note, x noteX: Double, top: Double, in context: inout GraphicsContext) {
         let ink = Color.primary.opacity(0.85)
-        if note.isDotted, note.baseLength < 4 {
+        // A rest filling a whole bar is written as a whole rest, whatever the time signature.
+        let fillsBar = abs(note.length - Double(score.beatsPerBar)) < 0.001 && score.barLines.contains { abs($0 - note.start) < 0.001 }
+        if note.isDotted, note.baseLength < 4, !fillsBar {
             context.fill(Draw.circle(noteX + gap * 1.1, top + gap * 1.5, gap * 0.17), with: .color(ink))
         }
-        switch note.baseLength {
+        switch fillsBar ? 4 : note.baseLength {
         case 4:
             // Hangs from the fourth line, in the middle of the bar.
             let bar = score.bar(at: note.start)

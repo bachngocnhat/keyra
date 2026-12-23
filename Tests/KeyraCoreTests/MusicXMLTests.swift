@@ -54,6 +54,33 @@ final class MusicXMLTests: XCTestCase {
     </score-partwise>
     """
 
+    func testReadsSixEightPedalAndAccents() throws {
+        let xml = """
+        <score-partwise version="4.0">
+          <part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>
+          <part id="P1">
+            <measure number="1">
+              <attributes><divisions>2</divisions><time><beats>6</beats><beat-type>8</beat-type></time></attributes>
+              <direction><direction-type><pedal type="start"/></direction-type></direction>
+              <note><pitch><step>C</step><octave>4</octave></pitch><duration>3</duration><type>quarter</type><dot/>
+                <notations><articulations><accent/></articulations></notations></note>
+              <direction><direction-type><pedal type="change"/></direction-type></direction>
+              <note><pitch><step>E</step><octave>4</octave></pitch><duration>3</duration><type>quarter</type><dot/></note>
+            </measure>
+            <measure number="2">
+              <note><pitch><step>G</step><octave>4</octave></pitch><duration>6</duration><type>half</type><dot/></note>
+              <direction><direction-type><pedal type="stop"/></direction-type></direction>
+            </measure>
+          </part>
+        </score-partwise>
+        """
+        let score = try MusicXML.read(Data(xml.utf8), id: "import-2")
+        XCTAssertTrue(score.isCompound)
+        XCTAssertEqual(score.barLines, [0, 3, 6])
+        XCTAssertEqual(score.pedals, [Score.Pedal(from: 0, to: 1.5), Score.Pedal(from: 1.5, to: 6)])
+        XCTAssertEqual(score.notes.map(\.isAccented), [true, false, false])
+    }
+
     func testReadsAPianoPart() throws {
         let score = try MusicXML.read(Data(piano.utf8), id: "import-1")
         XCTAssertEqual(score.title, "Little Song")

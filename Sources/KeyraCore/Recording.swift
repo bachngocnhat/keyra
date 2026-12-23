@@ -116,3 +116,47 @@ public enum MIDIFile {
         return bytes
     }
 }
+
+/// Notes played from a moment on, with the sustain pedal holding released keys, for listening back.
+public struct TakeRecorder: Sendable {
+    public let start: Double
+    private var notes: [RecordedNote] = []
+    /// Index in `notes` of each key still sounding.
+    private var sounding: [Int: Int] = [:]
+    private var pedalDown = false
+    /// Keys let go while the pedal holds them.
+    private var sustained: Set<Int> = []
+
+    public init(start: Double) { self.start = start }
+
+    public mutating func handle(_ event: NoteEvent, at time: Double) {
+        let at = max(time - start, 0)
+        switch event {
+        case let .on(note, velocity):
+            close(note, at: at)
+            sounding[note] = notes.count
+            notes.append(RecordedNote(note: note, velocity: velocity, start: at, duration: 0))
+        case let .off(note):
+            if pedalDown { sustained.insert(note) } else { close(note, at: at) }
+        case let .pedal(down):
+            pedalDown = down
+            if !down {
+                for note in sustained { close(note, at: at) }
+                sustained = []
+            }
+        }
+    }
+
+    /// Everything played, with keys still down ending at `time`.
+    public func finished(at time: Double) -> [RecordedNote] {
+        var copy = self
+        for note in Array(copy.sounding.keys) { copy.close(note, at: max(time - start, 0)) }
+        return copy.notes
+    }
+
+    private mutating func close(_ note: Int, at time: Double) {
+        guard let index = sounding.removeValue(forKey: note) else { return }
+        sustained.remove(note)
+        notes[index].duration = max(time - notes[index].start, 0.05)
+    }
+}

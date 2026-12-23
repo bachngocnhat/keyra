@@ -26,27 +26,41 @@ Ba ngón 1, 2, 3 của tay phải nằm trên Đô, Rê, Mi.	右手的 1、2、3
 Ba ngón đầu và nốt đi lên, đi xuống	前三个手指，音符上行和下行
 Ba nốt cùng vang lên một lúc	三个音同时响起
 Ba sao cần chơi Theo nhịp ở tốc độ 100% và gần như không sai.	想拿三颗星，要用“跟节拍”模式、以 100% 速度弹，而且几乎不出错。
+Bach và cuốn sổ của Anna Magdalena	巴赫与安娜·玛格达莱娜的笔记本
 Bass Alberti là kiểu rải rất quen thuộc trong nhạc thời Mozart: thấp, cao, giữa, cao. Với hợp âm Đô là Đô, Sol, Mi, Sol, ngón 5, 1, 3, 1.	阿尔贝蒂低音是莫扎特时代音乐里非常常见的分解和弦型：低、高、中、高。C 和弦就是 C、G、E、G，用 5、1、3、1 指。
+Bass Alberti và Sonatina op. 36 số 1	阿尔贝蒂低音与小奏鸣曲 Op. 36 第1首
 Biến tấu “Ah! vous dirai-je, maman”	《啊！妈妈，我要告诉你》变奏曲
 Biểu diễn	演奏
 Biểu diễn: chơi một lèo như trên sân khấu, không gợi ý, chấm điểm ở cuối bài.	演奏：像在舞台上一样一口气弹完，没有提示，曲终打分。
 Biểu diễn: không gợi ý, chấm điểm ở cuối bài	演奏：没有提示，曲终打分
+Burgmüller: Sự trong sáng	布格缪勒：纯洁
 Buổi biểu diễn nhỏ	小小音乐会
+Buổi hòa nhạc tốt nghiệp	毕业音乐会
 Bài	曲目
+Bài Musette này từ lâu được in dưới tên Bach, nhưng ngày nay người ta không chắc ai đã viết nó. Câu thứ hai là tiếng vọng, chơi nhỏ hơn.	这首风笛舞曲（Musette）长期以巴赫的名义出版，但如今人们已不能确定它的作者是谁。第二句是回声，要弹得更轻。
+Bài ca không lời	无词歌
 Bài hát	歌曲
 Bài hát đầu	第一首歌
 Bài hát đầu tiên: Twinkle Twinkle	第一首歌：小星星
 Bài học	本课
+Bài khác	换一首
 Bài nhạc bắt đầu trước phách một	从第一拍之前开始的乐曲
 Bài này không có nốt nào cho {0}.	这首曲子没有{0}的音符。
+Bài số 1, “La candeur”, nghĩa là sự trong sáng. Tay phải chơi các móc đơn liền tiếng, bốn nốt dưới một dấu luyến; tay trái giữ hợp âm dài và êm.	第1首《La candeur》，意思是“纯洁”。右手弹连奏的八分音符，每条连线下四个音；左手保持长而柔和的和弦。
+Bài thứ hai là Gymnopédie số 1 của Erik Satie, rất chậm và mơ màng. Tay trái chơi một nốt trầm rồi một hợp âm, pedal đổi ở mỗi ô nhịp. Hai ô đầu chỉ có tay trái, để tiếng đàn lắng lại.	第二首是埃里克·萨蒂的《吉诺佩蒂》第1号，非常缓慢而梦幻。左手先弹一个低音，再弹一个和弦，每小节换一次踏板。前两小节只有左手，让琴声沉静下来。
 Bài tiếp theo	下一首
+Bài tiếp theo của bạn.	你的下一课。
 Bài tập	练习曲
 Bài viết ở Sol trưởng, nhớ hóa biểu một dấu thăng. Tay phải chơi các móc đơn liền tiếng, có mấy chỗ đổi thế và một lần luồn ngón cái. Tay trái chơi những nốt dài, nhẹ nhàng.	这首曲子是 G大调，记住调号里有一个升号。右手连贯地弹八分音符，有几处换把位，还有一次拇指穿越。左手弹轻柔的长音。
 Bài {0}	第 {0} 课
+Bài {0}: {1}	第 {0} 课：{1}
+Bài đầu là chủ đề của Sonata K. 331 của Mozart, nhịp 6/8 dịu dàng. Bản gốc viết ở La trưởng với ba dấu thăng; ở đây được dịch sang Sol trưởng cho quen tay. Nhớ đếm hai phách lớn như ở bài 31.	第一首是莫扎特 K. 331 奏鸣曲的主题，温柔的 6/8 拍。原曲是 A大调，有三个升号；这里移到 G大调，弹起来更顺手。记得像第 31 课那样数两个大拍。
+Bài đọc nhanh không tính sao. Bấm Bài khác để đọc tiếp.	视奏曲不计星。点“换一首”继续视奏。
 Bài ở giọng Sol trưởng thường kết thúc ở nốt Sol, nghe như về đến nhà.	G大调的曲子通常结束在 G 上，听起来就像回到了家。
 Bài “Au clair de la lune” là một bài dân ca Pháp mà trẻ em nào ở Pháp cũng biết.	《Au clair de la lune》（在月光下）是一首法国民歌，法国的孩子人人都会唱。
 Bàn tay cong tròn như đang cầm một quả cam nhỏ. Chạm phím bằng đầu ngón, cổ tay không gập xuống.	手掌弯成圆形，像握着一个小橘子。用指尖触键，手腕不要塌下去。
 Bây giờ hai tay thay phiên nhau: tay phải hỏi, tay trái đáp.	现在两只手轮流弹：右手提问，左手回答。
+Bình minh	黎明
 Bù độ trễ: {0} ms	延迟补偿：{0} 毫秒
 Bước nhảy	跳跃
 Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	第 {0}/{1} 步{2}。应用在等你按对。
@@ -56,6 +70,7 @@ Bạn hay chậm nhịp, nhất là ở ô nhịp {0}. Nhìn trước nốt ti�
 Bạn hay vội, nhất là ở ô nhịp {0}. Nghe tiếng gõ và chờ đúng phách.	你常常抢拍，尤其是在第 {0} 小节。听着节拍声，等准了拍子再弹。
 Bạn nghe thấy gì?	你听到了什么？
 Bạn đọc hai khuông cùng lúc, nhưng thật ra chỉ cần nhớ một giai điệu.	你同时读两行谱，但其实只需要记住一条旋律。
+Bản Clementi ở đây được rút gọn còn tám ô nhịp, viết ở nhịp 4/4 thay vì 2/2, và ô cuối được viết lại để kết về Đô.	这里的克莱门蒂作品缩减为八小节，用 4/4 拍代替 2/2 拍记谱，最后一小节也改写为结束在 C 上。
 Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	试用版如果在个别音符上无声,或偶尔静音,这是试用版的限制,不是故障。
 Bản ghi	录音
 Bản nhạc của bạn	你的乐谱
@@ -88,6 +103,7 @@ Cao nhất	最佳
 Chia đàn: trái bass, phải tiếng chính	分区：左手低音，右手主旋律
 Chiếc thuyền buồm	小帆船
 Chiều mưa	雨天的午后
+Chiều yên tĩnh	宁静的黄昏
 Chuông chiều	黄昏的钟声
 Chuẩn {0}, được {1}, lỡ {2}. Chuỗi dài nhất {3}.	准确 {0}，命中 {1}，漏掉 {2}。最长连击 {3}。
 Chuỗi	连击
@@ -99,9 +115,11 @@ Chào Đô giữa	你好，中央C
 Chính xác	准确
 Chú lính chì	小锡兵
 Chú ong vo ve	嗡嗡小蜜蜂
+Chúc mừng bạn đã đến bài cuối cùng của khóa học! Từ nốt Đô giữa đầu tiên, giờ bạn đọc được hai khuông nhạc, chơi ở nhiều giọng, dùng pedal và chơi nhạc của Bach, Clementi, Schumann.	恭喜你来到课程的最后一课！从第一个中央C开始，现在你已经能读大谱表的两行谱，用多个调弹奏，使用踏板，还能弹巴赫、克莱门蒂和舒曼的音乐。
 Chúc mừng bạn đã đến bài cuối của chặng này! Bài biểu diễn là Minuet in G, một điệu nhảy nhịp ba thế kỷ 18. Bài từng được cho là của Bach, nay được biết là của Christian Petzold.	恭喜你来到这一阶段的最后一课！演奏曲目是 G大调小步舞曲，一首 18 世纪的三拍子舞曲。它曾被认为是巴赫的作品，现在已知作者是克里斯蒂安·佩措尔德。
 Chơi bất kỳ	随便弹
 Chơi chắc và đều. Thử tăng tốc độ nhé!	弹得又稳又匀。试着加快速度吧！
+Chơi câu thứ hai thật nhỏ, để hợp âm cuối càng bất ngờ.	第二句弹得非常轻，让最后的和弦更出人意料。
 Chơi giai điệu quen, app chờ bạn từng nốt	弹熟悉的旋律，应用会等你弹每个音
 Chơi gì cũng được, app đoán hợp âm	随便弹，应用来猜和弦
 Chơi lên rồi xuống, nhanh và thật đều.	先向上再向下，要快而均匀。
@@ -135,7 +153,11 @@ Chọn plug-in để chơi	选择要弹奏的插件
 Chọn tiếng và chơi thử	选择音色并试弹
 Chỗ đổi thế thuận tiện nhất là lúc có dấu lặng hoặc sau một nốt dài: tay có thời gian nhẹ nhàng dời đi.	最方便换把位的地方是休止符处或长音之后：手有时间从容地移过去。
 Chờ từng nốt	逐音等待
+Chứng nhận	证书
+Chứng nhận Keyra	Keyra 证书
+Chứng nhận hoàn thành	结业证书
 Chữ f (forte) nghĩa là chơi to, p (piano) là chơi nhỏ. Bạn nhấn phím mạnh hay nhẹ sẽ quyết định tiếng to hay nhỏ.	f（forte）表示弹得响，p（piano）表示弹得轻。按键的力度决定声音的大小。
+Clementi và sonatina	克莱门蒂与小奏鸣曲
 Click lần lượt các phím có viền	依次点击带边框的键
 Click từng phím để giữ, click lại để nhả.	点击每个键即按住，再点一次即松开。
 Crescendo, diminuendo, mp và mf	渐强、渐弱、mp 和 mf
@@ -180,6 +202,8 @@ Dân ca Đức	德国民歌
 Dòng suối	小溪
 Dùng	使用
 Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.	请使用能传输数据的 USB 线。很多线只能充电。
+Dưới khuông, chữ Ped. cho biết lúc đạp xuống, đường kẻ phía sau cho biết giữ pedal bao lâu, và vạch dựng ở cuối đường kẻ là lúc nhả. Khi chữ Ped. mới đứng ngay sau vạch dựng, đó là đổi pedal: nhả lên rồi đạp xuống lại ngay.	谱表下方的“Ped.”表示踩下踏板的时刻，后面的横线表示踏板保持多久，横线末端的竖线就是松开的时刻。如果竖线后面紧跟着新的“Ped.”，那就是换踏板：抬起后立即再踩下。
+Dấu > nhỏ ngay trên hoặc dưới nốt là dấu nhấn: chơi nốt đó mạnh hơn các nốt xung quanh một chút. Đừng nhầm với dấu nhỏ dần, là hai đường kéo dài qua nhiều nốt.	紧贴在音符上方或下方的小“>”是重音记号：这个音要比周围的音稍微响一点。不要把它和渐弱记号混淆，渐弱是跨越好几个音的两条线。
 Dấu bình ♮ xóa dấu thăng hay giáng trước đó: nốt trở về phím trắng. Sang ô nhịp mới, mọi dấu hóa bất thường đều tự hết.	还原号 ♮ 取消前面的升号或降号：音回到白键。进入新的小节后，所有临时变音记号都自动失效。
 Dấu chấm nhỏ trên hoặc dưới nốt là staccato: chạm nhẹ rồi nhấc ngay, tiếng ngắn và nảy.	音符上方或下方的小圆点是断奏（staccato）：轻触后马上抬起，声音短促而有弹性。
 Dấu chấm sau nốt làm nốt dài thêm một nửa. Nốt trắng chấm dài 3 phách, đủ cả một ô nhịp 3/4.	音符后面的附点让它的时值增加一半。附点二分音符是 3 拍，正好一个 3/4 小节。
@@ -188,6 +212,8 @@ Dấu giáng ♭ hạ nốt xuống nửa cung. Si giáng là phím đen ngay b�
 Dấu hóa bất thường và dấu bình	临时变音记号和还原号
 Dấu luyến là đường cong nối nhiều nốt: chơi liền tiếng, nhấc ngón trước đúng lúc ngón sau nhấn xuống.	连线是连接几个音符的弧线：要弹得连贯，后一个手指按下时，前一个手指正好抬起。
 Dấu luyến, staccato, f và p	连线、断奏、f 和 p
+Dấu nhấn thường đi cùng nốt nảy và các ký hiệu p, f. Trong “Gõ cửa”, nốt nhấn mở đầu mỗi câu, còn các nốt nảy thì nhẹ và ngắn.	重音常和断奏音以及 p、f 等记号一起出现。在《敲门》里，每一句都以一个重音开头，而断奏音则轻而短。
+Dấu nhấn, nốt nảy và sắc thái	重音、断奏与力度
 Dấu nối có thể vắt qua vạch nhịp: nốt bắt đầu ở cuối ô này và kéo dài sang ô sau. Trong lúc giữ phím, vẫn đếm tiếp trong đầu.	延音线可以跨过小节线：音从这一小节末尾开始，一直延续到下一小节。按住琴键时，心里继续数拍。
 Dấu nối là đường cong nhỏ nối hai nốt cùng cao độ. Chỉ nhấn phím ở nốt đầu, rồi giữ luôn qua nốt thứ hai, không nhấn lại.	延音线是连接两个相同音高音符的小弧线。只在第一个音按键，然后一直按住到第二个音结束，不要再按一次。
 Dấu nối trông giống dấu luyến, nhưng dấu luyến nối những nốt khác nhau, còn dấu nối chỉ nối hai nốt giống hệt nhau.	延音线看起来像连线，但连线连接的是不同的音，而延音线只连接两个完全相同的音。
@@ -211,6 +237,7 @@ File MIDI bị hỏng hoặc thiếu dữ liệu.	MIDI 文件已损坏或数据�
 File dùng kiểu thời gian SMPTE, app chưa hỗ trợ.	文件使用 SMPTE 时间格式，应用暂不支持。
 File không có nốt nào.	文件中没有任何音符。
 File nhập và bản ghi của bạn đều thành bài để luyện.	导入的文件和你的录音都会变成练习曲目。
+Friedrich Burgmüller viết 25 bài luyện tập op. 100 cho các bạn nhỏ học đàn. Mỗi bài có một cái tên kể chuyện, nên nghe như một bản nhạc thật chứ không chỉ là bài tập.	弗里德里希·布格缪勒为学琴的孩子们写了《25首练习曲》Op. 100。每首都有一个讲故事的标题，所以听起来像真正的乐曲，而不只是练习。
 Frère Jacques	两只老虎
 F♯ cùng phím với nốt nào?	F♯ 和哪个音是同一个键？
 Gam Đô trưởng có tám nốt, từ Đô đến Đô cao, nhiều hơn số ngón tay. Bí quyết là luồn ngón cái.	C大调音阶有八个音，从 C 到高音C，比手指还多。诀窍就是拇指穿越。
@@ -222,21 +249,27 @@ Ghi	录音
 Ghi bản mới	录新的一段
 Ghi chồng	叠录
 Ghi lại, nghe lại, chỉnh sửa	录下来，听一听，再修改
+Giai điệu biết hát	会唱歌的旋律
 Giai điệu trên một bè trầm chuyển động	在流动的低音声部上弹旋律
 Giao diện	外观
+Giao hưởng “Bất ngờ”	《惊愕》交响曲
 Giảm	减
 Giọng	调
 Giọng La thứ dùng toàn phím trắng như Đô trưởng, nhưng xoay quanh nốt La. Nghe trầm và buồn hơn, như một câu chuyện cổ.	a小调和 C大调一样只用白键，但以 A 为中心。听起来更低沉、更忧伤，像一个古老的故事。
+Giọng thứ của Sol trưởng, với Rê thăng	G大调的关系小调，带升D
 Giọt mưa	小雨滴
+Giống Sol thăng trong La thứ, ở Mi thứ nốt Rê thường được nâng thành Rê thăng ngay trước khi về Mi. Dấu thăng này ghi ngay trước nốt. Rê thăng là phím đen giữa Rê và Mi.	就像 a小调里的升G，在 e小调中，D 常在回到 E 之前升高为升D。这个升号直接写在音符前面。升D 是 D 和 E 之间的黑键。
 Giữ bàn tay cong tròn, mỗi ngón một phím	手指放松呈弧形，一指一键
 Giữ ngón 1 trên Đô và duỗi ngón 5 tới La. Khoảng cách từ Đô đến La gọi là quãng sáu. Các ngón giữa giãn ra theo, cổ tay vẫn mềm.	1 指留在 C 上，把 5 指伸到 A。从 C 到 A 的距离叫作六度。中间的手指也随之张开，手腕保持放松。
 Giữ ngón út cong, chạm phím bằng đầu ngón chứ không nằm bẹp xuống.	小指保持弯曲，用指尖触键，不要平躺在键上。
 Giữ nhịp tim	保持节拍
 Giữ nốt qua vạch nhịp	跨小节线保持音符
 Giữ nốt trắng và nốt tròn đủ lâu, đếm thầm trong lúc giữ phím.	二分音符和全音符要按够时值，按住琴键时在心里默数。
+Giữ tiếng đàn ngân và đổi pedal	延长琴声与换踏板
 Giữa p và f còn có mp (mezzo piano, hơi nhỏ) và mf (mezzo forte, hơi to). Từ nhỏ đến to: p, mp, mf, f.	在 p 和 f 之间还有 mp（mezzo piano，中弱）和 mf（mezzo forte，中强）。从弱到强：p、mp、mf、f。
 Guitar	吉他
 Guitar điện	电吉他
+Gõ cửa	敲门
 Gõ đúng 3 mẫu tiết tấu	敲对 3 种节奏型
 Gần được rồi, thử lại nhé	差一点点，再试一次吧
 Gặp một dấu hóa, hãy nhìn tiếp đến hết ô nhịp: nốt cùng tên phía sau cũng bị ảnh hưởng.	看到一个变音记号，要一直看到小节末尾：后面同名的音也会受影响。
@@ -244,8 +277,10 @@ Gặp sự cố?	遇到问题?
 Gốc	根音
 Gợi ý phím	按键提示
 Gợi ý vị trí	位置提示
+Hai dấu thăng: Fa thăng và Đô thăng	两个升号：升F 和升C
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	相邻的两个调只差一个音，所以来回切换听起来很自然。
 Hai ngón yếu nhất, chơi chậm và nhẹ	最弱的两根手指，慢而轻地弹
+Hai phách lớn, mỗi phách ba móc đơn	两个大拍，每拍三个八分音符
 Hai phím sát nhau, kể cả phím đen, cách nhau nửa cung. Hai nửa cung là một cung. E–F và B–C không có phím đen ở giữa nên chỉ cách nửa cung.	相邻的两个键（包括黑键）相差半音。两个半音是一个全音。E–F 和 B–C 之间没有黑键，所以只相差半音。
 Hai tay	双手
 Hai tay cùng lúc	双手同时弹
@@ -264,16 +299,21 @@ Hoàn thành	完成
 Hoàn thành mọi bài luyện ngón	完成所有指法练习
 Hoàn thành một bài hát	完成一首歌
 Hoàn thành một vòng hợp âm	完成一个和弦进行
+Hoàn thành {0}/{1} bài	已完成 {0}/{1} 课
 Hoàn thành, không sai nốt nào.	完成，没有弹错任何音符。
 Hoàn thành, sai {0} lần. Thử lại chậm hơn nhé.	完成，错了 {0} 次。再慢一点试试吧。
 Huy hiệu	徽章
+Hãy mời người thân đến nghe một buổi hòa nhạc nhỏ. Khóa học kết thúc ở đây, nhưng âm nhạc thì còn tiếp tục mỗi ngày bạn ngồi vào đàn.	邀请家人来听一场小小的音乐会吧。课程到这里结束了，但只要你每天坐到琴前，音乐就会继续。
 Hình bàn tay, các ngón {0}	手形，手指 {0}
 Hình dung một chiếc xe chạy lại gần rồi đi xa: tiếng to dần rồi nhỏ dần.	想象一辆车开近又开远：声音先渐渐变大，再渐渐变小。
+Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi nốt Fa và mọi nốt Đô trong bài đều là phím đen.	D大调的调号有两个升号：升F 和升C。曲中所有的 F 和 C 都是黑键。
 Hôm nay	今天
+Hôm nay nên tập	今日练习建议
 Học bài {0}	学习第 {0} 课
 Học tiếp: {0}	继续学习：{0}
 Hỏi và đáp	一问一答
 Hộp nhạc	音乐盒
+Hợp âm Si, Rê thăng, Fa thăng ở tay trái gọi nốt Mi về, như tiếng chuông báo hết câu.	左手的 B、升D、升F 和弦把 E 音召唤回来，就像宣告乐句结束的钟声。
 Hợp âm ba	三和弦
 Hợp âm ba gồm ba nốt cách nhau một bậc, chồng lên nhau. Trên khuông, ba nốt nằm trên ba dòng kẻ liền nhau hoặc trong ba khe liền nhau, như một người tuyết nhỏ.	三和弦是把三个音隔一个音、一个个叠起来组成的。在谱表上，三个音落在三条相邻的线上，或三个相邻的间里，就像一个小雪人。
 Hợp âm ba nốt	三音和弦
@@ -288,10 +328,12 @@ Hợp âm Đô, Fa và Sol ở tay trái	左手的 C、F、G 和弦
 Hợp âm: bấm đúng 5 lần	和弦：答对 5 次
 I – IV – V – I (cơ bản)	I – IV – V – I（基础）
 Jingle Bells	铃儿响叮当
+Keyra · Khóa học piano	Keyra · 钢琴课程
 Khi dùng chuột: click gần mép dưới phím sẽ mạnh hơn.	使用鼠标时：点击键的下边缘会更强。
 Khi ghép tay, để ý những phách mà hai tay cùng nhấn phím: đó là các điểm hẹn.	双手合弹时，留意两只手同时按键的那些拍子：那就是它们的会合点。
 Khi giai điệu đi ra ngoài năm phím, bàn tay chuyển sang một thế mới. Số ngón ghi trên nốt cho biết lúc nào tay đổi chỗ.	旋律超出五个键时，手就要换到新的位置。音符上标的指号会告诉你什么时候换位置。
 Khi hai tay cùng ở thế Sol, hai ngón cái hướng vào giữa đàn, hai ngón út ở hai bên. Tay trái giữ những nốt dài, tay phải hát giai điệu.	双手都在 G 位置时，两个拇指朝向琴的中间，两个小指在外侧。左手按住长音，右手唱出旋律。
+Khi mọi bài tập của cả {0} bài đều có ít nhất một sao, chứng nhận của bạn sẽ ở đây.	当全部 {0} 课的每首练习曲都至少得到一颗星时，你的证书就会出现在这里。
 Khi một tay chơi, tay kia vẫn đặt sẵn trên phím để vào đúng lúc.	一只手弹的时候，另一只手也放在琴键上准备好，按时进入。
 Khi đã thuộc, hãy chơi cho người thân nghe: biểu diễn cũng là một phần của việc học đàn.	弹熟以后，弹给家人听吧：演奏也是学琴的一部分。
 Khi đổi hợp âm, nhìn xem hợp âm mới cao hơn hay thấp hơn, rồi dời cả bàn tay như một khối.	换和弦时，先看新和弦是更高还是更低，然后把整只手作为一个整体移过去。
@@ -300,6 +342,7 @@ Khóa	谱号
 Khóa Fa	低音谱号
 Khóa Sol	高音谱号
 Khóa học piano	钢琴课程
+Khóa học piano Keyra	Keyra 钢琴课程
 Không có dấu hóa	无升降号
 Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	没有声音:打开插件的编辑窗口,选择一个钢琴音色。有些插件需要先在编辑窗口中登录或激活许可证。
 Không khởi động được âm thanh	无法启动音频
@@ -351,6 +394,8 @@ Lên xuống đều tay như leo cầu thang	像爬楼梯一样均匀上下
 Lúc thì thầm, lúc vang to	时而轻声细语，时而响亮
 Lúc đầu hạ tốc độ thật thấp. Đều quan trọng hơn nhanh.	一开始把速度放得很慢。均匀比快更重要。
 Lưu 5 phút vừa chơi	保存刚才弹的 5 分钟
+Lưu PDF…	存储 PDF…
+Lưu sổ liên lạc thành file PDF để in hoặc gửi cho giáo viên.	把练琴记录本存为 PDF 文件，方便打印或发给老师。
 Lượt	次
 Lượt {0}/{1}	第 {0}/{1} 轮
 Lần đầu tiên hai tay chơi cùng nhau: tay trái giữ nốt dài, tay phải chơi giai điệu.	第一次双手一起弹：左手按住长音，右手弹旋律。
@@ -360,15 +405,21 @@ Lặp lại sau giây lát…	稍后重复…
 Lộ trình	学习路线
 Lực nhấn {0}/127	力度 {0}/127
 Mi	Mi
+Mi thứ	e小调
+Mi thứ có cùng hóa biểu với Sol trưởng: một dấu thăng, Fa thăng. Nhưng giai điệu xoay quanh nốt Mi, nên nghe trầm và buồn như La thứ.	e小调和 G大调的调号相同：一个升号，升F。但旋律围绕 E 展开，所以听起来像 a小调一样低沉、忧伤。
 Minuet in G, hai tay	G大调小步舞曲，双手
 Minuet là điệu nhảy: hơi nhấn phách một, để phách hai và ba nhẹ như bước chân lướt.	小步舞曲是一种舞曲：第一拍稍微加重，第二、三拍轻轻带过，像滑步一样。
 Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	免费。内含温暖柔和的原声钢琴(Soft Piano)。
+Mozart và Satie	莫扎特与萨蒂
+Mozart, dịch sang Sol trưởng	莫扎特，移到 G大调
+Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái lặp đi lặp lại Rê và La như tiếng kèn ngân mãi. Bản gốc dùng quãng tám Rê; ở đây tay trái chơi Rê và La cho dễ với, và giai điệu được hạ xuống một quãng tám.	风笛舞曲模仿牧羊人的风笛：左手一遍遍重复 D 和 A，就像风笛持续不断的嗡鸣声。原曲用的是 D 的八度；这里左手弹 D 和 A，比较容易够到，旋律也降低了一个八度。
 Màu buồn của giọng thứ	小调的忧伤色彩
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	已检测到键盘。按任意一个键测试信号。
 Máy đếm nhịp	节拍器
 Mèo con rón rén	蹑手蹑脚的小猫
 Móc kép	十六分音符
 Móc đơn	八分音符
+Móc đơn liền tiếng trên hợp âm êm	柔和和弦上的连奏八分音符
 Mạng	生命
 Mạnh	强
 Mạnh hay nhẹ	强还是弱
@@ -378,6 +429,7 @@ Mỗi bài tập của bài trước cần ít nhất một sao.	上一课的每
 Mỗi hợp âm đúng thêm một tầng	每答对一个和弦就多一层
 Mỗi lá sen có một nốt trên khuông nhạc. Nhấn đúng phím, đúng quãng tám để ếch nhảy qua. Bạn có 60 giây.	每片荷叶上有一个谱表上的音。按对键、对八度，青蛙就能跳过去。你有 60 秒。
 Mỗi lần bạn chơi xong một bài, app ghi lại độ chính xác, ô nhịp hay sai, và bạn hay vội hay chậm.	每弹完一首曲子，应用都会记录准确度、常出错的小节，以及你是容易抢拍还是拖拍。
+Mỗi lần một bài mới chỉ dùng những gì bạn đã học. Nhìn qua một lượt rồi chơi luôn.	每次一首新曲子，只用你学过的内容。看一遍，然后直接弹。
 Mỗi ngày một chút cho mười ngón tay	每天一点点，练好十根手指
 Mỗi ngón có một số: ngón cái là 1, ngón trỏ 2, ngón giữa 3, ngón áp út 4, ngón út 5. Hai tay đánh số giống nhau.	每个手指都有一个编号：大拇指是 1，食指 2，中指 3，无名指 4，小指 5。两只手的编号相同。
 Mỗi phím một file…	每个键一个文件…
@@ -395,6 +447,8 @@ Mở thư mục plug-in	打开插件文件夹
 Mở trang web	打开网站
 Nghe	听
 Nghe lại	重听
+Nghe lại bạn chơi	回放你的演奏
+Nghe lại đúng những gì bạn vừa chơi, như một bản thu âm.	原样重听你刚才弹的内容，就像一段录音。
 Nghe mẫu	听示范
 Nghe một ô nhịp, rồi gõ lại thật đúng	听一个小节，再准确地敲出来
 Nghe một ô nhịp, rồi gõ lại đúng nhịp bằng một phím bất kỳ.	听一个小节，然后用任意一个键按节奏敲出来。
@@ -408,6 +462,7 @@ Nghe đúng 20 câu cảm âm	答对 20 道听音题
 Nghe đếm…	听数拍…
 Nghe, rồi chơi lại.	听一听，再弹出来。
 Nghìn nốt	千音
+Nghĩ đến một người đang hát: thở ở cuối câu, và đừng chơi mọi nốt to như nhau.	想象有人在唱歌：在句尾换气，不要每个音都弹得一样响。
 Ngón 3 vắt qua	3 指跨越
 Ngón 3 vắt qua bằng một vòng nhẹ phía trên ngón cái, bàn tay chỉ xoay rất ít.	3 指在拇指上方轻轻画一个弧线跨过去，手只转动一点点。
 Ngón 4 và 5, tay phải	右手 4、5 指
@@ -427,8 +482,12 @@ Nhìn lại quãng đường đã đi	回顾走过的路
 Nhìn nốt trên khuông, nhấn đúng phím	看谱表上的音，按对键
 Nhìn trước một chút để biết ngón nào sẽ đặt lên nốt mới, rồi đưa cả bàn tay tới đó như một khối, không vội.	提前看一下哪根手指要落在新的音上，然后把整只手作为一个整体移过去，不要急。
 Nhìn trước một chút: trong lúc tay trái giữ nốt, hãy đọc nốt tiếp theo của tay phải.	往前多看一点：左手按住长音时，先读好右手的下一个音。
+Nhạc Baroque thường có hai bè đi riêng, như hai người trò chuyện. Chơi các móc đơn đều và rõ, hơi tách nhẹ, như trên đàn harpsichord ngày xưa.	巴洛克音乐常有两个独立的声部，就像两个人在对话。八分音符要弹得均匀清晰，稍微断开一点，就像在古时的大键琴上弹奏。
+Nhạc Baroque, hai bè trò chuyện	巴洛克音乐，两个声部的对话
 Nhạc có nhịp đều như tiếng tim đập. Mỗi nhịp đập gọi là một phách.	音乐有均匀的律动，就像心跳一样。每一下叫作一拍。
+Nhạc cổ điển cần đều và sáng: đếm thật chắc, đừng vội ở các móc đơn.	古典音乐需要均匀而明亮：拍子数稳，八分音符不要赶。
 Nhạc cụ có sẵn của macOS (để thử)	macOS 内置乐器(用于试听)
+Nhạc lãng mạn kể cảm xúc: giai điệu cần hát, có lúc dâng lên, có lúc lắng xuống. Hãy để tay phải rõ hơn tay trái, như người hát và người đệm đàn.	浪漫派音乐诉说情感：旋律要歌唱，时而高涨，时而平息。让右手比左手更清晰，就像歌手和伴奏者。
 Nhạc lý	乐理
 Nhạc lý dễ hiểu	简明乐理
 Nhạc ở giọng Sol trưởng luôn dùng Fa thăng. Thay vì viết dấu thăng trước mỗi nốt Fa, người ta đặt một dấu thăng ở đầu khuông, trên dòng kẻ Fa. Dấu ấy gọi là hóa biểu: mọi nốt Fa trong bài đều là Fa thăng.	G大调的音乐总是用到升F。不用在每个 F 前写升号，而是在谱表开头的 F 线上放一个升号。这叫作调号：曲中所有的 F 都是升F。
@@ -438,6 +497,7 @@ Nhảy quãng ba, tay phải	右手三度跳进
 Nhấn Bắt đầu, nghe đếm một ô nhịp rồi chơi theo vạch	按“开始”，听一小节预备拍，然后跟着线弹
 Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.	点“录新的一段”再弹。就算忘了录，也能保存刚才弹的 5 分钟。
 Nhấn Nghe để bắt đầu.	点“听”开始。
+Nhấn bằng sức nặng của cánh tay rơi xuống phím, không phải bằng cú đập của ngón tay. Nốt ngay sau đó trở lại nhẹ nhàng.	重音要靠手臂的重量落到琴键上，而不是用手指去敲。紧接着的下一个音要恢复轻柔。
 Nhấn cùng lúc các phím có viền	同时按下带边框的键
 Nhấn cả ba phím cùng lúc như một tiếng duy nhất. Giữ ba ngón cong và đều tay để không nốt nào lạc ra trước.	三个键同时按下，像一个声音。三根手指保持弯曲、力度均匀，别让哪个音抢先出来。
 Nhấn một phím đàn theo từng tiếng gõ. App lấy độ lệch của bạn làm mức bù.	每听到一声敲击就按一下键盘。应用会把你的偏差作为补偿值。
@@ -459,19 +519,23 @@ Nhẹ	弱
 Nhịp	节拍
 Nhịp 2/4, mỗi ô hai phách	2/4 拍，每小节两拍
 Nhịp 3/4 và nốt trắng chấm	3/4 拍和附点二分音符
+Nhịp 6/8	6/8 拍
 Nhịp ba	三拍子
 Nhịp hai: hành khúc	二拍子：进行曲
 Nhớ được 6 vòng Nhại theo	记住 6 轮“跟着学”
+Năm 1725, Johann Sebastian Bach tặng vợ là Anna Magdalena một cuốn sổ chép nhạc. Cả nhà chép vào đó những bài nhỏ để học đàn. Minuet in G ở bài 30 cũng nằm trong cuốn sổ này.	1725 年，约翰·塞巴斯蒂安·巴赫送给妻子安娜·玛格达莱娜一本乐谱本。全家人把学琴用的小曲抄在里面。第 30 课的《G大调小步舞曲》也在这本笔记本里。
 Năm bậc thang	五级台阶
 Năm ngón ở thế Đô	C 位置上的五个手指
 Năm ngón, tay phải	右手五指
 Năm ngón, tay trái	左手五指
+Nếu quên đổi pedal, hai hợp âm trộn vào nhau nghe đục. Trong “Chiều yên tĩnh”, hai ô đầu cùng một hợp âm nên pedal giữ nguyên.	如果忘了换踏板，两个和弦会混在一起，听起来很浑浊。在《宁静的黄昏》里，前两小节是同一个和弦，所以踏板保持不动。
 Nốt cần ôn thêm: {0}	需要复习的音：{0}
 Nốt gốc	根音
 Nốt lấy đà	弱起音
 Nốt móc kép có hai móc, hoặc hai gạch nối. Nó dài bằng nửa móc đơn, nên bốn móc kép mới bằng một phách.	十六分音符有两条符尾，或两条符杠。它的时值是八分音符的一半，所以四个十六分音符才等于一拍。
 Nốt móc đơn dài nửa phách: hai móc đơn bằng một nốt đen. Hai móc đơn liền nhau thường được nối bằng một gạch ngang.	八分音符是半拍：两个八分音符等于一个四分音符。相邻的两个八分音符常用一条横线（符杠）连起来。
 Nốt mỗi giây	每秒音符数
+Nốt nhấn	重音
 Nốt nào nằm bên trái nhóm hai phím đen?	哪个音在两个黑键那一组的左边？
 Nốt rơi	落音
 Nốt trên dòng kẻ rồi đến nốt trong khe, cứ xen kẽ nhau như vậy. Nhìn một nốt, bạn đoán được ngay nốt kế bên.	线上的音和间里的音一个接一个交替出现。看到一个音，就能马上推出旁边的音。
@@ -483,6 +547,8 @@ Nốt đi lên từng bậc thì các ngón cũng lần lượt đi theo: 1, 2, 
 Nốt đầu tiên	第一个音
 Nửa phách và nốt đen chấm	半拍和附点四分音符
 Organ nhà thờ	教堂管风琴
+Pedal bên phải dưới chân đàn là pedal ngân. Khi đạp xuống, các nốt vẫn ngân dù tay đã nhấc khỏi phím. Đặt gót chân phải trên sàn, dùng mũi bàn chân để đạp.	钢琴下方右边的踏板是延音踏板。踩下时，即使手已离开琴键，音也会继续延续。右脚跟放在地上，用前脚掌踩。
+Pedal ngân	延音踏板
 Phách một là bước chân trái, hơi nhấn; phách hai nhẹ hơn. Nhạc hành khúc cho đoàn diễu hành thường viết ở nhịp này.	第一拍是左脚，稍微重一点；第二拍轻一些。游行队伍的进行曲常用这种拍子写成。
 Phát lặp lại	循环播放
 Phím đen đầu tiên	第一个黑键
@@ -501,20 +567,27 @@ Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh s
 Plug-in này trễ thêm khoảng {0} ms.	这个插件大约会增加 {0} ms 的延迟。
 Quay về tiếng có sẵn	回到内置音色
 Quãng {0}	{0}
+Robert Schumann viết “Album cho tuổi trẻ” op. 68 tặng các con gái của ông. Bài số 1, “Melodie”, là một giai điệu hát nhẹ nhàng trên tay trái chảy đều từng móc đơn.	罗伯特·舒曼为女儿们写了《少年曲集》Op. 68。第1首《旋律》是一段轻柔歌唱的旋律，左手以均匀的八分音符流动。
 Rê	Re
+Rê trưởng	D大调
 Rê♯	Re♯
 Rải	分解
 Rất nhiều bài hát quen thuộc chỉ cần ba hợp âm này.	很多熟悉的歌曲只需要这三个和弦。
 Rất tốt!	非常好！
+Rừng thu	秋林
 Sai	错误
 Sai rồi, nghe lại từ đầu.	错了，从头再听一遍。
 Saxophone	萨克斯风
+Schumann và nhạc lãng mạn	舒曼与浪漫派音乐
 Si	Si
 Si giáng và Fa trưởng	降B 和 F大调
 Sol	Sol
 Sol thấp, rồi hai tay cùng ở thế Sol	低音G，然后双手都在 G 位置
 Sol trưởng có nốt nào là phím đen?	G大调中哪个音是黑键？
 Sol♯	Sol♯
+Sonatina là bản sonata nhỏ. Muzio Clementi, nghệ sĩ dương cầm cùng thời với Mozart, viết sáu sonatina op. 36 cho học trò. Đến nay người học đàn khắp nơi vẫn chơi chúng.	小奏鸣曲就是小型的奏鸣曲。与莫扎特同时代的钢琴家穆齐奥·克莱门蒂为学生写了六首小奏鸣曲 Op. 36。直到今天，世界各地学琴的人仍在弹它们。
+Sonatina nhỏ	小小奏鸣曲
+Sonatina số 1 mở đầu bằng các nốt của hợp âm Đô: Đô, Mi, Đô, Sol, như tiếng kèn hiệu. Rồi một chuỗi móc đơn chạy xuống, và ngón 3 vắt qua ngón cái như ở bài 22.	第1首小奏鸣曲以 C 和弦的音开头：C、E、C、G，就像号角声。接着是一串下行的八分音符，3 指像第 22 课那样跨过拇指。
 Soạn bài trong MuseScore (miễn phí) hoặc tải bản nhạc MusicXML, rồi nhập vào đây để tập với đủ tính năng: khuông nhạc, nghe mẫu, theo nhịp, sao và sổ liên lạc. Bản nhạc chỉ nằm trên máy này.	在 MuseScore（免费）中写谱，或下载 MusicXML 乐谱，然后导入这里，用全部功能来练习：谱表、听示范、跟节拍、星星和练琴记录本。乐谱只保存在这台电脑上。
 Staccato đến từ cổ tay nảy nhẹ, không phải từ cả cánh tay.	断奏靠手腕轻轻弹起，而不是整条手臂。
 Synth lead	合成主音
@@ -526,8 +599,11 @@ Sáo	长笛
 Sóng biển	海浪
 Số 2 trên 4 ở đầu bài nghĩa là mỗi ô nhịp chỉ có 2 phách. Đếm: một, hai, một, hai, đều như tiếng bước chân.	曲首的 2/4 表示每小节只有 2 拍。数：一、二、一、二，像脚步声一样均匀。
 Số 4 trên 4 ở đầu bài nghĩa là mỗi ô nhịp có 4 phách. Hãy đếm thành tiếng: một, hai, ba, bốn.	乐曲开头的 4/4 表示每小节有 4 拍。大声数出来：一、二、三、四。
+Số 6 trên 8 nghĩa là mỗi ô nhịp có sáu móc đơn. Nhưng ta không đếm sáu phách đều nhau: sáu móc đơn chia thành hai nhóm ba.	6/8 的意思是每小节有六个八分音符。但我们不是数六个均等的拍子：六个八分音符分成两组，每组三个。
 Số phím trên màn hình	屏幕上的键数
 Sổ liên lạc	练琴记录本
+Sổ liên lạc Keyra	Keyra 练琴记录本
+Sổ tay Anna Magdalena Bach	安娜·玛格达莱娜·巴赫曲集
 Sửa	编辑
 Tai thính	好耳朵
 Tay	手
@@ -539,6 +615,7 @@ Tay trái chơi hợp âm bằng ngón 5, 3, 1. Hợp âm Đô là Đô, Mi, Sol
 Tay trái cũng có thế Sol. Ngón 5 đặt lên Sol thấp, thấp hơn Sol của tay phải hai quãng tám. Các ngón 4, 3, 2, 1 nằm trên La, Si, Đô, Rê.	左手也有 G 位置。5 指放在低音G 上，比右手的 G 低两个八度。4、3、2、1 指放在 A、B、C、D 上。
 Tay trái giữ nốt dài, tay phải hát giai điệu	左手按长音，右手唱旋律
 Tay trái thường yếu hơn. Chơi chậm và đều, để từng ngón tự đứng vững.	左手通常比较弱。弹得慢一点、匀一点，让每个手指都站稳。
+Tay trái thật nhẹ, để các móc đơn tay phải trôi như dòng nước.	左手要非常轻，让右手的八分音符像流水一样流淌。
 Tay trái thế Sol	左手 G 位置
 Tay trái và khóa Fa	左手和低音谱号
 Tay trái đi bộ	左手散步
@@ -558,6 +635,8 @@ Thư viện hợp âm	和弦库
 Thả lỏng cổ tay	放松手腕
 Thế Fa: tay phải đặt ngón 1 lên Fa, các ngón còn lại trên Sol, La, Si giáng, Đô. Tay trái đặt ngón 5 lên Fa thấp. Ngón 4 tay phải và ngón 2 tay trái chạm phím đen.	F 位置：右手 1 指放在 F 上，其余手指放在 G、A、降B、C 上。左手 5 指放在低音F 上。右手 4 指和左手 2 指要按黑键。
 Thế La: tay phải đặt ngón 1 lên La, các ngón còn lại trên Si, Đô, Rê, Mi. Tay trái đặt ngón 5 lên La thấp.	A 位置：右手 1 指放在 A 上，其余手指放在 B、C、D、E 上。左手 5 指放在低音A 上。
+Thế Mi: tay phải đặt ngón 1 lên Mi, các ngón còn lại trên Fa thăng, Sol, La, Si. Tay trái đặt ngón 5 lên Mi thấp.	E 位置：右手 1 指放在 E 上，其余手指放在升F、G、A、B 上。左手 5 指放在低音E 上。
+Thế Rê: tay phải đặt ngón 1 lên Rê, các ngón còn lại trên Mi, Fa thăng, Sol, La. Ngón 3 nằm trên phím đen. Tay trái đặt ngón 5 lên Rê thấp.	D 位置：右手 1 指放在 D 上，其余手指放在 E、升F、G、A 上。3 指在黑键上。左手 5 指放在低音D 上。
 Thế Sol, tay phải	G 位置，右手
 Thế Sol, tay trái	G 位置，左手
 Thế bấm	指法
@@ -565,6 +644,7 @@ Thế Đô của tay trái	左手的 C 位置
 Thứ	小
 Thứ hòa âm	和声小调
 Thứ tự nhiên	自然小调
+Thử	试试
 Thử chế độ Theo nhịp: app gõ phách, bạn nhấn phím đúng lúc vạch chạy tới nốt.	试试“跟节拍”模式：应用打拍子，线走到音符时你正好按下琴键。
 Thử cổng khác trên máy, tránh hub USB.	换电脑上另一个端口试试，避开 USB 集线器。
 Thử theo nhịp	试试跟节拍
@@ -572,6 +652,7 @@ Tiến bộ	进步
 Tiến bộ rõ: từ {0} lên {1} nốt đúng.	进步明显：正确音符从 {0} 提高到 {1}。
 Tiếng bị rè hoặc lụp bụp: plug-in đang dùng nhiều CPU. Đóng bớt app khác, hoặc chọn tiếng nhẹ hơn trong plug-in.	声音沙沙或噼啪:插件占用了很多 CPU。请关闭其他 App,或在插件中选择更轻量的音色。
 Tiếng chuông ngân	叮当钟声
+Tiếng chuông xa	远方的钟声
 Tiếng có sẵn	内置音色
 Tiếng gõ tắt rồi, nhịp vẫn phải đều	敲击声停了，节拍还要保持稳定
 Tiếng gõ đã tắt, giữ nhịp!	敲击声停了，保持节拍！
@@ -582,6 +663,8 @@ Tiếng đàn từ plug-in	插件的钢琴音色
 Tiết tấu	节奏
 To dần không phải là đột nhiên đánh mạnh: mỗi nốt chỉ to hơn nốt trước một chút, như con sóng dâng lên rồi rút xuống.	渐强不是突然用力弹：每个音只比前一个音响一点点，就像海浪涌起又退下。
 To dần, nhỏ dần	渐强，渐弱
+Trang {0}/{1}	第 {0}/{1} 页
+Trong Giao hưởng số 94 của Haydn, giai điệu nhỏ nhẹ được nhắc lại còn nhỏ hơn, rồi bất ngờ cả dàn nhạc đánh một hợp âm thật to. Vì thế bản giao hưởng có tên “Bất ngờ”.	在海顿的第94号交响曲中，轻柔的旋律重复时变得更轻，然后整个乐队突然奏出一个非常响的和弦。所以这部交响曲被称为《惊愕》。
 Trong Sol trưởng, bậc I, IV, V là gì?	G大调中，I、IV、V 级是什么？
 Trong bài “Đuổi bắt”, tay trái chơi lại đúng những gì tay phải vừa chơi, thấp hơn một quãng tám và chậm hơn một ô nhịp.	在《追逐》中，左手把右手刚弹过的内容原样再弹一遍，低一个八度，晚一个小节。
 Trong bảng điều khiển, bạn chọn cây đàn, độ sáng của tiếng, vị trí micro… tùy plug-in. Keyra nhớ plug-in và các chỉnh sửa này cho lần sau.	在编辑窗口中,你可以选择钢琴、音色明亮度、麦克风位置等,具体取决于插件。Keyra 会记住插件和这些设置,下次继续使用。
@@ -592,12 +675,16 @@ Trong nhịp 3/4, mỗi ô nhịp có 3 phách: một, hai, ba. Phách một hơ
 Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.	4/4 拍中：全音符 4 拍，二分音符 2 拍，四分音符 1 拍，八分音符半拍。
 Trong ô 2/4, một nốt trắng chiếm trọn cả ô. Hai móc đơn vẫn bằng một phách: một và, hai và.	在 2/4 小节里，一个二分音符占满整个小节。两个八分音符仍然等于一拍：一 哒，二 哒。
 Trong “London Bridge”, tay đặt ngón 1 trên Rê. Đến cuối bài, ngón cái với xuống Đô mà bàn tay không phải nhấc lên.	在《伦敦桥》中，手的 1 指放在 D 上。到曲子结尾，拇指往下够到 C，手不用抬起来。
+Trong “Melodie”, tay phải nhảy lên một quãng tám ở đầu câu mới, và ngón 3 vắt qua ngón cái ở cuối câu. Bản này ghép câu đầu với câu kết của bài, và tay trái được viết thấp hơn một quãng tám, ở khóa Fa.	在《旋律》中，右手在新乐句开头跳上一个八度，在乐句结尾 3 指跨过拇指。这个版本把乐曲的第一句和最后一句接在一起，左手写低了一个八度，用低音谱号。
 Trumpet	小号
 Trên khuông khóa Fa, Sol thấp nằm trên dòng kẻ dưới cùng. Rê, nốt của ngón cái, nằm trên dòng kẻ giữa.	在低音谱表上，低音G 在最下面一条线上。D，也就是拇指的音，在中间那条线上。
 Trên khuông khóa Sol, Fa nằm ở khe thứ nhất, Sol nằm trên dòng kẻ thứ hai.	在高音谱表上，F 在第一间，G 在第二线上。
 Trên khuông khóa Sol, Sol nằm trên dòng kẻ thứ hai, La ở khe thứ hai, Si trên dòng kẻ giữa, Đô cao ở khe thứ ba và Rê cao trên dòng kẻ thứ tư.	在高音谱表上，G 在第二线，A 在第二间，B 在中间那条线（第三线），高音C 在第三间，高音D 在第四线。
 Trên khuông nhạc, Rê nằm ngay dưới dòng kẻ thứ nhất, Mi nằm trên dòng kẻ thứ nhất. Nốt càng cao thì càng lên trên khuông.	在五线谱上，D 紧贴在第一线下方，E 在第一线上。音越高，在谱上的位置就越高。
+Trên khuông, móc đơn được nối thành từng nhóm ba. Nốt đen rồi móc đơn, dài rồi ngắn, là hình tiết tấu rất quen của nhịp 6/8, như nhịp mái chèo.	在谱表上，八分音符三个一组用符杠连在一起。四分音符加八分音符，一长一短，是 6/8 拍里非常熟悉的节奏型，就像划桨的节奏。
 Trăm nốt	百音
+Trước khi chơi, chạm nhẹ phím Fa thăng và Đô thăng để tay nhớ chỗ của chúng.	弹之前，先轻轻碰一下升F 和升C 两个键，让手记住它们的位置。
+Trước khi chơi, ngồi yên vài giây, thở chậm, rồi mới đặt tay lên phím.	弹之前，先静坐几秒，慢慢呼吸，然后再把手放到琴键上。
 Trước khi chơi, đọc to tên nốt một lượt: Sol, La, Si, Đô, Rê.	弹之前，大声把音名念一遍：G、A、B、C、D。
 Trường độ	时值
 Trưởng	大
@@ -609,6 +696,7 @@ Twinkle Twinkle	小星星
 Tám ý ngắn, mỗi ý một câu đố	八个小要点，每个配一道小测验
 Tám ý ngắn, mỗi ý một câu đố.	八个小要点，每个配一道小测验。
 Tên	名称
+Tên của bạn	你的名字
 Tên nốt	音名
 Tìm lại	重新查找
 Tìm nốt	找音
@@ -623,7 +711,9 @@ Tập	练习
 Tập các ngón di chuyển độc lập	练习各手指的独立活动
 Tập giai điệu ở tay phải cho thuộc trước, tay trái sẽ thấy quen ngay.	先把右手的旋律练熟，左手马上就会觉得熟悉。
 Tập một tay chưa tính sao. Chọn Cả hai tay để nhận sao.	单手练习不计星。选择“双手”才能得星。
+Tập riêng chân: tay chơi hợp âm, đếm “một”, rồi mới “nhả, đạp”, thật chậm đến khi thành thói quen.	单独练脚：双手弹和弦，数“一”，然后“抬、踩”，非常慢，直到成为习惯。
 Tập riêng chỗ đổi thế: chơi hai nốt trước và hai nốt sau nó nhiều lần cho thật quen.	单独练换把位的地方：把它前面两个音和后面两个音反复弹，直到非常顺手。
+Tập riêng tay trái cho tiếng Rê, La đều như nhịp tim, rồi mới thêm giai điệu.	先单独练左手，让 D 和 A 像心跳一样均匀，再加上旋律。
 Tập riêng động tác: Mi bằng ngón 3, rồi Fa bằng ngón 1, thật chậm, đến khi ngón cái tự tìm đường.	单独练这个动作：3 指弹 E，再用 1 指弹 F，非常慢，直到拇指自己找到路。
 Tập riêng:	单独练习：
 Tập tay trái một mình cho vững, rồi mới ghép hai tay ở tốc độ chậm.	先把左手单独练稳，再用慢速双手合起来弹。
@@ -661,12 +751,14 @@ Xong	完成
 Xong rồi!	完成啦！
 Xong đoạn này!	这一段完成了！
 Xuất	导出
+Xuất PDF…	导出 PDF…
 Xuống một quãng tám	下降一个八度
 Xuống nửa cung	降半音
 Xây tháp hợp âm	搭和弦塔
 Xóa	删除
 Xạ thủ	神射手
 macOS không mở được kết nối MIDI (mã {0}). Hãy khởi động lại app, nếu vẫn lỗi thì khởi động lại máy.	macOS 无法打开 MIDI 连接（代码 {0}）。请重启应用，如果仍有问题，请重启电脑。
+trao cho	授予
 vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 {0} + lớp mới	{0} + 新的一层
 {0} bước	{0} 步
@@ -674,6 +766,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 {0} dấu thăng	{0} 个升号
 {0} lượt chơi, lần gần nhất {1}.	共弹了 {0} 次，最近一次是 {1}。
 {0} lượt · lần cuối {1} nốt đúng	{0} 次 · 最近一次正确音符 {1}
+{0} lượt · tốt nhất {1} · lần cuối {2}	{0} 次 · 最佳 {1} · 最近 {2}
+{0} ngày chưa chơi lại. Ôn một lượt cho khỏi quên.	已经 {0} 天没弹了。复习一遍，免得忘记。
 {0} ngày liên tiếp	连续 {0} 天
 {0} nốt	{0} 个音
 {0} nốt, {1} giây	{0} 个音，{1} 秒
@@ -694,11 +788,15 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 Âm lượng	音量
 Âm thanh (.m4a)	音频 (.m4a)
 Ô cuối thường ngắn đi đúng bằng ô lấy đà, để hai ô ghép lại thành một ô đủ phách.	最后一小节通常正好少掉弱起部分的长度，两者合起来就是一个完整的小节。
+Ô nhịp hay sai: {0}	常出错的小节：{0}
 Ô nhịp {0}	第 {0} 小节
 Ô nhịp {0} hay sai ({1} lỗi gần đây). Tập riêng ô này thật chậm.	第 {0} 小节常出错（最近错了 {1} 次）。单独把这一小节慢慢练。
+Ô nhịp {0} hay sai. Tập riêng ô này vài lượt.	第 {0} 小节常出错。单独把这一小节练几遍。
 Ôn lại hôm nay	今日复习
 Ý tưởng	灵感
 Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	正在使用 {0} 弹奏。按几个琴键试听一下。
+Đang có 1 sao. Thử Theo nhịp để có thêm sao.	现在有 1 颗星。试试“跟节拍”模式，拿更多星。
+Đang có 2 sao. Chơi đủ tốc độ để có 3 sao.	现在有 2 颗星。用全速弹奏就能拿到 3 颗星。
 Đang dùng	使用中
 Đang dùng chuột	正在使用鼠标
 Đang dùng tiếng tự chọn	正在使用自选音色
@@ -712,6 +810,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 Đi xuống thì ngược lại: chơi Đô, Si, La, Sol, Fa bằng 5, 4, 3, 2, 1, rồi ngón 3 vắt qua ngón cái xuống Mi. Ngón tay: 5 4 3 2 1 3 2 1.	下行时就反过来：用 5、4、3、2、1 指弹 C、B、A、G、F，然后 3 指从拇指上方跨过去弹 E。指法：5 4 3 2 1 3 2 1。
 Điểm	得分
 Điểm tính theo tốc độ và độ đều, mỗi lỗi trừ 20.	得分按速度和均匀度计算，每个错误扣 20 分。
+Điệu minuet nhỏ	小小步舞曲
 Đom đóm	萤火虫
 Đom đóm đậu lên một phím bất kỳ. Nhấn đúng phím đó thật nhanh trước khi nó bay mất.	萤火虫会停在任意一个键上。在它飞走前，尽快按下那个键。
 Đom đóm đậu đâu, nhấn ngay phím đó	萤火虫停在哪，就按哪个键
@@ -720,7 +819,9 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 Đoán quãng	猜音程
 Đoạn này không có nốt nào cho {0}.	这段没有{0}的音符。
 Đu quay	旋转木马
+Đu đưa	摇啊摇
 Đua âm giai	音阶竞速
+Đung đưa người nhẹ theo hai phách lớn, như đang ngồi trên thuyền, thay vì gõ cả sáu móc đơn.	跟着两个大拍轻轻摇摆身体，像坐在船上一样，而不是把六个八分音符都敲出来。
 Đuổi bắt	追逐
 Đàn piano	钢琴键盘
 Đây không phải file MIDI.	这不是 MIDI 文件。
@@ -736,6 +837,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 Đô	Do
 Đô Rê Mi	Do Re Mi
 Đô giữa là phím trắng ngay bên trái nhóm hai phím đen ở giữa đàn. Trên khuông khóa Sol, nó nằm trên một dòng kẻ phụ ngay dưới khuông.	中央C是钢琴中间那组两个黑键左边紧挨着的白键。在高音谱表上，它在谱表正下方的一条加线上。
+Đô thăng nằm ngay dưới Rê, như bậc thang cuối cùng dẫn về nhà. Trong bài “Bình minh”, tay trái chơi Đô thăng ở ô thứ tư.	升C 就在 D 的正下方，就像回家前的最后一级台阶。在《黎明》里，左手在第四小节弹升C。
 Đô thứ gồm những nốt nào?	C小调包含哪些音？
 Đô trưởng, một quãng tám	C大调，一个八度
 Đô và Rê	C 和 D
@@ -763,29 +865,41 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V（抒情）
 Đếm vào… bắt đầu sau một ô nhịp	预备拍……一小节后开始
 Đếm “MỘT hai ba, MỘT hai ba” và hơi nhấn ở phách một.	数“一 二 三，一 二 三”，第一拍稍微加重。
 Đếm: một và hai và ba và bốn và. Móc đơn rơi vào cả chữ số lẫn chữ “và”.	数：一 哒 二 哒 三 哒 四 哒。八分音符既落在数字上，也落在“哒”上。
+Đếm: một-hai-ba, bốn-năm-sáu, hơi nhấn ở “một” và “bốn”. Mỗi nhóm ba là một phách lớn, dài bằng một nốt đen chấm. Vì thế ô 6/8 nghe như hai nhịp đung đưa.	数：一二三，四五六，在“一”和“四”上稍加重音。每组三个音是一个大拍，长度等于一个附点四分音符。所以 6/8 拍的小节听起来像两下摇摆。
 Đến giờ, thường chỉ một tay chuyển động còn tay kia giữ nốt dài. Bây giờ cả hai tay cùng đi, mỗi tay một đường riêng.	到目前为止，通常只有一只手在动，另一只手按住长音。现在双手同时动，各走各的路线。
 Đến lượt bạn	轮到你了
 Để vào đúng lúc, hãy đếm những phách còn thiếu. Bài “When the Saints Go Marching In” lấy đà ba phách: đếm “một” trong đầu, rồi chơi ở “hai, ba, bốn”.	要准时进入，就数出缺少的拍子。《圣者进行曲》（When the Saints Go Marching In）的弱起有三拍：心里数“一”，然后在“二、三、四”上弹。
 Đọc cả hai khuông cùng lúc: khuông trên cho tay phải, khuông dưới cho tay trái.	同时读两行谱：上面一行给右手，下面一行给左手。
 Đọc khuông nhạc	读谱表
+Đọc nhạc nhanh	视奏
 Đọc nốt trên lá sen để ếch nhảy qua	读荷叶上的音，让青蛙跳过去
 Đọc đúng 20 nốt trên khuông nhạc	读对谱表上的 20 个音
+Đồng cỏ	草原
 Đồng hồ tích tắc	滴答滴答小时钟
+Đổi pedal theo kiểu “pedal sau”: tay nhấn hợp âm mới trước, rồi ngay sau đó chân nhả lên và đạp xuống lại. Hợp âm cũ tắt đi, còn hợp âm mới được giữ lại mà không bị đứt tiếng.	用“后踏板”（切分踏板）的方法换踏板：手先按下新和弦，紧接着脚抬起踏板再踩下。旧和弦消失，新和弦被保留下来，声音不会中断。
 Đổi thế tay	换把位
 Độ cao	音高
 Độ chính xác từng nốt	每个音的准确度
 Độ đều	均匀度
 Độ đều {0}, {1} nốt mỗi giây.	均匀度 {0}，每秒 {1} 个音。
 Đủ mười ngón	十指齐全
+đã học xong cả {0} bài: đọc nốt, đếm phách, hai tay, hóa biểu, thang âm, hợp âm, pedal và những bản nhạc đầu tiên của Bach, Clementi, Burgmüller, Schumann, Mozart.	已完成全部 {0} 课：识谱、数拍子、双手弹奏、调号、音阶、和弦、踏板，以及巴赫、克莱门蒂、布格缪勒、舒曼、莫扎特的第一批乐曲。
 đến {0}	到 {0}
 Ếch qua sông	青蛙过河
 Ở tay trái, nốt đi lên thì số ngón đi xuống: 5, 4, 3, 2, 1.	左手弹上行音时，指法编号是往下数的：5、4、3、2、1。
+Ở ô thứ ba, ngón 2 vắt qua ngón cái xuống Si rồi trở về Đô. Ở ô thứ bảy, bàn tay dời xuống thế Sol thấp, hãy nhìn số ngón để chuẩn bị. Bản gốc viết cao hơn một quãng tám; ở đây được hạ xuống cho dễ đọc và rút gọn còn mười ô.	在第三小节，2 指跨过拇指下行到 B，再回到 C。在第七小节，手移到低音G 位置，看好指法数字提前准备。原曲高一个八度；这里降低了八度以便阅读，并缩减为十小节。
 Ở đây “Für Elise” được soạn đơn giản, viết ở nhịp 3/4 bằng móc đơn cho dễ đọc.	这里的《致爱丽丝》是简化版，用八分音符写成 3/4 拍，更容易读。
 “Amazing Grace” xuống tới Sol dưới Đô giữa rồi lên tới Sol phía trên, nên tay phải đổi thế vài lần.	《奇异恩典》（Amazing Grace）向下到中央C 下面的 G，向上到上面的 G，所以右手要换几次把位。
+“Bài ca không lời” được viết theo phong cách lãng mạn: tay trái rải hợp âm, pedal đổi ở mỗi ô nhịp.	《无词歌》以浪漫派风格写成：左手弹分解和弦，每小节换一次踏板。
+“Go Tell Aunt Rhody” là bài dân ca Mỹ nằm gọn trong thế Rê của tay phải, không cần đổi thế lần nào. Tay trái chỉ giữ Rê và La.	《Go Tell Aunt Rhody》是一首美国民歌，完全在右手的 D 位置内，一次都不用换位置。左手只需按住 D 和 A。
+“God Rest Ye Merry, Gentlemen” là bài hát mừng Giáng sinh rất cổ của Anh. Ở đây câu nhạc được chơi hai lần, lần sau kết về Mi.	《God Rest Ye Merry, Gentlemen》是一首非常古老的英国圣诞颂歌。这里乐句弹两遍，第二遍结束在 E 上。
 “Greensleeves” là bài dân ca Anh rất cổ, nhịp 3/4, bắt đầu bằng một nốt lấy đà. Tay phải đổi thế vài lần, hãy theo số ngón.	《绿袖子》（Greensleeves）是一首非常古老的英国民歌，3/4 拍，以一个弱起音开始。右手要换几次把位，跟着指号弹。
 “Hänschen klein” là bài đồng dao Đức về cậu bé Hans đi chu du rồi trở về với mẹ.	《小汉斯》（Hänschen klein）是一首德国童谣，讲的是小汉斯出门闯世界，后来又回到妈妈身边。
 “Joy to the World” mở đầu bằng đúng một gam đi xuống từ Đô cao.	《普世欢腾》（Joy to the World）开头正好是从高音C 开始的完整下行音阶。
 “Largo” là giai điệu chậm trong Bản giao hưởng Từ Thế giới Mới của Dvořák.	《广板》（Largo）是德沃夏克《自新大陆交响曲》中的慢板旋律。
+“Row, Row, Row Your Boat” là bài hát về chiếc thuyền nhỏ trôi trên dòng sông. Ở ô thứ năm, tay phải dời lên một chút để với tới Đô cao.	《Row, Row, Row Your Boat》（划船歌）唱的是一只在小河上漂流的小船。在第五小节，右手稍微往上移，去够高音C。
+“Sonatina nhỏ” ôn lại bass Alberti: tay trái rải hợp âm thấp, cao, giữa, cao, đều và nhẹ, tay phải hát giai điệu.	《小小奏鸣曲》复习阿尔贝蒂低音：左手按低、高、中、高弹分解和弦，均匀而轻柔，右手唱出旋律。
+“Đồng cỏ” ôn lại nhịp 6/8, với tay trái giữ những quãng năm như tiếng sáo của người chăn cừu.	《草原》复习 6/8 拍，左手保持五度音程，就像牧羊人的笛声。
 ✓ Đúng	✓ 正确
 ✕ Thử lại	✕ 再试一次
 """#
