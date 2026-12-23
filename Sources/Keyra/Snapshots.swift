@@ -1,0 +1,127 @@
+import AppKit
+import KeyraCore
+import SwiftUI
+
+/// Development aid: `KEYRA_SNAPSHOTS=<folder> swift run Keyra` draws every screen into an off-screen
+/// window, writes one PNG per screen, and quits. Uses sample data and never touches the real save folder.
+@MainActor
+enum Snapshots {
+    private static var activity: NSObjectProtocol?
+    static var folder: URL? {
+        ProcessInfo.processInfo.environment["KEYRA_SNAPSHOTS"].map { URL(fileURLWithPath: $0, isDirectory: true) }
+    }
+
+    static func run(into folder: URL) {
+        print("snapshot: writing to \(folder.path)")
+        // Without a visible window macOS would nap the app and stretch every wait.
+        activity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .latencyCritical], reason: "Drawing snapshots")
+        let model = AppModel(dataDirectory: FileManager.default.temporaryDirectory.appending(path: "KeyraSnapshots-\(UUID().uuidString)"))
+        model.useSampleData(sampleData())
+        if let appearance = ProcessInfo.processInfo.environment["KEYRA_APPEARANCE"] {
+            NSApp.appearance = NSAppearance(named: appearance == "dark" ? .darkAqua : .aqua)
+        }
+        let only = ProcessInfo.processInfo.environment["KEYRA_SCREENS"]?.split(separator: ",").map(String.init)
+        let screens = Screen.allCases.filter { only?.contains($0.rawValue) ?? true }
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        if ProcessInfo.processInfo.environment["KEYRA_SNAPSHOT_HANDS"] != nil {
+            // Several chords and both hands side by side, to check the hand drawing.
+            let cases: [(Chord, Int, Chord.Hand)] = [
+                (Chord(root: 60, quality: .major), 0, .right), (Chord(root: 62, quality: .major), 0, .right),
+                (Chord(root: 63, quality: .minor), 1, .right), (Chord(root: 60, quality: .major), 0, .left),
+                (Chord(root: 67, quality: .major), 2, .left), (Chord(root: 66, quality: .minor), 0, .left),
+            ]
+            let grid = VStack(spacing: 10) {
+                ForEach(0..<3) { row in
+                    HStack(spacing: 10) {
+                        ForEach(0..<2) { column in
+                            let item = cases[row * 2 + column]
+                            HandView(notes: item.0.notes(inversion: item.1), fingers: item.0.fingers(inversion: item.1, hand: item.2), hand: item.2)
+                                .frame(width: 380, height: 220).background(Color.white).clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                    }
+                }
+            }
+            .padding(10).background(Color.gray.opacity(0.2))
+            let renderer = ImageRenderer(content: grid)
+            renderer.scale = 1
+            if let tiff = renderer.nsImage?.tiffRepresentation, let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) {
+                try? png.write(to: folder.appending(path: "hands.png"))
+            }
+            NSApp.terminate(nil)
+            return
+        }
+
+        let size = NSSize(width: 1280, height: 820)
+        let window = OffscreenWindow(contentRect: NSRect(origin: .zero, size: size),
+                              styleMask: [.titled, .closable, .resizable, .miniaturizable, .fullSizeContentView],
+                              backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        let host = NSHostingView(rootView: AnyView(RootView().environment(model)))
+        window.contentView = host
+        window.title = "Keyra"
+        // On a screen, so the window server draws it, but behind the desktop picture, so nobody sees it.
+        window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)) - 1)
+        window.setFrameOrigin(NSScreen.main?.visibleFrame.origin ?? .zero)
+        window.orderFrontRegardless()
+
+        Task { @MainActor in
+            for screen in screens {
+                model.screen = screen
+                print("snapshot: \(screen.rawValue)")
+                // Let the entrance animation and any layout settle.
+                try? await Task.sleep(for: .milliseconds(900))
+                let url = folder.appending(path: "\(screen.rawValue).png")
+                if ProcessInfo.processInfo.environment["KEYRA_RENDERER"] == "image" {
+                    // Works with the screen locked, but AppKit controls and scroll views come out blank.
+                    let renderer = ImageRenderer(content: ScreenDetail().environment(model)
+                        .environment(\.colorScheme, ProcessInfo.processInfo.environment["KEYRA_APPEARANCE"] == "dark" ? .dark : .light)
+                        .frame(width: size.width - 210, height: size.height - 52))
+                    renderer.scale = 1
+                    if let image = renderer.nsImage, let tiff = image.tiffRepresentation,
+                       let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) {
+                        try? png.write(to: url)
+                    }
+                    continue
+                }
+                // Captures just this window, even though other windows cover it.
+                let capture = Process()
+                capture.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+                capture.arguments = ["-x", "-o", "-l", "\(window.windowNumber)", url.path]
+                try? capture.run()
+                capture.waitUntilExit()
+            }
+            NSApp.terminate(nil)
+        }
+    }
+
+    /// A learner a couple of weeks in, so every screen has something to show.
+    static func sampleData() -> PlayerData {
+        var data = PlayerData()
+        let calendar = Calendar.current
+        for offset in [0, 1, 2, 3, 5, 6, 9] {
+            let date = calendar.date(byAdding: .day, value: -offset, to: Date()) ?? Date()
+            data.updateDay(date) { day in
+                day.seconds = Double([540, 900, 1260, 300, 720, 1500, 600][offset % 7])
+                day.counts = ["findNote": 12, "exercises": 1, "chords": 3]
+            }
+        }
+        for pitch in 0..<12 { data.noteStats[pitch] = NoteStat(correct: 20 + pitch * 7, wrong: [2, 9, 1, 6, 3, 1, 11, 2, 5, 3, 8, 1][pitch]) }
+        data.weakness = [1: 3, 6: 2, 10: 1]
+        data.completed = ["five-right", "five-left", "twinkle", "thumb-under"]
+        data.scores = ["fallingNotes": 1240, "shooter": 320, "echo": 5, "chordTower": 14, "scaleRace": 860, "dynamics": 9]
+        data.finishedPiece("twinkle", on: calendar.date(byAdding: .day, value: -4, to: Date()) ?? Date())
+        data.finishedPiece("five-right", on: calendar.date(byAdding: .day, value: -2, to: Date()) ?? Date())
+        let melody = [60, 64, 67, 72, 67, 64, 62, 65, 69, 72, 71, 67]
+        data.takes = [
+            Take(name: "Ý tưởng buổi sáng", notes: melody.enumerated().map { RecordedNote(note: $0.element, velocity: 80, start: Double($0.offset) * 0.4, duration: 0.35) }),
+            Take(name: "Bản ghi giai điệu", notes: melody.reversed().enumerated().map { RecordedNote(note: $0.element - 12, velocity: 70, start: Double($0.offset) * 0.5, duration: 0.45) }),
+        ]
+        return data
+    }
+}
+
+/// Stays exactly where it is put.
+private final class OffscreenWindow: NSWindow {
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
+}

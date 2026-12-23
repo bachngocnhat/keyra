@@ -19,3 +19,18 @@ public enum MIDIParser {
         }
     }
 }
+
+/// Turns CoreMIDI packet timestamps into the app's clock (`ProcessInfo.systemUptime`).
+public enum MIDIClock {
+    /// - Parameters:
+    ///   - stamp: the packet's host-time stamp; 0 means "now".
+    ///   - hostNow: host time when the packet list was received.
+    ///   - uptimeNow: `systemUptime` read at the same moment as `hostNow`.
+    ///   - secondsPerTick: length of one host-time tick.
+    public static func time(stamp: UInt64, hostNow: UInt64, uptimeNow: Double, secondsPerTick: Double) -> Double {
+        guard stamp != 0, stamp <= hostNow else { return uptimeNow }
+        let age = Double(hostNow - stamp) * secondsPerTick
+        // A stamp older than a second is not trustworthy, for example from a driver with its own clock.
+        return age < 1 ? uptimeNow - age : uptimeNow
+    }
+}

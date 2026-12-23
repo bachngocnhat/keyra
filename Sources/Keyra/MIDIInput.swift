@@ -6,6 +6,9 @@ import KeyraCore
 /// Callbacks are delivered on the main queue.
 final class MIDIInput {
     var onEvent: ((NoteEvent, _ time: Double) -> Void)?
+    /// Called on CoreMIDI's own thread as soon as an event arrives, before `onEvent`.
+    /// Must be safe to call from any thread; used to start the sound without waiting for the main thread.
+    var onEventImmediately: (@Sendable (NoteEvent) -> Void)?
     /// Names of the connected keyboards, empty when there are none.
     var onSourcesChanged: (([String]) -> Void)?
     /// Called with a system error code when macOS refuses to set up MIDI.
@@ -23,10 +26,15 @@ final class MIDIInput {
         }
         guard status == noErr else { onFailure?(status); return }
         status = MIDIInputPortCreateWithProtocol(client, "Input" as CFString, ._1_0, &port) { [weak self] list, _ in
-            let now = ProcessInfo.processInfo.systemUptime
-            let events = Self.events(in: list)
+            // Read both clocks together, then date each packet by its own stamp.
+            let hostNow = mach_absolute_time()
+            let uptimeNow = ProcessInfo.processInfo.systemUptime
+            let events = Self.events(in: list) { stamp in
+                MIDIClock.time(stamp: stamp, hostNow: hostNow, uptimeNow: uptimeNow, secondsPerTick: Self.secondsPerTick)
+            }
             guard !events.isEmpty else { return }
-            DispatchQueue.main.async { events.forEach { self?.onEvent?($0, now) } }
+            if let immediate = self?.onEventImmediately { events.forEach { immediate($0.event) } }
+            DispatchQueue.main.async { events.forEach { self?.onEvent?($0.event, $0.time) } }
         }
         guard status == noErr else { onFailure?(status); return }
         reconnect()
@@ -57,15 +65,23 @@ final class MIDIInput {
         return value.map { $0.takeRetainedValue() as String } ?? "MIDI"
     }
 
-    private static func events(in list: UnsafePointer<MIDIEventList>) -> [NoteEvent] {
+    private static let secondsPerTick: Double = {
+        var info = mach_timebase_info_data_t()
+        mach_timebase_info(&info)
+        return Double(info.numer) / Double(info.denom) / 1_000_000_000
+    }()
+
+    private static func events(in list: UnsafePointer<MIDIEventList>,
+                               time: (MIDITimeStamp) -> Double) -> [(event: NoteEvent, time: Double)] {
         let wordsOffset = MemoryLayout<MIDIEventPacket>.offset(of: \MIDIEventPacket.words)!
-        var events: [NoteEvent] = []
+        var events: [(event: NoteEvent, time: Double)] = []
         for packet in list.unsafeSequence() {
+            let packetTime = time(packet.pointee.timeStamp)
             // Packets have variable length: read the words in place instead of copying the struct.
             let words = UnsafeRawPointer(packet).advanced(by: wordsOffset)
             for index in 0..<Int(packet.pointee.wordCount) {
                 let word = words.loadUnaligned(fromByteOffset: index * 4, as: UInt32.self)
-                if let event = MIDIParser.event(fromWord: word) { events.append(event) }
+                if let event = MIDIParser.event(fromWord: word) { events.append((event, packetTime)) }
             }
         }
         return events

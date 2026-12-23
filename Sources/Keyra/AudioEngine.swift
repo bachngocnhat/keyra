@@ -1,7 +1,21 @@
 import AVFoundation
+import KeyraCore
+import os
 
 /// Plays notes, bass and drums through Apple's sampler, using the General MIDI sounds built into macOS by default.
-final class AudioEngine {
+///
+/// Notes can be started and stopped from any thread, so key presses from the MIDI thread sound
+/// without waiting for the main thread. Everything else is called on the main thread.
+final class AudioEngine: @unchecked Sendable {
+    /// What the note methods read and change, guarded by `live`.
+    private struct Live {
+        var holders = SoundHolders()
+        var splitNote: Int?
+        var pads: [Int: AVAudioPlayer] = [:]
+    }
+
+    private let live = OSAllocatedUnfairLock(uncheckedState: Live())
+
     private let engine = AVAudioEngine()
     private let sampler = AVAudioUnitSampler()
     private let bass = AVAudioUnitSampler()
@@ -9,11 +23,13 @@ final class AudioEngine {
     private let mixer = AVAudioMixerNode()
     private let echoUnit = AVAudioUnitDelay()
     private let reverbUnit = AVAudioUnitReverb()
-    private var pads: [Int: AVAudioPlayer] = [:]
     private var capture: AVAudioFile?
 
     /// Notes below this play the bass sound; nil turns the split off.
-    var splitNote: Int?
+    var splitNote: Int? {
+        get { live.withLockUnchecked { $0.splitNote } }
+        set { live.withLockUnchecked { $0.splitNote = newValue } }
+    }
 
     private static let systemBank = URL(
         fileURLWithPath: "/System/Library/Components/CoreAudio.component/Contents/Resources/gs_instruments.dls")
@@ -36,7 +52,18 @@ final class AudioEngine {
     }
 
     func start() throws {
-        if !engine.isRunning { try engine.start() }
+        guard !engine.isRunning else { return }
+        useSmallBuffer()
+        try engine.start()
+    }
+
+    /// Asks the output device for a shorter buffer than the usual 512 frames, so a key sounds sooner.
+    /// 256 frames is about 5 ms; smaller risks crackles with reverb on slower Macs. Failing is harmless.
+    private func useSmallBuffer() {
+        guard let unit = engine.outputNode.audioUnit else { return }
+        var frames: UInt32 = 256
+        AudioUnitSetProperty(unit, kAudioDevicePropertyBufferFrameSize, kAudioUnitScope_Global, 0,
+                             &frames, UInt32(MemoryLayout<UInt32>.size))
     }
 
     func loadRhythmSection() throws {
@@ -46,7 +73,7 @@ final class AudioEngine {
 
     func setVolume(_ value: Double) {
         engine.mainMixerNode.outputVolume = Float(value)
-        for player in pads.values { player.volume = Float(value) }
+        live.withLockUnchecked { for player in $0.pads.values { player.volume = Float(value) } }
     }
 
     func setReverb(_ value: Double) { reverbUnit.wetDryMix = Float(value * 60) }
@@ -55,7 +82,7 @@ final class AudioEngine {
     func loadBuiltIn(program: Int) throws {
         try sampler.loadSoundBankInstrument(at: Self.systemBank, program: UInt8(program),
                                             bankMSB: Self.melodicBank, bankLSB: 0)
-        pads = [:]
+        live.withLockUnchecked { $0.pads = [:] }
     }
 
     /// `.sf2`/`.dls` files are instrument banks; any other audio file is pitched across the keys.
@@ -65,7 +92,7 @@ final class AudioEngine {
         } else {
             try sampler.loadAudioFiles(at: [url])
         }
-        pads = [:]
+        live.withLockUnchecked { $0.pads = [:] }
     }
 
     /// Gives single keys their own sound; other keys keep the current instrument.
@@ -77,27 +104,46 @@ final class AudioEngine {
             player.prepareToPlay()
             players[note] = player
         }
-        pads = players
+        live.withLockUnchecked { $0.pads = players }
     }
 
-    func noteOn(_ note: Int, velocity: Int) {
-        if let pad = pads[note] {
-            pad.currentTime = 0
-            pad.play()
-            return
+    /// Any thread. The sampler calls only queue a MIDI event, so holding the lock around them is cheap,
+    /// and it keeps a start and a stop from different threads in order.
+    func noteOn(_ note: Int, velocity: Int, by source: SoundSource) {
+        live.withLockUnchecked { live in
+            live.holders.start(note, by: source)
+            if let pad = live.pads[note] {
+                pad.currentTime = 0
+                pad.play()
+                return
+            }
+            try? start()  // the engine stops when the output device changes
+            let target = live.splitNote.map { note < $0 } == true ? bass : sampler
+            target.startNote(UInt8(note), withVelocity: UInt8(velocity), onChannel: 0)
         }
-        try? start()  // the engine stops when the output device changes
-        let target = splitNote.map { note < $0 } == true ? bass : sampler
-        target.startNote(UInt8(note), withVelocity: UInt8(velocity), onChannel: 0)
     }
 
-    func noteOff(_ note: Int) {
-        sampler.stopNote(UInt8(note), onChannel: 0)
-        bass.stopNote(UInt8(note), onChannel: 0)
+    /// Any thread. The note keeps sounding while another source still holds it.
+    func noteOff(_ note: Int, by source: SoundSource) {
+        live.withLockUnchecked { live in
+            guard live.holders.stop(note, by: source) else { return }
+            sampler.stopNote(UInt8(note), onChannel: 0)
+            bass.stopNote(UInt8(note), onChannel: 0)
+        }
     }
 
+    /// Any thread.
     func setPedal(_ down: Bool) {
         sampler.sendController(64, withValue: down ? 127 : 0, onChannel: 0)
+    }
+
+    /// Any thread. Sounds a key press from the keyboard straight away.
+    func play(_ event: NoteEvent) {
+        switch event {
+        case let .on(note, velocity): noteOn(note, velocity: velocity, by: .keyboard)
+        case let .off(note): noteOff(note, by: .keyboard)
+        case let .pedal(down): setPedal(down)
+        }
     }
 
     func drum(_ note: Int) {

@@ -32,26 +32,14 @@ struct FallingNotesView: View {
     @State private var started = 0.0
     @State private var isPlaying = false
     @State private var pieceID = "random"
-    @State private var part = Part.both
+    @State private var part = Hand.both
     @State private var adapts = true
     @State private var bpm = 70.0
     /// Seconds a note takes to fall from the top to the line.
     private let fallTime = 3.0
 
-    private enum Part: String, CaseIterable {
-        case both = "Cả hai tay", right = "Tay phải", left = "Tay trái"
-
-        func includes(_ note: Int) -> Bool {
-            switch self {
-            case .both: true
-            case .right: note >= 60
-            case .left: note < 60
-            }
-        }
-    }
-
     private var pieces: [Piece] {
-        Library.songs + Library.exercises + model.data.takes.map { Piece(id: $0.id.uuidString, title: $0.name, recorded: $0.notes) }
+        Library.songs + Library.exercises + model.takePieces
     }
 
     var body: some View {
@@ -79,7 +67,7 @@ struct FallingNotesView: View {
                         ForEach(pieces) { Text($0.title).tag($0.id) }
                     }
                     .frame(width: 260)
-                    Picker("Bạn chơi", selection: $part) { ForEach(Part.allCases, id: \.self) { Text($0.rawValue).tag($0) } }
+                    Picker("Bạn chơi", selection: $part) { ForEach(Hand.allCases, id: \.self) { Text($0.title).tag($0) } }
                         .frame(width: 200)
                     Stepper("\(Int(bpm)) BPM", value: $bpm, in: 30...200, step: 5)
                     Toggle("Tự chỉnh tốc độ", isOn: $adapts)
@@ -106,7 +94,7 @@ struct FallingNotesView: View {
         let leadIn = 3.0
         let next = FallingNotesGame(piece: piece, bpm: bpm, leadIn: leadIn, includes: part.includes)
         guard !next.items.isEmpty else {
-            model.errorMessage = "Bài này không có nốt nào cho \(part.rawValue.lowercased())."
+            model.errorMessage = "Bài này không có nốt nào cho \(part.title.lowercased())."
             return
         }
         model.focus(on: piece.steps.flatMap(\.notes))
