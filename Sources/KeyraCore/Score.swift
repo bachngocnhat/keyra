@@ -7,6 +7,11 @@
 /// - then any of: `'3` finger (one digit per pitch in a chord), `~` tied to the next note, `!` staccato,
 ///   `(` slur starts, `)` slur ends
 /// - a dynamic on its own (`pp p mp mf f ff`) applies to the note after it
+/// - `<` or `>` on its own starts a crescendo or diminuendo at the next note; `/`, the next dynamic or the end closes it
+///
+/// `key` is the key signature: sharps above zero, flats below. Pitches are always written as they sound
+/// (`f#4` in G major), and the drawing leaves out what the key signature already says.
+/// `pickup` is the length of an upbeat bar before the first full bar; the last bar may then be short by as much.
 public struct Score: Identifiable, Equatable, Sendable {
     public enum Staff: Int, Sendable { case upper, lower }
 
@@ -23,6 +28,33 @@ public struct Score: Identifiable, Equatable, Sendable {
         /// Continues the sound of the tied note before it, so it is not played again.
         public internal(set) var isTiedFromPrevious = false
         public let isStaccato: Bool
+        /// Line or space counted in letter names, C0 = 7: tells F♯ from G♭. nil for a rest.
+        public let step: Int?
+        /// -1 flat, 0 natural, 1 sharp, as spelled.
+        public let alter: Int
+
+        public init(pitch: Int?, start: Double, length: Double, staff: Staff, finger: Int? = nil, isDotted: Bool = false,
+                    tiedToNext: Bool = false, isTiedFromPrevious: Bool = false, isStaccato: Bool = false,
+                    step: Int? = nil, alter: Int? = nil) {
+            self.pitch = pitch
+            self.start = start
+            self.length = length
+            self.staff = staff
+            self.finger = finger
+            self.isDotted = isDotted
+            self.tiedToNext = tiedToNext
+            self.isTiedFromPrevious = isTiedFromPrevious
+            self.isStaccato = isStaccato
+            if let pitch, step == nil {
+                // Spelled with sharps unless told otherwise.
+                let letters = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6]
+                self.step = (pitch / 12) * 7 + letters[pitch % 12]
+                self.alter = alter ?? ([1, 3, 6, 8, 10].contains(pitch % 12) ? 1 : 0)
+            } else {
+                self.step = step
+                self.alter = alter ?? 0
+            }
+        }
 
         public var isRest: Bool { pitch == nil }
         /// Length without the dot: 4, 2, 1 or 0.5, which decides how the note is drawn.
@@ -33,21 +65,39 @@ public struct Score: Identifiable, Equatable, Sendable {
         public let start: Double
         public let staff: Staff
         public let text: String
+
+        public init(start: Double, staff: Staff, text: String) { self.start = start; self.staff = staff; self.text = text }
     }
 
     public struct Slur: Equatable, Sendable {
         public let staff: Staff
         public let from: Double
         public let to: Double
+
+        public init(staff: Staff, from: Double, to: Double) { self.staff = staff; self.from = from; self.to = to }
+    }
+
+    /// A crescendo or diminuendo wedge.
+    public struct Hairpin: Equatable, Sendable {
+        public let staff: Staff
+        public let from: Double
+        public let to: Double
+        public let isCrescendo: Bool
+
+        public init(staff: Staff, from: Double, to: Double, isCrescendo: Bool) {
+            self.staff = staff; self.from = from; self.to = to; self.isCrescendo = isCrescendo
+        }
     }
 
     public enum ParseError: Error, Equatable, CustomStringConvertible {
         case badToken(String)
         case barLength(staff: Staff, bar: Int, beats: Double)
         case partsDiffer
+        case unsupported(String)
 
         public var description: String {
             switch self {
+            case let .unsupported(what): "not supported: \(what)"
             case let .badToken(token): "cannot read “\(token)”"
             case let .barLength(staff, bar, beats): "\(staff) staff, bar \(bar) has \(beats) beats"
             case .partsDiffer: "the hands have different lengths"
@@ -58,40 +108,77 @@ public struct Score: Identifiable, Equatable, Sendable {
     public let id: String
     public let title: String
     public let detail: String
+    /// Quarter-note beats in a full bar.
     public let beatsPerBar: Int
-    /// The tempo to aim for.
+    /// The time signature as printed, for example 3 and 4, or 6 and 8.
+    public let meter: (top: Int, bottom: Int)
+    /// Sharps above zero, flats below.
+    public let key: Int
+    /// The tempo to aim for, in quarter notes a minute.
     public let bpm: Double
     public private(set) var notes: [Note] = []
     public private(set) var marks: [Mark] = []
     public private(set) var slurs: [Slur] = []
+    public private(set) var hairpins: [Hairpin] = []
     /// Syllables under the upper staff, by beat.
     public private(set) var lyrics: [Double: String] = [:]
     /// Played by the app alongside the learner, like a teacher's part; never graded.
     public private(set) var teacher: [Note] = []
-    public let bars: Int
+    /// Where each bar begins, in beats, and where the last one ends.
+    public let barLines: [Double]
+    public var bars: Int { barLines.count - 1 }
 
-    public init(id: String, title: String, detail: String = "", beats: Int = 4, bpm: Double = 80,
+    public static func == (a: Score, b: Score) -> Bool {
+        a.id == b.id && a.title == b.title && a.beatsPerBar == b.beatsPerBar && a.meter == b.meter && a.key == b.key
+            && a.bpm == b.bpm && a.notes == b.notes && a.marks == b.marks && a.slurs == b.slurs && a.hairpins == b.hairpins
+            && a.lyrics == b.lyrics && a.teacher == b.teacher && a.barLines == b.barLines
+    }
+
+    /// For scores read from elsewhere, such as MusicXML.
+    public init(id: String, title: String, detail: String = "", beats: Int, meter: (top: Int, bottom: Int)? = nil, key: Int = 0,
+                bpm: Double, notes: [Note], marks: [Mark] = [], slurs: [Slur] = [], hairpins: [Hairpin] = [],
+                lyrics: [Double: String] = [:], barLines: [Double]) {
+        self.id = id
+        self.title = title
+        self.detail = detail
+        beatsPerBar = beats
+        self.meter = meter ?? (beats, 4)
+        self.key = key
+        self.bpm = bpm
+        self.notes = notes.sorted { ($0.start, $0.staff.rawValue, $0.pitch ?? 0) < ($1.start, $1.staff.rawValue, $1.pitch ?? 0) }
+        self.marks = marks
+        self.slurs = slurs
+        self.hairpins = hairpins
+        self.lyrics = lyrics
+        self.barLines = barLines
+    }
+
+    public init(id: String, title: String, detail: String = "", beats: Int = 4, key: Int = 0, pickup: Double = 0, bpm: Double = 80,
                 upper: String? = nil, lower: String? = nil, lyrics: String? = nil, teacher: String? = nil) throws {
         self.id = id
         self.title = title
         self.detail = detail
         beatsPerBar = beats
+        meter = (beats, 4)
+        self.key = key
         self.bpm = bpm
-        var length: Double?
+        var lines: [Double]?
         for (staff, text) in [(Staff.upper, upper), (.lower, lower)] {
             guard let text else { continue }
-            let part = try Self.parse(text, staff: staff, beatsPerBar: Double(beats))
-            if let length, length != part.length { throw ParseError.partsDiffer }
-            length = part.length
+            let part = try Self.parse(text, staff: staff, beatsPerBar: Double(beats), pickup: pickup)
+            if let lines, lines != part.barLines { throw ParseError.partsDiffer }
+            lines = part.barLines
             notes += part.notes
             marks += part.marks
             slurs += part.slurs
+            hairpins += part.hairpins
         }
         if let teacher {
-            let part = try Self.parse(teacher, staff: .lower, beatsPerBar: Double(beats))
+            let part = try Self.parse(teacher, staff: .lower, beatsPerBar: Double(beats), pickup: pickup)
+            if let lines, lines != part.barLines { throw ParseError.partsDiffer }
             self.teacher = part.notes
         }
-        bars = Int(((length ?? 0) / Double(beats)).rounded())
+        barLines = lines ?? [0]
         notes.sort { ($0.start, $0.staff.rawValue, $0.pitch ?? 0) < ($1.start, $1.staff.rawValue, $1.pitch ?? 0) }
         if let lyrics {
             let onsets = notes.filter { $0.staff == .upper && !$0.isRest && !$0.isTiedFromPrevious }.map(\.start)
@@ -104,7 +191,71 @@ public struct Score: Identifiable, Equatable, Sendable {
 
     public var hasUpper: Bool { notes.contains { $0.staff == .upper } }
     public var hasLower: Bool { notes.contains { $0.staff == .lower } }
-    public var length: Double { Double(bars * beatsPerBar) }
+    public var length: Double { barLines.last ?? 0 }
+    /// True when the piece starts with an upbeat.
+    public var hasPickup: Bool { barLines.count > 1 && barLines[1] < Double(beatsPerBar) - 0.001 }
+
+    /// The bar a beat falls in, from 0.
+    public func bar(at beat: Double) -> Int {
+        guard bars > 0 else { return 0 }
+        return min(max((barLines.lastIndex { $0 <= beat + 0.0001 } ?? 0), 0), bars - 1)
+    }
+
+    /// Line or space of a note on its own staff, 0 for the bottom line.
+    public func position(of note: Note) -> Int? {
+        guard let step = note.step else { return nil }
+        return step - (note.staff == .upper ? 37 : 25)
+    }
+
+    /// The accidental to print before each note, by index: what the key signature and earlier notes
+    /// in the bar do not already say.
+    public func accidentals() -> [Int: Int] {
+        var result: [Int: Int] = [:]
+        var current: [Staff: [Int: Int]] = [:]
+        var bar = -1
+        for index in notes.indices {
+            let note = notes[index]
+            guard let step = note.step else { continue }
+            let noteBar = self.bar(at: note.start)
+            if noteBar != bar { current = [:]; bar = noteBar }
+            let expected = current[note.staff]?[step] ?? Self.keyAlter(letter: step % 7, key: key)
+            if note.isTiedFromPrevious { current[note.staff, default: [:]][step] = note.alter; continue }
+            if note.alter != expected { result[index] = note.alter }
+            current[note.staff, default: [:]][step] = note.alter
+        }
+        return result
+    }
+
+    /// What the key signature does to a letter, 0 = C … 6 = B.
+    public static func keyAlter(letter: Int, key: Int) -> Int {
+        let sharps = [3, 0, 4, 1, 5, 2, 6], flats = [6, 2, 5, 1, 4, 0, 3]
+        if key > 0, sharps.prefix(key).contains(letter) { return 1 }
+        if key < 0, flats.prefix(-key).contains(letter) { return -1 }
+        return 0
+    }
+
+    /// How hard each note is struck, from the dynamics and wedges, by index in `notes`.
+    public func velocities() -> [Int: Int] {
+        let levels = ["pp": 36, "p": 52, "mp": 66, "mf": 80, "f": 96, "ff": 112]
+        var result: [Int: Int] = [:]
+        for index in notes.indices {
+            let note = notes[index]
+            let staffMarks = marks.filter { $0.staff == note.staff && levels[$0.text] != nil }
+            let fallback = staffMarks.isEmpty ? (note.staff == .upper ? 84 : 70) : 72
+            let before = staffMarks.last { $0.start <= note.start + 0.0001 }
+            var level = Double(before.flatMap { levels[$0.text] } ?? fallback)
+            if let wedge = hairpins.first(where: { $0.staff == note.staff && $0.from <= note.start + 0.0001 && note.start < $0.to + 0.0001 }) {
+                // Towards the next dynamic, or a step louder or softer.
+                let target = staffMarks.first { $0.start >= wedge.to - 0.0001 }.flatMap { levels[$0.text] }.map(Double.init)
+                    ?? level + (wedge.isCrescendo ? 24 : -24)
+                let share = wedge.to > wedge.from ? (note.start - wedge.from) / (wedge.to - wedge.from) : 1
+                level += (target - level) * share
+            }
+            if note.staff == .lower, !staffMarks.isEmpty { level -= 8 }
+            result[index] = Int(min(max(level, 20), 120).rounded())
+        }
+        return result
+    }
     public var pitches: [Int] { notes.compactMap(\.pitch) }
 
     /// The notes to play for `hand`: the upper staff is the right hand, the lower the left.
@@ -117,21 +268,24 @@ public struct Score: Identifiable, Equatable, Sendable {
     }
 
     /// What the app plays while someone practises `hand`: the other hand and the teacher's part.
-    public func accompaniment(bpm: Double, for hand: Hand) -> [RecordedNote] {
-        recorded(bpm: bpm, withTeacher: true) { !includes($0, hand: hand) }
+    /// With a range, only notes starting in it, timed from `from`.
+    public func accompaniment(bpm: Double, for hand: Hand, from: Double = 0, to: Double = .infinity) -> [RecordedNote] {
+        recorded(bpm: bpm, withTeacher: true, from: from, to: to) { !includes($0, hand: hand) }
     }
 
     /// For listening: every sounding note, ties joined, at `bpm`.
-    public func recorded(bpm: Double, hand: Hand = .both, withTeacher: Bool = true) -> [RecordedNote] {
-        recorded(bpm: bpm, withTeacher: withTeacher) { includes($0, hand: hand) }
+    public func recorded(bpm: Double, hand: Hand = .both, withTeacher: Bool = true, from: Double = 0, to: Double = .infinity) -> [RecordedNote] {
+        recorded(bpm: bpm, withTeacher: withTeacher, from: from, to: to) { includes($0, hand: hand) }
     }
 
-    private func recorded(bpm: Double, withTeacher: Bool, keep: (Note) -> Bool) -> [RecordedNote] {
+    private func recorded(bpm: Double, withTeacher: Bool, from: Double, to: Double, keep: (Note) -> Bool) -> [RecordedNote] {
         let beat = 60 / bpm
-        func sounds(_ list: [Note]) -> [RecordedNote] {
+        let loudness = velocities()
+        func sounds(_ list: [Note], loudness: [Int: Int], keep: (Note) -> Bool) -> [RecordedNote] {
             list.indices.compactMap { index -> RecordedNote? in
                 let note = list[index]
-                guard let pitch = note.pitch, !note.isTiedFromPrevious else { return nil }
+                guard keep(note), let pitch = note.pitch, !note.isTiedFromPrevious,
+                      note.start >= from - 0.0001, note.start < to - 0.0001 else { return nil }
                 var length = note.length
                 var next = index
                 while list[next].tiedToNext, let following = list[(next + 1)...].firstIndex(where: {
@@ -141,11 +295,11 @@ public struct Score: Identifiable, Equatable, Sendable {
                     next = following
                 }
                 let held = note.isStaccato ? 0.45 : 0.95
-                return RecordedNote(note: pitch, velocity: note.staff == .upper ? 84 : 70, start: note.start * beat,
+                return RecordedNote(note: pitch, velocity: loudness[index] ?? (note.staff == .upper ? 84 : 70), start: (note.start - from) * beat,
                                     duration: length * beat * held)
             }
         }
-        return sounds(notes.filter(keep)) + (withTeacher ? sounds(teacher).map {
+        return sounds(notes, loudness: loudness, keep: keep) + (withTeacher ? sounds(teacher, loudness: [:], keep: { _ in true }).map {
             var quiet = $0
             quiet.velocity = 58
             return quiet
@@ -158,32 +312,54 @@ public struct Score: Identifiable, Equatable, Sendable {
         var notes: [Note] = []
         var marks: [Mark] = []
         var slurs: [Slur] = []
-        var length = 0.0
+        var hairpins: [Hairpin] = []
+        var barLines: [Double] = [0]
     }
 
     private static let dynamics: Set<String> = ["pp", "p", "mp", "mf", "f", "ff"]
 
-    private static func parse(_ text: String, staff: Staff, beatsPerBar: Double) throws -> Part {
+    private static func parse(_ text: String, staff: Staff, beatsPerBar: Double, pickup: Double) throws -> Part {
         var part = Part()
         var time = 0.0
         var barStart = 0.0
         var bar = 1
         var pendingMark: String?
         var slurFrom: Double?
+        var wedge: (from: Double?, isCrescendo: Bool)?
         var tiedPitches: Set<Int> = []
-        func closeBar() throws {
+        func closeWedge() {
+            if let open = wedge, let from = open.from, time > from {
+                part.hairpins.append(Hairpin(staff: staff, from: from, to: time, isCrescendo: open.isCrescendo))
+            }
+            wedge = nil
+        }
+        func closeBar(isLast: Bool) throws {
             let beats = time - barStart
-            guard abs(beats - beatsPerBar) < 0.001 else { throw ParseError.barLength(staff: staff, bar: bar, beats: beats) }
+            let expected = bar == 1 && pickup > 0 ? pickup : beatsPerBar
+            let fits = abs(beats - expected) < 0.001 || (isLast && pickup > 0 && abs(beats - (beatsPerBar - pickup)) < 0.001)
+            guard fits else { throw ParseError.barLength(staff: staff, bar: bar, beats: beats) }
             barStart = time
+            part.barLines.append(time)
             bar += 1
         }
-        for token in text.split(whereSeparator: \.isWhitespace).map(String.init) {
+        let tokens = text.split(whereSeparator: \.isWhitespace).map(String.init)
+        for (position, token) in tokens.enumerated() {
             if token == "|" {
-                try closeBar()
+                try closeBar(isLast: !tokens[(position + 1)...].contains { $0 != "|" })
                 continue
             }
             if dynamics.contains(token) {
                 pendingMark = token
+                closeWedge()
+                continue
+            }
+            if token == "<" || token == ">" {
+                closeWedge()
+                wedge = (nil, token == "<")
+                continue
+            }
+            if token == "/" {
+                closeWedge()
                 continue
             }
             let parsed = try parseNote(token)
@@ -191,34 +367,35 @@ public struct Score: Identifiable, Equatable, Sendable {
                 part.marks.append(Mark(start: time, staff: staff, text: mark))
                 pendingMark = nil
             }
+            if wedge != nil, wedge?.from == nil { wedge?.from = time }
             if parsed.opensSlur { slurFrom = time }
             if parsed.closesSlur, let from = slurFrom {
                 part.slurs.append(Slur(staff: staff, from: from, to: time))
                 slurFrom = nil
             }
-            let pitches: [Int?] = parsed.pitches.isEmpty ? [nil] : parsed.pitches
+            let pitches: [(Int, Int, Int)?] = parsed.pitches.isEmpty ? [nil] : parsed.pitches.map { Optional($0) }
             var nowTied: Set<Int> = []
-            for (index, pitch) in pitches.enumerated() {
-                var note = Note(pitch: pitch, start: time, length: parsed.length, staff: staff,
-                                finger: parsed.fingers[safe: index], isDotted: parsed.isDotted,
-                                tiedToNext: parsed.isTied, isStaccato: parsed.isStaccato)
-                if let pitch {
-                    note.isTiedFromPrevious = tiedPitches.contains(pitch)
-                    if parsed.isTied { nowTied.insert(pitch) }
-                }
-                part.notes.append(note)
+            for (index, spelled) in pitches.enumerated() {
+                let pitch = spelled?.0
+                let isTiedFromPrevious = pitch.map { tiedPitches.contains($0) } ?? false
+                part.notes.append(Note(pitch: pitch, start: time, length: parsed.length, staff: staff,
+                                       finger: parsed.fingers[safe: index], isDotted: parsed.isDotted,
+                                       tiedToNext: parsed.isTied, isTiedFromPrevious: isTiedFromPrevious,
+                                       isStaccato: parsed.isStaccato, step: spelled?.1, alter: spelled?.2 ?? 0))
+                if let pitch, parsed.isTied { nowTied.insert(pitch) }
             }
             tiedPitches = nowTied
             time += parsed.length
         }
         // The last bar may end without a bar line.
-        if time > barStart + 0.001 { try closeBar() }
-        part.length = time
+        if time > barStart + 0.001 { try closeBar(isLast: true) }
+        closeWedge()
         return part
     }
 
     private struct Token {
-        var pitches: [Int] = []
+        /// Pitch, line or space, and accidental as spelled.
+        var pitches: [(Int, Int, Int)] = []
         var length = 0.0
         var isDotted = false
         var fingers: [Int] = []
@@ -247,7 +424,7 @@ public struct Score: Identifiable, Equatable, Sendable {
                 rest = rest.dropFirst()
             }
         }
-        let lengths: [Character: Double] = ["w": 4, "h": 2, "q": 1, "e": 0.5]
+        let lengths: [Character: Double] = ["w": 4, "h": 2, "q": 1, "e": 0.5, "s": 0.25]
         guard let letter = rest.first, let length = lengths[letter] else { throw ParseError.badToken(token) }
         result.length = length
         rest = rest.dropFirst()
@@ -274,10 +451,11 @@ public struct Score: Identifiable, Equatable, Sendable {
         return result
     }
 
-    /// `c4` → 60, `f#3` → 54, `bb4` → 70.
-    private static func parsePitch(_ text: Substring) -> (Int, Substring)? {
+    /// `c4` → 60, `f#3` → 54, `bb4` → 70, with the line or space and the accidental as written.
+    private static func parsePitch(_ text: Substring) -> ((Int, Int, Int), Substring)? {
         let steps: [Character: Int] = ["c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11]
-        guard let letter = text.first, let step = steps[letter] else { return nil }
+        let letters: [Character: Int] = ["c": 0, "d": 1, "e": 2, "f": 3, "g": 4, "a": 5, "b": 6]
+        guard let letter = text.first, let step = steps[letter], let letterIndex = letters[letter] else { return nil }
         var rest = text.dropFirst()
         var shift = 0
         if rest.first == "#" { shift = 1; rest = rest.dropFirst() } else if rest.first == "b", rest.dropFirst().first?.isNumber == true {
@@ -285,7 +463,7 @@ public struct Score: Identifiable, Equatable, Sendable {
             rest = rest.dropFirst()
         }
         guard let digit = rest.first, let octave = Int(String(digit)) else { return nil }
-        return ((octave + 1) * 12 + step + shift, rest.dropFirst())
+        return (((octave + 1) * 12 + step + shift, (octave + 1) * 7 + letterIndex, shift), rest.dropFirst())
     }
 }
 

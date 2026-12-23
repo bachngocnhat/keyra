@@ -22,6 +22,12 @@ enum Snapshots {
         activity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .latencyCritical], reason: "Drawing snapshots")
         let model = AppModel(dataDirectory: FileManager.default.temporaryDirectory.appending(path: "KeyraSnapshots-\(UUID().uuidString)"))
         model.useSampleData(sampleData())
+        // `KEYRA_IMPORT=/path/score.musicxml` adds a score to “Your scores”, as `import-sample`.
+        if let path = ProcessInfo.processInfo.environment["KEYRA_IMPORT"] {
+            try? FileManager.default.createDirectory(at: model.scoresFolder, withIntermediateDirectories: true)
+            try? FileManager.default.copyItem(at: URL(fileURLWithPath: path), to: model.scoresFolder.appending(path: "sample.musicxml"))
+            model.courseImports = AppModel.loadImports(from: model.scoresFolder)
+        }
         // Only for this run; the saved choice is left alone.
         if let code = ProcessInfo.processInfo.environment["KEYRA_LANGUAGE"], let language = Language(rawValue: code) {
             Localization.language = language
@@ -147,6 +153,23 @@ enum Snapshots {
         data.weakness = [1: 3, 6: 2, 10: 1]
         data.completed = ["five-right", "five-left", "twinkle", "thumb-under"]
         data.scores = ["fallingNotes": 1240, "shooter": 320, "echo": 5, "chordTower": 14, "scaleRace": 860, "dynamics": 9, "fireflies": 1520, "frog": 240, "mountain": 780, "heartbeat": 410]
+        // A few tries of one piece: wrong notes in bar 2, rushing in bar 3, getting better.
+        if let piece = Course.scores["course-2a"] {
+            var log = PieceLog()
+            for (round, skill) in [0.55, 0.7, 0.8, 0.9].enumerated() {
+                var practice = ScorePractice(score: piece, hand: .both, mode: .timed)
+                for (index, target) in practice.targets.enumerated() {
+                    let bar = piece.bar(at: target.start)
+                    if Double(index % 10) / 10 >= skill { continue }
+                    if bar == 1, index % 2 == 0 { practice.press(target.pitch + 2, atBeat: target.start) }
+                    practice.press(target.pitch, atBeat: target.start + (bar == 2 ? -0.25 : 0.03))
+                }
+                practice.expire(atBeat: piece.length + 1)
+                log.record(practice, score: piece, tempo: 0.8, hand: .both, isSection: false, stars: practice.stars(tempo: 0.8),
+                           on: calendar.date(byAdding: .day, value: round - 4, to: Date()) ?? Date())
+            }
+            data.journal["course-2a"] = log
+        }
         data.stars = ["course-1a": 3, "course-1b": 2, "course-2a": 2, "course-2b": 1, "course-3a": 1]
         data.finishedPiece("twinkle", on: calendar.date(byAdding: .day, value: -4, to: Date()) ?? Date())
         data.finishedPiece("five-right", on: calendar.date(byAdding: .day, value: -2, to: Date()) ?? Date())

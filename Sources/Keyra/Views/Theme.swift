@@ -84,7 +84,7 @@ extension Screen {
         switch self {
         case .today: L("Bốn việc nhỏ mỗi ngày")
         case .roadmap: L("Từng bước một, từ nốt đầu tiên")
-        case .course: L("Mười bài đầu tiên, đọc nhạc và chơi bằng cả hai tay")
+        case .course: L("Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên")
         case .stats: L("Nhìn lại quãng đường đã đi")
         case .findNote: L("Tìm phím thật nhanh, quãng tám nào cũng được")
         case .staff: L("Nhìn nốt trên khuông, nhấn đúng phím")
