@@ -25,6 +25,10 @@ public struct FallingSong: Identifiable, Sendable {
     public let notes: [SongNote]
     /// A part the app always plays, like a teacher's duet.
     public let backing: [SongNote]
+    /// Beats in an upbeat bar before the first full bar, or 0.
+    public var pickup = 0.0
+    /// For a section, the bar it starts at in the whole song, from 0.
+    public var firstBar = 0
 
     public init(id: String, title: String, detail: String = "", bpm: Double, beatsPerBar: Int = 4, notes: [SongNote], backing: [SongNote] = []) {
         self.id = id; self.title = title; self.detail = detail; self.bpm = bpm; self.beatsPerBar = beatsPerBar
@@ -65,10 +69,48 @@ public struct FallingSong: Identifiable, Sendable {
         }
         self.init(id: score.id, title: title, detail: detail, bpm: score.bpm, beatsPerBar: score.beatsPerBar,
                   notes: notes(score.notes) { $0.staff == .upper ? 84 : 70 }, backing: notes(score.teacher) { _ in 58 })
+        if score.barLines.count > 1, score.barLines[1] < Double(score.beatsPerBar) - 0.001 { pickup = score.barLines[1] }
     }
 
     /// How long the song lasts, in beats.
     public var length: Double { (notes + backing).map { $0.start + $0.length }.max() ?? 0 }
+
+    /// A song from a MIDI file or a recording, timed in seconds: one beat is a second, and notes from middle C up
+    /// go to the right hand, as no staff says otherwise.
+    public init(recorded: [RecordedNote], id: String, title: String, detail: String = "") {
+        let first = recorded.map(\.start).min() ?? 0
+        self.init(id: id, title: title, detail: detail, bpm: 60, notes: recorded.map {
+            SongNote(note: $0.note, start: $0.start - first, length: max($0.duration, 0.05), isRight: $0.note >= 60,
+                     velocity: min(max($0.velocity, 30), 127))
+        })
+    }
+
+    /// The beat where `bar` begins, counting from 0, after any upbeat.
+    public func barStart(_ bar: Int) -> Double {
+        guard bar > 0 else { return 0 }
+        return pickup + Double(bar - (pickup > 0 ? 1 : 0)) * Double(beatsPerBar)
+    }
+
+    /// Bars in the song, counting an upbeat as one.
+    public var barCount: Int {
+        let full = Int(((length - pickup) / Double(max(beatsPerBar, 1)) - 0.001).rounded(.up))
+        return max(full + (pickup > 0 ? 1 : 0), 1)
+    }
+
+    /// Bars `bars` (from 0) on their own, starting at beat 0, for practising a passage again and again.
+    public func section(_ bars: ClosedRange<Int>) -> FallingSong {
+        let from = barStart(bars.lowerBound), to = barStart(bars.upperBound + 1)
+        func cut(_ list: [SongNote]) -> [SongNote] {
+            list.filter { $0.start >= from - 0.001 && $0.start < to - 0.001 }.map {
+                SongNote(note: $0.note, start: $0.start - from, length: min($0.length, to - $0.start), isRight: $0.isRight,
+                         finger: $0.finger, velocity: $0.velocity)
+            }
+        }
+        var part = FallingSong(id: id, title: title, detail: detail, bpm: bpm, beatsPerBar: beatsPerBar, notes: cut(notes), backing: cut(backing))
+        part.pickup = bars.lowerBound == 0 ? pickup : 0
+        part.firstBar = bars.lowerBound
+        return part
+    }
 }
 
 /// How hard a round of Falling Notes is.
@@ -144,6 +186,9 @@ public struct FallingNotesGame: Equatable, Sendable {
     /// Seconds per beat, after the difficulty's speed.
     public let beat: Double
     public let beatsPerBar: Int
+    /// Beats before the first full bar, and the number of the first bar shown, from 0.
+    public private(set) var pickup = 0.0
+    public private(set) var firstBar = 0
     public let waits: Bool
     private let perfectWindow: Double
     private let goodWindow: Double
@@ -182,6 +227,8 @@ public struct FallingNotesGame: Equatable, Sendable {
         self.leadIn = leadIn
         self.beat = beat
         beatsPerBar = song.beatsPerBar
+        pickup = song.pickup
+        firstBar = song.firstBar
         waits = difficulty.waits
         perfectWindow = difficulty.perfectWindow
         goodWindow = difficulty.goodWindow

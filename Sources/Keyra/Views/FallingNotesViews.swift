@@ -22,6 +22,12 @@ struct FallingNotesView: View {
     @State private var search = ""
     @State private var round: FallingRound?
     @State private var result: RoundResult?
+    @State private var isDropTarget = false
+    /// A–B practice: the bars to repeat, from 0, and whether each good loop goes a little faster.
+    @State private var loops = false
+    @State private var loopFrom = 0
+    @State private var loopTo = 3
+    @AppStorage("falling.speedsUp") private var speedsUp = true
 
     private var difficulty: FallingDifficulty { FallingDifficulty(rawValue: difficultyName) ?? .easy }
     private var songs: [FallingSong] { shelves.flatMap(\.songs) }
@@ -36,14 +42,38 @@ struct FallingNotesView: View {
                 }
                 .id(round.id)
             } else {
-                HStack(spacing: 0) {
-                    library.frame(width: 330)
-                    ScrollView { setup.padding(.trailing, 20).padding(.vertical, 16) }
+                // The library on the left as its own panel, the setup filling the rest, both from the left edge.
+                HStack(alignment: .top, spacing: 24) {
+                    library
+                        .frame(width: 320)
+                        .background {
+                            RoundedRectangle(cornerRadius: 24).fill(Color.black.opacity(0.16))
+                                .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(Color.white.opacity(0.07)) }
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 24))
+                    ScrollView {
+                        setup
+                            .frame(maxWidth: 980, alignment: .leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.trailing, 24).padding(.vertical, 4)
+                    }
+                    .scrollIndicators(.never)
                 }
+                .padding(.leading, 24).padding(.top, 16).padding(.bottom, 12)
+                // Drop a MIDI or MusicXML file anywhere to play it.
+                .dropDestination(for: URL.self) { urls, _ in
+                    let opened = model.openSongFiles(urls)
+                    guard let first = opened.first else { return false }
+                    refreshShelves(select: first)
+                    return true
+                } isTargeted: { isDropTarget = $0 }
+                .overlay { if isDropTarget { dropHint } }
             }
         }
+
         .onAppear {
             if shelves.isEmpty { shelves = Self.shelves(model) }
+            resetLoop()
             if let shelf = shelves.first(where: { $0.songs.contains { $0.id == songID } }) { openShelves.insert(shelf.id) }
             if let snapshot = ProcessInfo.processInfo.environment["KEYRA_FALLING"], Snapshots.folder != nil { showSnapshot(snapshot) }
         }
@@ -51,11 +81,43 @@ struct FallingNotesView: View {
 
     // MARK: Library
 
+    private var dropHint: some View {
+        RoundedRectangle(cornerRadius: 26)
+            .strokeBorder(model.screen.palette.start, style: StrokeStyle(lineWidth: 3, dash: [10, 8]))
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 26))
+            .overlay {
+                Label(L("Thả file MIDI hoặc MusicXML để chơi"), systemImage: "arrow.down.doc.fill")
+                    .font(.title2.bold())
+            }
+            .padding(12)
+            .allowsHitTesting(false)
+    }
+
     private var library: some View {
         VStack(spacing: 8) {
-            TextField(L("Tìm bài"), text: $search)
-                .textFieldStyle(.roundedBorder)
-                .padding(.horizontal, 16).padding(.top, 16)
+            HStack(spacing: 8) {
+                HStack(spacing: 6) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField(L("Tìm bài"), text: $search).textFieldStyle(.plain)
+                    if !search.isEmpty {
+                        Button { search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                            .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 10).padding(.vertical, 7)
+                .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+                Button {
+                    if let first = model.chooseSongFiles().first { refreshShelves(select: first) }
+                } label: {
+                    Image(systemName: "folder.badge.plus").font(.system(size: 14, weight: .semibold))
+                        .frame(width: 34, height: 30)
+                        .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+                .help(L("Mở file MIDI hoặc MusicXML"))
+                .accessibilityLabel(L("Mở file MIDI hoặc MusicXML"))
+            }
+            .padding(.horizontal, 14).padding(.top, 14)
             ScrollView {
                 LazyVStack(spacing: 8) {
                     ForEach(shelves) { shelf in
@@ -68,8 +130,9 @@ struct FallingNotesView: View {
                         }
                     }
                 }
-                .padding(16)
+                .padding(.horizontal, 14).padding(.bottom, 14).padding(.top, 2)
             }
+            .scrollIndicators(.never)
         }
     }
 
@@ -93,7 +156,10 @@ struct FallingNotesView: View {
     private func songRow(_ item: FallingSong) -> some View {
         let isSelected = item.id == song?.id
         let best = model.data.songBests[item.id]
-        return Button { songID = item.id } label: {
+        return Button {
+            songID = item.id
+            resetLoop()
+        } label: {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.title).font(.headline).lineLimit(1)
@@ -110,6 +176,24 @@ struct FallingNotesView: View {
             .shadow(color: .black.opacity(isSelected ? 0.16 : 0.05), radius: 6, y: 2)
         }
         .buttonStyle(CardButtonStyle())
+        .contextMenu {
+            if item.id.hasPrefix(AppModel.songFilePrefix) {
+                Button(L("Xoá khỏi danh sách"), systemImage: "trash") {
+                    model.removeSongFile(item)
+                    refreshShelves(select: nil)
+                }
+            }
+        }
+    }
+
+    private func refreshShelves(select song: FallingSong?) {
+        shelves = Self.shelves(model)
+        if let song {
+            songID = song.id
+            resetLoop()
+            openShelves.insert("files")
+            search = ""
+        }
     }
 
     // MARK: Setup
@@ -142,24 +226,74 @@ struct FallingNotesView: View {
                 }
                 Text(difficulty.detail).foregroundStyle(.secondary)
             }
-            HStack(alignment: .top, spacing: 28) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(L("Bạn chơi")).font(.headline)
-                    Picker(L("Bạn chơi"), selection: $hand) { ForEach(Hand.allCases, id: \.self) { Text($0.title).tag($0) } }
-                        .pickerStyle(.segmented).labelsHidden().frame(width: 280)
-                    Text(L("App chơi phần còn lại cho bạn nghe.")).font(.caption).foregroundStyle(.secondary)
-                }
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(L("Tốc độ \(percent(tempo))")).font(.headline)
-                    Slider(value: $tempo, in: 0.5...1.5, step: 0.05).frame(width: 220)
-                }
-                VStack(alignment: .leading, spacing: 8) {
-                    Toggle(L("Hiện tên nốt trên nốt rơi"), isOn: $showsNames)
-                    Toggle(L("Hiện số ngón"), isOn: $showsFingers)
+            // Who plays, how fast and what the notes show, in one panel that wraps when the window is narrow.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: 28) { handOption; tempoOption; Spacer(minLength: 0); showOptions }
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack(alignment: .top, spacing: 28) { handOption; tempoOption }
+                    HStack(spacing: 24) { showOptions }
                 }
             }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 18))
+            if let song { loopSettings(song) }
         }
-        .frame(maxWidth: 900, alignment: .leading)
+    }
+
+    private var handOption: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(L("Bạn chơi")).font(.headline)
+            Picker(L("Bạn chơi"), selection: $hand) { ForEach(Hand.allCases, id: \.self) { Text($0.title).tag($0) } }
+                .pickerStyle(.segmented).labelsHidden().frame(width: 260)
+            Text(L("App chơi phần còn lại cho bạn nghe.")).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private var tempoOption: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(L("Tốc độ \(percent(tempo))")).font(.headline)
+            Slider(value: $tempo, in: 0.5...1.5, step: 0.05).frame(width: 200)
+        }
+    }
+
+    @ViewBuilder private var showOptions: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Toggle(L("Hiện tên nốt trên nốt rơi"), isOn: $showsNames).fixedSize()
+            Toggle(L("Hiện số ngón"), isOn: $showsFingers).fixedSize()
+        }
+    }
+
+    /// Repeating a few bars until they sit well, a little faster each time they go well.
+    private func loopSettings(_ song: FallingSong) -> some View {
+        let last = song.barCount - 1
+        return VStack(alignment: .leading, spacing: 10) {
+            Toggle(isOn: $loops.animation(.snappy)) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("Luyện một đoạn (A–B)")).font(.headline)
+                    Text(L("Lặp lại vài ô nhịp khó cho đến khi bấm Dừng.")).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            .toggleStyle(.switch)
+            if loops {
+                HStack(spacing: 22) {
+                    Stepper(L("Từ ô nhịp \(loopFrom + 1)"), value: $loopFrom, in: 0...max(last, 0))
+                        .onChange(of: loopFrom) { if loopTo < loopFrom { loopTo = loopFrom } }
+                    Stepper(L("đến ô nhịp \(loopTo + 1)"), value: $loopTo, in: loopFrom...max(last, loopFrom))
+                    Text(L("\(loopTo - loopFrom + 1) ô nhịp / \(song.barCount)")).foregroundStyle(.secondary).monospacedDigit()
+                }
+                Toggle(L("Nhanh dần: mỗi vòng đúng từ 90% thì tăng 5% tốc độ"), isOn: $speedsUp)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func resetLoop() {
+        loops = false
+        loopFrom = 0
+        loopTo = min(3, max((song?.barCount ?? 1) - 1, 0))
     }
 
     private func difficultyTile(_ level: FallingDifficulty) -> some View {
@@ -193,7 +327,9 @@ struct FallingNotesView: View {
     // MARK: Actions
 
     private func start() {
-        guard let song else { return }
+        guard let whole = song else { return }
+        let loop = loops ? LoopPlan(bars: loopFrom...max(loopTo, loopFrom), speedsUp: speedsUp) : nil
+        let song = loop.map { whole.section($0.bars) } ?? whole
         let game = FallingNotesGame(song: song, hand: hand, difficulty: difficulty, tempo: tempo)
         guard !game.items.isEmpty else {
             model.errorMessage = L("Bài này không có nốt nào cho \(hand.title.lowercased()).")
@@ -202,7 +338,7 @@ struct FallingNotesView: View {
         model.stopPlayback()
         model.focus(on: song.notes.map(\.note))
         result = nil
-        round = FallingRound(song: song, game: game, difficulty: difficulty, hand: hand)
+        round = FallingRound(song: song, game: game, difficulty: difficulty, hand: hand, tempo: tempo, loop: loop)
     }
 
     private func preview(_ song: FallingSong) {
@@ -213,7 +349,7 @@ struct FallingNotesView: View {
         model.play(notes + game.accompaniment, id: "falling-preview")
     }
 
-    /// `KEYRA_FALLING=play`, `wait` or `result` shows a round in snapshots.
+    /// `KEYRA_FALLING=play`, `wait`, `loop`, `setup` or `result` shows a round in snapshots.
     private func showSnapshot(_ kind: String) {
         songID = "course-21a"
         if kind == "result" {
@@ -222,11 +358,21 @@ struct FallingNotesView: View {
             return
         }
         difficultyName = kind == "wait" ? FallingDifficulty.wait.rawValue : FallingDifficulty.normal.rawValue
+        if kind == "setup" || kind == "loop" {
+            loops = true
+            loopFrom = 1
+            loopTo = 2
+            if kind == "setup" { return }
+        }
         start()
     }
 
     static func shelves(_ model: AppModel) -> [SongShelf] {
-        var shelves = [
+        var shelves: [SongShelf] = []
+        if !model.songFiles.isEmpty {
+            shelves.append(SongShelf(id: "files", title: L("Mở từ file"), songs: model.songFiles))
+        }
+        shelves += [
             SongShelf(id: "songs", title: L("Bài hát"), songs: Library.songs.map { FallingSong(piece: $0, bpm: 96) }),
             SongShelf(id: "course", title: L("Khoá học piano"), songs: Course.lessons.flatMap { lesson in
                 lesson.pieces.map { FallingSong(score: $0, title: tr($0.title), detail: L("Bài \(lesson.number): \(lesson.title)")) }
@@ -255,6 +401,14 @@ struct FallingRound: Identifiable {
     let game: FallingNotesGame
     let difficulty: FallingDifficulty
     let hand: Hand
+    let tempo: Double
+    let loop: LoopPlan?
+}
+
+/// Bars to play over and over.
+struct LoopPlan {
+    let bars: ClosedRange<Int>
+    let speedsUp: Bool
 }
 
 /// How a finished round went.
@@ -363,12 +517,21 @@ private struct FallingStage: View {
     @State private var nextBacking = 0
     @State private var effects: [HitEffect] = []
     @State private var shownMisses: Set<Int> = []
+    /// A–B practice: which time round this is, the speed now, and how the last loop went.
+    @State private var tempo: Double
+    @State private var loopNumber = 1
+    @State private var loopNews: String?
+    let loop: LoopPlan?
+    private let startTempo: Double
 
     init(round: FallingRound, showsNames: Bool, showsFingers: Bool, done: @escaping (RoundResult?) -> Void) {
         _game = State(initialValue: round.game)
         song = round.song
         difficulty = round.difficulty
         hand = round.hand
+        loop = round.loop
+        startTempo = round.tempo
+        _tempo = State(initialValue: round.tempo)
         self.showsNames = showsNames
         self.showsFingers = showsFingers
         self.done = done
@@ -392,11 +555,25 @@ private struct FallingStage: View {
             .padding(.horizontal, 12)
             .stage(model.screen.palette)
             .overlay { if isPaused { pauseCard } }
+            .overlay(alignment: .top) {
+                if let loopNews {
+                    Text(loopNews).font(.title3.bold()).foregroundStyle(.white)
+                        .padding(.horizontal, 18).padding(.vertical, 10)
+                        .background(model.screen.palette.gradient, in: Capsule())
+                        .shadow(color: .black.opacity(0.3), radius: 10, y: 4)
+                        .padding(.top, 40)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
+            }
         }
         .onAppear {
+            withAnimation(.snappy) { model.isRoundPlaying = true }
             if let snapshot = ProcessInfo.processInfo.environment["KEYRA_FALLING"], Snapshots.folder != nil { freezeForSnapshot(snapshot) }
         }
-        .onDisappear { model.stopPlayback() }
+        .onDisappear {
+            model.stopPlayback()
+            withAnimation(.snappy) { model.isRoundPlaying = false }
+        }
         .onPianoKey { played in
             guard !isPaused else { return }
             let time = clock(at: played.time) - latency
@@ -423,6 +600,11 @@ private struct FallingStage: View {
                     Text(difficulty.title).font(.caption.bold())
                         .padding(.horizontal, 8).padding(.vertical, 2)
                         .background(model.screen.palette.gradient, in: Capsule()).foregroundStyle(.white)
+                    if let loop {
+                        Label(L("Vòng \(loopNumber) · ô \(loop.bars.lowerBound + 1)–\(loop.bars.upperBound + 1) · \(percent(tempo))"),
+                              systemImage: "repeat")
+                            .font(.caption.bold()).lineLimit(1).fixedSize()
+                    }
                     GeometryReader { geometry in
                         ZStack(alignment: .leading) {
                             Capsule().fill(Color.primary.opacity(0.12))
@@ -517,7 +699,7 @@ private struct FallingStage: View {
     }
 
     private func restart() {
-        game = FallingNotesGame(song: song, hand: hand, difficulty: difficulty, tempo: 60 / (game.beat * song.bpm * difficulty.speed))
+        game = FallingNotesGame(song: song, hand: hand, difficulty: difficulty, tempo: tempo)
         anchorClock = 0
         anchorNow = AppModel.now
         lastClock = -1
@@ -534,6 +716,7 @@ private struct FallingStage: View {
     }
 
     private func finish() {
+        if loop != nil { nextLoop(); return }
         model.stopPlayback()
         let stars = game.stars
         let best = SongBest(score: game.score, stars: stars, accuracy: Int((game.accuracy * 100).rounded()))
@@ -544,6 +727,32 @@ private struct FallingStage: View {
         done(RoundResult(songID: song.id, title: song.title, score: game.score, stars: stars, accuracy: game.accuracy,
                          perfect: game.count(.perfect), good: game.count(.good), missed: game.count(.missed), wrong: game.wrongPresses,
                          bestCombo: game.bestCombo, difficulty: difficulty, isNewBest: game.score > oldScore))
+    }
+
+    /// Starts the passage again, a little faster when the last time went well.
+    private func nextLoop() {
+        let accuracy = game.accuracy
+        let ceiling = max(startTempo, 1)
+        var news = L("Vòng \(loopNumber): đúng \(percent(accuracy))")
+        if loop?.speedsUp == true, accuracy >= 0.9 {
+            if tempo < ceiling - 0.001 {
+                tempo = min(tempo + 0.05, ceiling)
+                news += " · " + L("nhanh lên \(percent(tempo))")
+            } else {
+                news += " · " + L("đã đủ tốc độ!")
+            }
+        } else if accuracy < 0.9 {
+            news += " · " + L("giữ tốc độ, thử lại")
+        }
+        if accuracy >= 0.9 { model.celebrate(stars: game.stars) }
+        loopNumber += 1
+        restart()
+        withAnimation(.snappy) { loopNews = news }
+        let shown = news
+        Task {
+            try? await Task.sleep(for: .seconds(2.6))
+            if loopNews == shown { withAnimation(.snappy) { loopNews = nil } }
+        }
     }
 
     /// Snapshots show a still frame a few seconds in, with the first notes already played.
@@ -594,14 +803,19 @@ private struct FallingStage: View {
         // Bar lines, so the rhythm can be read ahead.
         let bar = game.beat * Double(game.beatsPerBar)
         if bar > 0 {
-            var number = max(Int(((time - game.leadIn) / bar).rounded(.down)), 0)
+            // An upbeat makes the first bar short.
+            let hasPickup = game.pickup > 0
+            func barTime(_ index: Int) -> Double {
+                index == 0 ? game.leadIn : game.leadIn + (game.pickup + Double(index - (hasPickup ? 1 : 0)) * Double(game.beatsPerBar)) * game.beat
+            }
+            var number = max(Int(((time - game.leadIn - game.pickup * game.beat) / bar).rounded(.down)), 0)
             while true {
-                let at = game.leadIn + Double(number) * bar
+                let at = barTime(number)
                 let y = line - (at - time) * speed
                 if y < 0 { break }
                 if y <= line {
                     context.fill(Path(CGRect(x: 0, y: y, width: size.width, height: 1)), with: .color(.white.opacity(0.09)))
-                    context.draw(Text("\(number + 1)").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.white.opacity(0.3)),
+                    context.draw(Text("\(game.firstBar + number + 1)").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.white.opacity(0.3)),
                                  at: CGPoint(x: 4, y: y - 7), anchor: .leading)
                 }
                 number += 1

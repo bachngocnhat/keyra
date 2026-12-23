@@ -21,8 +21,16 @@ public struct ScorePractice: Equatable, Sendable {
         public let start: Double
     }
 
+    /// Keys that are part of an ornament or a grace note: playing them is never a mistake.
+    public struct Extra: Equatable, Sendable {
+        public let from: Double
+        public let to: Double
+        public let pitches: Set<Int>
+    }
+
     public let mode: Mode
     public let targets: [Target]
+    public let extras: [Extra]
     /// Results by index in `score.notes`.
     public private(set) var grades: [Int: Grade] = [:]
     public private(set) var wrong = 0
@@ -32,6 +40,8 @@ public struct ScorePractice: Equatable, Sendable {
     public private(set) var slips: [Double] = []
     /// Wait mode: the first beat not yet fully played.
     public private(set) var position = 0
+    /// Wait mode: the beat of the last right key, so the rest of a trill there is not a mistake.
+    private var lastBeat: Double?
 
     /// In beats; a press this close to a note counts for it in timed mode.
     public static let window = 0.4
@@ -45,6 +55,24 @@ public struct ScorePractice: Equatable, Sendable {
                   note.start >= from, note.start < to else { return nil }
             return Target(index: index, pitch: pitch, start: note.start)
         }
+        var extras: [Extra] = score.graces.compactMap { grace in
+            let staff = grace.staff
+            guard hand != .left || staff == .lower, hand != .right || staff == .upper,
+                  grace.start >= from, grace.start < to else { return nil }
+            return Extra(from: grace.start - 0.75, to: grace.start + 0.25, pitches: [grace.pitch])
+        }
+        for target in targets {
+            let note = score.notes[target.index]
+            guard note.ornament != nil else { continue }
+            extras.append(Extra(from: note.start - 0.1, to: note.start + note.length + 0.1,
+                                pitches: [target.pitch, score.upperNeighbour(of: target.pitch)]))
+        }
+        self.extras = extras
+    }
+
+    /// True when this key belongs to a grace note or an ornament around that beat.
+    public func isExtra(_ pitch: Int, atBeat beat: Double) -> Bool {
+        extras.contains { $0.pitches.contains(pitch) && beat >= $0.from && beat <= $0.to }
     }
 
     public var isFinished: Bool { grades.count == targets.count }
@@ -59,6 +87,9 @@ public struct ScorePractice: Equatable, Sendable {
     @discardableResult
     public mutating func press(_ pitch: Int) -> Bool {
         guard let target = current.first(where: { $0.pitch == pitch }) else {
+            if let beat = current.first?.start, isExtra(pitch, atBeat: beat) || isExtra(pitch, atBeat: lastBeat ?? beat) {
+                return true
+            }
             if !isFinished, let beat = current.first?.start {
                 wrong += 1
                 slips.append(beat)
@@ -66,6 +97,7 @@ public struct ScorePractice: Equatable, Sendable {
             return false
         }
         grades[target.index] = .played
+        lastBeat = target.start
         return true
     }
 
@@ -74,6 +106,7 @@ public struct ScorePractice: Equatable, Sendable {
     public mutating func press(_ pitch: Int, atBeat beat: Double) -> Grade? {
         let open = targets.filter { $0.pitch == pitch && grades[$0.index] == nil && abs($0.start - beat) <= Self.window }
         guard let target = open.min(by: { abs($0.start - beat) < abs($1.start - beat) }) else {
+            if isExtra(pitch, atBeat: beat) { return .played }
             wrong += 1
             slips.append(beat)
             return nil

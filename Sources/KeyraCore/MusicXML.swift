@@ -50,20 +50,25 @@ public enum MusicXML {
             reader.notes = reader.notes.map { note in
                 Score.Note(pitch: note.pitch, start: note.start, length: note.length, staff: .lower, finger: note.finger,
                            isDotted: note.isDotted, tiedToNext: note.tiedToNext, isTiedFromPrevious: note.isTiedFromPrevious,
-                           isStaccato: note.isStaccato, isAccented: note.isAccented, step: note.step, alter: note.alter)
+                           isStaccato: note.isStaccato, isAccented: note.isAccented, step: note.step, alter: note.alter,
+                           tuplet: note.tuplet, ornament: note.ornament)
             }
+            reader.graces = reader.graces.map { Score.Grace(pitch: $0.pitch, start: $0.start, staff: .lower, step: $0.step, alter: $0.alter, order: $0.order) }
+            reader.tuplets = reader.tuplets.map { Score.Tuplet(staff: .lower, from: $0.from, to: $0.to) }
             reader.marks = reader.marks.map { Score.Mark(start: $0.start, staff: .lower, text: $0.text) }
             reader.slurs = reader.slurs.map { Score.Slur(staff: .lower, from: $0.from, to: $0.to) }
             reader.hairpins = reader.hairpins.map { Score.Hairpin(staff: .lower, from: $0.from, to: $0.to, isCrescendo: $0.isCrescendo) }
             reader.lyrics = [:]
         }
+        reader.numberVoices()
         guard reader.notes.contains(where: { $0.pitch != nil }) else { throw ReadError.noNotes }
         let (top, bottom) = reader.meter
         let quarterBeats = Double(top) * 4 / Double(bottom)
         guard quarterBeats == quarterBeats.rounded(), quarterBeats >= 1 else { throw ReadError.unsupported("\(top)/\(bottom)") }
         return Score(id: id, title: title, detail: composer, beats: Int(quarterBeats), meter: (top, bottom), key: reader.key,
                      bpm: reader.bpm ?? 80, notes: reader.notes, marks: reader.marks, slurs: reader.slurs,
-                     hairpins: reader.hairpins, pedals: reader.pedals, lyrics: reader.lyrics, barLines: reader.barLines)
+                     hairpins: reader.hairpins, pedals: reader.pedals, lyrics: reader.lyrics, barLines: reader.barLines,
+                     graces: reader.graces, tuplets: reader.tuplets)
     }
 
     // MARK: Walking the parts
@@ -77,6 +82,10 @@ public enum MusicXML {
         /// Where the sustain pedal went down, while it is down.
         var pedalFrom: Double?
         var lyrics: [Double: String] = [:]
+        var graces: [Score.Grace] = []
+        /// The `voice` number written for each note, in step with `notes`.
+        var writtenVoices: [String] = []
+        var tuplets: [Score.Tuplet] = []
         var barLines: [Double] = [0]
         var key = 0
         var meter = (4, 4)
@@ -85,6 +94,17 @@ public enum MusicXML {
 
         private static let dynamics: Set<String> = ["ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "sf", "sfz", "fp"]
 
+        /// A staff with two voices gets stems up for the first and down for the others.
+        mutating func numberVoices() {
+            for staff in [Score.Staff.upper, .lower] {
+                let indices = notes.indices.filter { notes[$0].staff == staff }
+                var order: [String] = []
+                for index in indices where !order.contains(writtenVoices[index]) { order.append(writtenVoices[index]) }
+                guard order.count > 1 else { continue }
+                for index in indices { notes[index].voice = writtenVoices[index] == order[0] ? 1 : 2 }
+            }
+        }
+
         mutating func read(_ part: Element, staffFor: (Int) -> Score.Staff, isMain: Bool) throws {
             var divisions = 1.0
             var measureStart = 0.0
@@ -92,6 +112,9 @@ public enum MusicXML {
             var openSlurs: [String: (Score.Staff, Double)] = [:]
             var openWedges: [Score.Staff: (Double, Bool)] = [:]
             var tiedPitches: [Score.Staff: Set<Int>] = [:]
+            /// Grace notes waiting for the next note on their staff.
+            var pendingGraces: [Score.Staff: [(pitch: Int, step: Int, alter: Int)]] = [:]
+            var openTuplets: [Score.Staff: Double] = [:]
             var sawKey = false, sawTime = false
 
             for measure in part.children where measure.name == "measure" {
@@ -155,7 +178,18 @@ public enum MusicXML {
                     case "sound":
                         if bpm == nil, let tempo = item.attributes["tempo"].flatMap(Double.init) { bpm = tempo }
                     case "note":
-                        if item.child("grace") != nil || item.child("cue") != nil { continue }
+                        if item.child("cue") != nil { continue }
+                        if item.child("grace") != nil {
+                            if let written = item.child("pitch"), let letter = written.child("step")?.text, let octave = written.child("octave")?.number,
+                               let index = "CDEFGAB".firstIndex(of: Character(letter.uppercased())) {
+                                let position = "CDEFGAB".distance(from: "CDEFGAB".startIndex, to: index)
+                                let semitone = [0, 2, 4, 5, 7, 9, 11][position]
+                                let alter = Int((written.child("alter")?.number ?? 0).rounded())
+                                let staff = staffFor(Int(item.child("staff")?.number ?? 1))
+                                pendingGraces[staff, default: []].append(((Int(octave) + 1) * 12 + semitone + alter, (Int(octave) + 1) * 7 + position, alter))
+                            }
+                            continue
+                        }
                         let length = (item.child("duration")?.number ?? 0) / divisions
                         let isChord = item.child("chord") != nil
                         let start = isChord ? lastStart : time
@@ -176,12 +210,30 @@ public enum MusicXML {
                         let isAccented = notations.contains { $0.child("articulations")?.children.contains { ["accent", "strong-accent"].contains($0.name) } == true }
                         let isDotted = item.child("dot") != nil
                         let beginning = measureStart + start
+                        let ornaments = notations.compactMap { $0.child("ornaments") }.flatMap(\.children).map(\.name)
+                        let ornament: Score.Ornament? = ornaments.contains("trill-mark") ? .trill
+                            : ornaments.contains { ["mordent", "inverted-mordent"].contains($0) } ? .mordent : nil
+                        let modification = item.child("time-modification")
+                        let isTriplet = modification?.child("actual-notes")?.number == 3 && modification?.child("normal-notes")?.number == 2
+                        for tuplet in notations.flatMap({ $0.all("tuplet") }) {
+                            if tuplet.attributes["type"] == "start" { openTuplets[staff] = beginning }
+                            if tuplet.attributes["type"] == "stop", let from = openTuplets.removeValue(forKey: staff) {
+                                tuplets.append(Score.Tuplet(staff: staff, from: from, to: beginning + length))
+                            }
+                        }
+                        if pitch != nil, !isChord, let waiting = pendingGraces.removeValue(forKey: staff) {
+                            for (order, grace) in waiting.enumerated() {
+                                graces.append(Score.Grace(pitch: grace.pitch, start: beginning, staff: staff, step: grace.step, alter: grace.alter, order: order))
+                            }
+                        }
                         var isTiedFromPrevious = false
                         if let pitch { isTiedFromPrevious = ties.contains("stop") && tiedPitches[staff, default: []].contains(pitch) }
                         notes.append(Score.Note(pitch: pitch, start: beginning, length: length, staff: staff,
                                                 finger: finger.flatMap { (1...5).contains($0) ? $0 : nil }, isDotted: isDotted,
                                                 tiedToNext: ties.contains("start"), isTiedFromPrevious: isTiedFromPrevious,
-                                                isStaccato: isStaccato, isAccented: isAccented, step: step, alter: pitch == nil ? nil : alter))
+                                                isStaccato: isStaccato, isAccented: isAccented, step: step, alter: pitch == nil ? nil : alter,
+                                                tuplet: isTriplet ? 3 : nil, ornament: ornament))
+                        writtenVoices.append(item.child("voice")?.text.trimmingCharacters(in: .whitespacesAndNewlines) ?? "1")
                         if let pitch {
                             if ties.contains("start") { tiedPitches[staff, default: []].insert(pitch) } else if ties.contains("stop") {
                                 tiedPitches[staff, default: []].remove(pitch)

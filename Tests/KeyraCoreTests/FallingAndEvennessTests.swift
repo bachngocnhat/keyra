@@ -139,4 +139,28 @@ final class FallingNotesTests: XCTestCase {
         let back = try JSONDecoder().decode(PlayerData.self, from: JSONEncoder().encode(next))
         XCTAssertEqual(back, next)
     }
+
+    func testSectionsForLoopPractice() throws {
+        let score = try Score(id: "s", title: "", pickup: 1, upper: "g4q | c5q d5q e5q f5q | g5w | a5h b5h | c6h.")
+        let song = FallingSong(score: score, title: "s")
+        XCTAssertEqual(song.pickup, 1)
+        XCTAssertEqual(song.barCount, 5)
+        XCTAssertEqual(song.barStart(2), 5)
+        let part = song.section(1...2)
+        XCTAssertEqual(part.notes.map(\.note), [72, 74, 76, 77, 79])
+        XCTAssertEqual(part.notes.first?.start, 0)
+        XCTAssertEqual(part.pickup, 0)
+        XCTAssertEqual(part.firstBar, 1)
+        let game = FallingNotesGame(song: part, hand: .both, difficulty: .normal)
+        XCTAssertEqual(game.items.count, 5)
+        XCTAssertEqual(game.firstBar, 1)
+    }
+
+    func testSongFromMIDINotes() {
+        let notes = [RecordedNote(note: 48, velocity: 70, start: 1, duration: 0.5), RecordedNote(note: 64, velocity: 90, start: 1.5, duration: 0.25)]
+        let song = FallingSong(recorded: notes, id: "m", title: "m")
+        XCTAssertEqual(song.notes.map(\.start), [0, 0.5])
+        XCTAssertEqual(song.notes.map(\.isRight), [false, true])
+        XCTAssertEqual(song.bpm, 60)
+    }
 }

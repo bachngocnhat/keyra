@@ -54,6 +54,9 @@ Without a keyboard, click the on-screen keys with the mouse. Clicking near the f
   - Slightly early or late presses still count as "Good", and a long note counts while it is still sounding.
   - Choose a hand and the app plays the rest. Set the speed, pause with Space, and listen to a song first.
   - Combos multiply the points (×2 from 10, ×3 from 25, ×4 from 50). Each song keeps its best score and stars.
+  - **Open a file:** drop a MIDI (`.mid`) or MusicXML (`.musicxml`, `.mxl`) file on the screen, or use the folder button next to the search box. The song goes on the "Opened from files" shelf and a copy is kept in the `songs/` folder of the data folder; right-click to remove it. MIDI files have no staves, so notes from middle C up go to the right hand.
+  - **A–B practice:** turn on "Practise a passage (A–B)", choose the bars, and the round repeats them until you press Stop. With "Faster" on, each loop played at 90% or better speeds up by 5%, up to full speed.
+  - The cat steps off the keyboard while a round is playing, so the notes land right on the keys.
 - **Other games:** Note Blaster, Copy Me, Chord Tower, Scale Race and Loud or Soft, plus four newer games:
   - **Catch the Fireflies:** a firefly lands on a key. Press that key before it flies away; the faster you are, the more points you get.
   - **Frog Crossing:** each lily pad shows a note on the staff (treble or bass clef). Press the right key in the right octave to make the frog jump. You have 60 seconds.
@@ -93,12 +96,13 @@ The cat, the app icon and the launch screen are drawn in code (`Views/Artwork.sw
 **Piano course**, at the top of the Practice group, is a course for beginners written for Keyra.
 - It follows the order of the classic French piano methods: each lesson adds one new idea.
 - It does not copy any book.
-- It has 40 lessons. Each has a theory page (with a hand picture or a few bars, and a "Play example" button) and 2 pieces, so 80 pieces in all.
+- It has 60 lessons. Each has a theory page (with a hand picture or a few bars, and a "Play example" button) and 2 pieces, so 120 pieces in all.
 
 Besides pieces written for Keyra, the course has folk songs and public-domain music, arranged by Keyra to be easy to play:
 - Au clair de la lune, Frère Jacques, Ode to Joy (Beethoven), Jingle Bells;
 - Mary Had a Little Lamb, When the Saints Go Marching In, Hänschen klein, Für Elise (shortened), London Bridge, Amazing Grace, Joy to the World, Twinkle Twinkle, Oh! Susanna, Largo (Dvořák), Greensleeves, Old MacDonald, Minuet in G (Petzold);
-- Row Row Row Your Boat, Go Tell Aunt Rhody, God Rest Ye Merry Gentlemen, the "Surprise" Symphony theme (Haydn), Musette in D (Bach), Sonatina op. 36 no. 1 (Clementi), La candeur (Burgmüller), Melodie (Schumann), the Sonata K. 331 theme (Mozart) and Gymnopédie no. 1 (Satie).
+- Row Row Row Your Boat, Go Tell Aunt Rhody, God Rest Ye Merry Gentlemen, the "Surprise" Symphony theme (Haydn), Musette in D (Bach), Sonatina op. 36 no. 1 (Clementi), La candeur (Burgmüller), Melodie (Schumann), the Sonata K. 331 theme (Mozart) and Gymnopédie no. 1 (Satie);
+- the "Moonlight" Sonata opening (Beethoven, in A minor), Stille Nacht (Gruber), Alouette, Auld Lang Syne, Korobeiniki, Canon in D (Pachelbel), Yankee Doodle, Spring from The Four Seasons (Vivaldi), Old Hundredth (Bourgeois), Adeste Fideles, Drunken Sailor, the Symphony no. 40 theme (Mozart), the Swan Lake theme (Tchaikovsky), the Westminster Quarters, Prelude in C (Bach), In the Hall of the Mountain King (Grieg) and the Sonata K. 545 opening (Mozart).
 
 1. Sit well, round hands: posture, finger numbers, middle C
 2. C, D, E
@@ -140,12 +144,34 @@ Besides pieces written for Keyra, the course has folk songs and public-domain mu
 38. Burgmüller: La candeur
 39. Schumann and Romantic music
 40. Graduation concert: Mozart and Satie
+41. Triplets
+42. 12/8 time
+43. Cut time (2/2)
+44. Grace notes
+45. Mordents
+46. Trills
+47. A major
+48. E major
+49. B flat major
+50. E flat major
+51. D minor
+52. G minor
+53. B minor
+54. Octaves
+55. Crossing hands
+56. Two voices in one hand
+57. Holding a note while other fingers play
+58. The chromatic scale
+59. Grieg and the Hall of the Mountain King
+60. Mozart: a sonata for beginners (K. 545)
 
 When you practise a piece:
 
 - **Full staff:**
   - numbered bars, time signatures, key signatures, accidentals and upbeats;
-  - 6/8 time (the metronome clicks two dotted-quarter beats per bar);
+  - 6/8 and 12/8 time (the metronome clicks dotted-quarter beats), and 2/2;
+  - triplets (with a small 3), grace notes, mordents and trills (only the main note is graded; the extra keys are never counted as mistakes, and the example plays the ornaments);
+  - two voices on one staff, stems up for the first and down for the second;
   - note lengths down to sixteenths, rests, ties, slurs, staccato and accents;
   - the pedal (the example sustains with it);
   - fingers, lyrics, dynamics, and crescendo and diminuendo wedges (the example gets louder and softer too).
@@ -183,8 +209,9 @@ When you practise a piece:
   - piano parts on two staves, or two parts (right hand, left hand);
   - key signatures, upbeats and 6/8 time;
   - ties, slurs, staccato, accents and fingers;
-  - dynamics, the pedal, and lyrics (the first verse).
-- Grace notes are skipped. Meters with an odd half beat, such as 5/8 or 7/8, are not supported yet.
+  - dynamics, the pedal, and lyrics (the first verse);
+  - triplets, grace notes, trills and mordents, and two voices on one staff.
+- Meters with an odd half beat, such as 5/8 or 7/8, are not supported yet.
 
 The course roadmap (what is done and what comes next) is in [docs/LO-TRINH-KHOA-HOC.md](docs/LO-TRINH-KHOA-HOC.md), written in Vietnamese.
 
@@ -237,7 +264,7 @@ How the translations work:
   | `KEYRA_COURSE=notebook` | the practice notebook |
   | `KEYRA_COURSE=certificate` | the certificate |
   | `KEYRA_COURSE=sight-12` | a sight-reading piece for lesson 12 |
-  | `KEYRA_SCREENS=fallingNotes KEYRA_FALLING=play` | a Falling Notes round (`wait` for the waiting level, `result` for the result card) |
+  | `KEYRA_SCREENS=fallingNotes KEYRA_FALLING=play` | a Falling Notes round (`wait` for the waiting level, `loop` for A–B practice, `setup` for the setup with A–B on, `result` for the result card) |
   | `KEYRA_COURSE=pdf` | writes sample `notebook.pdf` and `certificate.pdf` into the folder |
   | `KEYRA_IMPORT=/path/to.musicxml KEYRA_COURSE=import-sample` | a MusicXML score, not saved to your real data |
 

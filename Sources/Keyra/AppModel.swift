@@ -67,6 +67,11 @@ final class AppModel {
     /// Scores the player brought in as MusicXML, kept in the data folder.
     var courseImports: [Score] = []
     @ObservationIgnored let scoresFolder: URL
+    /// MIDI and MusicXML files opened in Falling Notes, kept in the data folder.
+    var songFiles: [FallingSong] = []
+    @ObservationIgnored let songsFolder: URL
+    /// True while a game round fills the screen, so the cat steps off the keyboard.
+    var isRoundPlaying = false
     @ObservationIgnored private var requestedPiece: String?
 
     /// Screens that want key presses, newest last. Only the newest one hears them,
@@ -132,6 +137,7 @@ final class AppModel {
     init(dataDirectory: URL = URL.applicationSupportDirectory.appending(path: "Keyra")) {
         store = DataStore(directory: dataDirectory)
         scoresFolder = dataDirectory.appending(path: "scores")
+        songsFolder = dataDirectory.appending(path: "songs")
         let defaults = UserDefaults.standard
         Self.copySettingsFromSwiftRun(into: defaults)
         naming = NoteNaming(rawValue: defaults.string(forKey: "naming") ?? "") ?? .letters
@@ -157,6 +163,7 @@ final class AppModel {
         data = loaded
         takePieces = Self.pieces(from: loaded.takes)
         courseImports = Self.loadImports(from: scoresFolder)
+        songFiles = Self.loadSongFiles(from: songsFolder)
         canSave = loadError == nil
         errorMessage = loadError
 

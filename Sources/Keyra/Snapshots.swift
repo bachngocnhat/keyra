@@ -115,7 +115,9 @@ enum Snapshots {
             return
         }
 
-        let size = NSSize(width: 1280, height: 820)
+        // `KEYRA_SNAPSHOT_SIZE=1920x1050` draws a larger window.
+        let custom = ProcessInfo.processInfo.environment["KEYRA_SNAPSHOT_SIZE"]?.split(separator: "x").compactMap { Double($0) }
+        let size = custom?.count == 2 ? NSSize(width: custom![0], height: custom![1]) : NSSize(width: 1280, height: 820)
         let window = OffscreenWindow(contentRect: NSRect(origin: .zero, size: size),
                               styleMask: [.titled, .closable, .resizable, .miniaturizable, .fullSizeContentView],
                               backing: .buffered, defer: false)

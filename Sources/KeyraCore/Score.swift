@@ -10,6 +10,14 @@
 /// - `<` or `>` on its own starts a crescendo or diminuendo at the next note; `/`, the next dynamic or the end closes it
 /// - `ped` on its own presses the sustain pedal at the next note; `*` lets it up at the next note (or the end),
 ///   so `* ped` changes the pedal
+/// - `3[` and `]` on their own make the notes between them a triplet: three in the time of two
+///   (`3[ c4e d4e e4e ]` fills one beat)
+/// - `{d5}` on its own is a grace note, struck quickly just before the next note; `{c5,d5}` are two.
+///   Grace notes take no time in the bar and are never graded
+/// - `@tr` after a note adds a trill, `@m` a mordent (the note, the one above, and back); only the main note is graded
+///
+/// `upper2` and `lower2` add a second voice on a staff, with stems down, while the first voice's stems go up.
+/// Both voices must fill the same bars.
 ///
 /// `key` is the key signature: sharps above zero, flats below. Pitches are always written as they sound
 /// (`f#4` in G major), and the drawing leaves out what the key signature already says.
@@ -37,10 +45,19 @@ public struct Score: Identifiable, Equatable, Sendable {
         public let step: Int?
         /// -1 flat, 0 natural, 1 sharp, as spelled.
         public let alter: Int
+        /// 3 for a note of a triplet.
+        public var tuplet: Int?
+        /// 0 when the staff has one voice; 1 (stems up) or 2 (stems down) when it has two.
+        public var voice = 0
+        public var ornament: Ornament?
 
         public init(pitch: Int?, start: Double, length: Double, staff: Staff, finger: Int? = nil, isDotted: Bool = false,
                     tiedToNext: Bool = false, isTiedFromPrevious: Bool = false, isStaccato: Bool = false,
-                    isAccented: Bool = false, step: Int? = nil, alter: Int? = nil) {
+                    isAccented: Bool = false, step: Int? = nil, alter: Int? = nil, tuplet: Int? = nil, voice: Int = 0,
+                    ornament: Ornament? = nil) {
+            self.tuplet = tuplet
+            self.voice = voice
+            self.ornament = ornament
             self.pitch = pitch
             self.start = start
             self.length = length
@@ -63,8 +80,46 @@ public struct Score: Identifiable, Equatable, Sendable {
         }
 
         public var isRest: Bool { pitch == nil }
-        /// Length without the dot: 4, 2, 1 or 0.5, which decides how the note is drawn.
-        public var baseLength: Double { isDotted ? length / 1.5 : length }
+        /// Length as written, without the dot or the triplet: 4, 2, 1, 0.5 or 0.25, which decides how the note is drawn.
+        public var baseLength: Double {
+            let written = tuplet == 3 ? length * 1.5 : length
+            return ((isDotted ? written / 1.5 : written) * 16).rounded() / 16
+        }
+    }
+
+    public enum Ornament: String, Equatable, Sendable {
+        case trill, mordent
+    }
+
+    /// A small note struck just before a main note.
+    public struct Grace: Equatable, Sendable {
+        public let pitch: Int
+        /// The main note's start; graces are played just before it.
+        public let start: Double
+        public let staff: Staff
+        public let voice: Int
+        /// Line or space and accidental, as for `Note`.
+        public let step: Int
+        public let alter: Int
+        /// Which grace before the same note, from 0; the last one is closest to it.
+        public let order: Int
+
+        public init(pitch: Int, start: Double, staff: Staff, voice: Int = 0, step: Int, alter: Int, order: Int = 0) {
+            self.pitch = pitch; self.start = start; self.staff = staff; self.voice = voice; self.step = step; self.alter = alter; self.order = order
+        }
+    }
+
+    /// Notes played three in the time of two, drawn with a 3 over them.
+    public struct Tuplet: Equatable, Sendable {
+        public let staff: Staff
+        public let voice: Int
+        public let from: Double
+        public let to: Double
+        public let number: Int
+
+        public init(staff: Staff, voice: Int = 0, from: Double, to: Double, number: Int = 3) {
+            self.staff = staff; self.voice = voice; self.from = from; self.to = to; self.number = number
+        }
     }
 
     public struct Mark: Equatable, Sendable {
@@ -135,6 +190,8 @@ public struct Score: Identifiable, Equatable, Sendable {
     public private(set) var slurs: [Slur] = []
     public private(set) var hairpins: [Hairpin] = []
     public private(set) var pedals: [Pedal] = []
+    public private(set) var graces: [Grace] = []
+    public private(set) var tuplets: [Tuplet] = []
     /// Syllables under the upper staff, by beat.
     public private(set) var lyrics: [Double: String] = [:]
     /// Played by the app alongside the learner, like a teacher's part; never graded.
@@ -147,12 +204,15 @@ public struct Score: Identifiable, Equatable, Sendable {
         a.id == b.id && a.title == b.title && a.beatsPerBar == b.beatsPerBar && a.meter == b.meter && a.key == b.key
             && a.bpm == b.bpm && a.notes == b.notes && a.marks == b.marks && a.slurs == b.slurs && a.hairpins == b.hairpins
             && a.pedals == b.pedals && a.lyrics == b.lyrics && a.teacher == b.teacher && a.barLines == b.barLines
+            && a.graces == b.graces && a.tuplets == b.tuplets
     }
 
     /// For scores read from elsewhere, such as MusicXML.
     public init(id: String, title: String, detail: String = "", beats: Int, meter: (top: Int, bottom: Int)? = nil, key: Int = 0,
                 bpm: Double, notes: [Note], marks: [Mark] = [], slurs: [Slur] = [], hairpins: [Hairpin] = [],
-                pedals: [Pedal] = [], lyrics: [Double: String] = [:], barLines: [Double]) {
+                pedals: [Pedal] = [], lyrics: [Double: String] = [:], barLines: [Double], graces: [Grace] = [], tuplets: [Tuplet] = []) {
+        self.graces = graces
+        self.tuplets = tuplets
         self.id = id
         self.title = title
         self.detail = detail
@@ -171,7 +231,8 @@ public struct Score: Identifiable, Equatable, Sendable {
 
     public init(id: String, title: String, detail: String = "", beats: Int = 4, meter: (top: Int, bottom: Int)? = nil, key: Int = 0,
                 pickup: Double = 0, bpm: Double = 80,
-                upper: String? = nil, lower: String? = nil, lyrics: String? = nil, teacher: String? = nil) throws {
+                upper: String? = nil, lower: String? = nil, upper2: String? = nil, lower2: String? = nil,
+                lyrics: String? = nil, teacher: String? = nil) throws {
         var beats = beats
         if let meter {
             let quarters = Double(meter.top) * 4 / Double(meter.bottom)
@@ -186,20 +247,25 @@ public struct Score: Identifiable, Equatable, Sendable {
         self.key = key
         self.bpm = bpm
         var lines: [Double]?
-        for (staff, text) in [(Staff.upper, upper), (.lower, lower)] {
+        let parts: [(Staff, String?, Int)] = [
+            (.upper, upper, upper2 == nil ? 0 : 1), (.upper, upper2, 2), (.lower, lower, lower2 == nil ? 0 : 1), (.lower, lower2, 2),
+        ]
+        for (staff, text, voice) in parts {
             guard let text else { continue }
-            let part = try Self.parse(text, staff: staff, beatsPerBar: Double(beats), pickup: pickup)
-            if let lines, lines != part.barLines { throw ParseError.partsDiffer }
-            lines = part.barLines
+            let part = try Self.parse(text, staff: staff, voice: voice, beatsPerBar: Double(beats), pickup: pickup)
+            if let lines, !Self.sameBars(lines, part.barLines) { throw ParseError.partsDiffer }
+            lines = lines ?? part.barLines
             notes += part.notes
             marks += part.marks
             slurs += part.slurs
             hairpins += part.hairpins
             pedals += part.pedals
+            graces += part.graces
+            tuplets += part.tuplets
         }
         if let teacher {
             let part = try Self.parse(teacher, staff: .lower, beatsPerBar: Double(beats), pickup: pickup)
-            if let lines, lines != part.barLines { throw ParseError.partsDiffer }
+            if let lines, !Self.sameBars(lines, part.barLines) { throw ParseError.partsDiffer }
             self.teacher = part.notes
         }
         barLines = lines ?? [0]
@@ -325,7 +391,7 @@ public struct Score: Identifiable, Equatable, Sendable {
         let beat = 60 / bpm
         let loudness = velocities()
         func sounds(_ list: [Note], loudness: [Int: Int], keep: (Note) -> Bool) -> [RecordedNote] {
-            list.indices.compactMap { index -> RecordedNote? in
+            list.indices.compactMap { index -> [RecordedNote]? in
                 let note = list[index]
                 guard keep(note), let pitch = note.pitch, !note.isTiedFromPrevious,
                       note.start >= from - 0.0001, note.start < to - 0.0001 else { return nil }
@@ -343,15 +409,51 @@ public struct Score: Identifiable, Equatable, Sendable {
                 if let pedal = pedals.first(where: { $0.from <= note.start + 0.0001 && note.start < $0.to - 0.0001 }) {
                     duration = max(duration, (pedal.to - note.start) * beat * 0.98)
                 }
-                return RecordedNote(note: pitch, velocity: loudness[index] ?? (note.staff == .upper ? 84 : 70), start: (note.start - from) * beat,
-                                    duration: duration)
-            }
+                let main = RecordedNote(note: pitch, velocity: loudness[index] ?? (note.staff == .upper ? 84 : 70), start: (note.start - from) * beat,
+                                        duration: duration)
+                return Self.ornamented(main, note.ornament, upper: upperNeighbour(of: pitch))
+            }.flatMap { $0 }
         }
-        return sounds(notes, loudness: loudness, keep: keep) + (withTeacher ? sounds(teacher, loudness: [:], keep: { _ in true }).map {
+        // Grace notes come just before their beat, quick and a little softer.
+        let quick = min(0.07, beat * 0.2)
+        let graceNotes = graces.filter { grace in
+            grace.start >= from - 0.0001 && grace.start < to - 0.0001
+                && notes.contains { $0.start == grace.start && $0.staff == grace.staff && $0.voice == grace.voice && keep($0) }
+        }.map { grace -> RecordedNote in
+            let count = graces.filter { $0.start == grace.start && $0.staff == grace.staff && $0.voice == grace.voice }.count
+            let start = (grace.start - from) * beat - Double(count - grace.order) * quick
+            return RecordedNote(note: grace.pitch, velocity: 66, start: max(start, 0), duration: quick * 0.95)
+        }
+        return sounds(notes, loudness: loudness, keep: keep) + graceNotes + (withTeacher ? sounds(teacher, loudness: [:], keep: { _ in true }).map {
             var quiet = $0
             quiet.velocity = 58
             return quiet
         } : [])
+    }
+
+    /// The note a step above in the key, for trills and mordents.
+    public func upperNeighbour(of pitch: Int) -> Int {
+        let tonic = ((key * 7) % 12 + 12) % 12
+        let scale = Set([0, 2, 4, 5, 7, 9, 11].map { ($0 + tonic) % 12 })
+        return (pitch + 1...pitch + 2).first { scale.contains($0 % 12) } ?? pitch + 2
+    }
+
+    /// A trill alternates the note with the one above for its whole length; a mordent does it once, at the start.
+    static func ornamented(_ note: RecordedNote, _ ornament: Ornament?, upper: Int) -> [RecordedNote] {
+        guard let ornament else { return [note] }
+        let quick = min(0.09, note.duration / 4)
+        switch ornament {
+        case .mordent:
+            return [RecordedNote(note: note.note, velocity: note.velocity, start: note.start, duration: quick * 0.95),
+                    RecordedNote(note: upper, velocity: note.velocity - 6, start: note.start + quick, duration: quick * 0.95),
+                    RecordedNote(note: note.note, velocity: note.velocity, start: note.start + quick * 2, duration: max(note.duration - quick * 2, quick))]
+        case .trill:
+            let count = max(Int(note.duration / quick), 2)
+            return (0..<count).map { index in
+                RecordedNote(note: index.isMultiple(of: 2) ? note.note : upper, velocity: note.velocity - (index.isMultiple(of: 2) ? 0 : 6),
+                             start: note.start + Double(index) * quick, duration: quick * 0.95)
+            }
+        }
     }
 
     // MARK: Reading the text
@@ -362,12 +464,19 @@ public struct Score: Identifiable, Equatable, Sendable {
         var slurs: [Slur] = []
         var hairpins: [Hairpin] = []
         var pedals: [Pedal] = []
+        var graces: [Grace] = []
+        var tuplets: [Tuplet] = []
         var barLines: [Double] = [0]
+    }
+
+    /// Bar lines agree, allowing for rounding in triplets.
+    private static func sameBars(_ a: [Double], _ b: [Double]) -> Bool {
+        a.count == b.count && zip(a, b).allSatisfy { abs($0 - $1) < 0.001 }
     }
 
     private static let dynamics: Set<String> = ["pp", "p", "mp", "mf", "f", "ff"]
 
-    private static func parse(_ text: String, staff: Staff, beatsPerBar: Double, pickup: Double) throws -> Part {
+    private static func parse(_ text: String, staff: Staff, voice: Int = 0, beatsPerBar: Double, pickup: Double) throws -> Part {
         var part = Part()
         var time = 0.0
         var barStart = 0.0
@@ -378,6 +487,8 @@ public struct Score: Identifiable, Equatable, Sendable {
         var tiedPitches: Set<Int> = []
         var pedalFrom: Double?
         var pedalDown = false, pedalUp = false
+        var tupletFrom: Double?
+        var pendingGraces: [(Int, Int, Int)] = []
         func closeWedge() {
             if let open = wedge, let from = open.from, time > from {
                 part.hairpins.append(Hairpin(staff: staff, from: from, to: time, isCrescendo: open.isCrescendo))
@@ -415,7 +526,28 @@ public struct Score: Identifiable, Equatable, Sendable {
             }
             if token == "ped" { pedalDown = true; continue }
             if token == "*" { pedalUp = true; continue }
-            let parsed = try parseNote(token)
+            if token == "3[" {
+                guard tupletFrom == nil else { throw ParseError.badToken(token) }
+                tupletFrom = time
+                continue
+            }
+            if token == "]" {
+                guard let from = tupletFrom else { throw ParseError.badToken(token) }
+                // Three thirds may not add up exactly; snap to the grid of the notes around.
+                time = (time * 48).rounded() / 48
+                part.tuplets.append(Tuplet(staff: staff, voice: voice, from: from, to: time))
+                tupletFrom = nil
+                continue
+            }
+            if token.hasPrefix("{"), token.hasSuffix("}") {
+                for written in token.dropFirst().dropLast().split(separator: ",") {
+                    guard let (pitch, rest) = parsePitch(written), rest.isEmpty else { throw ParseError.badToken(token) }
+                    pendingGraces.append(pitch)
+                }
+                continue
+            }
+            var parsed = try parseNote(token)
+            if tupletFrom != nil { parsed.length *= 2.0 / 3 }
             if pedalUp {
                 if let from = pedalFrom, time > from { part.pedals.append(Pedal(from: from, to: time)) }
                 pedalFrom = nil
@@ -435,6 +567,10 @@ public struct Score: Identifiable, Equatable, Sendable {
                 part.slurs.append(Slur(staff: staff, from: from, to: time))
                 slurFrom = nil
             }
+            for (order, grace) in pendingGraces.enumerated() {
+                part.graces.append(Grace(pitch: grace.0, start: time, staff: staff, voice: voice, step: grace.1, alter: grace.2, order: order))
+            }
+            pendingGraces = []
             let pitches: [(Int, Int, Int)?] = parsed.pitches.isEmpty ? [nil] : parsed.pitches.map { Optional($0) }
             var nowTied: Set<Int> = []
             for (index, spelled) in pitches.enumerated() {
@@ -444,12 +580,14 @@ public struct Score: Identifiable, Equatable, Sendable {
                                        finger: parsed.fingers[safe: index], isDotted: parsed.isDotted,
                                        tiedToNext: parsed.isTied, isTiedFromPrevious: isTiedFromPrevious,
                                        isStaccato: parsed.isStaccato, isAccented: parsed.isAccented,
-                                       step: spelled?.1, alter: spelled?.2 ?? 0))
+                                       step: spelled?.1, alter: spelled?.2 ?? 0, tuplet: tupletFrom == nil ? nil : 3, voice: voice,
+                                       ornament: parsed.ornament))
                 if let pitch, parsed.isTied { nowTied.insert(pitch) }
             }
             tiedPitches = nowTied
             time += parsed.length
         }
+        if tupletFrom != nil { throw ParseError.badToken("3[") }
         // The last bar may end without a bar line.
         if time > barStart + 0.001 { try closeBar(isLast: true) }
         closeWedge()
@@ -468,6 +606,7 @@ public struct Score: Identifiable, Equatable, Sendable {
         var isAccented = false
         var opensSlur = false
         var closesSlur = false
+        var ornament: Ornament?
     }
 
     private static func parseNote(_ token: String) throws -> Token {
@@ -511,6 +650,14 @@ public struct Score: Identifiable, Equatable, Sendable {
             case "^": result.isAccented = true
             case "(": result.opensSlur = true
             case ")": result.closesSlur = true
+            case "@":
+                let name = rest.prefix { $0.isLetter }
+                rest = rest.dropFirst(name.count)
+                switch name {
+                case "tr": result.ornament = .trill
+                case "m": result.ornament = .mordent
+                default: throw ParseError.badToken(token)
+                }
             default: throw ParseError.badToken(token)
             }
         }

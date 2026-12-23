@@ -39,12 +39,12 @@ final class ScoreTests: XCTestCase {
     }
 
     func testEveryCoursePieceReads() throws {
-        let scores = try Course.makeScores() + Course.makeSecondScores() + Course.makeThirdScores()
+        let scores = try Course.makeScores() + Course.makeSecondScores() + Course.makeThirdScores() + Course.makeFourthScores()
         XCTAssertEqual(Set(scores.map(\.id)).count, scores.count)
         let lessons = Course.lessons
-        XCTAssertEqual(lessons.count, 40)
-        XCTAssertEqual(lessons.map(\.number), Array(1...40))
-        XCTAssertEqual(Set(lessons.map(\.id)).count, 40)
+        XCTAssertEqual(lessons.count, 60)
+        XCTAssertEqual(lessons.map(\.number), Array(1...60))
+        XCTAssertEqual(Set(lessons.map(\.id)).count, 60)
         for lesson in lessons {
             XCTAssertFalse(lesson.pieces.isEmpty)
             for piece in lesson.pieces {

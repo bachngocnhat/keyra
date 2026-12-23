@@ -97,6 +97,8 @@ struct ScreenDetail: View {
     @Environment(AppModel.self) private var model
     @AppStorage("showsCat") private var showsCat = true
     @State private var targets: [Int: String] = [:]
+    /// The cat steps off while a game round is playing, so the notes fall right onto the keys.
+    private var catIsOut: Bool { showsCat && !model.isRoundPlaying }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -107,7 +109,7 @@ struct ScreenDetail: View {
                 content.frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             // Room for the cat, so it never sits on top of the screen's content.
-            .padding(.bottom, showsCat ? StrollingCat.size - StrollingCat.overlap : 0)
+            .padding(.bottom, catIsOut ? StrollingCat.size - StrollingCat.overlap : 0)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .entrance()
             .id(model.screen)
@@ -116,7 +118,7 @@ struct ScreenDetail: View {
             PianoCase { PianoView(targets: targets) }
                 // The cat lives on top of the keyboard.
                 .overlay(alignment: .top) {
-                    if showsCat {
+                    if catIsOut {
                         StrollingCat().padding(.horizontal, 24).offset(y: -StrollingCat.size + StrollingCat.overlap)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }

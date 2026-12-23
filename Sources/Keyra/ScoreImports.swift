@@ -42,7 +42,7 @@ extension AppModel {
     }
 
     /// A compressed MusicXML file is a zip; its container file names the score inside.
-    private static func unpack(_ url: URL) throws -> Data {
+    static func unpack(_ url: URL) throws -> Data {
         func unzip(_ arguments: [String]) throws -> Data {
             let process = Process()
             process.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")

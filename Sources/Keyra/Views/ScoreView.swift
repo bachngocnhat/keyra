@@ -104,7 +104,7 @@ struct ScoreView: View {
             if !isCompact {
                 for bar in 1..<max(score.bars, 1) {
                     context.draw(Text("\(score.barNumber(bar))").font(.system(size: gap * 1.05, weight: .semibold)).foregroundStyle(Color.secondary),
-                                 at: CGPoint(x: x(score.barLines[bar]) - barPadding + gap * 0.8, y: first - gap * 3.4))
+                                 at: CGPoint(x: x(score.barLines[bar]) - barPadding - gap * 0.5, y: first - gap * 3.4))
                 }
             }
         }
@@ -172,12 +172,21 @@ struct ScoreView: View {
             if group.count > 1 { groups.append(group) }
             group = []
         }
+        // Notes struck together in the same voice make one chord.
+        func together(_ a: Int, _ b: Int) -> Bool {
+            score.notes[a].start == score.notes[b].start && score.notes[a].voice == score.notes[b].voice
+        }
         let heads = indices.filter { index in
             // One head per chord for grouping: the first note at each start.
-            indices.first { score.notes[$0].start == score.notes[index].start } == index
+            indices.first { together($0, index) } == index
         }
+
         for index in heads {
             let note = score.notes[index]
+            // Each voice beams on its own.
+            if let last = group.last, score.notes[last].voice != note.voice {
+                closeGroup()
+            }
             guard note.baseLength <= 0.5, !note.isRest else { closeGroup(); continue }
             if let last = group.last {
                 let previous = score.notes[last]
@@ -199,7 +208,8 @@ struct ScoreView: View {
                              with: .color(palette.start.opacity(0.13)))
             }
             guard let pitch = note.pitch else {
-                drawRest(note, x: noteX, top: top, in: &context)
+                // With two voices, rests move up or down out of each other's way.
+                drawRest(note, x: noteX, top: top + (note.voice == 1 ? -gap * 1.5 : note.voice == 2 ? gap * 1.5 : 0), in: &context)
                 continue
             }
             let place = position(index)
@@ -231,14 +241,16 @@ struct ScoreView: View {
                 context.fill(Draw.circle(noteX + gap * 1.1, dotY, gap * 0.17), with: .color(tint))
             }
             // Notes struck together, lowest first, so their fingers and names stack instead of overlapping.
-            let chord = indices.filter { score.notes[$0].start == note.start && score.notes[$0].pitch != nil }
+            let chord = indices.filter { together($0, index) && score.notes[$0].pitch != nil }
                 .sorted { (score.notes[$0].pitch ?? 0) < (score.notes[$1].pitch ?? 0) }
             let rank = Double(chord.firstIndex(of: index) ?? 0)
             let above = Double(chord.count - 1) - rank
             // Stem, pointing away from the middle line; a chord or a beamed group agrees on one direction.
-            let key = indices.first { score.notes[$0].start == note.start } ?? index
+            // With two voices in a staff, the first always points up and the second down.
+            let key = indices.first { together($0, index) } ?? index
             let places = (beamed[key] ?? chord).map { position($0) }
-            let stemUp = places.isEmpty ? place < 4 : Double(places.reduce(0, +)) / Double(places.count) < 4
+            let stemUp = note.voice == 1 ? true : note.voice == 2 ? false
+                : places.isEmpty ? place < 4 : Double(places.reduce(0, +)) / Double(places.count) < 4
             if note.baseLength < 4 {
                 let stemX = stemUp ? noteX + gap * 0.6 : noteX - gap * 0.6
                 let tip = CGPoint(x: stemX, y: headY + (stemUp ? -gap * 3.4 : gap * 3.4))
@@ -268,12 +280,21 @@ struct ScoreView: View {
                 accent.addLine(to: CGPoint(x: noteX - gap * 0.7, y: edge + gap * 0.4))
                 stroke(accent, tint, 1.4)
             }
+            // Fingers stand clear of a triplet's 3 when it sits on their side, and an ornament goes above the top finger.
+            let fingersOutward = note.tuplet != nil && (staff == .upper) == stemUp ? gap * 1.7 : 0
+            let topFingerY = min(y(position(chord.last ?? index)) - gap * (stemUp ? 4.4 : 1.6), top - gap * 1.2) - fingersOutward
             if let finger = note.finger {
-                let highY = y(position(chord.last ?? index)), lowY = y(position(chord.first ?? index))
-                let fingerY = staff == .upper ? min(highY - gap * (stemUp ? 4.4 : 1.6), top - gap * 1.2) - rank * gap * 1.35
-                    : max(lowY + gap * (stemUp ? 1.6 : 4.4), top + gap * 5.2) + above * gap * 1.35
+                let lowY = y(position(chord.first ?? index))
+                let fingerY = staff == .upper ? topFingerY - rank * gap * 1.35
+                    : max(lowY + gap * (stemUp ? 1.6 : 4.4), top + gap * 5.2) + fingersOutward + above * gap * 1.35
                 context.draw(Text("\(finger)").font(.system(size: gap * 1.25, weight: .bold)).foregroundStyle(tint.opacity(0.85)),
                              at: CGPoint(x: noteX, y: fingerY))
+            }
+            if let ornament = note.ornament, rank == Double(chord.count - 1) {
+                let hasFingerAbove = staff == .upper && chord.contains { score.notes[$0].finger != nil }
+                let markY = hasFingerAbove ? topFingerY - Double(chord.count - 1) * gap * 1.35 - gap * 1.6
+                    : min(headY - gap * (stemUp ? 4.6 : 2), top - gap * 1.4)
+                drawOrnament(ornament, x: noteX, y: markY, color: tint, in: &context)
             }
             if let noteNames, !note.isTiedFromPrevious {
                 let lowest = position(chord.first ?? index)
@@ -327,6 +348,62 @@ struct ScoreView: View {
                 }
             }
         }
+        // A small 3 over or under each triplet, beside its beam.
+        for tuplet in score.tuplets where tuplet.staff == staff {
+            let members = indices.filter {
+                let note = score.notes[$0]
+                return note.voice == tuplet.voice && note.start >= tuplet.from - 0.001 && note.start < tuplet.to - 0.001
+            }
+            guard !members.isEmpty else { continue }
+            let tipYs: [Double] = members.compactMap { stemTips[$0].map { Double($0.y) } }
+            let headYs: [Double] = members.filter { score.notes[$0].pitch != nil }.map { y(position($0)) }
+            var up = tuplet.voice != 2
+            if let tipY = tipYs.first, let headY = headYs.first { up = tipY < headY }
+            let edge: Double
+            if up {
+                let candidates: [Double] = tipYs + headYs.map { $0 - gap * 2 }
+                edge = candidates.min() ?? top - gap
+            } else {
+                let candidates: [Double] = tipYs + headYs.map { $0 + gap * 2 }
+                edge = candidates.max() ?? top + gap * 5
+            }
+            let lastStart: Double = members.last.map { score.notes[$0].start } ?? tuplet.from
+            let middle: Double = (x(tuplet.from) + x(lastStart)) / 2
+            context.draw(Text("\(tuplet.number)").font(.system(size: gap * 1.3, weight: .bold, design: .serif).italic()).foregroundStyle(Color.primary.opacity(0.85)),
+                         at: CGPoint(x: middle, y: edge + (up ? -gap * 1.1 : gap * 1.1)))
+        }
+        // Grace notes: small eighths with a slash, just before their note.
+        let graces = score.graces.filter { $0.staff == staff }
+        for grace in graces {
+            let count = graces.filter { $0.start == grace.start && $0.voice == grace.voice }.count
+            let graceX = x(grace.start) - gap * (2.5 + Double(count - 1 - grace.order) * 1.3)
+            let place = grace.step - (staff == .upper ? 37 : 25)
+            let headY = y(place)
+            let tint = Color.primary.opacity(0.85)
+            for step in stride(from: -2, through: place, by: -2) where place <= -2 {
+                stroke(Path { $0.move(to: CGPoint(x: graceX - gap * 0.8, y: y(step))); $0.addLine(to: CGPoint(x: graceX + gap * 0.8, y: y(step))) }, .primary, 1)
+            }
+            for step in stride(from: 10, through: place, by: 2) where place >= 10 {
+                stroke(Path { $0.move(to: CGPoint(x: graceX - gap * 0.8, y: y(step))); $0.addLine(to: CGPoint(x: graceX + gap * 0.8, y: y(step))) }, .primary, 1)
+            }
+            var head = context
+            head.translateBy(x: graceX, y: headY)
+            head.rotate(by: .degrees(-20))
+            head.fill(Path(ellipseIn: CGRect(x: -gap * 0.44, y: -gap * 0.32, width: gap * 0.88, height: gap * 0.64)), with: .color(tint))
+            if grace.alter != 0, grace.alter != Score.keyAlter(letter: grace.step % 7, key: score.key) {
+                context.draw(Text(grace.alter > 0 ? "♯" : "♭").font(.system(size: gap * 1.3)).foregroundStyle(tint),
+                             at: CGPoint(x: graceX - gap * 1.1, y: headY - (grace.alter < 0 ? gap * 0.2 : 0)))
+            }
+            let stemX = graceX + gap * 0.4
+            let tipY = headY - gap * 2.5
+            stroke(Path { $0.move(to: CGPoint(x: stemX, y: headY)); $0.addLine(to: CGPoint(x: stemX, y: tipY)) }, tint, 1)
+            var flag = Path()
+            flag.move(to: CGPoint(x: stemX, y: tipY))
+            flag.addQuadCurve(to: CGPoint(x: stemX + gap * 0.7, y: tipY + gap * 1.6), control: CGPoint(x: stemX + gap * 0.8, y: tipY + gap * 0.6))
+            stroke(flag, tint, 1.1)
+            // The slash that marks a quick grace note.
+            stroke(Path { $0.move(to: CGPoint(x: stemX - gap * 0.5, y: tipY + gap * 1.5)); $0.addLine(to: CGPoint(x: stemX + gap * 0.8, y: tipY + gap * 0.4)) }, tint, 1)
+        }
         // Wedges under the staff.
         for wedge in score.hairpins where wedge.staff == staff {
             let fromX = x(wedge.from) - gap * 0.4, toX = x(wedge.to) - gap * 0.8
@@ -379,6 +456,23 @@ struct ScoreView: View {
                 context.draw(Text(syllable).font(.system(size: gap * 1.3, design: .serif).italic()).foregroundStyle(Color.secondary),
                              at: CGPoint(x: x(beat), y: lyricY + (score.marks.isEmpty ? 0 : gap * 1.8)))
             }
+        }
+    }
+
+    /// “tr” for a trill, a short zigzag for a mordent, above the note.
+    private func drawOrnament(_ ornament: Score.Ornament, x noteX: Double, y markY: Double, color: Color, in context: inout GraphicsContext) {
+        switch ornament {
+        case .trill:
+            context.draw(Text("tr").font(.system(size: gap * 1.6, weight: .bold, design: .serif).italic()).foregroundStyle(color),
+                         at: CGPoint(x: noteX, y: markY))
+        case .mordent:
+            var path = Path()
+            let width = gap * 0.45
+            path.move(to: CGPoint(x: noteX - width * 2, y: markY + gap * 0.3))
+            for step in 1...4 {
+                path.addLine(to: CGPoint(x: noteX - width * 2 + Double(step) * width, y: markY + (step % 2 == 1 ? -gap * 0.35 : gap * 0.3)))
+            }
+            context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: gap * 0.22, lineCap: .round, lineJoin: .round))
         }
     }
 

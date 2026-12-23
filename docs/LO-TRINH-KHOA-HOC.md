@@ -3,7 +3,7 @@
 File này ghi lại khóa học đã làm đến đâu và các phần nên làm tiếp. Người hoặc agent làm tiếp chỉ cần đọc file này.
 Mỗi khi xong một đợt, **cập nhật file này** (mục "Đã xong" và "Làm tiếp").
 
-Cập nhật lần cuối: 23/12/2026, sau đợt 3 (commit `0cd73b8`).
+Cập nhật lần cuối: 23/12/2026, sau đợt 4.
 
 ## Khóa học là gì
 
@@ -73,7 +73,36 @@ Chức năng mới:
 - xuất sổ liên lạc ra PDF;
 - MusicXML đọc được pedal và dấu nhấn.
 
-Hiện có **40 bài, 80 bản nhạc**, dịch đủ 11 ngôn ngữ.
+### Đợt 4 (bài 41–60)
+
+Các bài:
+- 41: chùm ba (Vó ngựa; mở đầu Sonata "Ánh trăng" của Beethoven, dịch sang La thứ);
+- 42: nhịp 12/8 (Dòng sông chiều; Stille Nacht);
+- 43: nhịp 2/2 (Cờ bay trong gió; Alouette). **Không phải 9/8 như kế hoạch**, vì bộ đọc bản nhạc chưa hỗ trợ 9/8 (xem "Làm tiếp");
+- 44: nốt dựa (Chim sẻ hót; Auld Lang Syne);
+- 45: dấu láy (Chuông gió; Korobeiniki);
+- 46: láy rền (Họa mi; Canon in D của Pachelbel, nửa sau là biến tấu tự viết);
+- 47–50: La trưởng (Yankee Doodle), Mi trưởng (Mùa xuân của Vivaldi), Si giáng trưởng (Old Hundredth), Mi giáng trưởng (Adeste Fideles), mỗi bài thêm một bản tự viết;
+- 51–53: Rê thứ (Drunken Sailor), Sol thứ (chủ đề Giao hưởng số 40 của Mozart), Si thứ (Hồ thiên nga của Tchaikovsky), mỗi bài thêm một bản tự viết;
+- 54: quãng tám (Chuông nhà thờ; Westminster Quarters);
+- 55: bắt chéo tay (Chú ếch nhảy qua; Tiếng chuông gió);
+- 56: hai bè trong một tay (Hai giọng hát; Đồng ca);
+- 57: giữ nốt ngân (Tiếng kèn ngân; Prelude in C của Bach);
+- 58: thang âm nửa cung (Thang âm nửa cung; Bóng ma tinh nghịch);
+- 59: Grieg (Rondo nhỏ; In the Hall of the Mountain King);
+- 60: Mozart (Sonatina tốt nghiệp; mở đầu Sonata K. 545).
+
+Phần lõi mới:
+- ký hiệu văn bản: chùm ba `3[ … ]`, nốt dựa `{d5}`, láy `@m`, láy rền `@tr`, bè thứ hai `upper2:` / `lower2:` (xem chú thích đầu `Score.swift`);
+- khuông nhạc vẽ số 3 của chùm ba, nốt dựa nhỏ có gạch chéo, dấu "tr" và dấu láy, hai bè với đuôi nốt ngược chiều;
+- chấm điểm: chỉ chấm nốt chính; phím của nốt dựa và nốt láy không bị tính là sai;
+- nghe mẫu chơi cả nốt dựa và nốt láy;
+- MusicXML đọc được chùm ba, nốt dựa, láy, láy rền và hai bè;
+- đọc nhạc nhanh: thêm thế tay ở 7 giọng mới (từ bài 47–53) và chùm ba (từ bài 41).
+
+Cùng đợt này, game Nốt rơi có thêm: mở file MIDI và MusicXML (nút hoặc kéo thả), luyện đoạn A–B nhanh dần, mèo tự ẩn khi đang chơi.
+
+Hiện có **60 bài, 120 bản nhạc**, dịch đủ 11 ngôn ngữ.
 
 ### Chưa kiểm tra được (nên làm trước đợt 4)
 
@@ -81,7 +110,11 @@ Hiện có **40 bài, 80 bản nhạc**, dịch đủ 11 ngôn ngữ.
 - Chưa mở thử một file **.mxl thật**.
 - **Giai điệu soạn theo trí nhớ** cần chơi thử để so với bản gốc:
   - 11b Mary Had a Little Lamb, 15a When the Saints, 22b Joy to the World, 24b Oh! Susanna;
-  - 31b Row Row Row, 32b Go Tell Aunt Rhody, 33b God Rest Ye, 35b chủ đề của Haydn.
+  - 31b Row Row Row, 32b Go Tell Aunt Rhody, 33b God Rest Ye, 35b chủ đề của Haydn;
+  - đợt 4, cần soát kỹ nhất: 60b K. 545 (ô 4–8 và bè trái), 45b Korobeiniki (ô 5), 48b Mùa xuân, 53b Hồ thiên nga, 41b "Ánh trăng" (hoà âm ô 3), 59b Mountain King;
+  - đợt 4, nên xem lại: 52b Giao hưởng số 40, 43b Alouette, 46b Pachelbel, 57b Prelude in C.
+- **Bài 55 (bắt chéo tay):** nốt tay trái vắt sang trên vẫn viết ở khoá Fa với 3–4 dòng kẻ phụ, hơi khó đọc. Cần cách đổi khoá giữa bài hoặc cho nốt tay trái nằm ở khuông trên (ghi "m.g.").
+- **Bài 57b (Prelude in C):** móc kép dày, khuông nhạc hơi chật.
 - **Bản dịch cần người bản xứ xem lại:** các thuật ngữ nhạc trong tiếng Ả Rập và Hindi, câu trên chứng nhận ở tiếng Nhật, và cách đếm móc kép ở tiếng Nga và tiếng Nhật.
 
 ## Làm tiếp
@@ -95,22 +128,11 @@ Hiện có **40 bài, 80 bản nhạc**, dịch đủ 11 ngôn ngữ.
 3. Nếu có sách Méthode Rose: lấy **mục lục hoặc thứ tự chủ đề** (không chép lời giảng hay bản soạn), sắp lại thứ tự bài của Keyra cho khớp, và thêm bài cho những chủ đề còn thiếu.
 4. **Thêm bài luyện cho năm 1:** mỗi ý mới nên có 3–4 bản nhạc thay vì 2. Có thể thêm `course-Nc`, `course-Nd`.
 
-### Đợt 4 (bài 41–60): phủ nốt năm 2 và đầu năm 3
+### Còn thiếu sau đợt 4 (làm trước đợt 5)
 
-Kiến thức mới:
-- chùm ba;
-- nhịp 9/8 và 12/8;
-- nốt hoa mỹ: nốt dựa, láy, láy rền;
-- thêm giọng: La trưởng, Mi trưởng, Si giáng trưởng, Mi giáng trưởng, Rê thứ, Sol thứ, Si thứ;
-- quãng tám, bắt chéo tay;
-- hai bè trong một tay, giữ nốt ngân trong khi các ngón khác chơi;
-- thang âm nửa cung;
-- bài dài hơn, ví dụ trọn một bài Burgmüller hay một chương sonatina ngắn.
-
-Phải làm thêm trong phần lõi trước khi soạn bài:
-- **Chùm ba:** cách viết trong ký hiệu văn bản (ví dụ `3[ c4e d4e e4e ]`), cách vẽ (số 3 và ngoặc), và cách chấm điểm.
-- **Nốt hoa mỹ:** cách viết, và cách chấm điểm (chỉ chấm nốt chính, nốt hoa mỹ không bắt buộc).
-- **Hai bè trên một khuông**, mỗi bè đuôi nốt một hướng: cần thêm trường `voice` cho `Score.Note`.
+- **Nhịp 9/8 và 3/8:** `beatsPerBar` đang là số nguyên nốt đen, nên ô nhịp dài 4,5 hay 1,5 nốt đen bị báo lỗi. Cần đổi sang `Double` (hoặc đếm theo móc đơn) ở `Score`, máy đếm nhịp, `SightReading` và MusicXML, rồi thêm một bài 9/8 (ví dụ bài 43c).
+- **Đổi khoá giữa bài** và nốt tay trái viết ở khuông trên (cho bài bắt chéo tay).
+- **Bài dài hơn:** trọn một bài Burgmüller op. 100 (Arabesque, Progrès) hay một chương sonatina của Clementi/Kuhlau/Diabelli. Đợt 4 chưa làm vì cần bản nhạc gốc để đối chiếu, không viết theo trí nhớ được.
 - **Bài luyện theo giọng:** app tự tạo thang âm, hợp âm rải và năm ngón cho mọi giọng đã học. Có thể dùng lại cách làm của `SightReading`.
 
 ### Đợt 5 (bài 61–80): trung cấp, vượt Méthode Rose
@@ -134,6 +156,7 @@ Giáo viên giao bài, xem sổ liên lạc của học trò. Đợt này cần 
 | `Sources/KeyraCore/Course.swift` | `CourseLesson`, bài 1–10 (`firstLessons`, `makeScores()`), `lessons`, `scores`, `isOpen` |
 | `Sources/KeyraCore/CourseSecond.swift` | bài 11–30 (`secondLessons`, `makeSecondScores()`) |
 | `Sources/KeyraCore/CourseThird.swift` | bài 31–40 (`thirdLessons`, `makeThirdScores()`) |
+| `Sources/KeyraCore/CourseFourth.swift` | bài 41–60 (`fourthLessons`, `makeFourthScores()`) |
 | `Sources/KeyraCore/Score.swift` | bản nhạc và ký hiệu văn bản (đọc phần chú thích đầu file) |
 | `Sources/KeyraCore/ScorePractice.swift` | chấm điểm: chế độ Chờ từng nốt, Theo nhịp, Biểu diễn; sao |
 | `Sources/KeyraCore/PracticeJournal.swift` | sổ liên lạc |
@@ -145,11 +168,11 @@ Giáo viên giao bài, xem sổ liên lạc của học trò. Đợt này cần 
 | `Sources/Keyra/Views/JournalViews.swift`, `CourseExtrasViews.swift` | sổ liên lạc, chứng nhận, PDF |
 | `Tests/KeyraCoreTests/ScoreTests.swift` | `testEveryCoursePieceReads` kiểm tra số bài, id, ngón 1–5, giới hạn dòng kẻ phụ, lời bài hát |
 
-### Các bước (ví dụ đợt 4)
+### Các bước (ví dụ đợt 5)
 
-1. Tạo `Sources/KeyraCore/CourseFourth.swift`, chép cấu trúc của `CourseThird.swift`: `static var fourthLessons` và `public static func makeFourthScores()`.
-2. Trong `Course.swift`, nối vào `lessons` (`firstLessons + secondLessons + thirdLessons + fourthLessons`) và vào `scores` (`+ makeFourthScores()`).
-3. Trong `testEveryCoursePieceReads`, sửa số bài (40 thành 60) và thêm `makeFourthScores()`.
+1. Tạo `Sources/KeyraCore/CourseFifth.swift`, chép cấu trúc của `CourseFourth.swift`: `static var fifthLessons` và `public static func makeFifthScores()`.
+2. Trong `Course.swift`, nối vào `lessons` (`… + fourthLessons + fifthLessons`) và vào `scores` (`+ makeFifthScores()`).
+3. Trong `testEveryCoursePieceReads`, sửa số bài (60 thành 80) và thêm `makeFifthScores()`. Nếu bài mở giọng hoặc nhịp mới, thêm thế tay vào `positions` trong `SightReading.swift`.
 4. Đặt id theo quy ước:
    - bài: `course-N`;
    - bản nhạc: `course-Na`, `course-Nb`;

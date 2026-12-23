@@ -14,6 +14,7 @@ extension Localization {
 6 trưởng	большая секста
 8 đúng	чистая октава
 Accordion	Аккордеон
+Antonio Vivaldi viết “Bốn mùa” cho đàn violon và dàn nhạc. “La primavera” là mùa xuân, mở đầu bằng giai điệu vui như tiếng chim. Ở đây chỉ giữ chủ đề đầu, và câu cuối được viết lại để kết về Mi.	Антонио Вивальди написал «Времена года» для скрипки с оркестром. «La primavera» — это весна, и начинается она весёлой мелодией, похожей на пение птиц. Здесь оставлена только первая тема, а последняя фраза переписана, чтобы закончиться на ми.
 App chơi phần còn lại cho bạn nghe.	Приложение сыграет остальное, чтобы ты послушал(а).
 App chờ bạn nhấn đúng	Приложение ждёт верную ноту
 App hiện tên hợp âm bạn đang bấm.	Приложение показывает название аккорда, который ты берёшь.
@@ -22,6 +23,8 @@ App đang nhận tín hiệu từ đàn.	Приложение получает �
 BPM bạn giữ	Твой темп (BPM)
 Ba bài ngắn trước khi vào học	Три коротких упражнения перед уроком
 Ba chú chim	Три птички
+Ba dấu giáng: Si, Mi và La giáng	Три бемоля: си, ми и ля-бемоль
+Ba dấu thăng: Fa, Đô và Sol thăng	Три диеза: фа, до и соль-диез
 Ba hợp âm	Три аккорда
 Ba hợp âm bậc 1, 4 và 5 đủ để đệm rất nhiều bài hát. Trong Đô trưởng đó là C, F và G.	Трёх аккордов — I, IV и V ступеней — хватает, чтобы подыграть множеству песен. В до мажоре это C, F и G.
 Ba ngày liền	Три дня подряд
@@ -29,17 +32,21 @@ Ba ngón 1, 2, 3 của tay phải nằm trên Đô, Rê, Mi.	Пальцы 1, 2 �
 Ba ngón 1-3-5 rồi hai ngón 2-4	Три пальца 1-3-5, затем два пальца 2-4
 Ba ngón đầu và nốt đi lên, đi xuống	Три пальца: ноты идут вверх и вниз
 Ba nốt cùng vang lên một lúc	Три ноты звучат одновременно
+Ba nốt trong một phách	Три ноты на одну долю
 Ba sao cần chơi Theo nhịp ở tốc độ 100% và gần như không sai.	Для трёх звёзд играй В ритме на 100% скорости и почти без ошибок.
 Bach và cuốn sổ của Anna Magdalena	Бах и нотная тетрадь Анны Магдалены
 Bass Alberti là kiểu rải rất quen thuộc trong nhạc thời Mozart: thấp, cao, giữa, cao. Với hợp âm Đô là Đô, Sol, Mi, Sol, ngón 5, 1, 3, 1.	Альбертиевы басы — очень привычный вид арпеджио в музыке времён Моцарта: нижний, верхний, средний, верхний. В аккорде до это до, соль, ми, соль, пальцами 5, 1, 3, 1.
 Bass Alberti và Sonatina op. 36 số 1	Альбертиевы басы и Сонатина op. 36 № 1
 Bass Alberti, tay trái	Альбертиевы басы, левая рука
 Bass và hợp âm, tay trái	Бас и аккорд, левая рука
+Beethoven viết Sonata “Ánh trăng” năm 1801. Phần mở đầu chỉ có những chùm ba lặng lẽ trôi trên nốt trầm ngân dài. Bản gốc ở Đô thăng thứ; ở đây được dịch sang La thứ và chỉ giữ năm ô đầu, trước khi giai điệu xuất hiện.	Бетховен написал «Лунную» сонату в 1801 году. Начало состоит только из триолей, которые тихо плывут над долгим басом. В оригинале соната в до-диез миноре; здесь она транспонирована в ля минор, и оставлены только первые пять тактов, до появления мелодии.
+Beethoven, dịch sang La thứ	Бетховен, в ля миноре
 Biến tấu “Ah! vous dirai-je, maman”	Вариации на тему «Ah! vous dirai-je, maman»
 Biểu diễn	Выступление
 Biểu diễn: chơi một lèo như trên sân khấu, không gợi ý, chấm điểm ở cuối bài.	Выступление: сыграй пьесу целиком, как на сцене, без подсказок; оценка — в конце пьесы.
 Biểu diễn: không gợi ý, chấm điểm ở cuối bài	Выступление: без подсказок, оценка в конце пьесы
 Burgmüller: Sự trong sáng	Бургмюллер: «Откровенность»
+Buổi biểu diễn cuối chặng	Концерт в конце этапа
 Buổi biểu diễn nhỏ	Маленький концерт
 Buổi hòa nhạc tốt nghiệp	Выпускной концерт
 Bài	Пьеса
@@ -69,6 +76,8 @@ Bàn tay cong tròn như đang cầm một quả cam nhỏ. Chạm phím bằng 
 Bàn tay mở rộng, nhảy xa và bấm nhiều nốt cùng lúc	Раскрытая рука, широкие скачки и несколько нот сразу
 Bây giờ hai tay thay phiên nhau: tay phải hỏi, tay trái đáp.	Теперь руки играют по очереди: правая спрашивает, левая отвечает.
 Bình minh	Рассвет
+Bóng chiều trên sông	Вечер над рекой
+Bóng ma tinh nghịch	Озорное привидение
 Bù độ trễ: {0} ms	Компенсация задержки: {0} мс
 Bước nhảy	Скачки
 Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	Шаг {0}/{1}{2}. Приложение ждёт, пока ты нажмёшь верно.
@@ -79,6 +88,7 @@ Bạn hay chậm nhịp, nhất là ở ô nhịp {0}. Nhìn trước nốt ti�
 Bạn hay vội, nhất là ở ô nhịp {0}. Nghe tiếng gõ và chờ đúng phách.	Ты часто торопишься, особенно в такте {0}. Слушай щелчки и жди нужную долю.
 Bạn nghe thấy gì?	Что ты слышишь?
 Bạn nhanh dần về cuối. Giữ tốc độ như lúc bắt đầu.	К концу ты ускоряешься. Держи темп, как в начале.
+Bạn đã đi qua hai mươi bài mới: chùm ba, nhịp 12/8 và 2/2, nốt dựa, dấu láy, láy rền, bảy giọng mới, quãng tám, bắt chéo tay và hai giọng trong một tay. Bài cuối này là một buổi biểu diễn nhỏ.	Ты прошёл двадцать новых уроков: триоли, размеры 12/8 и 2/2, форшлаги, мордент, трель, семь новых тональностей, октавы, перекрещивание рук и два голоса в одной руке. Последний урок — маленький концерт.
 Bạn đọc hai khuông cùng lúc, nhưng thật ra chỉ cần nhớ một giai điệu.	Ты читаешь два нотных стана сразу, но на самом деле нужно запомнить всего одну мелодию.
 Bản Clementi ở đây được rút gọn còn tám ô nhịp, viết ở nhịp 4/4 thay vì 2/2, và ô cuối được viết lại để kết về Đô.	Пьеса Клементи здесь сокращена до восьми тактов, записана в размере 4/4 вместо 2/2, а последний такт переписан так, чтобы она заканчивалась на до.
 Bản dùng thử im một vài nốt hoặc thỉnh thoảng tắt tiếng: đó là giới hạn của bản dùng thử, không phải lỗi.	Если пробная версия молчит на некоторых нотах или время от времени пропадает звук, это ограничение пробной версии, а не ошибка.
@@ -101,26 +111,34 @@ Bật nguồn đàn, nếu đàn có công tắc.	Включи питание к
 Bật nhịp trống ở thanh công cụ để chơi cùng.	Включи ритм ударных на панели инструментов, чтобы играть вместе.
 Bắn hạ quái vật bằng tên nốt	Побеждай монстров, называя ноты
 Bắn nốt	Стрельба по нотам
+Bắt chéo tay	Перекрещивание рук
 Bắt đom đóm	Поймай светлячков
 Bắt được {0}/{1} con, để bay mất {2} con.	Поймано {0}/{1}, улетело {2}.
 Bắt đầu	Начать
 Bắt đầu bằng ngón út	Начни с мизинца
 Bắt đầu lại	Начать заново
 Bắt đầu thật chậm ở chế độ Theo nhịp, rồi tăng tốc độ dần khi đã đều tay.	Начни очень медленно в режиме В ритме и понемногу прибавляй темп, когда игра станет ровной.
+Bắt đầu thật nhỏ, pp, để còn chỗ to dần đến ff ở cuối bài.	Начни совсем тихо, pp, чтобы было куда расти до ff в конце пьесы.
 Bắt đầu từ ngón út, đi xuống rồi quay lên	Начни с мизинца, спустись и вернись обратно
 Bắt đầu từ {0}, phím có chấm tròn.	Начни с ноты {0} — клавиши с точкой.
+Bốn dấu thăng	Четыре диеза
 Bốn nốt trong một phách	Четыре ноты на одну долю
+Bốn phách lớn, mỗi phách ba móc đơn	Четыре большие доли, в каждой по три восьмые
 Bốn việc nhỏ mỗi ngày	Четыре маленьких дела в день
 Bốn việc nhỏ, khoảng 15 phút.	Четыре маленьких дела, около 15 минут.
+Bốn ô tiếp theo là những chuỗi móc kép chạy lên rồi chạy xuống, mỗi ô bắt đầu thấp hơn một bậc. Ngón cái luồn dưới khi đi lên, ngón 4 vắt qua khi đi xuống. Hai ô cuối được viết thêm để kết về Đô.	Следующие четыре такта — пассажи шестнадцатыми вверх и вниз, каждый такт начинается на ступень ниже. Вверх большой палец подкладывается, вниз 4-й палец перекладывается сверху. Последние два такта дописаны, чтобы закончить на до.
 Canon	Канон
 Canon là khi một bè chơi giai điệu, rồi bè thứ hai đuổi theo, chơi lại đúng giai điệu đó nhưng muộn hơn.	Канон — это когда один голос играет мелодию, а второй догоняет его и играет ту же самую мелодию, только позже.
 Cao nhất	Рекорд
 Chia đàn: trái bass, phải tiếng chính	Раздели клавиатуру: бас слева, мелодия справа
+Chim sẻ hót	Воробей поёт
 Chiếc thuyền buồm	Парусник
 Chiều mưa	Дождливый вечер
 Chiều yên tĩnh	Тихий вечер
 Cho mèo ra đàn	Вернуть кошку на пианино
 Chuông chiều	Вечерний звон
+Chuông gió	Колокольчики ветра
+Chuông nhà thờ	Церковные колокола
 Chuẩn	Точно
 Chuẩn!	Точно!
 Chuỗi	Серия
@@ -131,11 +149,15 @@ Chào buổi trưa	Добрый день
 Chào buổi tối	Добрый вечер
 Chào Đô giữa	Привет, до первой октавы
 Chính xác	Точность
+Chùm ba	Триоль
+Chùm ba là ba nốt móc đơn chơi đều nhau trong thời gian của một phách, thay vì hai. Trên khuông, ba nốt được nối chung một gạch và có số 3 nhỏ ở trên.	Триоль — это три ровные восьмые, сыгранные за одну долю вместо двух. На нотном стане три ноты соединены одним ребром, а над ними стоит маленькая цифра 3.
 Chú lính chì	Оловянный солдатик
 Chú ong vo ve	Жужжащая пчёлка
+Chú ếch nhảy qua	Лягушка прыгает
 Chúc mừng bạn đã đến bài cuối cùng của khóa học! Từ nốt Đô giữa đầu tiên, giờ bạn đọc được hai khuông nhạc, chơi ở nhiều giọng, dùng pedal và chơi nhạc của Bach, Clementi, Schumann.	Поздравляем: это последний урок курса! С первого до первой октавы ты прошёл путь до чтения двух нотных станов, игры в разных тональностях, педали и музыки Баха, Клементи и Шумана.
 Chúc mừng bạn đã đến bài cuối của chặng này! Bài biểu diễn là Minuet in G, một điệu nhảy nhịp ba thế kỷ 18. Bài từng được cho là của Bach, nay được biết là của Christian Petzold.	Поздравляем: это последний урок этого этапа! Пьеса для выступления — Менуэт соль мажор, танец на три доли XVIII века. Раньше его приписывали Баху, а теперь известно, что его написал Кристиан Петцольд.
 Chơi	Играть
+Chơi Rê, Fa, La rồi Rê, Fa thăng, La: chỉ một phím đổi mà màu sắc khác hẳn.	Сыграй ре, фа, ля, а потом ре, фа-диез, ля: меняется всего одна клавиша, а звучание совсем другое.
 Chơi bất kỳ	Играй что хочешь
 Chơi chắc và đều. Thử tăng tốc độ nhé!	Уверенно и ровно. Попробуй прибавить темп!
 Chơi câu thứ hai thật nhỏ, để hợp âm cuối càng bất ngờ.	Сыграй вторую фразу совсем тихо, чтобы последний аккорд прозвучал ещё неожиданнее.
@@ -150,6 +172,7 @@ Chơi mà học	Учись, играя
 Chơi một câu ở Đô trưởng rồi ở La thứ, và lắng nghe màu sắc khác nhau.	Сыграй фразу в до мажоре, потом в ля миноре и послушай, как по-разному они звучат.
 Chơi nhanh mà vẫn đều, tăng tốc độ từng chút một	Играй быстро, но ровно, понемногу ускоряясь
 Chơi năm ngón rồi dời cả bàn tay lên một phím trắng	Сыграй пять пальцев и сдвинь всю руку на одну белую клавишу
+Chơi quãng tám bằng sức nặng của cổ tay và cánh tay, để tiếng đàn tròn và vang như tiếng chuông.	Играй октавы весом запястья и руки, чтобы звук был круглым и звенел, как колокол.
 Chơi theo tiếng gõ	Играй вслед за щелчками
 Chơi thêm vài lượt Theo nhịp để sổ có nhận xét.	Сыграй ещё несколько раз В ритме, чтобы в дневнике появились замечания.
 Chơi thử	Попробовать
@@ -170,6 +193,7 @@ Chỉnh đúng nhịp ({0} BPM)	Выставить темп ({0} BPM)
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	Выбери SoundFont (.sf2, .dls) или аудиофайл (.wav, .aif, .mp3, .m4a)
 Chọn bài khác	Выбрать другую пьесу
 Chọn bản nhạc MusicXML (.musicxml, .mxl hoặc .xml), ví dụ xuất từ MuseScore.	Выбери ноты в формате MusicXML (.musicxml, .mxl или .xml), например экспортированные из MuseScore.
+Chọn file MIDI (.mid) hoặc MusicXML (.musicxml, .mxl) để chơi Nốt rơi.	Выбери файл MIDI (.mid) или MusicXML (.musicxml, .mxl), чтобы играть в «Падающие ноты».
 Chọn một plug-in ở bước 2 trước.	Сначала выберите плагин на шаге 2.
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	Выбери несколько файлов. Первый назначится на C4, остальные — на следующие белые клавиши.
 Chọn plug-in để chơi	Выберите плагин для игры
@@ -193,8 +217,10 @@ Cài xong, quay lại đây. Danh sách ở bước 2 tự cập nhật; nếu c
 Cài đặt	Настройки
 Các ngón vẫn đi như ở thế Đô: nốt lên một bậc thì ngón cũng lên một số. Chỉ có tên nốt là mới.	Пальцы работают так же, как в позиции до: нота поднимается на ступень — и номер пальца тоже растёт на один. Новые здесь только названия нот.
 Các nốt của hợp âm lần lượt vang lên	Ноты аккорда звучат одна за другой
+Các nốt tay trái vẫn ghi ở khóa Fa, nhưng cao hơn khuông, trên các dòng kẻ phụ. Nhìn kỹ: đó là Sol, La và Si ở trên Đô giữa.	Ноты левой руки по-прежнему пишутся в басовом ключе, но выше нотного стана, на добавочных линейках. Присмотрись: это соль, ля и си над до первой октавы.
 Cách chơi	Режим игры
 Cách {0} nửa cung	На {0} полутонов
+Câu thứ hai lặp lại giai điệu cao hơn năm bậc. Ô cuối được viết lại để kết về Si. Bản gốc mỗi lúc một nhanh hơn; bạn có thể tăng tốc độ dần sau mỗi lần tập.	Вторая фраза повторяет мелодию на пять ступеней выше. Последний такт переписан, чтобы закончиться на си. В оригинале музыка всё время ускоряется; ты можешь понемногу повышать темп с каждым занятием.
 Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen.	Белых нот семь: C D E F G A B, то есть до ре ми фа соль ля си, а потом всё повторяется. Нота C всегда стоит слева от группы из двух чёрных клавиш.
 Có bản dùng thử. Nhẹ, độ trễ thấp, chỉnh được rất nhiều.	Есть пробная версия. Лёгкий, с низкой задержкой и очень гибкими настройками.
 Có lúc tay phải giữ nốt dài khi tay trái đi từng bước, có lúc ngược lại. Đếm phách thật đều để hai tay gặp nhau đúng lúc.	Иногда правая рука держит долгую ноту, пока левая идёт по ступенькам, иногда наоборот. Считай доли очень ровно, чтобы руки встретились в нужный момент.
@@ -221,27 +247,37 @@ Cắm vào cổng USB TO HOST hoặc USB-B của đàn. Đàn chỉ có cổng M
 Cắm đàn MIDI để chơi thật	Подключи MIDI-клавиатуру и играй по-настоящему
 Cắm đàn vào máy bằng cáp USB, app sẽ tự nhận. Nếu chưa thấy:	Подключи клавиатуру к компьютеру USB-кабелем, приложение само её найдёт. Если нет:
 Cặp nào cách nhau nửa cung?	Какая пара звучит на расстоянии полутона?
+Cờ bay trong gió	Флаг на ветру
 Của bạn	Твоё
 Diều bay	Воздушный змей
 Dàn dây	Струнные
 Dàn hợp xướng	Хор
 Dân ca Anh	Английская народная песня
+Dân ca Canada	Канадская народная песня
 Dân ca Mỹ	Американская народная песня
+Dân ca Nga	Русская народная песня
 Dân ca Pháp	Французская народная песня
+Dân ca Scotland	Шотландская народная песня
+Dân ca thủy thủ Anh	Английская матросская песня
 Dân ca Đức	Немецкая народная песня
 Dòng suối	Ручеёк
+Dòng sông chiều	Вечерняя река
 Dùng	Использовать
 Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.	Используй USB-кабель с передачей данных. Многие кабели только заряжают.
+Dùng hai ngón kề nhau và khỏe, như 2 và 3, hoặc 3 và 4.	Используй два соседних сильных пальца, например 2 и 3 или 3 и 4.
 Dưới khuông, chữ Ped. cho biết lúc đạp xuống, đường kẻ phía sau cho biết giữ pedal bao lâu, và vạch dựng ở cuối đường kẻ là lúc nhả. Khi chữ Ped. mới đứng ngay sau vạch dựng, đó là đổi pedal: nhả lên rồi đạp xuống lại ngay.	Под нотным станом знак Ped. показывает, когда нажать педаль, линия после него — сколько её держать, а вертикальная черта в конце линии — когда отпустить. Если новый Ped. стоит сразу после черты, это смена педали: отпусти и сразу нажми снова.
 Dấu > nhỏ ngay trên hoặc dưới nốt là dấu nhấn: chơi nốt đó mạnh hơn các nốt xung quanh một chút. Đừng nhầm với dấu nhỏ dần, là hai đường kéo dài qua nhiều nốt.	Маленький знак > прямо над нотой или под ней — это акцент: сыграй эту ноту чуть громче соседних. Не путай его с вилкой диминуэндо — двумя линиями, которые тянутся над несколькими нотами.
 Dấu bình ♮ xóa dấu thăng hay giáng trước đó: nốt trở về phím trắng. Sang ô nhịp mới, mọi dấu hóa bất thường đều tự hết.	Бекар ♮ отменяет предыдущий диез или бемоль: нота возвращается на белую клавишу. В новом такте все случайные знаки перестают действовать сами собой.
 Dấu chấm nhỏ trên hoặc dưới nốt là staccato: chạm nhẹ rồi nhấc ngay, tiếng ngắn và nảy.	Маленькая точка над нотой или под ней — это стаккато: коснись клавиши и сразу отпусти, звук короткий и отрывистый.
 Dấu chấm sau nốt làm nốt dài thêm một nửa. Nốt trắng chấm dài 3 phách, đủ cả một ô nhịp 3/4.	Точка после ноты удлиняет её на половину. Половинная с точкой длится 3 доли — целый такт на 3/4.
+Dấu giáng luôn theo thứ tự Si, Mi, La, ngược với thứ tự của dấu thăng.	Бемоли всегда идут в порядке си, ми, ля — наоборот по сравнению с диезами.
 Dấu giáng và thế Fa	Бемоль и позиция фа
 Dấu giáng ♭ hạ nốt xuống nửa cung. Si giáng là phím đen ngay bên trái Si.	Бемоль ♭ понижает ноту на полутон. Си-бемоль — чёрная клавиша сразу слева от си.
 Dấu hóa bất thường và dấu bình	Случайные знаки и бекар
 Dấu luyến là đường cong nối nhiều nốt: chơi liền tiếng, nhấc ngón trước đúng lúc ngón sau nhấn xuống.	Лига — это дуга над несколькими нотами: играй их связно, поднимая палец ровно тогда, когда следующий нажимает клавишу.
 Dấu luyến, staccato, f và p	Лига, стаккато, f и p
+Dấu láy	Мордент
+Dấu láy là một hình răng cưa ngắn trên nốt. Ta chơi nốt chính, nốt ngay trên nó, rồi trở về nốt chính, thật nhanh, ngay đầu phách.	Мордент — короткий зубчатый значок над нотой. Играем основную ноту, ноту прямо над ней и возвращаемся к основной — очень быстро, в самом начале доли.
 Dấu nhấn thường đi cùng nốt nảy và các ký hiệu p, f. Trong “Gõ cửa”, nốt nhấn mở đầu mỗi câu, còn các nốt nảy thì nhẹ và ngắn.	Акцент часто встречается вместе со стаккато и знаками p и f. В пьесе «Стук в дверь» акцентированная нота начинает каждую фразу, а ноты стаккато звучат легко и коротко.
 Dấu nhấn, nốt nảy và sắc thái	Акценты, стаккато и динамика
 Dấu nối có thể vắt qua vạch nhịp: nốt bắt đầu ở cuối ô này và kéo dài sang ô sau. Trong lúc giữ phím, vẫn đếm tiếp trong đầu.	Лига может переходить через тактовую черту: нота начинается в конце одного такта и длится в следующем. Пока держишь клавишу, продолжай считать про себя.
@@ -261,11 +297,14 @@ Dời bàn tay sang chỗ mới giữa bài	Перенос руки посред
 Dừng	Пауза
 Dừng ghi	Остановить запись
 Dừng và lưu	Остановить и сохранить
+Edvard Grieg là nhà soạn nhạc Na Uy. Năm 1875 ông viết nhạc cho vở kịch “Peer Gynt”, kể về chàng trai lạc vào cung điện của vua núi.	Эдвард Григ — норвежский композитор. В 1875 году он написал музыку к пьесе «Пер Гюнт» — истории юноши, который попал во дворец горного короля.
 Fa	Фа
 Fa thăng và Sol trưởng	Фа-диез и соль мажор
 Fa trưởng	Фа мажор
 Fa♯	Фа♯
+File MIDI	Файлы MIDI
 File MIDI bị hỏng hoặc thiếu dữ liệu.	Файл MIDI повреждён или неполный.
+File MusicXML	Файлы MusicXML
 File dùng kiểu thời gian SMPTE, app chưa hỗ trợ.	Файл использует временной формат SMPTE, он пока не поддерживается.
 File không có nốt nào.	В файле нет нот.
 File nhập và bản ghi của bạn đều thành bài để luyện.	Импортированные файлы и твои записи становятся пьесами для разучивания.
@@ -282,25 +321,37 @@ Ghi bản mới	Новая запись
 Ghi chồng	Наложить
 Ghi lại, nghe lại, chỉnh sửa	Записывай, слушай, правь
 Giai điệu biết hát	Поющая мелодия
+Giai điệu rón rén lặp đi lặp lại, mỗi lần một to hơn. Tay trái chơi nốt nảy như bước chân trong hang. Ở ô thứ hai có Fa bình và Đô bình, nghe lạ như bóng tối.	Мелодия крадётся и повторяется, каждый раз чуть громче. Левая рука играет отрывистые ноты, как шаги в пещере. Во втором такте есть фа-бекар и до-бекар — они звучат странно, как темнота.
 Giai điệu trên một bè trầm chuyển động	Мелодия над подвижным басом
 Giao diện	Оформление
 Giao hưởng “Bất ngờ”	Симфония «Сюрприз»
+Gió bấc	Северный ветер
 Giảm	Уменьш.
 Giọng	Тональность
 Giọng La thứ dùng toàn phím trắng như Đô trưởng, nhưng xoay quanh nốt La. Nghe trầm và buồn hơn, như một câu chuyện cổ.	Ля минор использует только белые клавиши, как до мажор, но вращается вокруг ноты ля. Он звучит глубже и печальнее, как старая сказка.
+Giọng thứ của Fa trưởng, với Đô thăng	Параллельный минор фа мажора, с до-диезом
+Giọng thứ của Rê trưởng, với La thăng	Параллельный минор ре мажора, с ля-диезом
+Giọng thứ của Si giáng trưởng, với Fa thăng	Параллельный минор си-бемоль мажора, с фа-диезом
 Giọng thứ của Sol trưởng, với Rê thăng	Параллельный минор соль мажора, с ре-диезом
+Giọng trên là giai điệu, chơi rõ hơn. Giọng dưới là phần đệm, chơi nhẹ hơn, dù cùng một bàn tay.	Верхний голос — мелодия, играй его ярче. Нижний голос — аккомпанемент, играй его тише, хотя рука та же.
 Giọt mưa	Капельки дождя
 Giống Sol thăng trong La thứ, ở Mi thứ nốt Rê thường được nâng thành Rê thăng ngay trước khi về Mi. Dấu thăng này ghi ngay trước nốt. Rê thăng là phím đen giữa Rê và Mi.	Как соль-диез в ля миноре, в ми миноре ре часто повышается до ре-диеза прямо перед возвращением на ми. Этот диез пишется прямо перед нотой. Ре-диез — чёрная клавиша между ре и ми.
 Giữ bàn tay cong tròn, mỗi ngón một phím	Держи руку округлой, по пальцу на клавишу
+Giữ bàn tay gần phím đen để ngón 3 luôn sẵn sàng; ngón cái chỉ lướt nhẹ dưới bàn tay.	Держи руку ближе к чёрным клавишам, чтобы 3-й палец всегда был наготове; большой палец лишь слегка скользит под рукой.
+Giữ bàn tay mở như một chiếc compa, ngón 2, 3, 4 hơi cong lên, không chạm phím. Khi đổi sang quãng tám mới, cả bàn tay dời đi mà vẫn giữ nguyên khoảng cách.	Держи руку раскрытой, как циркуль, пальцы 2, 3, 4 чуть приподняты и не касаются клавиш. При переходе на новую октаву вся рука переносится, сохраняя ту же растяжку.
+Giữ cổ tay mềm và ngón tay sát phím: dấu láy đến từ đầu ngón, không phải từ cả bàn tay.	Держи запястье мягким, а пальцы близко к клавишам: мордент рождается в кончиках пальцев, а не во всей руке.
 Giữ ngón 1 trên Đô và duỗi ngón 5 tới La. Khoảng cách từ Đô đến La gọi là quãng sáu. Các ngón giữa giãn ra theo, cổ tay vẫn mềm.	Держи 1-й палец на до и дотянись 5-м пальцем до ля. Расстояние от до до ля называется секстой. Средние пальцы тоже раздвигаются, запястье остаётся мягким.
 Giữ ngón út cong, chạm phím bằng đầu ngón chứ không nằm bẹp xuống.	Держи мизинец согнутым и нажимай кончиком, не укладывая его плашмя.
 Giữ nhịp tim	Держи пульс
+Giữ nốt ngân	Держать ноту
 Giữ nốt qua vạch nhịp	Держим ноту через тактовую черту
 Giữ nốt trắng và nốt tròn đủ lâu, đếm thầm trong lúc giữ phím.	Держи половинные и целые ноты сколько нужно — считай про себя, пока держишь клавишу.
 Giữ tiếng đàn ngân và đổi pedal	Продлить звук и сменить педаль
 Giữa p và f còn có mp (mezzo piano, hơi nhỏ) và mf (mezzo forte, hơi to). Từ nhỏ đến to: p, mp, mf, f.	Между p и f есть ещё mp (меццо-пиано, не очень тихо) и mf (меццо-форте, не очень громко). От тихого к громкому: p, mp, mf, f.
+Grieg và cung điện vua núi	Григ и пещера горного короля
 Guitar	Гитара
 Guitar điện	Электрогитара
+Gõ chân đều theo phách và nói “một-hai-ba” trên mỗi tiếng gõ, rồi mới chơi.	Ровно притопывай ногой на каждую долю и говори «раз-два-три» на каждый удар, а потом играй.
 Gõ cửa	Стук в дверь
 Gõ từng ngón	Удары каждым пальцем
 Gõ đúng 3 mẫu tiết tấu	Повтори верно 3 ритма
@@ -311,7 +362,10 @@ Gặp sự cố?	Проблемы?
 Gốc	Основной тон
 Gợi ý phím	Подсказки клавиш
 Gợi ý vị trí	Подсказка позиции
+Hai bè trong một tay	Два голоса в одной руке
+Hai dấu giáng: Si giáng và Mi giáng	Два бемоля: си-бемоль и ми-бемоль
 Hai dấu thăng: Fa thăng và Đô thăng	Два диеза: фа-диез и до-диез
+Hai giọng hát	Два поющих голоса
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	Две соседние тональности отличаются всего одной нотой, поэтому переходить из одной в другую звучит очень естественно.
 Hai ngón bấm cùng lúc, hai nốt kêu đều nhau	Два пальца вместе, обе ноты звучат одинаково
 Hai ngón cái cùng bắt đầu, hai tay đi ra xa rồi về	Оба больших пальца начинают вместе, руки расходятся и сходятся
@@ -320,7 +374,9 @@ Hai ngón thay nhau thật nhanh và đều	Два пальца чередуют
 Hai ngón yếu nhất, chơi chậm và nhẹ	Два самых слабых пальца: играй медленно и тихо
 Hai nốt cùng lúc	Две ноты вместе
 Hai nốt cùng lúc, dời dần lên rồi xuống	Две ноты вместе, вверх и затем вниз
+Hai nốt kề nhau đổi qua đổi lại	Две соседние ноты чередуются
 Hai phách lớn, mỗi phách ba móc đơn	Две большие доли, по три восьмые в каждой
+Hai phách, mỗi phách một nốt trắng	Две доли, на каждую — половинная
 Hai phím sát nhau, kể cả phím đen, cách nhau nửa cung. Hai nửa cung là một cung. E–F và B–C không có phím đen ở giữa nên chỉ cách nửa cung.	Две соседние клавиши, включая чёрные, находятся на расстоянии полутона. Два полутона — это тон. Между E–F и B–C нет чёрной клавиши, поэтому там всего полтона.
 Hai quãng tám lên và xuống	Две октавы вверх и вниз
 Hai quãng tám, hai ngón cái luồn cùng lúc	Две октавы, оба больших пальца подкладываются одновременно
@@ -358,15 +414,19 @@ Huy hiệu	Значки
 Hãy mời người thân đến nghe một buổi hòa nhạc nhỏ. Khóa học kết thúc ở đây, nhưng âm nhạc thì còn tiếp tục mỗi ngày bạn ngồi vào đàn.	Пригласи близких послушать небольшой концерт. Курс заканчивается здесь, но музыка продолжается каждый день, когда ты садишься за инструмент.
 Hình bàn tay, các ngón {0}	Положение руки, пальцы {0}
 Hình dung một chiếc xe chạy lại gần rồi đi xa: tiếng to dần rồi nhỏ dần.	Представь машину, которая приближается, а потом удаляется: звук становится всё громче, а потом всё тише.
+Hóa biểu La trưởng có ba dấu thăng: Fa thăng, Đô thăng và Sol thăng. Dấu thăng mới, Sol thăng, nằm ngay dưới La và dẫn về nhà.	В ключе ля мажора три диеза: фа-диез, до-диез и соль-диез. Новый диез, соль-диез, стоит прямо под ля и ведёт домой.
 Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi nốt Fa và mọi nốt Đô trong bài đều là phím đen.	В ключе ре мажора два диеза: фа-диез и до-диез. Все фа и все до в пьесе — чёрные клавиши.
+Hóa biểu Si giáng trưởng có hai dấu giáng: Si giáng và Mi giáng. Đây là giọng đầu tiên bắt đầu trên một phím đen.	В ключе си-бемоль мажора два бемоля: си-бемоль и ми-бемоль. Это первая тональность, которая начинается на чёрной клавише.
 Hôm nay	Сегодня
 Hôm nay nên tập	Рекомендуем на сегодня
 Hơi sớm	Чуть рано
 Hơi trễ	Чуть поздно
+Họa mi	Соловей
 Học bài {0}	Начать урок {0}
 Học piano cùng chú mèo tinh nghịch	Учись играть на пианино с озорным котом
 Học tiếp: {0}	Продолжить: {0}
 Hỏi và đáp	Вопрос и ответ
+Hồ trên núi	Горное озеро
 Hộp nhạc	Музыкальная шкатулка
 Hợp âm Si, Rê thăng, Fa thăng ở tay trái gọi nốt Mi về, như tiếng chuông báo hết câu.	Аккорд си, ре-диез, фа-диез в левой руке зовёт обратно к ми, как колокол, возвещающий конец фразы.
 Hợp âm ba	Трезвучия
@@ -384,6 +444,7 @@ Hợp âm Đô, Fa và Sol ở tay trái	Аккорды до, фа и соль �
 Hợp âm: bấm đúng 5 lần	Аккорды: 5 верных
 I – IV – V – I (cơ bản)	I – IV – V – I (базовая)
 Jingle Bells	Jingle Bells
+Johann Pachelbel viết bản Canon ở Rê trưởng vào khoảng năm 1700. Tay trái lặp lại tám nốt trầm, tay phải hát giai điệu bằng nốt trắng. Bốn ô sau là biến tấu được viết lại cho dễ chơi.	Иоганн Пахельбель написал Канон ре мажор около 1700 года. Левая рука повторяет восемь басовых нот, а правая поёт мелодию половинными. Следующие четыре такта — вариация, переписанная так, чтобы её было легче играть.
 Keyra · Khóa học piano	Keyra · Курс фортепиано
 Khi dùng chuột: click gần mép dưới phím sẽ mạnh hơn.	С мышью: клик ближе к нижнему краю клавиши звучит громче.
 Khi ghép tay, để ý những phách mà hai tay cùng nhấn phím: đó là các điểm hẹn.	Соединяя руки, замечай доли, где обе руки нажимают клавиши вместе: это точки встречи.
@@ -391,6 +452,7 @@ Khi giai điệu đi ra ngoài năm phím, bàn tay chuyển sang một thế m�
 Khi hai tay cùng ở thế Sol, hai ngón cái hướng vào giữa đàn, hai ngón út ở hai bên. Tay trái giữ những nốt dài, tay phải hát giai điệu.	Когда обе руки в позиции соль, большие пальцы смотрят к середине клавиатуры, а мизинцы — в стороны. Левая рука держит долгие ноты, правая поёт мелодию.
 Khi mọi bài tập của cả {0} bài đều có ít nhất một sao, chứng nhận của bạn sẽ ở đây.	Когда у каждого упражнения во всех {0} уроках будет хотя бы одна звезда, здесь появится твой сертификат.
 Khi một tay chơi, tay kia vẫn đặt sẵn trên phím để vào đúng lúc.	Пока одна рука играет, другая лежит на клавишах, готовая вступить вовремя.
+Khi đi lên, phím đen thường được viết với dấu thăng; khi đi xuống, với dấu giáng. Cùng một phím đen có hai tên, như Đô thăng và Rê giáng.	При движении вверх чёрные клавиши обычно пишут с диезом, при движении вниз — с бемолем. У одной чёрной клавиши два имени, например до-диез и ре-бемоль.
 Khi đã thuộc, hãy chơi cho người thân nghe: biểu diễn cũng là một phần của việc học đàn.	Когда выучишь пьесу, сыграй её близким: выступать — тоже часть обучения игре на фортепиано.
 Khi đổi hợp âm, nhìn xem hợp âm mới cao hơn hay thấp hơn, rồi dời cả bàn tay như một khối.	Меняя аккорд, посмотри, выше или ниже новый аккорд, и перенеси всю руку целиком, как одно целое.
 Khoá học piano	Курс фортепиано
@@ -411,6 +473,7 @@ Không mở được bản nhạc	Не удалось открыть ноты
 Không mở được file MIDI	Не удалось открыть файл MIDI
 Không mở được file âm thanh	Не удалось открыть аудиофайл
 Không mở được plug-in {0}. Keyra dùng tiếng piano có sẵn. Bạn có thể chọn lại trong Plug-in nhạc cụ.	Не удалось открыть плагин {0}. Keyra использует встроенный звук пианино. Вы можете выбрать заново в разделе «Плагины-инструменты».
+Không mở được {0}	Не удалось открыть {0}
 Không mở được {0}: {1}	Не удалось открыть {0}: {1}
 Không phải bài nào cũng nằm gọn trong năm phím. Khi giai điệu đi xa hơn một chút, bàn tay có thể mở rộng mà không cần dời chỗ.	Не каждая пьеса умещается в пять клавиш. Когда мелодия уходит чуть дальше, руку можно раскрыть, не переставляя её.
 Không tên	Без названия
@@ -442,6 +505,7 @@ Liền tiếng, nảy tiếng, to và nhỏ	Связно, отрывисто, г
 Loại	Тип
 Luyện 3 ngày liên tiếp	Занимайся 3 дня подряд
 Luyện 7 ngày liên tiếp	Занимайся 7 дней подряд
+Luyện một đoạn (A–B)	Отработать отрывок (A–B)
 Luyện ngón	Пальцы
 Luyện ngón: 2 bài	Упражнения для пальцев: 2 пьесы
 Luyện tập	Практика
@@ -453,6 +517,10 @@ Luồn ngón cái, tay phải	Подкладывание большого пал
 Luồn ngón cái, tay trái	Подкладывание большого пальца, левая рука
 Làm lại	Заново
 Láy ngón {0}-{1}	Трель {0}-{1}
+Láy rền	Трель
+Láy rền được ghi bằng chữ tr trên nốt. Ta chơi đổi qua đổi lại giữa nốt chính và nốt ngay trên nó, suốt độ dài của nốt.	Трель обозначается буквами tr над нотой. Чередуем основную ноту и ноту прямо над ней на протяжении всей длительности ноты.
+Láy rền đẹp nhờ đều, không cần thật nhanh. Bắt đầu chậm như móc kép, rồi nhanh dần khi ngón tay đã quen.	Красивая трель — ровная, а не обязательно очень быстрая. Начни медленно, шестнадцатыми, и ускоряйся, когда пальцы привыкнут.
+Lâu đài cổ	Старый замок
 Lên ba nốt, lùi một nốt	Три ноты вверх, одна назад
 Lên cầu thang	Вверх по лесенке
 Lên một quãng tám	Октава вверх
@@ -468,27 +536,35 @@ Lượt	Попытка
 Lượt {0}/{1}	Раунд {0}/{1}
 Lần đầu tiên hai tay chơi cùng nhau: tay trái giữ nốt dài, tay phải chơi giai điệu.	Впервые обе руки играют вместе: левая держит долгие ноты, правая играет мелодию.
 Lắng nghe chỗ ngón vắt qua: các nốt phải đều, không có khoảng hở.	Слушай момент, когда палец переходит через большой: ноты должны звучать ровно, без провалов.
+Lắng nghe nốt đang giữ: nếu nó tắt, nghĩa là ngón tay đã vô tình nhấc lên.	Слушай ноту, которую держишь: если она замолкла, значит, палец нечаянно поднялся.
 Lặp lại	Повтор
 Lặp lại sau giây lát…	Повтор через мгновение…
+Lặp lại vài ô nhịp khó cho đến khi bấm Dừng.	Повторяй несколько трудных тактов, пока не нажмёшь «Пауза».
 Lộ trình	Путь
 Lỡ	Мимо
 Lực nhấn {0}/127	Сила нажатия {0}/127
 Lực tay chưa đều: có nốt to, có nốt nhỏ. Thử chơi tất cả thật nhẹ và đều.	Удар неровный: одни ноты громкие, другие тихие. Попробуй играть всё тихо и ровно.
 Lực tay đều	Ровность удара
 Mi	Ми
+Mi giáng trưởng	Ми-бемоль мажор
+Mi giáng trưởng có ba dấu giáng: Si giáng, Mi giáng và La giáng. Giọng này nghe ấm và tròn, rất hợp với những bài hát mừng.	В ми-бемоль мажоре три бемоля: си-бемоль, ми-бемоль и ля-бемоль. Эта тональность звучит тепло и мягко — как раз для рождественских песен.
 Mi thứ	Ми минор
 Mi thứ có cùng hóa biểu với Sol trưởng: một dấu thăng, Fa thăng. Nhưng giai điệu xoay quanh nốt Mi, nên nghe trầm và buồn như La thứ.	У ми минора те же ключевые знаки, что у соль мажора: один диез, фа-диез. Но мелодия вращается вокруг ми, поэтому звучит глубоко и печально, как ля минор.
 Mi thứ hoà âm	Ми минор гармонический
 Mi trưởng	Ми мажор
+Mi trưởng có bốn dấu thăng: Fa, Đô, Sol và Rê thăng. Trong thế Mi, hai ngón giữa nằm trên phím đen.	В ми мажоре четыре диеза: фа, до, соль и ре-диез. В позиции ми два средних пальца лежат на чёрных клавишах.
 Minuet in G, hai tay	Менуэт соль мажор, двумя руками
 Minuet là điệu nhảy: hơi nhấn phách một, để phách hai và ba nhẹ như bước chân lướt.	Менуэт — это танец: слегка выделяй первую долю, а вторую и третью играй легко, как скользящие шаги.
 Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	Бесплатно. Тёплое мягкое акустическое пианино (Soft Piano).
+Mozart viết Giao hưởng số 40 năm 1788, một trong hai bản giao hưởng giọng thứ của ông. Giai điệu mở đầu thì thầm như tiếng thở dài. Bản gốc cao hơn một quãng tám; ở đây chỉ giữ câu đầu, kết trên nốt Si giáng của hợp âm Sol thứ.	Моцарт написал Симфонию № 40 в 1788 году — одну из двух своих минорных симфоний. Начальная мелодия шепчет, как вздох. В оригинале она на октаву выше; здесь оставлена только первая фраза, которая заканчивается на си-бемоле из аккорда соль минор.
 Mozart và Satie	Моцарт и Сати
 Mozart, dịch sang Sol trưởng	Моцарт, в соль мажоре
+Mozart: Sonata cho người mới học	Моцарт: соната для начинающих
 Musette bắt chước tiếng kèn túi của người chăn cừu: tay trái lặp đi lặp lại Rê và La như tiếng kèn ngân mãi. Bản gốc dùng quãng tám Rê; ở đây tay trái chơi Rê và La cho dễ với, và giai điệu được hạ xuống một quãng tám.	Мюзет подражает волынке пастухов: левая рука повторяет ре и ля, как бесконечно гудящий бурдон волынки. В оригинале — октавы ре; здесь левая рука играет ре и ля, чтобы было легче дотянуться, а мелодия перенесена на октаву ниже.
 Màu buồn của giọng thứ	Грустная краска минора
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	Компьютер видит клавиатуру. Нажми любую клавишу, чтобы проверить сигнал.
 Máy đếm nhịp	Метроном
+Máy đếm nhịp vẫn gõ theo nốt đen; hãy chỉ nhấn nhẹ ở tiếng gõ thứ nhất và thứ ba của mỗi ô.	Метроном по-прежнему стучит четвертями; слегка выделяй только первый и третий щелчок в каждом такте.
 Mèo Keyra. Bấm để vuốt ve.	Кот Keyra. Нажми, чтобы погладить.
 Mèo con rón rén	Котёнок крадётся
 Móc kép	Шестнадцатые
@@ -515,18 +591,24 @@ Mỗi ngón tự đi một mình, các ngón khác không bị kéo theo	Каж�
 Mỗi phím bốn lần với ngón 4-3-2-1, nhẹ và nhanh	Каждую клавишу четыре раза пальцами 4-3-2-1, легко и быстро
 Mỗi phím một file…	Файл на каждую клавишу…
 Mỗi quãng đúng là một bước lên đỉnh	Каждый верный интервал — шаг к вершине
+Mỗi “tiếng thở dài” là hai móc đơn nhẹ dẫn vào một nốt đen; đừng nhấn vào móc đơn.	Каждый «вздох» — это две лёгкие восьмые, ведущие к четверти; не нажимай на восьмые.
+Một bàn tay hát hai giọng	Одна рука поёт два голоса
 Một dấu giáng ở đầu khuông, trên dòng kẻ Si, là hóa biểu của Fa trưởng: mọi nốt Si trong bài đều là Si giáng.	Один бемоль в начале нотного стана, на линейке си, — это ключевой знак фа мажора: все си в пьесе — си-бемоли.
 Một file cho cả đàn…	Один файл на всю клавиатуру…
 Một giờ	Один час
 Một mẫu tám nốt dời dần lên rồi xuống, chơi chậm trước khi nhanh	Фигура из восьми нот поднимается и спускается, сначала медленно, потом быстро
+Một ngón giữ phím thật lâu, trong khi các ngón khác của cùng bàn tay vẫn tiếp tục chơi. Nhờ vậy đàn piano hát được nhiều giọng cùng lúc.	Один палец долго держит клавишу, а остальные пальцы той же руки продолжают играть. Так фортепиано может петь несколько голосов сразу.
+Một ngón giữ, các ngón khác chơi	Один палец держит, остальные играют
 Một số đàn cần driver từ trang web của hãng.	Некоторым клавиатурам нужен драйвер с сайта производителя.
 Một tuần	Одна неделя
 Một ô nhịp 4/4 chứa bao nhiêu nốt móc đơn?	Сколько восьмых нот в такте 4/4?
 Mở bảng điều khiển của plug-in	Открыть окно редактора плагина
+Mở file MIDI hoặc MusicXML	Открыть файл MIDI или MusicXML
 Mở rộng bàn tay	Раскрываем руку
 Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo cả cánh tay.	Раскрой кисть, как веер, начиная с большого пальца, и не тяни за собой всю руку.
 Mở thư mục plug-in	Открыть папку плагинов
 Mở trang web	Открыть сайт
+Mở từ file	Из файла
 Mở và khép bàn tay	Раскрыть и сжать руку
 Mức {0} · đúng {1}	Уровень {0} · верно {1}
 Mức độ	Уровень
@@ -551,6 +633,7 @@ Nghìn nốt	Тысяча нот
 Nghĩ đến một người đang hát: thở ở cuối câu, và đừng chơi mọi nốt to như nhau.	Представь, что кто-то поёт: дыши в конце фразы и не играй все ноты одинаково громко.
 Ngón 1 và 5 cùng lúc, rồi khép dần vào giữa	Пальцы 1 и 5 вместе, затем постепенно к середине
 Ngón 1 và 5 mở rộng, cổ tay nảy nhẹ	Пальцы 1 и 5 широко, кисть слегка пружинит
+Ngón 1 và ngón 5 cùng chơi	Пальцы 1 и 5 играют вместе
 Ngón 3 vắt qua	3-й палец переходит сверху
 Ngón 3 vắt qua bằng một vòng nhẹ phía trên ngón cái, bàn tay chỉ xoay rất ít.	3-й палец переходит через большой небольшой дугой сверху, а кисть поворачивается совсем чуть-чуть.
 Ngón 4 và 5, tay phải	Пальцы 4 и 5, правая рука
@@ -559,25 +642,30 @@ Ngón 4-3-2-1 lần lượt trên cùng một phím	Пальцы 4-3-2-1 по о
 Ngón cái luồn dưới, ngón 3 và 4 vắt qua, bàn tay đi xa	Большой палец подкладывается, 3-й и 4-й перекладываются, рука движется дальше
 Ngón cái làm trụ	Большой палец как опора
 Ngón cái quay lại sau mỗi ngón, cổ tay không lắc	Большой палец возвращается после каждого пальца, кисть не качается
+Ngón cái trên phím đen: chạm phím bằng đầu ngón, đừng để ngón cái nằm bẹt xuống.	Большой палец на чёрной клавише: касайся клавиши кончиком пальца, не клади большой палец плашмя.
 Ngón cái đi sẵn dưới lòng bàn tay trước khi tới phím	Большой палец заранее идёт под ладонью к клавише
 Ngón lẻ, ngón chẵn	Нечётные и чётные пальцы
+Ngón tay phải: ngón 3 trên mọi phím đen, ngón 1 trên phím trắng. Giữa Mi và Fa, giữa Si và Đô không có phím đen, nên dùng ngón 1 rồi ngón 2.	Правая рука: 3-й палец на каждой чёрной клавише, 1-й — на белых. Между ми и фа и между си и до чёрной клавиши нет, поэтому играй 1-м, а затем 2-м пальцем.
 Ngón tay đi lên là: 1 2 3 1 2 3 4 5. Giữ cổ tay ngang, không nhô lên khi ngón cái luồn qua, để các nốt đều như những bậc thang.	Аппликатура вверх: 1 2 3 1 2 3 4 5. Держи запястье ровно и не поднимай его, когда большой палец подкладывается, чтобы ноты шли ровно, как ступеньки лестницы.
 Ngón tay ở sát phím và chỉ nhấc lên rất ít, để các nốt chạy đều như những hạt mưa.	Пальцы держатся у самых клавиш и поднимаются совсем немного, чтобы ноты бежали ровно, как капли дождя.
 Ngón {0} nhẹ hơn các ngón khác. Chơi chậm và ấn ngón {1} chắc tay hơn.	Палец {0} слабее остальных. Играй медленно и нажимай пальцем {1} увереннее.
 Ngón út làm trụ	Мизинец как опора
 Ngón út đứng vững, không gập khớp đầu	Мизинец стоит крепко, кончик не прогибается
+Ngón đang giữ phím phải thả lỏng, chỉ đè vừa đủ để phím không bật lên. Nếu ngón giữ bị căng, các ngón khác cũng sẽ cứng theo.	Палец, который держит клавишу, должен быть расслаблен и нажимать ровно настолько, чтобы клавиша не поднялась. Если он напряжён, остальные пальцы тоже станут скованными.
 Ngôn ngữ	Язык
 Ngũ cung thứ	Минорная пентатоника
 Ngũ cung trưởng	Мажорная пентатоника
 Ngẫu nhiên	Случайно
 Ngồi giữa đàn, ngang với Đô giữa. Ghế cao vừa đủ để cẳng tay nằm ngang với phím đàn. Lưng thẳng, vai thả lỏng.	Садись по центру инструмента, напротив до первой октавы. Стул такой высоты, чтобы предплечья были вровень с клавиатурой. Спина прямая, плечи расслаблены.
 Ngồi đẹp, tay tròn	Ровная посадка, круглые ладони
+Nhanh dần: mỗi vòng đúng từ 90% thì tăng 5% tốc độ	Ускорение: после каждого круга с точностью от 90% темп растёт на 5%
 Nhanh hơn bài gốc, nốt rơi rất nhanh, chấm rất chặt.	Быстрее оригинала, ноты падают очень быстро, оценка очень строгая.
 Nhanh và đều thì về nhất	Быстро и ровно — и ты первый
 Nhìn bản nhạc, không nhìn tay. Các ngón đã nằm sẵn đúng chỗ rồi.	Смотри в ноты, а не на руки. Пальцы уже стоят на своих местах.
 Nhìn hóa biểu trước khi chơi: có một dấu thăng thì mọi nốt Fa đều là phím đen.	Перед игрой посмотри на ключевые знаки: если там один диез, все фа — чёрные клавиши.
 Nhìn lại quãng đường đã đi	Оглянись на пройденный путь
 Nhìn nốt trên khuông, nhấn đúng phím	Смотри на ноту на нотном стане и жми нужную клавишу
+Nhìn trước chỗ sẽ đặt ngón tay, rồi để cánh tay đưa bàn tay đến, đừng với bằng ngón.	Заранее посмотри, куда поставишь палец, и пусть рука сама перенесёт кисть туда; не тянись пальцем.
 Nhìn trước một chút để biết ngón nào sẽ đặt lên nốt mới, rồi đưa cả bàn tay tới đó như một khối, không vội.	Смотри чуть вперёд, чтобы знать, какой палец встанет на новую ноту, и переноси туда всю руку целиком, не спеша.
 Nhìn trước một chút: trong lúc tay trái giữ nốt, hãy đọc nốt tiếp theo của tay phải.	Читай чуть вперёд: пока левая рука держит ноту, прочитай следующую ноту правой руки.
 Nhạc Baroque thường có hai bè đi riêng, như hai người trò chuyện. Chơi các móc đơn đều và rõ, hơi tách nhẹ, như trên đàn harpsichord ngày xưa.	В музыке барокко часто два самостоятельных голоса, словно два человека беседуют. Играй восьмые ровно и ясно, слегка отделяя их, как на старинном клавесине.
@@ -596,6 +684,7 @@ Nhảy qua ngón ở giữa mà không nhấc cả bàn tay	Перешагни �
 Nhảy quãng ba, tay phải	Скачки терциями, правая рука
 Nhảy quãng ba, tay trái	Скачки терциями, левая рука
 Nhảy từ nốt trầm lên hợp âm, mắt không nhìn tay	Скачок от баса к аккорду, не глядя на руки
+Nhấc tay trái lên vừa đủ, như một cây cầu bắc qua tay phải, rồi đặt ngón 2 xuống thật nhẹ. Tay phải không nhấc lên.	Подними левую руку ровно настолько, чтобы она прошла мостиком над правой, и очень мягко поставь 2-й палец. Правая рука не поднимается.
 Nhấn Bắt đầu, nghe đếm một ô nhịp rồi chơi theo vạch	Нажми «Начать», послушай отсчёт в один такт и играй, следя за линией
 Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.	Нажми «Новая запись» и играй. Если забыл(а) включить запись, всё равно можно сохранить последние 5 минут.
 Nhấn Nghe để bắt đầu.	Нажми «Слушать», чтобы начать.
@@ -619,6 +708,10 @@ Nhập file .mid	Импорт файла .mid
 Nhắm mắt, lắng nghe, đoán thử	Закрой глаза, слушай, угадывай
 Nhẹ	Тихо
 Nhịp	Ритм
+Nhịp 12/8	Размер 12/8
+Nhịp 12/8 giống như hai ô 6/8 ghép lại: mười hai móc đơn chia thành bốn nhóm ba. Mỗi nhóm là một phách lớn, dài bằng một nốt đen chấm.	Размер 12/8 — это как два такта 6/8 вместе: двенадцать восьмых в четырёх группах по три. Каждая группа — одна большая доля длиной в четверть с точкой.
+Nhịp 2/2	Размер 2/2
+Nhịp 2/2 còn gọi là alla breve. Nhạc nghe nhẹ và trôi hơn, vì mỗi ô chỉ có hai lần nhấn thay vì bốn.	Размер 2/2 называют также alla breve. Музыка звучит легче и плавнее, потому что в такте только два акцента вместо четырёх.
 Nhịp 2/4, mỗi ô hai phách	Размер 2/4: две доли в такте
 Nhịp 3/4 và nốt trắng chấm	Размер 3/4 и половинная с точкой
 Nhịp 6/8	Размер 6/8
@@ -628,15 +721,23 @@ Nhịp hai: hành khúc	Двудольный размер: марш
 Nhịp đều	Ровность ритма
 Nhớ được 6 vòng Nhại theo	Запомни 6 кругов «Повтори за мной»
 Năm 1725, Johann Sebastian Bach tặng vợ là Anna Magdalena một cuốn sổ chép nhạc. Cả nhà chép vào đó những bài nhỏ để học đàn. Minuet in G ở bài 30 cũng nằm trong cuốn sổ này.	В 1725 году Иоганн Себастьян Бах подарил жене, Анне Магдалене, нотную тетрадь. Вся семья записывала туда небольшие пьесы для занятий. Менуэт соль мажор из урока 30 тоже есть в этой тетради.
+Năm 1788, Mozart viết Sonata K. 545 và ghi trong sổ tay rằng đây là “một sonata nhỏ cho người mới học”. Chủ đề mở đầu rất giản dị: Đô, Mi, Sol, rồi một nốt chấm nhẹ nhàng.	В 1788 году Моцарт написал Сонату K. 545 и записал в тетради, что это «маленькая соната для начинающих». Начальная тема очень проста: до, ми, соль, а потом мягкая нота с точкой.
 Năm bậc thang	Пять ступенек
 Năm ngón dời tay	Пять пальцев со сдвигом
 Năm ngón đi xuống	Пять пальцев вниз
 Năm ngón ở thế Đô	Пять пальцев в позиции до
 Năm ngón, tay phải	Пять пальцев, правая рука
 Năm ngón, tay trái	Пять пальцев, левая рука
+Nắng sớm	Утреннее солнце
+Nếu bàn tay còn nhỏ, tìm nốt dưới bằng ngón 1 trước, rồi mới mở ngón 5 tới nốt trên.	Если рука ещё маленькая, сначала найди нижнюю ноту 1-м пальцем, а потом раскрой 5-й палец до верхней.
 Nếu quên đổi pedal, hai hợp âm trộn vào nhau nghe đục. Trong “Chiều yên tĩnh”, hai ô đầu cùng một hợp âm nên pedal giữ nguyên.	Если забыть сменить педаль, два аккорда смешиваются и звук становится грязным. В пьесе «Тихий вечер» в первых двух тактах один и тот же аккорд, поэтому педаль не меняется.
+Nốt Fa thăng dài phải ngân đủ: đếm thầm hết các phách rồi mới chơi tiếp.	Долгий фа-диез должен звучать полностью: про себя досчитай все доли, а потом играй дальше.
+Nốt chính, nốt trên, rồi nốt chính	Основная нота, верхняя, снова основная
 Nốt cần ôn thêm: {0}	Ноты для повторения: {0}
 Nốt dừng ở vạch, chờ bạn nhấn đúng. Không lo bị lỡ.	Ноты останавливаются на линии и ждут верного нажатия. Пропустить нельзя.
+Nốt dựa	Форшлаг
+Nốt dựa là nốt nhỏ in ngay trước nốt chính. Nó không có thời gian riêng: ta chơi thật nhanh rồi rơi ngay vào nốt chính, đúng phách.	Форшлаг — маленькая нота, напечатанная прямо перед основной. Своей длительности у неё нет: играем её очень быстро и сразу попадаем на основную ноту, точно в долю.
+Nốt dựa thường nằm sát nốt chính, cao hơn hoặc thấp hơn một bậc. Ngón chơi nốt dựa nhấc lên ngay, để nốt chính vang rõ.	Форшлаг обычно стоит рядом с основной нотой, на ступень выше или ниже. Палец, сыгравший форшлаг, сразу поднимается, чтобы основная нота звучала ясно.
 Nốt gốc	Основной тон
 Nốt lấy đà	Затакт
 Nốt lặp đổi ngón	Повторяющаяся нота со сменой пальцев
@@ -644,9 +745,11 @@ Nốt móc kép có hai móc, hoặc hai gạch nối. Nó dài bằng nửa mó
 Nốt móc đơn dài nửa phách: hai móc đơn bằng một nốt đen. Hai móc đơn liền nhau thường được nối bằng một gạch ngang.	Восьмая длится половину доли: две восьмые равны одной четверти. Две восьмые подряд обычно соединяют ребром.
 Nốt mỗi giây	Нот в секунду
 Nốt nhấn	Акцентированные ноты
+Nốt nhỏ lướt qua trước nốt chính	Маленькая нота проскальзывает перед основной
 Nốt nào nằm bên trái nhóm hai phím đen?	Какая нота слева от группы из двух чёрных клавиш?
 Nốt rơi	Падающие ноты
 Nốt trên dòng kẻ rồi đến nốt trong khe, cứ xen kẽ nhau như vậy. Nhìn một nốt, bạn đoán được ngay nốt kế bên.	Нота на линейке, потом нота в промежутке, и так всё время по очереди. Видя одну ноту, сразу догадаешься, какая рядом.
+Nốt trên là nốt kế tiếp trong giọng: trên Mi là Fa, trên Rê là Mi. Ba nốt nhanh này như một cái nháy mắt, rồi nốt chính ngân hết phần còn lại.	Верхняя нота — следующая нота гаммы: над ми — фа, над ре — ми. Эти три быстрые ноты — как подмигивание, а потом основная нота звучит до конца своей длительности.
 Nốt tròn, nốt trắng, nốt đen và dấu lặng	Целая, половинная, четверть и пауза
 Nốt trắng chấm dài 3 phách. Trong ô 4/4, nó thường đi cùng một nốt đen cho đủ bốn phách.	Половинная с точкой длится 3 доли. В такте 4/4 к ней обычно добавляется четверть, чтобы получилось четыре доли.
 Nốt đen chấm dài một phách rưỡi, thường đi cùng một móc đơn ngay sau nó.	Четверть с точкой длится полторы доли, и сразу за ней обычно идёт восьмая.
@@ -674,13 +777,19 @@ Plug-in là phần mềm nhạc cụ của các hãng khác, cho tiếng piano t
 Plug-in nhạc cụ (Audio Unit)…	Плагин-инструмент (Audio Unit)…
 Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	У этого плагина нет окна редактора. Выберите звук в списке ниже.
 Plug-in này trễ thêm khoảng {0} ms.	Этот плагин добавляет задержку около {0} ms.
+Prelude ở Đô trưởng mở đầu tập “Bình quân luật” của Bach, viết năm 1722. Tay trái giữ nốt trầm, nốt thứ hai đến sau một chút và cũng được giữ, còn tay phải rải ba nốt cao. Ở đây giữ bảy ô đầu, thêm một ô Sol bảy và một hợp âm Đô để kết; tay trái được hạ xuống một quãng tám.	Прелюдия до мажор открывает «Хорошо темперированный клавир» Баха, написанный в 1722 году. Левая рука держит басовую ноту, вторая нота вступает чуть позже и тоже держится, а правая рука перебирает три верхние ноты. Здесь оставлены первые семь тактов, добавлены такт с септаккордом соль и аккорд до в конце; левая рука опущена на октаву.
+Pyotr Ilyich Tchaikovsky viết vở ba lê “Hồ thiên nga” năm 1876. Giai điệu nổi tiếng nhất kể về nàng công chúa bị biến thành thiên nga. Ở đây chỉ giữ câu đầu, sáu ô nhịp.	Пётр Ильич Чайковский написал балет «Лебединое озеро» в 1876 году. Самая известная его мелодия рассказывает о принцессе, превращённой в лебедя. Здесь оставлена только первая фраза — шесть тактов.
 Quay về tiếng có sẵn	Вернуться к встроенным звукам
 Quãng ba kép	Двойные терции
 Quãng tám	Октавы
+Quãng tám là hai nốt cùng tên cách nhau tám bậc, như Đô và Đô cao. Tay phải chơi bằng ngón 1 và ngón 5 cùng lúc.	Октава — это две одноимённые ноты на расстоянии восьми ступеней, например до и верхнее до. Правая рука играет их 1-м и 5-м пальцами одновременно.
 Quãng {0}	{0}
 Robert Schumann viết “Album cho tuổi trẻ” op. 68 tặng các con gái của ông. Bài số 1, “Melodie”, là một giai điệu hát nhẹ nhàng trên tay trái chảy đều từng móc đơn.	Роберт Шуман написал «Альбом для юношества» op. 68 для своих дочерей. № 1, «Мелодия», — нежная певучая мелодия над ровно текущими восьмыми левой руки.
+Rondo nhỏ	Маленькое рондо
+Rondo nhỏ và nhạc kể chuyện	Маленькое рондо и музыка-рассказ
 Rê	Ре
 Rê thứ	Ре минор
+Rê thứ có cùng hóa biểu với Fa trưởng: một dấu giáng, Si giáng. Nhưng giai điệu xoay quanh nốt Rê, nên nghe trầm và xa xăm.	У ре минора тот же ключевой знак, что у фа мажора: один бемоль, си-бемоль. Но мелодия вращается вокруг ре, поэтому звучит глубоко и отдалённо.
 Rê thứ hoà âm	Ре минор гармонический
 Rê trưởng	Ре мажор
 Rê♯	Ре♯
@@ -697,15 +806,21 @@ Sai rồi, nghe lại từ đầu.	Неверно, послушай с само�
 Saxophone	Саксофон
 Schumann và nhạc lãng mạn	Шуман и романтическая музыка
 Si	Си
+Si giáng trưởng	Си-бемоль мажор
 Si giáng và Fa trưởng	Си-бемоль и фа мажор
+Si thứ	Си минор
+Si thứ có hai dấu thăng như Rê trưởng: Fa thăng và Đô thăng. Nốt dẫn là La thăng, phím đen ngay dưới Si.	В си миноре два диеза, как в ре мажоре: фа-диез и до-диез. Вводный тон — ля-диез, чёрная клавиша прямо под си.
 Sol	Соль
 Sol thấp, rồi hai tay cùng ở thế Sol	Нижнее соль, затем обе руки в позиции соль
+Sol thứ	Соль минор
+Sol thứ có hai dấu giáng như Si giáng trưởng: Si giáng và Mi giáng. Nốt dẫn là Fa thăng, ghi ngay trước nốt.	В соль миноре два бемоля, как в си-бемоль мажоре: си-бемоль и ми-бемоль. Вводный тон — фа-диез, он пишется прямо перед нотой.
 Sol trưởng	Соль мажор
 Sol trưởng có nốt nào là phím đen?	Какие ноты в соль мажоре — чёрные клавиши?
 Sol♯	Соль♯
 Sonatina là bản sonata nhỏ. Muzio Clementi, nghệ sĩ dương cầm cùng thời với Mozart, viết sáu sonatina op. 36 cho học trò. Đến nay người học đàn khắp nơi vẫn chơi chúng.	Сонатина — это маленькая соната. Муцио Клементи, пианист времён Моцарта, написал шесть сонатин op. 36 для своих учеников. Их до сих пор играют ученики по всему миру.
 Sonatina nhỏ	Маленькая сонатина
 Sonatina số 1 mở đầu bằng các nốt của hợp âm Đô: Đô, Mi, Đô, Sol, như tiếng kèn hiệu. Rồi một chuỗi móc đơn chạy xuống, và ngón 3 vắt qua ngón cái như ở bài 22.	Сонатина № 1 начинается с нот аккорда до: до, ми, до, соль, как сигнал трубы. Потом вниз бежит цепочка восьмых, и 3-й палец переходит через большой, как в уроке 22.
+Sonatina tốt nghiệp	Выпускная сонатина
 Soạn bài trong MuseScore (miễn phí) hoặc tải bản nhạc MusicXML, rồi nhập vào đây để tập với đủ tính năng: khuông nhạc, nghe mẫu, theo nhịp, sao và sổ liên lạc. Bản nhạc chỉ nằm trên máy này.	Напиши пьесу в MuseScore (бесплатно) или скачай ноты в MusicXML и импортируй сюда, чтобы заниматься со всеми функциями: нотный стан, образец, режим В ритме, звёзды и дневник занятий. Ноты хранятся только на этом компьютере.
 Staccato đến từ cổ tay nảy nhẹ, không phải từ cả cánh tay.	Стаккато получается лёгким отскоком запястья, а не всей руки.
 Synth lead	Синтезатор (соло)
@@ -715,6 +830,7 @@ Sáng phím khi app chơi mẫu (dễ hơn)	Клавиши подсвечива�
 Sáng tạo	Творчество
 Sáo	Флейта
 Sóng biển	Морские волны
+Số 2 trên 2 nghĩa là mỗi ô có hai phách, mỗi phách là một nốt trắng. Ô nhịp dài bằng ô 4/4, nhưng ta chỉ đếm hai: “một, hai”.	2 над 2 значит, что в каждом такте две доли, и каждая доля — половинная. Такт такой же длинный, как в 4/4, но считаем только до двух: «раз, два».
 Số 2 trên 4 ở đầu bài nghĩa là mỗi ô nhịp chỉ có 2 phách. Đếm: một, hai, một, hai, đều như tiếng bước chân.	2 над 4 в начале пьесы значит, что в каждом такте всего 2 доли. Считай: раз, два, раз, два — ровно, как шаги.
 Số 4 trên 4 ở đầu bài nghĩa là mỗi ô nhịp có 4 phách. Hãy đếm thành tiếng: một, hai, ba, bốn.	4 над 4 в начале пьесы значит, что в каждом такте 4 доли. Считай вслух: раз, два, три, четыре.
 Số 6 trên 8 nghĩa là mỗi ô nhịp có sáu móc đơn. Nhưng ta không đếm sáu phách đều nhau: sáu móc đơn chia thành hai nhóm ba.	6 над 8 значит, что в каждом такте шесть восьмых. Но мы не считаем шесть одинаковых долей: шесть восьмых делятся на две группы по три.
@@ -737,12 +853,14 @@ Tay trái thường yếu hơn. Chơi chậm và đều, để từng ngón tự
 Tay trái thật nhẹ, để các móc đơn tay phải trôi như dòng nước.	Левая рука совсем лёгкая, чтобы восьмые правой руки текли, как вода.
 Tay trái thế Sol	Левая рука в позиции соль
 Tay trái và khóa Fa	Левая рука и басовый ключ
+Tay trái vắt qua tay phải	Левая рука перекладывается через правую
 Tay trái đi bộ	Левая рука гуляет
 Tay trái đi lên dùng đúng dãy số ấy: 5 4 3 2 1, rồi ngón 3 vắt qua lên La, tiếp 2, 1. Khi tay trái đi xuống, ngón cái luồn dưới: 1 2 3 1 2 3 4 5.	Вверх левая рука играет той же последовательностью: 5 4 3 2 1, потом 3-й палец переходит сверху на ля, затем 2, 1. Вниз левая рука подкладывает большой палец: 1 2 3 1 2 3 4 5.
 Tay trái đuổi theo tay phải	Левая рука догоняет правую
 Tay trái đặt ngón 5 lên Đô thấp, thấp hơn Đô giữa một quãng tám, và ngón 1 lên Sol.	Поставь 5-й палец левой руки на до малой октавы, на октаву ниже до первой октавы, а 1-й палец — на соль.
 Tay trái đọc khuông khóa Fa. Hai chấm của khóa Fa ôm lấy dòng kẻ thứ tư, đó là nốt Fa.	Левая рука читает ноты в басовом ключе. Две точки басового ключа окружают четвёртую линейку — это нота фа.
 Thang âm hai tay	Гамма двумя руками
+Thang âm nửa cung	Хроматическая гамма
 Thang âm Đô trưởng	Гамма до мажор
 Theo máy	Как в системе
 Theo nhịp	В ритме
@@ -751,14 +869,22 @@ Thêm Fa cho ngón 4 và Sol cho ngón 5: năm ngón nằm trên năm phím tr�
 Thêm phím đen	Добавить чёрные клавиши
 Thăng, giáng và bình ngay trong ô nhịp	Диез, бемоль и бекар внутри такта
 Thư viện hợp âm	Библиотека аккордов
+Thả file MIDI hoặc MusicXML để chơi	Перетащи сюда файл MIDI или MusicXML, чтобы играть
 Thả lỏng cổ tay	Расслабь запястье
 Thấp, cao, giữa, cao, cổ tay xoay nhẹ	Низ, верх, середина, верх, кисть мягко вращается
 Thế Fa: tay phải đặt ngón 1 lên Fa, các ngón còn lại trên Sol, La, Si giáng, Đô. Tay trái đặt ngón 5 lên Fa thấp. Ngón 4 tay phải và ngón 2 tay trái chạm phím đen.	Позиция фа: 1-й палец правой руки стоит на фа, остальные — на соль, ля, си-бемоле, до. 5-й палец левой руки стоит на нижнем фа. 4-й палец правой руки и 2-й палец левой нажимают чёрную клавишу.
+Thế La: tay phải đặt ngón 1 lên La, các ngón còn lại trên Si, Đô thăng, Rê, Mi. Tay trái đặt ngón 5 lên La thấp.	Позиция ля: 1-й палец правой руки на ля, остальные — на си, до-диез, ре, ми. 5-й палец левой руки — на нижнее ля.
 Thế La: tay phải đặt ngón 1 lên La, các ngón còn lại trên Si, Đô, Rê, Mi. Tay trái đặt ngón 5 lên La thấp.	Позиция ля: 1-й палец правой руки стоит на ля, остальные — на си, до, ре, ми. 5-й палец левой руки стоит на нижнем ля.
+Thế Mi giáng: tay phải đặt ngón 1 lên Mi giáng, rồi Fa, Sol, La giáng, Si giáng. Tay trái đặt ngón 5 lên Mi giáng thấp.	Позиция ми-бемоль: 1-й палец правой руки на ми-бемоль, остальные — на фа, соль, ля-бемоль, си-бемоль. 5-й палец левой руки — на нижнее ми-бемоль.
 Thế Mi: tay phải đặt ngón 1 lên Mi, các ngón còn lại trên Fa thăng, Sol, La, Si. Tay trái đặt ngón 5 lên Mi thấp.	Позиция ми: 1-й палец правой руки на ми, остальные — на фа-диез, соль, ля, си. 5-й палец левой руки — на ми малой октавы.
+Thế Mi: tay phải đặt ngón 1 lên Mi, rồi Fa thăng, Sol thăng, La, Si. Tay trái đặt ngón 5 lên Mi thấp.	Позиция ми: 1-й палец правой руки на ми, остальные — на фа-диез, соль-диез, ля, си. 5-й палец левой руки — на нижнее ми.
 Thế Rê: tay phải đặt ngón 1 lên Rê, các ngón còn lại trên Mi, Fa thăng, Sol, La. Ngón 3 nằm trên phím đen. Tay trái đặt ngón 5 lên Rê thấp.	Позиция ре: 1-й палец правой руки на ре, остальные — на ми, фа-диез, соль, ля. 3-й палец лежит на чёрной клавише. 5-й палец левой руки — на ре малой октавы.
+Thế Rê: tay phải đặt ngón 1 lên Rê, rồi Mi, Fa, Sol, La. Đô thăng, phím đen ngay dưới Rê, được ghi ngay trước nốt và dẫn về nhà.	Позиция ре: 1-й палец правой руки на ре, остальные — на ми, фа, соль, ля. До-диез, чёрная клавиша прямо под ре, пишется прямо перед нотой и ведёт домой.
+Thế Si giáng: tay phải đặt ngón 1 lên Si giáng, rồi Đô, Rê, Mi giáng, Fa. Ngón cái nằm trên phím đen, nên bàn tay đặt sâu vào trong phím.	Позиция си-бемоль: 1-й палец правой руки на си-бемоль, остальные — на до, ре, ми-бемоль, фа. Большой палец лежит на чёрной клавише, поэтому рука ставится глубже на клавиатуру.
+Thế Si: tay phải đặt ngón 1 lên Si, rồi Đô thăng, Rê, Mi, Fa thăng. Tay trái đặt ngón 5 lên Si thấp.	Позиция си: 1-й палец правой руки на си, остальные — на до-диез, ре, ми, фа-диез. 5-й палец левой руки — на нижнее си.
 Thế Sol, tay phải	Позиция соль, правая рука
 Thế Sol, tay trái	Позиция соль, левая рука
+Thế Sol: tay phải đặt ngón 1 lên Sol, rồi La, Si giáng, Đô, Rê. Ngón 3 nằm trên phím đen Si giáng.	Позиция соль: 1-й палец правой руки на соль, остальные — на ля, си-бемоль, до, ре. 3-й палец лежит на чёрной клавише си-бемоль.
 Thế bấm	Аппликатура
 Thế Đô của tay trái	Позиция до для левой руки
 Thứ	Минор
@@ -772,13 +898,16 @@ Thử theo nhịp	Попробовать В ритме
 Tiến bộ	Прогресс
 Tiến bộ rõ: từ {0} lên {1} nốt đúng.	Заметный прогресс: верных нот было {0}, стало {1}.
 Tiếng bị rè hoặc lụp bụp: plug-in đang dùng nhiều CPU. Đóng bớt app khác, hoặc chọn tiếng nhẹ hơn trong plug-in.	Звук хрипит или потрескивает: плагин сильно нагружает CPU. Закройте другие приложения или выберите в плагине более лёгкий звук.
+Tiếng chuông gió	Звон колокольчиков
 Tiếng chuông ngân	Звон колоколов
 Tiếng chuông xa	Далёкий звон
 Tiếng có sẵn	Встроенные звуки
 Tiếng gõ tắt rồi, nhịp vẫn phải đều	Щелчки стихли, а ритм всё равно ровный
 Tiếng gõ đã tắt, giữ nhịp!	Щелчки стихли — держи темп!
+Tiếng kèn ngân	Поющая труба
 Tiếng riêng ({0})	Свой звук ({0})
 Tiếng trống	Барабан
+Tiếng tù và	Зов рога
 Tiếng vọng	Эхо
 Tiếng đàn từ plug-in	Звук пианино из плагина
 Tiếp tục	Продолжить
@@ -792,12 +921,22 @@ Trong bài “Đuổi bắt”, tay trái chơi lại đúng những gì tay ph�
 Trong bảng điều khiển, bạn chọn cây đàn, độ sáng của tiếng, vị trí micro… tùy plug-in. Keyra nhớ plug-in và các chỉnh sửa này cho lần sau.	В окне редактора вы выбираете пианино, яркость звука, положение микрофона… в зависимости от плагина. Keyra запомнит плагин и эти настройки на следующий раз.
 Trong hai bài này, app đệm cho bạn như một người thầy ngồi bên cạnh.	В этих двух пьесах приложение аккомпанирует тебе, как учитель, сидящий рядом.
 Trong hai bài này, tay phải đặt ngón 1 lên Rê: Rê, Mi, Fa thăng, Sol, La. Ngón 3 chạm phím đen, nên đưa bàn tay vào sâu trong đàn một chút.	В этих двух пьесах 1-й палец правой руки стоит на ре: ре, ми, фа-диез, соль, ля. 3-й палец нажимает чёрную клавишу, поэтому поставь руку чуть глубже на клавиатуру.
+Trong nhạc Baroque, láy rền thường nằm ngay trước nốt kết, như một lời chào trước khi về nhà. “Họa mi” có láy rền ở cuối mỗi câu.	В музыке барокко трель часто стоит прямо перед последней нотой, как поклон перед возвращением домой. В «Соловье» трель звучит в конце каждой фразы.
 Trong nhạc La thứ, Sol thường được nâng thành Sol thăng ngay trước khi về La, để câu nhạc khép lại chắc chắn hơn. Dấu thăng này ghi ngay trước nốt, không nằm ở hóa biểu.	В ля миноре соль часто повышают до соль-диеза прямо перед возвращением к ля, чтобы фраза завершилась увереннее. Этот диез пишут прямо перед нотой, а не в ключевых знаках.
 Trong nhịp 3/4, mỗi ô nhịp có 3 phách: một, hai, ba. Phách một hơi nhấn hơn, nghe như điệu valse.	В размере 3/4 в каждом такте 3 доли: раз, два, три. Первая доля чуть сильнее — получается вальс.
 Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.	В размере 4/4: целая нота — 4 доли, половинная — 2 доли, четвертная — 1 доля, восьмая — полдоли.
 Trong ô 2/4, một nốt trắng chiếm trọn cả ô. Hai móc đơn vẫn bằng một phách: một và, hai và.	В такте 2/4 половинная нота занимает весь такт. Две восьмые по-прежнему равны одной доле: раз-и, два-и.
+Trong “Chim sẻ hót”, nốt dựa giống tiếng chim kêu “chíp”. Ứng dụng chỉ chấm nốt chính, nên đừng lo nếu nốt dựa chưa thật nhanh.	В пьесе «Воробей поёт» форшлаг похож на птичье «чик». Приложение оценивает только основную ноту, так что не волнуйся, если форшлаг пока не очень быстрый.
+Trong “Chuông gió”, dấu láy được đặt trên ngón 2, 3 và 4, vì ngón bên cạnh luôn sẵn sàng chơi nốt trên.	В «Колокольчиках ветра» морденты играются 2-м, 3-м и 4-м пальцами, потому что соседний палец всегда готов сыграть верхнюю ноту.
+Trong “Cờ bay trong gió”, nốt trắng rơi đúng phách. Các nốt đen đi từng cặp trong một phách, như hai bước chân nhanh.	В пьесе «Флаг на ветру» половинные приходятся точно на долю. Четверти идут парами внутри одной доли, как два быстрых шажка.
+Trong “Gió bấc”, ngón cái lướt xuống La thăng ở ô thứ bảy rồi trở về Si.	В «Северном ветре» большой палец соскальзывает на ля-диез в седьмом такте и возвращается на си.
+Trong “Hai giọng hát”, ngón cái giữ nốt dài ở giọng dưới, còn ngón 3, 4, 5 hát giai điệu ở giọng trên. Giữ ngón cái đủ độ dài của nốt.	В пьесе «Два поющих голоса» большой палец держит долгую ноту нижнего голоса, а пальцы 3, 4, 5 поют мелодию верхнего. Держи большой палец всю длительность ноты.
 Trong “London Bridge”, tay đặt ngón 1 trên Rê. Đến cuối bài, ngón cái với xuống Đô mà bàn tay không phải nhấc lên.	В «London Bridge» 1-й палец стоит на ре. В конце пьесы большой палец дотягивается до до, а рука не поднимается.
+Trong “Lâu đài cổ”, ngón cái lướt xuống Đô thăng ở ô thứ bảy rồi trở về Rê.	В «Старом замке» большой палец соскальзывает на до-диез в седьмом такте и возвращается на ре.
 Trong “Melodie”, tay phải nhảy lên một quãng tám ở đầu câu mới, và ngón 3 vắt qua ngón cái ở cuối câu. Bản này ghép câu đầu với câu kết của bài, và tay trái được viết thấp hơn một quãng tám, ở khóa Fa.	В «Мелодии» правая рука в начале новой фразы прыгает на октаву вверх, а в конце фразы 3-й палец переходит через большой. В этой версии соединены первая и заключительная фразы пьесы, а левая рука записана на октаву ниже, в басовом ключе.
+Trong “Tiếng kèn ngân”, ngón 5 giữ nốt Sol suốt cả ô nhịp, như tiếng kèn kéo dài. Bên dưới, ngón 1, 2, 3 chơi những nốt nhỏ.	В «Поющей трубе» 5-й палец держит соль весь такт, как долгий звук трубы. Под ним пальцы 1, 2, 3 играют короткие ноты.
+Trong “Vó ngựa”, chùm ba xen với nốt đen, nghe như tiếng ngựa phi lộc cộc. Giữ nốt đen đủ một phách để nghe rõ sự khác nhau.	В «Конском топоте» триоли чередуются с четвертями — как цокот скачущей лошади. Держи четверти целую долю, чтобы ясно слышать разницу.
+Trong “Đồng ca”, đến lượt tay trái chơi hai giọng: ngón 5 giữ nốt trầm cả ô, còn ngón 2 và 1 chơi hợp âm ở phách hai và ba.	В пьесе «Хор» два голоса играет уже левая рука: 5-й палец держит басовую ноту весь такт, а пальцы 2 и 1 играют аккорд на вторую и третью доли.
 Trumpet	Труба
 Trên khuông khóa Fa, Sol thấp nằm trên dòng kẻ dưới cùng. Rê, nốt của ngón cái, nằm trên dòng kẻ giữa.	В басовом ключе соль большой октавы стоит на нижней линейке. Ре, нота большого пальца, — на средней линейке.
 Trên khuông khóa Sol, Fa nằm ở khe thứ nhất, Sol nằm trên dòng kẻ thứ hai.	В скрипичном ключе фа пишется между первой и второй линейками, а соль — на второй линейке.
@@ -832,12 +971,15 @@ Tạm dừng	Пауза
 Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏi định dạng, nhớ chọn Audio Unit (AU). Các định dạng VST hay AAX thì không cần.	Скачайте плагин с сайта производителя и установите. Когда установщик спросит о формате, обязательно выберите Audio Unit (AU). Форматы VST и AAX не нужны.
 Tất cả bài	Все уроки
 Tập	Играть
+Tập bỏ nốt dựa trước cho đúng giai điệu, rồi mới thêm nốt dựa vào.	Сначала выучи мелодию без форшлагов, а потом добавь их.
+Tập các chuỗi móc kép thật chậm, từng nhóm bốn nốt, rồi mới nối lại thành cả ô.	Учи пассажи шестнадцатыми очень медленно, по группам из четырёх нот, и только потом соединяй их в целый такт.
 Tập các ngón di chuyển độc lập	Тренируй независимые движения пальцев
 Tập giai điệu ở tay phải cho thuộc trước, tay trái sẽ thấy quen ngay.	Сначала выучи мелодию правой рукой — тогда левая рука сразу покажется знакомой.
 Tập một tay chưa tính sao. Chọn Cả hai tay để nhận sao.	За игру одной рукой звёзды не даются. Выбери «Обе руки», чтобы получить звёзды.
 Tập riêng chân: tay chơi hợp âm, đếm “một”, rồi mới “nhả, đạp”, thật chậm đến khi thành thói quen.	Поучи отдельно ногу: сыграй аккорд руками, сосчитай «раз» и только потом «отпустить, нажать» — очень медленно, пока это не войдёт в привычку.
 Tập riêng chỗ đổi thế: chơi hai nốt trước và hai nốt sau nó nhiều lần cho thật quen.	Отдельно поучи смену позиции: сыграй несколько раз две ноты до неё и две после, пока не станет привычно.
 Tập riêng tay trái cho tiếng Rê, La đều như nhịp tim, rồi mới thêm giai điệu.	Поучи левую руку отдельно, чтобы ре и ля звучали ровно, как стук сердца, и только потом добавь мелодию.
+Tập riêng từng giọng trước, rồi mới ghép hai giọng lại trong cùng một bàn tay.	Сначала учи каждый голос отдельно, а потом соединяй оба голоса в одной руке.
 Tập riêng động tác: Mi bằng ngón 3, rồi Fa bằng ngón 1, thật chậm, đến khi ngón cái tự tìm đường.	Отдельно поучи движение: ми 3-м пальцем, потом фа 1-м, очень медленно, пока большой палец сам не найдёт дорогу.
 Tập riêng:	Поучи отдельно:
 Tập tay trái một mình cho vững, rồi mới ghép hai tay ở tốc độ chậm.	Выучи левую руку отдельно, чтобы она играла уверенно, и только потом соединяй руки в медленном темпе.
@@ -855,8 +997,10 @@ Tối	Тёмная
 Tốt	Хорошо
 Từ bước {0}	С шага {0}
 Từ lúc nhấn phím đến lúc màn hình vẽ: thường {0} ms, chậm nhất {1} ms ({2} lần gần nhất).	От нажатия клавиши до отрисовки на экране: обычно {0} мс, максимум {1} мс (последние измерения: {2}).
+Từ một phím đến phím kề bên, trắng hay đen, là nửa cung. Thang âm nửa cung đi qua cả mười hai phím trong một quãng tám.	От клавиши до соседней, белой или чёрной, — полутон. Хроматическая гамма проходит через все двенадцать клавиш в октаве.
 Từ nốt nhạc đầu tiên đến bài biểu diễn đầu tiên	От первой ноты до первого выступления
 Từ phím có chấm, tìm nốt cách đúng một quãng. Đúng thì leo lên, sai thì trượt xuống một bậc.	От клавиши с точкой найди ноту на нужном интервале. Верно — поднимаешься, неверно — соскальзываешь на ступеньку вниз.
+Từ ô nhịp {0}	С такта {0}
 Từ đầu	С начала
 Từng bước một, từ nốt đầu tiên	Шаг за шагом, с самой первой ноты
 Từng cặp ngón	Пальцы парами
@@ -870,7 +1014,10 @@ Vài hợp âm đủ đệm cả trăm bài hát	Нескольких аккор
 Vòng	Раунд
 Vòng bậc 5	Квинтовый круг
 Vòng hợp âm	Последовательности аккордов
+Vòng {0} · ô {1}–{2} · {3}	Круг {0} · такты {1}–{2} · {3}
 Vòng {0}/{1}, {2} BPM	Раунд {0}/{1}, {2} BPM
+Vòng {0}: đúng {1}	Круг {0}: точность {1}
+Vó ngựa	Конский топот
 Với tới quãng sáu	Дотягиваемся до сексты
 Với “Frère Jacques”, tay trái vào sau hai ô nhịp, như khi cả lớp hát đuổi.	В «Frère Jacques» левая рука вступает на два такта позже, как когда весь класс поёт каноном.
 Vừa	Средне
@@ -879,6 +1026,7 @@ Vừa, điệp khúc	Средне, припев
 Xong	Готово
 Xong rồi!	Готово!
 Xong đoạn này!	Фрагмент пройден!
+Xoá khỏi danh sách	Убрать из списка
 Xuất	Экспорт
 Xuất PDF…	Экспорт в PDF…
 Xuống một quãng tám	Октава вниз
@@ -886,7 +1034,9 @@ Xuống nửa cung	Полутон вниз
 Xây tháp hợp âm	Башня аккордов
 Xóa	Удалить
 Xạ thủ	Меткий стрелок
+giữ tốc độ, thử lại	держим темп, ещё раз
 macOS không mở được kết nối MIDI (mã {0}). Hãy khởi động lại app, nếu vẫn lỗi thì khởi động lại máy.	macOS не смог открыть MIDI-соединение (код {0}). Перезапусти приложение, а если ошибка останется — перезагрузи компьютер.
+nhanh lên {0}	быстрее: {0}
 trao cho	вручается
 vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 {0} + lớp mới	{0} + новый слой
@@ -902,6 +1052,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 {0} nốt, {1} giây	Нот: {0}, секунд: {1}
 {0} trưởng	{0} мажор
 {0} tầng	Этажей: {0}
+{0} ô nhịp / {1}	Тактов: {0} / {1}
 {0} điểm	Очков: {0}
 {0} điểm kinh nghiệm, {1} ngày liên tiếp	Очков опыта: {0}, дней подряд: {1}
 {0}% · {1} BPM	{0}% · {1} BPM
@@ -944,6 +1095,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Đi dạo	Прогулка
 Đi lên	Вверх
 Đi lên rồi đi xuống, mỗi ngón chạm phím rõ ràng	Вверх и вниз, каждый палец чётко нажимает клавишу
+Đi qua mọi phím trắng và đen	Пройди по всем белым и чёрным клавишам
 Đi xuống	Вниз
 Đi xuống thì ngược lại: chơi Đô, Si, La, Sol, Fa bằng 5, 4, 3, 2, 1, rồi ngón 3 vắt qua ngón cái xuống Mi. Ngón tay: 5 4 3 2 1 3 2 1.	Вниз — наоборот: сыграй до, си, ля, соль, фа пальцами 5, 4, 3, 2, 1, а потом 3-й палец переходит через большой на ми. Аппликатура: 5 4 3 2 1 3 2 1.
 Điểm	Очки
@@ -960,6 +1112,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Đu đưa	Покачивание
 Đua âm giai	Гонка гамм
 Đung đưa người nhẹ theo hai phách lớn, như đang ngồi trên thuyền, thay vì gõ cả sáu móc đơn.	Слегка покачивайся на двух больших долях, будто сидишь в лодке, а не отстукивай все шесть восьмых.
+Đung đưa thật chậm theo bốn phách lớn, như đang ru em bé ngủ.	Медленно покачивайся на четыре большие доли, будто убаюкиваешь малыша.
 Đuổi bắt	Догонялки
 Đàn piano	Фортепиано
 Đây không phải file MIDI.	Это не файл MIDI.
@@ -972,6 +1125,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Đã thấy đàn	Клавиатура найдена
 Đã xong	Готово
 Đã đặt mức bù {0} ms.	Компенсация установлена: {0} мс.
+Đêm hội làng	Праздник в деревне
 Đô	До
 Đô Rê Mi	До Ре Ми
 Đô giữa là phím trắng ngay bên trái nhóm hai phím đen ở giữa đàn. Trên khuông khóa Sol, nó nằm trên một dòng kẻ phụ ngay dưới khuông.	До первой октавы — белая клавиша сразу слева от двух чёрных клавиш в середине клавиатуры. В скрипичном ключе она пишется на добавочной линейке прямо под нотным станом.
@@ -984,6 +1138,8 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Đô và Rê	До и ре
 Đô, Rê, Mi	До, ре, ми
 Đô, Rê, Mi, Fa, Sol với cả năm ngón	До, ре, ми, фа, соль всеми пятью пальцами
+Đôi khi một tay chơi cùng lúc hai giọng. Trên khuông, giọng trên có đuôi nốt quay lên, giọng dưới có đuôi nốt quay xuống.	Иногда одна рука играет сразу два голоса. На нотном стане у верхнего голоса штили направлены вверх, у нижнего — вниз.
+Đôi khi một tay phải vắt qua tay kia để chơi nốt ở xa. Trong bài này, tay phải giữ yên hợp âm, còn tay trái nhấc lên và vắt qua phía trên tay phải.	Иногда одна рука переносится через другую, чтобы сыграть далёкую ноту. В этой пьесе правая рука неподвижно держит аккорд, а левая поднимается и переходит над ней.
 Đô♯	До♯
 Đúng	Верно
 Đúng rồi	Верно
@@ -991,6 +1147,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Đúng rồi. Nghe câu tiếp theo nhé.	Верно. Слушай следующий вопрос!
 Đúng tốc độ bài, phải nhấn thật đúng lúc.	В темпе оригинала, нажимать нужно точно вовремя.
 Đúng {0} nốt, đúng nhịp {1}, {2} phím thừa.	Верные ноты: {0}, точный ритм: {1}, лишних нажатий: {2}.
+Đưa bàn tay vào sâu trong phím đàn một chút, để các ngón dễ chạm phím đen.	Поставь руку чуть глубже на клавиатуру, чтобы пальцам было легко доставать чёрные клавиши.
 Đưa bóng vào vùng xanh bằng lực nhấn.	Загони шарик в зелёную зону силой нажатия.
 Đạt 1.500 điểm Nốt rơi	Набери 1 500 очков в «Падающих нотах»
 Đảo 1 của C có nốt thấp nhất là gì?	Какая нота самая нижняя в первом обращении C?
@@ -1008,8 +1165,10 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Đếm trước một ô nhịp trọn vẹn, rồi vào đúng phách của nốt lấy đà.	Отсчитай заранее один полный такт и вступи точно на долю затакта.
 Đếm vào… bắt đầu sau một ô nhịp	Отсчёт… начинаем через один такт
 Đếm “MỘT hai ba, MỘT hai ba” và hơi nhấn ở phách một.	Считай «РАЗ два три, РАЗ два три», чуть выделяя первую долю.
+Đếm “một-hai-ba” thật nhanh cho mỗi phách. Ba nốt phải dài bằng nhau, không nốt nào được dài hơn hay ngắn hơn.	Быстро считай «раз-два-три» на каждую долю. Три ноты должны быть одинаковыми: ни одна не длиннее и не короче других.
 Đếm: một và hai và ba và bốn và. Móc đơn rơi vào cả chữ số lẫn chữ “và”.	Считай: раз и два и три и четыре и. Восьмые приходятся и на числа, и на «и».
 Đếm: một-hai-ba, bốn-năm-sáu, hơi nhấn ở “một” và “bốn”. Mỗi nhóm ba là một phách lớn, dài bằng một nốt đen chấm. Vì thế ô 6/8 nghe như hai nhịp đung đưa.	Считай: раз-два-три, четыре-пять-шесть, слегка выделяя «раз» и «четыре». Каждая группа из трёх — это одна большая доля длиной в четверть с точкой. Поэтому такт 6/8 звучит как два покачивания.
+Đếm: một-hai-ba, hai-hai-ba, ba-hai-ba, bốn-hai-ba. Phách một nhấn rõ nhất, phách ba nhấn vừa. Nốt trắng chấm dài nửa ô, bằng hai phách lớn.	Считай: раз-два-три, два-два-три, три-два-три, четыре-два-три. Первая доля самая сильная, третья — чуть слабее. Половинная с точкой длится полтакта — две большие доли.
 Đến giờ, thường chỉ một tay chuyển động còn tay kia giữ nốt dài. Bây giờ cả hai tay cùng đi, mỗi tay một đường riêng.	До сих пор чаще всего двигалась одна рука, а другая держала долгие ноты. Теперь обе руки идут вместе, каждая своим путём.
 Đến lượt bạn	Твоя очередь
 Để vào đúng lúc, hãy đếm những phách còn thiếu. Bài “When the Saints Go Marching In” lấy đà ba phách: đếm “một” trong đầu, rồi chơi ở “hai, ba, bốn”.	Чтобы вступить вовремя, посчитай недостающие доли. В «When the Saints Go Marching In» затакт в три доли: посчитай «раз» про себя и играй на «два, три, четыре».
@@ -1017,7 +1176,9 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Đọc khuông nhạc	Читай нотный стан
 Đọc nhạc nhanh	Чтение с листа
 Đọc nốt trên lá sen để ếch nhảy qua	Читай ноту на листе кувшинки, чтобы лягушка прыгнула
+Đọc to các dấu thăng theo thứ tự: Fa, Đô, Sol. Thứ tự này không bao giờ thay đổi.	Назови диезы вслух по порядку: фа, до, соль. Этот порядок никогда не меняется.
 Đọc đúng 20 nốt trên khuông nhạc	Прочитай верно 20 нот на нотном стане
+Đồng ca	Хор
 Đồng cỏ	Луг
 Đồng hồ tích tắc	Тик-так, часики
 Đổi ngón trên một phím	Смена пальцев на одной клавише
@@ -1029,22 +1190,43 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (лирическая)
 Độ đều {0}, {1} nốt mỗi giây.	Ровность {0}, нот в секунду: {1}.
 Đủ mười ngón	Все десять пальцев
 đã học xong cả {0} bài: đọc nốt, đếm phách, hai tay, hóa biểu, thang âm, hợp âm, pedal và những bản nhạc đầu tiên của Bach, Clementi, Burgmüller, Schumann, Mozart.	за прохождение всех {0} уроков: чтение нот, счёт долей, игра двумя руками, ключевые знаки, гаммы, аккорды, педаль и первые пьесы Баха, Клементи, Бургмюллера, Шумана и Моцарта.
+đã đủ tốc độ!	темп достигнут!
 đến {0}	до {0}
+đến ô nhịp {0}	до такта {0}
 Ẩn mèo trên đàn	Убрать кошку с пианино
 Ếch qua sông	Лягушка и река
 Ở tay trái, nốt đi lên thì số ngón đi xuống: 5, 4, 3, 2, 1.	На левой руке, когда ноты идут вверх, номера пальцев идут вниз: 5, 4, 3, 2, 1.
 Ở ô thứ ba, ngón 2 vắt qua ngón cái xuống Si rồi trở về Đô. Ở ô thứ bảy, bàn tay dời xuống thế Sol thấp, hãy nhìn số ngón để chuẩn bị. Bản gốc viết cao hơn một quãng tám; ở đây được hạ xuống cho dễ đọc và rút gọn còn mười ô.	В третьем такте 2-й палец переходит через большой на си и возвращается на до. В седьмом такте рука спускается в позицию соль малой октавы — смотри на аппликатуру, чтобы подготовиться. В оригинале всё на октаву выше; здесь пьеса перенесена ниже, чтобы её было легче читать, и сокращена до десяти тактов.
 Ở đây “Für Elise” được soạn đơn giản, viết ở nhịp 3/4 bằng móc đơn cho dễ đọc.	Здесь «К Элизе» дана в упрощённом виде, в размере 3/4 и восьмыми, чтобы её было легко читать.
+“Adeste Fideles” là bài hát mừng Giáng sinh, thường được cho là của John Francis Wade, khoảng năm 1750. Bài được dịch sang Mi giáng trưởng, và một ô được thêm vào cuối để kết về Mi giáng.	«Adeste Fideles» — рождественская песня, которую обычно приписывают Джону Фрэнсису Уэйду, около 1750 года. Она транспонирована в ми-бемоль мажор, а в конце добавлен такт, чтобы закончить на ми-бемоле.
+“Alouette” là bài hát vui của người Canada nói tiếng Pháp. Ở ô thứ ba, ngón cái tay phải với xuống Sol thấp rồi trở về Đô.	«Alouette» — весёлая песня франкоязычных канадцев. В третьем такте большой палец правой руки тянется вниз к нижнему соль и возвращается на до.
 “Amazing Grace” xuống tới Sol dưới Đô giữa rồi lên tới Sol phía trên, nên tay phải đổi thế vài lần.	«Amazing Grace» спускается до соль ниже до первой октавы и поднимается до соль выше неё, поэтому правая рука несколько раз меняет позицию.
+“Auld Lang Syne” là bài dân ca Scotland được hát vào đêm giao thừa. Nốt dựa ở đây bắt chước tiếng kèn túi của người Scotland.	«Auld Lang Syne» — шотландская народная песня, которую поют в новогоднюю ночь. Форшлаги здесь подражают шотландской волынке.
 “Bài ca không lời” được viết theo phong cách lãng mạn: tay trái rải hợp âm, pedal đổi ở mỗi ô nhịp.	«Песня без слов» написана в романтическом стиле: левая рука играет аккорды арпеджио, педаль меняется в каждом такте.
+“Bóng chiều trên sông” là điệu nhịp ba chậm và buồn. Ở ô thứ bảy, ngón cái lướt xuống Fa thăng. Hãy để tay trái thật nhẹ.	«Вечер над рекой» — медленная и грустная мелодия на три доли. В седьмом такте большой палец соскальзывает на фа-диез. Пусть левая рука будет совсем лёгкой.
+“Bóng ma tinh nghịch” dùng những bước nửa cung để rón rén leo lên rồi trượt xuống, trên nền La thứ.	«Озорное привидение» крадётся вверх полутонами, а потом соскальзывает вниз — на фоне ля минора.
+“Drunken Sailor” là bài hát của thủy thủ Anh khi cùng nhau kéo dây buồm. Bài dân ca này cổ hơn giọng thứ thường gặp: ở ô thứ sáu có một Si bình, nghe mạnh mẽ và hơi lạ tai.	«Drunken Sailor» — песня английских моряков, которую пели, вместе вытягивая паруса. Эта народная песня старше привычного минора: в шестом такте стоит си-бекар, он звучит сильно и немного непривычно.
+“Dòng sông chiều” ở Sol trưởng: tay trái đi theo từng phách lớn, tay phải đung đưa với nhịp dài-ngắn quen thuộc.	«Вечерняя река» в соль мажоре: левая рука идёт по большим долям, а правая покачивается в знакомом ритме долгая-короткая.
 “Go Tell Aunt Rhody” là bài dân ca Mỹ nằm gọn trong thế Rê của tay phải, không cần đổi thế lần nào. Tay trái chỉ giữ Rê và La.	«Go Tell Aunt Rhody» — американская народная песня, которая целиком помещается в позиции ре правой руки, без единой смены позиции. Левая рука только держит ре и ля.
 “God Rest Ye Merry, Gentlemen” là bài hát mừng Giáng sinh rất cổ của Anh. Ở đây câu nhạc được chơi hai lần, lần sau kết về Mi.	«God Rest Ye Merry, Gentlemen» — очень старая английская рождественская песня. Здесь фраза звучит дважды, во второй раз она заканчивается на ми.
 “Greensleeves” là bài dân ca Anh rất cổ, nhịp 3/4, bắt đầu bằng một nốt lấy đà. Tay phải đổi thế vài lần, hãy theo số ngón.	«Greensleeves» — очень старая английская народная песня в размере 3/4, начинается с затакта. Правая рука несколько раз меняет позицию — следи за аппликатурой.
 “Hänschen klein” là bài đồng dao Đức về cậu bé Hans đi chu du rồi trở về với mẹ.	«Hänschen klein» — немецкая детская песенка о маленьком Гансе, который отправился путешествовать, а потом вернулся к маме.
+“Hồ trên núi” là một điệu valse êm. Tay trái rải ba nốt của hợp âm trong mỗi ô.	«Горное озеро» — плавный вальс. В каждом такте левая рука перебирает три ноты аккорда.
 “Joy to the World” mở đầu bằng đúng một gam đi xuống từ Đô cao.	«Joy to the World» начинается ровно с гаммы вниз от до второй октавы.
+“Korobeiniki” là bài hát về những người bán hàng rong ở Nga. Dấu láy làm giai điệu thêm lấp lánh như một điệu múa dân gian.	«Коробейники» — песня о бродячих торговцах на Руси. Морденты делают мелодию искристой, как народный танец.
 “Largo” là giai điệu chậm trong Bản giao hưởng Từ Thế giới Mới của Dvořák.	«Largo» — медленная мелодия из симфонии «Из Нового Света» Дворжака.
+“Nắng sớm” nằm gọn trong thế La. Để ngón 3 nằm sẵn trên phím đen Đô thăng.	«Утреннее солнце» целиком умещается в позиции ля. Держи 3-й палец наготове на чёрной клавише до-диез.
+“Old Hundredth” là bài thánh ca do Louis Bourgeois soạn ở Genève năm 1551. Mỗi câu bắt đầu và kết thúc bằng một nốt dài; hãy thở ở cuối mỗi câu như người hát.	«Old Hundredth» — гимн, который сочинил Луи Буржуа в Женеве в 1551 году. Каждая фраза начинается и заканчивается долгой нотой; делай вдох в конце каждой фразы, как певец.
+“Rondo nhỏ” có ba phần: câu A, câu B ở Mi thứ, rồi câu A trở lại. Hình thức A-B-A này gặp rất nhiều trong nhạc cổ điển.	В «Маленьком рондо» три части: фраза A, фраза B в ми миноре и снова фраза A. Форма A-B-A очень часто встречается в классической музыке.
 “Row, Row, Row Your Boat” là bài hát về chiếc thuyền nhỏ trôi trên dòng sông. Ở ô thứ năm, tay phải dời lên một chút để với tới Đô cao.	«Row, Row, Row Your Boat» — песенка о маленькой лодке, плывущей по реке. В пятом такте правая рука сдвигается чуть выше, чтобы достать до второй октавы.
 “Sonatina nhỏ” ôn lại bass Alberti: tay trái rải hợp âm thấp, cao, giữa, cao, đều và nhẹ, tay phải hát giai điệu.	«Маленькая сонатина» повторяет альбертиевы басы: левая рука ровно и легко играет аккорд по звукам — нижний, верхний, средний, верхний, — а правая поёт мелодию.
+“Sonatina tốt nghiệp” ôn lại bass Alberti: tay trái rải hợp âm đều, tay phải hát câu hỏi và câu trả lời.	«Выпускная сонатина» повторяет альбертиевы басы: левая рука ровно играет аккорд по звукам, а правая поёт вопрос и ответ.
+“Stille Nacht” (Đêm yên lặng) được Franz Xaver Gruber viết năm 1818 cho một nhà thờ nhỏ ở Áo. Ở đây bài hát được viết ở nhịp 12/8: mỗi ô bằng hai ô 6/8 của bản thường gặp.	«Тихая ночь» (Stille Nacht) была написана Францем Ксавером Грубером в 1818 году для маленькой церкви в Австрии. Здесь песня записана в размере 12/8: каждый такт равен двум тактам 6/8 привычной версии.
+“Tiếng chuông gió” ở Sol trưởng, nhịp ba. Mỗi ô tay trái chơi hai nốt trầm, rồi vắt qua để gõ một tiếng chuông cao.	«Звон колокольчиков» — в соль мажоре, на три доли. В каждом такте левая рука играет две басовые ноты, а потом переносится через правую, чтобы ударить в высокий колокольчик.
+“Tiếng tù và” vang lên các nốt của hợp âm Si giáng, như tiếng tù và gọi nhau trên núi.	«Зов рога» звучит нотами аккорда си-бемоль, как рога, перекликающиеся в горах.
+“Westminster Quarters” là tiếng chuông đồng hồ của tháp Big Ben ở London, do William Crotch viết năm 1793. Cứ mười lăm phút, chuông lại vang lên một câu.	«Westminster Quarters» — бой часов Биг-Бена в Лондоне, написанный Уильямом Кротчем в 1793 году. Каждые пятнадцать минут колокола играют одну фразу.
+“Yankee Doodle” là bài hát vui từ thời nước Mỹ mới lập. Ở ô thứ hai, ngón cái với xuống Mi; ở ô thứ bảy, bàn tay lùi xuống để chơi Sol thăng và Mi.	«Yankee Doodle» — весёлая песня времён, когда США только появились. Во втором такте большой палец тянется вниз к ми; в седьмом рука отходит назад, чтобы сыграть соль-диез и ми.
+“Đêm hội làng” là một điệu nhảy nhịp ba. Tay trái giữ Mi giáng và Si giáng như tiếng trống làng.	«Праздник в деревне» — танец на три доли. Левая рука держит ми-бемоль и си-бемоль, как деревенский барабан.
 “Đồng cỏ” ôn lại nhịp 6/8, với tay trái giữ những quãng năm như tiếng sáo của người chăn cừu.	«Луг» повторяет размер 6/8: левая рука держит квинты, как свирель пастуха.
 ✓ Đúng	✓ Верно
 ✕ Thử lại	✕ Ещё раз

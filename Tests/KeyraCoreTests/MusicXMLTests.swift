@@ -121,4 +121,42 @@ final class MusicXMLTests: XCTestCase {
             XCTAssertEqual(error as? MusicXML.ReadError, .notPartwise)
         }
     }
+
+    func testReadsTripletsGracesOrnamentsAndVoices() throws {
+        let xml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <score-partwise version="4.0">
+          <part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>
+          <part id="P1">
+            <measure number="1">
+              <attributes><divisions>6</divisions><time><beats>2</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+              <note><pitch><step>C</step><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>eighth</type>
+                <time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>
+                <notations><tuplet type="start"/></notations></note>
+              <note><pitch><step>D</step><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>eighth</type>
+                <time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification></note>
+              <note><pitch><step>E</step><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>eighth</type>
+                <time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>
+                <notations><tuplet type="stop"/></notations></note>
+              <note><grace slash="yes"/><pitch><step>G</step><octave>5</octave></pitch><voice>1</voice><type>eighth</type></note>
+              <note><pitch><step>F</step><octave>5</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type>
+                <notations><ornaments><trill-mark/></ornaments></notations></note>
+              <backup><duration>12</duration></backup>
+              <note><pitch><step>C</step><octave>4</octave></pitch><duration>12</duration><voice>2</voice><type>half</type></note>
+            </measure>
+          </part>
+        </score-partwise>
+        """
+        let score = try MusicXML.read(Data(xml.utf8), id: "import-3")
+        let upper = score.notes.filter { $0.voice == 1 }
+        XCTAssertEqual(upper.map(\.pitch), [72, 74, 76, 77])
+        XCTAssertEqual(upper[0].tuplet, 3)
+        XCTAssertEqual(upper[0].baseLength, 0.5)
+        XCTAssertEqual(score.tuplets.count, 1)
+        XCTAssertEqual(score.tuplets.first?.to ?? 0, 1, accuracy: 0.001)
+        XCTAssertEqual(score.graces.map(\.pitch), [79])
+        XCTAssertEqual(score.graces.first?.start, 1)
+        XCTAssertEqual(upper[3].ornament, .trill)
+        XCTAssertEqual(score.notes.filter { $0.voice == 2 }.map(\.pitch), [60])
+    }
 }

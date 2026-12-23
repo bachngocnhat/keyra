@@ -4,7 +4,7 @@ import XCTest
 
 final class SightReadingTests: XCTestCase {
     func testEveryLessonMakesAPlayablePiece() {
-        for lesson in 1...40 {
+        for lesson in 1...60 {
             for seed in 0..<25 as Range<UInt64> {
                 let score = SightReading.make(lesson: lesson, seed: seed)
                 XCTAssertEqual(score.bars, 4, "\(lesson)/\(seed)")
@@ -17,8 +17,16 @@ final class SightReadingTests: XCTestCase {
                 if lesson < 7 { XCTAssertEqual(score.beatsPerBar, 4) }
                 if lesson < 10 { XCTAssertTrue(score.notes.allSatisfy { $0.length >= 1 }, "\(lesson)/\(seed)") }
                 if lesson < 31 { XCTAssertFalse(score.isCompound) }
+                if lesson < 41 { XCTAssertTrue(score.tuplets.isEmpty) }
             }
         }
+    }
+
+    func testLaterLessonsBringTripletsAndNewKeys() {
+        let scores = (0..<80 as Range<UInt64>).map { SightReading.make(lesson: 60, seed: $0) }
+        XCTAssertTrue(scores.contains { !$0.tuplets.isEmpty })
+        XCTAssertTrue(scores.contains { $0.key == -3 })
+        XCTAssertTrue(scores.contains { $0.key == 4 })
     }
 
     func testEarlyLessonsUseOnlyCDE() {
