@@ -234,10 +234,6 @@ final class Plugins {
     }
 }
 
-extension Array {
-    subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
-}
-
 extension Plugins {
     /// Development aid, `KEYRA_PLUGIN_CHECK=1 swift run Keyra`: opens every instrument plug-in, plays a chord
     /// through it into a file, prints how loud it came out, and quits. The saved choice is put back afterwards.

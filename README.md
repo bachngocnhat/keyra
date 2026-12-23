@@ -22,7 +22,7 @@ Cắm đàn MIDI qua USB, app tự nhận. Đèn trên thân đàn và nút trê
 ## Chức năng
 
 - **Của bạn:** kế hoạch hằng ngày, lộ trình, thống kê, huy hiệu
-- **Luyện tập:** tìm nốt, đọc khuông nhạc, luyện ngón, âm giai, bài hát, tiết tấu. Khi luyện bài có thể chọn tay phải, tay trái hoặc cả hai, và xem bài dưới dạng tên nốt hoặc khuông nhạc
+- **Luyện tập:** khóa học piano 10 bài (xem bên dưới), tìm nốt, đọc khuông nhạc, luyện ngón, âm giai, bài hát, tiết tấu. Khi luyện bài có thể chọn tay phải, tay trái hoặc cả hai, và xem bài dưới dạng tên nốt hoặc khuông nhạc
 - **Ôn lại:** bài đã hoàn thành sẽ được nhắc ôn trên màn hình Hôm nay, cách 1, 3, 7, 14, 30 rồi 60 ngày
 - **Hợp âm và nhạc lý:** thư viện hợp âm có hình bàn tay, vòng hợp âm và kiểu đệm, vòng bậc 5, cảm âm, bài học nhạc lý
 - **Game:** Nốt rơi, Bắn nốt, Nhại theo, Xây tháp hợp âm, Đua âm giai, Mạnh hay nhẹ, và bốn game mới:
@@ -32,6 +32,30 @@ Cắm đàn MIDI qua USB, app tự nhận. Đèn trên thân đàn và nút trê
   - **Giữ nhịp tim:** chơi theo tiếng gõ, rồi tự giữ nhịp khi tiếng gõ tắt, qua 4 vòng nhanh dần
 - **Sáng tạo:** chơi tự do có nhận diện hợp âm, phòng thu (ghi chồng, sửa, nhập và xuất MIDI, xuất âm thanh)
 - **Âm thanh:** 18 tiếng có sẵn, SoundFont hoặc file riêng, plug-in nhạc cụ (Audio Unit), trống đệm, vang và dội
+
+## Khóa học piano
+
+Mục **Khóa học piano** (đầu nhóm Luyện tập) là một khóa cho người mới bắt đầu do Keyra tự soạn, đi theo trình tự của các giáo trình piano cổ điển kiểu Pháp: mỗi bài chỉ thêm một ý mới. Đợt 1 có 10 bài, mỗi bài gồm một trang lý thuyết (có hình bàn tay hoặc vài ô nhịp, nút "Nghe ví dụ") và 2 bài tập, tổng cộng 20 bản nhạc. Ngoài bài tập tự viết còn có các bài dân ca và nhạc đã hết bản quyền: Au clair de la lune, Frère Jacques, Khúc hoan ca (Beethoven), Jingle Bells.
+
+1. Ngồi đẹp, tay tròn: tư thế, số ngón, Đô giữa
+2. Đô, Rê, Mi
+3. Năm ngón ở thế Đô
+4. Đếm phách: nốt tròn, trắng, đen, dấu lặng
+5. Tay trái và khóa Fa
+6. Hỏi và đáp: hai tay thay phiên nhau
+7. Nhịp ba: nhịp 3/4 và nốt trắng chấm (có phần đệm của giáo viên do app chơi)
+8. Hai tay cùng lúc
+9. Liền tiếng, nảy tiếng, to và nhỏ: dấu luyến, staccato, f và p
+10. Móc đơn: nửa phách và nốt đen chấm
+
+Khi tập một bản nhạc:
+
+- **Khuông nhạc đầy đủ:** ô nhịp, số chỉ nhịp, độ dài nốt, dấu lặng, dấu nối, số ngón, lời bài hát, sắc thái; nốt đúng chuyển xanh, nốt lỡ chuyển đỏ, trang tự lật theo vạch chạy
+- **Nghe mẫu:** app chơi cả bài hoặc một tay, phím sáng lên và vạch chạy theo nhạc
+- **Gợi ý:** phím cần nhấn được viền trên đàn kèm số ngón; bật "Hiện tên nốt" để thấy tên nốt dưới mỗi nốt
+- **Chờ từng nốt:** app chờ bạn nhấn đúng mới đi tiếp
+- **Theo nhịp:** đếm vào một ô nhịp, máy đếm nhịp gõ theo, chỉnh tốc độ từ 40% đến 120%; khi tập một tay, app chơi tay kia và phần đệm
+- **Sao:** Chờ từng nốt cho 1 sao; Theo nhịp cho đến 2 sao, và 3 sao khi chơi đủ 100% tốc độ, gần như không sai. Tập một tay của bài hai tay thì chưa tính sao. Bài sau mở khi mọi bài tập của bài trước có ít nhất 1 sao
 
 ## Tiếng đàn từ plug-in (Audio Unit)
 
@@ -62,11 +86,11 @@ App có 11 ngôn ngữ: Tiếng Việt, English, 简体中文, Español, हि�
 
 - Mỗi màn hình có một cặp màu, một dòng giới thiệu và một hình minh họa riêng, khai báo trong `Views/Theme.swift`
 - Hình minh họa, chú chim Nốt, bàn tay ở màn hình hợp âm và các hình vẽ nhỏ trên nền đều vẽ bằng code (`Views/Artwork.swift`, `Views/HarmonyViews.swift`), không cần file ảnh
-- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm, `KEYRA_LANGUAGE=ja` để chụp bằng một ngôn ngữ khác (không đổi lựa chọn đã lưu), `KEYRA_SNAPSHOT_DEMO=1` để bốn game mới mở sẵn giữa ván, `KEYRA_SCREENS=plugins` để chụp cửa sổ hướng dẫn plug-in
+- Chụp ảnh mọi màn hình để soát giao diện: `KEYRA_SNAPSHOTS=/thư/mục swift run Keyra`. App dùng dữ liệu mẫu, không đụng dữ liệu thật, chụp xong tự thoát. Thêm `KEYRA_SCREENS=findNote,staff` để chỉ chụp vài màn hình, `KEYRA_APPEARANCE=dark` cho giao diện tối, `KEYRA_RENDERER=image` khi màn hình máy đang khóa (khi đó các nút của AppKit hiện thành ô vàng), `KEYRA_SNAPSHOT_HANDS=1` để xem bàn tay với nhiều hợp âm, `KEYRA_LANGUAGE=ja` để chụp bằng một ngôn ngữ khác (không đổi lựa chọn đã lưu), `KEYRA_SNAPSHOT_DEMO=1` để bốn game mới mở sẵn giữa ván, `KEYRA_SCREENS=plugins` để chụp cửa sổ hướng dẫn plug-in, `KEYRA_SCREENS=course KEYRA_COURSE=course-3` (một bài) hoặc `KEYRA_COURSE=course-3a` (một bản nhạc) để chụp khóa học
 
 ## Cấu trúc
 
-- `Sources/KeyraCore`: luật bài học, game, ghi nốt, xuất MIDI, lưu dữ liệu; không phụ thuộc giao diện
+- `Sources/KeyraCore`: luật bài học, khóa học (`Course`, `Score` đọc bản nhạc dạng chữ, `ScorePractice` chấm điểm), game, ghi nốt, xuất MIDI, lưu dữ liệu; không phụ thuộc giao diện
 - `Sources/Keyra`: giao diện SwiftUI, âm thanh, kết nối MIDI
   - `AppModel`: trạng thái chung, phím bấm, tiến độ, cài đặt
   - `Playback`: phát bài và trống đệm

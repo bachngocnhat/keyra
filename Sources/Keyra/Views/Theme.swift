@@ -43,6 +43,7 @@ struct Palette: Equatable {
     static let pond = Palette(0x23A55A, 0x1C86B8)
     static let peak = Palette(0x7B5BE0, 0xE0628A)
     static let berry = Palette(0xEC4466, 0xF08A3C)
+    static let meadow = Palette(0x2E9E6B, 0x3F6FD8)
 }
 
 extension Screen {
@@ -50,6 +51,7 @@ extension Screen {
         switch self {
         case .today: .violet
         case .roadmap: .sunrise
+        case .course: .meadow
         case .stats: .lagoon
         case .findNote: .blue
         case .staff: .indigo
@@ -82,6 +84,7 @@ extension Screen {
         switch self {
         case .today: L("Bốn việc nhỏ mỗi ngày")
         case .roadmap: L("Từng bước một, từ nốt đầu tiên")
+        case .course: L("Mười bài đầu tiên, đọc nhạc và chơi bằng cả hai tay")
         case .stats: L("Nhìn lại quãng đường đã đi")
         case .findNote: L("Tìm phím thật nhanh, quãng tám nào cũng được")
         case .staff: L("Nhìn nốt trên khuông, nhấn đúng phím")
@@ -116,7 +119,7 @@ extension Screen {
         case .findNote: .search
         case .staff: .staff
         case .exercises: .hands
-        case .theory: .reading
+        case .theory, .course: .reading
         case .scales: .stairs
         case .scaleRace: .race
         case .rhythm: .drum

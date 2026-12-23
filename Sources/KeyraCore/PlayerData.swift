@@ -33,10 +33,12 @@ public struct PlayerData: Codable, Equatable, Sendable {
     public var takes: [Take] = []
     /// Spaced review of finished pieces, by piece id.
     public var reviews: [String: Review] = [:]
+    /// Best stars, 1 to 3, per course piece.
+    public var stars: [String: Int] = [:]
 
     public init() {}
 
-    private enum CodingKeys: String, CodingKey { case weakness, noteStats, scores, completed, days, takes, reviews }
+    private enum CodingKeys: String, CodingKey { case weakness, noteStats, scores, completed, days, takes, reviews, stars }
     private enum OldKeys: String, CodingKey { case bestGameScore }
 
     /// Tolerates missing fields, so files from earlier versions still load.
@@ -49,6 +51,7 @@ public struct PlayerData: Codable, Equatable, Sendable {
         days = try box.decodeIfPresent([String: PracticeDay].self, forKey: .days) ?? [:]
         takes = try box.decodeIfPresent([Take].self, forKey: .takes) ?? []
         reviews = try box.decodeIfPresent([String: Review].self, forKey: .reviews) ?? [:]
+        stars = try box.decodeIfPresent([String: Int].self, forKey: .stars) ?? [:]
         let old = try decoder.container(keyedBy: OldKeys.self)
         if scores["fallingNotes"] == nil, let best = try old.decodeIfPresent(Int.self, forKey: .bestGameScore), best > 0 {
             scores["fallingNotes"] = best

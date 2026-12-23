@@ -123,6 +123,7 @@ struct ScreenDetail: View {
         switch model.screen {
         case .today: TodayView()
         case .roadmap: RoadmapView()
+        case .course: CourseView()
         case .stats: StatsView()
         case .findNote: FindNoteView()
         case .staff: StaffView()
