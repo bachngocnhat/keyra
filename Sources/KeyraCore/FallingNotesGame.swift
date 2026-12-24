@@ -20,7 +20,7 @@ public struct FallingSong: Identifiable, Sendable {
     public let title: String
     public let detail: String
     public let bpm: Double
-    public let beatsPerBar: Int
+    public let beatsPerBar: Double
     /// Notes for the learner, by hand.
     public let notes: [SongNote]
     /// A part the app always plays, like a teacher's duet.
@@ -34,7 +34,7 @@ public struct FallingSong: Identifiable, Sendable {
     /// For a section, the beat of the score where it starts.
     public var scoreOffset = 0.0
 
-    public init(id: String, title: String, detail: String = "", bpm: Double, beatsPerBar: Int = 4, notes: [SongNote], backing: [SongNote] = []) {
+    public init(id: String, title: String, detail: String = "", bpm: Double, beatsPerBar: Double = 4, notes: [SongNote], backing: [SongNote] = []) {
         self.id = id; self.title = title; self.detail = detail; self.bpm = bpm; self.beatsPerBar = beatsPerBar
         self.notes = notes.sorted { ($0.start, $0.note) < ($1.start, $1.note) }
         self.backing = backing
@@ -88,6 +88,19 @@ public struct FallingSong: Identifiable, Sendable {
             SongNote(note: $0.note, start: $0.start - first, length: max($0.duration, 0.05), isRight: $0.note >= 60,
                      velocity: min(max($0.velocity, 30), 127))
         })
+    }
+
+    /// A song from a MIDI file read in beats: bar lines follow the file's time signature, and empty bars
+    /// before the first note are left out.
+    public init(midi song: MIDISong, id: String, title: String, detail: String = "") {
+        let first = song.notes.map(\.start).min() ?? 0
+        let skipped = (first / song.beatsPerBar + 0.0001).rounded(.down) * song.beatsPerBar
+        func note(_ note: MIDISong.Note) -> SongNote {
+            SongNote(note: note.note, start: note.start - skipped, length: note.length, isRight: note.role == 0,
+                     velocity: min(max(note.velocity, 30), 127))
+        }
+        self.init(id: id, title: title, detail: detail, bpm: song.bpm, beatsPerBar: song.beatsPerBar,
+                  notes: song.notes.filter { $0.role < 2 }.map(note), backing: song.notes.filter { $0.role == 2 }.map(note))
     }
 
     /// The beat where `bar` begins, counting from 0, after any upbeat.
@@ -192,7 +205,7 @@ public struct FallingNotesGame: Equatable, Sendable {
     public let leadIn: Double
     /// Seconds per beat, after the difficulty's speed.
     public let beat: Double
-    public let beatsPerBar: Int
+    public let beatsPerBar: Double
     /// Beats before the first full bar, and the number of the first bar shown, from 0.
     public private(set) var pickup = 0.0
     public private(set) var firstBar = 0

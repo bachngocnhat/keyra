@@ -124,6 +124,33 @@ enum Snapshots {
             NSApp.terminate(nil)
             return
         }
+        // `KEYRA_SNAPSHOT_PANEL=metronome` or `settings` draws that panel alone.
+        if let name = ProcessInfo.processInfo.environment["KEYRA_SNAPSHOT_PANEL"] {
+            let panel: AnyView = name == "settings" ? AnyView(SettingsView().frame(height: 820)) : AnyView(MetronomePanel())
+            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 860), styleMask: [.titled], backing: .buffered, defer: false)
+            window.appearance = NSAppearance(named: .darkAqua)
+            window.contentView = NSHostingView(rootView: panel.environment(model).background(Color(nsColor: .windowBackgroundColor)))
+            window.layoutIfNeeded()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                if let view = window.contentView, let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+                    view.cacheDisplay(in: view.bounds, to: rep)
+                    try? rep.representation(using: .png, properties: [:])?.write(to: folder.appending(path: "\(name).png"))
+                }
+                NSApp.terminate(nil)
+            }
+            return
+        }
+        // `KEYRA_SNAPSHOT_JOURNAL=course-2a` draws that piece's notebook page, with its progress chart.
+        if let id = ProcessInfo.processInfo.environment["KEYRA_SNAPSHOT_JOURNAL"], let score = Course.scores[id] {
+            let renderer = ImageRenderer(content: JournalPage(score: score, log: model.data.journal[id]).frame(width: 460).padding(18)
+                .environment(model).background(Color(nsColor: .windowBackgroundColor)))
+            renderer.scale = 2
+            if let tiff = renderer.nsImage?.tiffRepresentation, let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) {
+                try? png.write(to: folder.appending(path: "journal.png"))
+            }
+            NSApp.terminate(nil)
+            return
+        }
         // `KEYRA_SESSION=20` starts a 20-minute practice session; `done` shows its last card.
         if let value = ProcessInfo.processInfo.environment["KEYRA_SESSION"] {
             model.startSession(minutes: Int(value) ?? 20)
@@ -238,15 +265,19 @@ enum Snapshots {
             var log = PieceLog()
             for (round, skill) in [0.55, 0.7, 0.8, 0.9].enumerated() {
                 var practice = ScorePractice(score: piece, hand: .both, mode: .timed)
+                var played: [RecordedNote] = []
                 for (index, target) in practice.targets.enumerated() {
                     let bar = piece.bar(at: target.start)
                     if Double(index % 10) / 10 >= skill { continue }
                     if bar == 1, index % 2 == 0 { practice.press(target.pitch + 2, atBeat: target.start) }
-                    practice.press(target.pitch, atBeat: target.start + (bar == 2 ? -0.25 : 0.03))
+                    let beat = target.start + (bar == 2 ? -0.25 * (1 - skill) * 2 : 0.03)
+                    practice.press(target.pitch, atBeat: beat)
+                    played.append(RecordedNote(note: target.pitch, velocity: 70, start: beat, duration: 0.8))
                 }
                 practice.expire(atBeat: piece.length + 1)
+                let review = RunReview(score: piece, hand: .both, played: played, secondsPerBeat: 1)
                 log.record(practice, score: piece, tempo: 0.8, hand: .both, isSection: false, stars: practice.stars(tempo: 0.8),
-                           on: calendar.date(byAdding: .day, value: round - 4, to: Date()) ?? Date())
+                           review: review, on: calendar.date(byAdding: .day, value: round - 4, to: Date()) ?? Date())
             }
             data.journal["course-2a"] = log
         }

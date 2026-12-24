@@ -84,7 +84,10 @@ public struct RunReview: Equatable, Sendable {
         var used = Set<Int>()
         for position in notes.indices.sorted(by: { notes[$0].start < notes[$1].start }) {
             let note = notes[position]
-            let near = keys.indices.filter { !used.contains($0) && keys[$0].pitch == note.pitch && abs(keys[$0].start - note.start) <= Self.window }
+            let open = keys.indices.filter { !used.contains($0) && abs(keys[$0].start - note.start) <= Self.window }
+            let exact = open.filter { keys[$0].pitch == note.pitch }
+            // With comping, another key of the chord plays a left-hand note too.
+            let near = exact.isEmpty ? open.filter { score.accepts(keys[$0].pitch, for: score.notes[note.index]) } : exact
             guard let best = near.min(by: { abs(keys[$0].start - note.start) < abs(keys[$1].start - note.start) }) else { continue }
             used.insert(best)
             notes[position].playedStart = keys[best].start

@@ -63,7 +63,7 @@ Without a keyboard, click the on-screen keys with the mouse. Clicking near the f
   - Slightly early or late presses still count as "Good", and a long note counts while it is still sounding.
   - Choose a hand and the app plays the rest. Set the speed, pause with Space, and listen to a song first.
   - Combos multiply the points (×2 from 10, ×3 from 25, ×4 from 50). Each song keeps its best score and stars.
-  - **Open a file:** drop a MIDI (`.mid`) or MusicXML (`.musicxml`, `.mxl`) file on the screen, or use the folder button next to the search box. The song goes on the "Opened from files" shelf and a copy is kept in the `songs/` folder of the data folder; right-click to remove it. MIDI files have no staves, so notes from middle C up go to the right hand.
+  - **Open a file:** drop a MIDI (`.mid`) or MusicXML (`.musicxml`, `.mxl`) file on the screen, or use the folder button next to the search box. The song goes on the "Opened from files" shelf and a copy is kept in the `songs/` folder of the data folder; right-click to remove it. For MIDI files, the hands come from the tracks (or channels): the part with the highest notes is the right hand, the next is the left, and any other parts are played along by the app. A file with a single part is split at middle C. The tempo and time signature come from the file, so bar lines match the music.
   - **A–B practice:** turn on "Practise a passage (A–B)", choose the bars, and the round repeats them until you press Stop. With "Faster" on, each loop played at 90% or better speeds up by 5%, up to full speed.
   - The cat steps off the keyboard while a round is playing, so the notes land right on the keys.
   - **Staff above the notes:** for course pieces and MusicXML files, the written music scrolls along above the falling notes with a moving line, so you can learn to read while you play. Turn it off with "Show the staff above".
@@ -73,7 +73,15 @@ Without a keyboard, click the on-screen keys with the mouse. Clicking near the f
   - **Interval Climb:** starting from the marked key, find the note a given interval away. Right answers climb; wrong ones slide back down.
   - **Steady Heartbeat:** play along with the click, then keep the beat yourself when the click stops, over 4 rounds that get faster.
 - **Create:** free play with chord recognition, and a studio (overdubbing, editing, MIDI import and export, audio export).
-- **Sound:** 18 built-in sounds, SoundFonts or your own files, instrument plug-ins (Audio Unit), drum accompaniment, reverb and echo.
+- **Sound:** 18 built-in sounds, SoundFonts or your own files, instrument plug-ins (Audio Unit), drum accompaniment, reverb and echo. In the sound menu:
+  - **Layer a second sound:** a built-in sound played under every note, such as strings under the piano.
+  - **Sound when the app plays:** the other hand, demos and backing parts get their own sound, so you can tell them from your own playing.
+  - **Use the keyboard's own sound:** for a digital piano with speakers. Its keys are heard from the piano, and the app only listens and grades.
+  - **A sound per piece:** a sound chosen while a course piece is open is remembered for that piece, and comes back the next time it opens.
+- **Practice metronome:** in the "Beat" menu, "Practice metronome…" has:
+  - clicks on eighths, triplets or sixteenths;
+  - an automatic speed-up (for example 4 BPM more every 4 bars, up to a goal);
+  - random silent bars, so you learn to keep the beat on your own.
 
 ## The cat
 
@@ -106,13 +114,16 @@ The cat, the app icon and the launch screen are drawn in code (`Views/Artwork.sw
 **Piano course**, at the top of the Practice group, is a course for beginners written for Keyra.
 - It follows the order of the classic French piano methods: each lesson adds one new idea.
 - It does not copy any book.
-- It has 60 lessons. Each has a theory page (with a hand picture or a few bars, and a "Play example" button) and 2 pieces, so 120 pieces in all.
+- It has 90 lessons. Each has a theory page (with a hand picture or a few bars, and a "Play example" button) and 2 pieces, so 180 pieces in all.
+- Lessons 81–90 teach accompaniment from chord symbols: the left hand reads C, Am or G7 and may play any notes of the chord, while the right hand plays the tune.
 
 Besides pieces written for Keyra, the course has folk songs and public-domain music, arranged by Keyra to be easy to play:
 - Au clair de la lune, Frère Jacques, Ode to Joy (Beethoven), Jingle Bells;
 - Mary Had a Little Lamb, When the Saints Go Marching In, Hänschen klein, Für Elise (shortened), London Bridge, Amazing Grace, Joy to the World, Twinkle Twinkle, Oh! Susanna, Largo (Dvořák), Greensleeves, Old MacDonald, Minuet in G (Petzold);
 - Row Row Row Your Boat, Go Tell Aunt Rhody, God Rest Ye Merry Gentlemen, the "Surprise" Symphony theme (Haydn), Musette in D (Bach), Sonatina op. 36 no. 1 (Clementi), La candeur (Burgmüller), Melodie (Schumann), the Sonata K. 331 theme (Mozart) and Gymnopédie no. 1 (Satie);
 - the "Moonlight" Sonata opening (Beethoven, in A minor), Stille Nacht (Gruber), Alouette, Auld Lang Syne, Korobeiniki, Canon in D (Pachelbel), Yankee Doodle, Spring from The Four Seasons (Vivaldi), Old Hundredth (Bourgeois), Adeste Fideles, Drunken Sailor, the Symphony no. 40 theme (Mozart), the Swan Lake theme (Tchaikovsky), the Westminster Quarters, Prelude in C (Bach), In the Hall of the Mountain King (Grieg) and the Sonata K. 545 opening (Mozart).
+- Invention no. 1, Bourrée in E minor, Jesu, Joy of Man's Desiring and Badinerie (Bach), Rondo alla Turca and Eine kleine Nachtmusik (Mozart), the Prelude op. 28 no. 4 (after Chopin, shortened), Wiegenlied (Brahms), Dies irae, Scarborough Fair;
+- Good King Wenceslas, We Wish You a Merry Christmas, Aura Lee, Oh My Darling Clementine, Deck the Halls;
 
 1. Sit well, round hands: posture, finger numbers, middle C
 2. C, D, E
@@ -174,12 +185,44 @@ Besides pieces written for Keyra, the course has folk songs and public-domain mu
 58. The chromatic scale
 59. Grieg and the Hall of the Mountain King
 60. Mozart: a sonata for beginners (K. 545)
+61. Two-part counterpoint (Bach's Invention no. 1)
+62. The bourrée
+63. 9/8 time
+64. 3/8 time
+65. Fast Alberti bass
+66. Studies in the style of Czerny
+67. Broken chords across both hands
+68. A melody over repeated chords (Rondo alla Turca)
+69. Cantabile and rubato (after Chopin's Prelude op. 28 no. 4)
+70. Legato pedalling
+71. A flat major
+72. F minor
+73. B major
+74. C sharp minor
+75. Broken chords and rests (Eine kleine Nachtmusik)
+76. Baroque detached notes (Badinerie)
+77. The melody in the left hand
+78. Crossing hands, further
+79. Two voices in the right hand
+80. Intermediate graduation
+81. Reading chord symbols: C, F and G (I, IV, V)
+82. Minor chords: Am, Dm, Em
+83. G7, the dominant seventh
+84. Inversions: keeping the hand close
+85. Chords over another bass note (C/E, G/B) and a walking bass
+86. Bass then chord: oom-pah and oom-pah-pah
+87. Broken-chord accompaniment
+88. Alberti bass from chord symbols
+89. A ballad pattern with the pedal
+90. Choosing your own chords for a tune
 
 When you practise a piece:
 
 - **Full staff:**
   - numbered bars, time signatures, key signatures, accidentals and upbeats;
-  - 6/8 and 12/8 time (the metronome clicks dotted-quarter beats), and 2/2;
+  - 3/8, 6/8, 9/8 and 12/8 time (the metronome clicks dotted-quarter beats), and 2/2;
+  - hands crossing: a note of one hand can be written on the other staff, as in lesson 55;
+  - chord symbols (C, Am, G7, C/E) above the music. In accompaniment pieces the left hand may play any notes of the chord, as long as the rhythm is right, and "Left hand reads chords only" fades the written left hand;
   - triplets (with a small 3), grace notes, mordents and trills (only the main note is graded; the extra keys are never counted as mistakes, and the example plays the ornaments);
   - two voices on one staff, stems up for the first and down for the second;
   - note lengths down to sixteenths, rests, ties, slurs, staccato and accents;
@@ -194,7 +237,7 @@ When you practise a piece:
 - **Perform:** play straight through as on stage, with no hints and no right/wrong colours. The score comes at the end.
 - **Section practice:** choose from which bar to which bar, and turn on "Repeat" to loop that section.
 - **Practice notebook:** each piece keeps its recent attempts, with:
-  - an accuracy chart;
+  - a chart of right notes, timing and dynamics over the latest tries (timing and dynamics come from runs In time or Perform);
   - the bars that often go wrong, shaded on the staff;
   - advice such as "you tend to rush in bar 3".
 
@@ -224,8 +267,9 @@ When you practise a piece:
   - key signatures, upbeats and 6/8 time;
   - ties, slurs, staccato, accents and fingers;
   - dynamics, the pedal, and lyrics (the first verse);
-  - triplets, grace notes, trills and mordents, and two voices on one staff.
-- Meters with an odd half beat, such as 5/8 or 7/8, are not supported yet.
+  - triplets, grace notes, trills and mordents, and two voices on one staff;
+  - meters with a half beat, such as 9/8, 3/8 and 5/8.
+- Meters such as 7/16 are not supported yet.
 
 The course roadmap (what is done and what comes next) is in [docs/LO-TRINH-KHOA-HOC.md](docs/LO-TRINH-KHOA-HOC.md), written in Vietnamese.
 
@@ -281,6 +325,8 @@ How the translations work:
   | `KEYRA_SNAPSHOT_SIZE=1920x1050` | draws a larger window than the usual 1280×820 |
   | `KEYRA_SESSION=20` | starts a 20-minute practice session (`done` shows the finished card) |
   | `KEYRA_SNAPSHOT_REVIEW=course-25a` | writes `review.png`: the run review of a made-up run of that piece |
+  | `KEYRA_SNAPSHOT_JOURNAL=course-2a` | writes `journal.png`: that piece's notebook page with its chart |
+  | `KEYRA_SNAPSHOT_PANEL=metronome` | writes `metronome.png`: the practice metronome (`settings` for the Settings window) |
   | `KEYRA_SCREENS=fallingNotes KEYRA_FALLING=play` | a Falling Notes round (`wait` for the waiting level, `loop` for A–B practice, `setup` for the setup with A–B on, `result` for the result card) |
   | `KEYRA_COURSE=pdf` | writes sample `notebook.pdf` and `certificate.pdf` into the folder |
   | `KEYRA_IMPORT=/path/to.musicxml KEYRA_COURSE=import-sample` | a MusicXML score, not saved to your real data |
@@ -302,3 +348,4 @@ How the translations work:
 Progress is kept in `~/Library/Application Support/Keyra/data.json`, with each recording as its own file in the `takes/` folder next to it.
 - The app writes files on a background thread and only writes what changed.
 - Older versions kept recordings inside `data.json`. The first time a newer version runs, the old file is kept as `data-before-takes-folder.json`.
+- **Backup:** in Settings, "Back up…" saves the whole data folder (progress, recordings, imported scores and songs, plug-in settings) into one `.keyrabackup` file. "Restore…" checks the file, asks first, and moves the current data to `~/Library/Application Support/Keyra Backups/` before putting the backup in its place. "Open the data folder" shows it in Finder. The Settings window also shows the app's version.

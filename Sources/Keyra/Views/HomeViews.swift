@@ -17,7 +17,6 @@ struct TodayView: View {
                             .buttonStyle(PillButtonStyle(palette: .violet, isInverted: true))
                     }
                 }
-                if !model.hasMIDI { ConnectCard() }
                 HStack(alignment: .top, spacing: 18) {
                     VStack(spacing: 12) {
                         ZStack {
@@ -39,6 +38,8 @@ struct TodayView: View {
                         if !reviews.isEmpty { reviewCard }
                     }
                 }
+                // Today's session comes first; how to plug in the keyboard is under it.
+                if !model.hasMIDI { ConnectCard() }
                 Text(L("Chơi mà học")).font(.system(size: 24, weight: .bold, design: .rounded))
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 16)], spacing: 16) {
                     ForEach(Screen.sections[3].screens) { game in
@@ -372,6 +373,19 @@ struct SettingsView: View {
             Slider(value: $model.volume, in: 0...1) { Text(L("Âm lượng")) }
             Slider(value: $model.latencyMs, in: 0...200, step: 5) { Text(L("Bù độ trễ: \(Int(model.latencyMs)) ms")).monospacedDigit() }
             LatencyTest()
+            Section(L("Dữ liệu")) {
+                HStack {
+                    Text(L("Sao lưu tiến độ, bản ghi và bài hát để chuyển sang máy khác hoặc cất giữ.")).font(.callout).foregroundStyle(.secondary)
+                    Spacer()
+                    Button(L("Sao lưu…")) { model.exportBackup() }
+                    Button(L("Khôi phục…")) { model.importBackup() }
+                }
+                Button(L("Mở thư mục dữ liệu")) { model.revealDataFolder() }
+            }
+            Section(L("Giới thiệu")) {
+                LabeledContent(L("Phiên bản"), value: AppModel.version)
+                Text(L("Keyra chạy hoàn toàn trên máy này, không gửi dữ liệu đi đâu.")).font(.callout).foregroundStyle(.secondary)
+            }
         }
         .formStyle(.grouped)
         .frame(width: 500)

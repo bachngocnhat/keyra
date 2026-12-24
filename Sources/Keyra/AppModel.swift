@@ -53,6 +53,7 @@ final class AppModel {
     private(set) var connection = Connection.none
     private(set) var toast: Toast?
     var showsConnection = false
+    var showsMetronome = false
     /// Recent key presses, drawn as little notes rising from the piano.
     private(set) var sparks: [Spark] = []
     private(set) var baseNote = 60
@@ -99,6 +100,20 @@ final class AppModel {
     var language: Language {
         didSet { defaults.set(language.rawValue, forKey: "language"); Localization.language = language }
     }
+    /// A second built-in sound played under every note, by General MIDI program.
+    var layerProgram: Int? {
+        didSet { defaults.set(layerProgram ?? -1, forKey: "layerProgram"); applySounds() }
+    }
+    /// The built-in sound for what the app plays (the other hand, demos); nil keeps the main sound.
+    var backingProgram: Int? {
+        didSet { defaults.set(backingProgram ?? -1, forKey: "backingProgram"); applySounds() }
+    }
+    /// The digital piano sounds its own keys; the app only listens and grades.
+    var usesPianoSound = UserDefaults.standard.bool(forKey: "usesPianoSound") {
+        didSet { defaults.set(usesPianoSound, forKey: "usesPianoSound"); audio.keyboardIsSilent = usesPianoSound }
+    }
+    /// The course piece open now, so a sound chosen for it is remembered with it.
+    private(set) var soundPieceID: String?
     var splitsKeyboard = false {
         didSet { audio.splitNote = splitsKeyboard ? 60 : nil }
     }
@@ -153,6 +168,10 @@ final class AppModel {
         volume = defaults.object(forKey: "volume") as? Double ?? 0.8
         reverb = defaults.object(forKey: "reverb") as? Double ?? 0.3
         echo = defaults.double(forKey: "echo")
+        let layer = defaults.object(forKey: "layerProgram") as? Int ?? -1
+        layerProgram = layer >= 0 ? layer : nil
+        let backing = defaults.object(forKey: "backingProgram") as? Int ?? -1
+        backingProgram = backing >= 0 ? backing : nil
         appearance = Appearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .system
         let language = Language(rawValue: defaults.string(forKey: "language") ?? "") ?? Self.firstLanguage()
         self.language = language
@@ -214,6 +233,8 @@ final class AppModel {
             try audio.loadBuiltIn(program: program)
             soundName = Instrument.builtIn.first { $0.program == program }?.name ?? L("Piano")
         }
+        applySounds()
+        audio.keyboardIsSilent = usesPianoSound
         Task { await plugins.restoreSaved() }
         // The sound starts on CoreMIDI's thread; the screen catches up on the main thread.
         midi.onEventImmediately = { [audio] event in audio.play(event) }
@@ -442,9 +463,9 @@ final class AppModel {
     }
 
     /// Writes a try into the piece's notebook page.
-    func log(_ practice: ScorePractice, score: Score, tempo: Double, hand: Hand, isSection: Bool, stars: Int) {
+    func log(_ practice: ScorePractice, score: Score, tempo: Double, hand: Hand, isSection: Bool, stars: Int, review: RunReview? = nil) {
         data.journal[score.id, default: PieceLog()].record(practice, score: score, tempo: tempo, hand: hand,
-                                                          isSection: isSection, stars: stars)
+                                                          isSection: isSection, stars: stars, review: review)
         scheduleSave()
     }
 
@@ -575,7 +596,66 @@ final class AppModel {
             try audio.loadBuiltIn(program: instrument.program)
             plugins.forget()
             soundName = instrument.name
-            defaults.set(instrument.program, forKey: "program")
+            if let piece = soundPieceID {
+                // Chosen while a piece is open: that piece keeps it, the everyday sound stays as it was.
+                var sounds = defaults.dictionary(forKey: "pieceSounds") as? [String: Int] ?? [:]
+                sounds[piece] = instrument.program
+                defaults.set(sounds, forKey: "pieceSounds")
+            } else {
+                defaults.set(instrument.program, forKey: "program")
+            }
+        }
+    }
+
+    /// The sound remembered for a piece, if one was chosen while it was open.
+    func pieceSound(_ id: String) -> Instrument? {
+        guard let program = (defaults.dictionary(forKey: "pieceSounds") as? [String: Int])?[id] else { return nil }
+        return Instrument.builtIn.first { $0.program == program }
+    }
+
+    /// A course piece opens: its remembered sound comes back. nil when it closes, back to the everyday sound.
+    func openSoundPiece(_ id: String?) {
+        guard id != soundPieceID else { return }
+        let before = soundPieceID.flatMap(pieceSound)
+        soundPieceID = id
+        guard plugins.current == nil else { return }
+        if let id, let sound = pieceSound(id) {
+            attempt(L("Không đổi được âm thanh")) {
+                try audio.loadBuiltIn(program: sound.program)
+                soundName = sound.name
+            }
+        } else if before != nil {
+            let program = defaults.integer(forKey: "program")
+            attempt(L("Không đổi được âm thanh")) {
+                try audio.loadBuiltIn(program: program)
+                soundName = Instrument.builtIn.first { $0.program == program }?.name ?? L("Piano")
+            }
+        }
+    }
+
+    /// The piece's screen went away; a screen opened since keeps its own sound.
+    func closeSoundPiece(_ id: String) {
+        if soundPieceID == id { openSoundPiece(nil) }
+    }
+
+    /// Forgets the sound chosen for the open piece; it plays with the everyday sound again.
+    func forgetPieceSound() {
+        guard let piece = soundPieceID else { return }
+        var sounds = defaults.dictionary(forKey: "pieceSounds") as? [String: Int] ?? [:]
+        sounds[piece] = nil
+        defaults.set(sounds, forKey: "pieceSounds")
+        let program = defaults.integer(forKey: "program")
+        attempt(L("Không đổi được âm thanh")) {
+            try audio.loadBuiltIn(program: program)
+            soundName = Instrument.builtIn.first { $0.program == program }?.name ?? L("Piano")
+        }
+    }
+
+    private func applySounds() {
+        guard started else { return }
+        attempt(L("Không đổi được âm thanh")) {
+            try audio.setLayer(program: layerProgram)
+            try audio.setBacking(program: backingProgram)
         }
     }
 
@@ -631,6 +711,30 @@ final class AppModel {
         flushProgress()
         guard canSave else { return }
         try? store.saveNow(data)
+    }
+
+    /// The folder with progress, recordings, imported scores and songs.
+    var dataFolder: URL { store.directory }
+
+    /// Writes any change still waiting, so a backup has everything.
+    func saveEverythingNow() throws {
+        pendingSave?.cancel()
+        pendingSave = nil
+        flushProgress()
+        guard canSave else { return }
+        try store.saveNow(data)
+    }
+
+    /// Reads the data folder again, after a restore replaced it.
+    func reloadFromDisk() throws {
+        pendingSave?.cancel()
+        pendingSave = nil
+        let loaded = try store.load()
+        data = loaded
+        takePieces = Self.pieces(from: loaded.takes)
+        courseImports = Self.loadImports(from: scoresFolder)
+        songFiles = Self.loadSongFiles(from: songsFolder)
+        canSave = true
     }
 
     /// Replaces everything, without saving. Only for the snapshot mode's sample data.

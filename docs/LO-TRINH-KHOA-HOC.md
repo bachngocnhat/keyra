@@ -102,7 +102,61 @@ Phần lõi mới:
 
 Cùng đợt này, game Nốt rơi có thêm: mở file MIDI và MusicXML (nút hoặc kéo thả), luyện đoạn A–B nhanh dần, mèo tự ẩn khi đang chơi.
 
-Hiện có **60 bài, 120 bản nhạc**, dịch đủ 11 ngôn ngữ.
+### Sửa sau đợt 4
+
+- **Nhịp 9/8, 3/8, 5/8:** `beatsPerBar` giờ là `Double` (4,5 trong 9/8, 1,5 trong 3/8). Áp dụng cho `Score`, MusicXML, game Nốt rơi và đọc nhạc nhanh (9/8 từ bài 63, 3/8 từ bài 64). Vẫn chưa hỗ trợ nhịp có phần lẻ nhỏ hơn nửa phách, như 7/16.
+- **Nốt vắt chéo khuông `@x`:** nốt vẫn thuộc tay của nó nhưng vẽ ở khuông kia. Bài 55 đã dùng: nốt tay trái vắt sang được ghi ở khuông trên, đuôi quay xuống.
+- **Bài nhiều móc kép** (57b) được giãn rộng hơn (`Score.spacing`).
+- **File MIDI:** chia tay theo track hoặc kênh (phần cao nhất là tay phải, phần kế là tay trái, các phần còn lại app chơi đệm). Tempo và số chỉ nhịp lấy từ file.
+
+### Đợt 5 (bài 61–80)
+
+Các bài (bản a; bản b):
+- 61: đối âm hai bè (Hai giọng đuổi nhau; Invention số 1 của Bach);
+- 62: điệu bourrée (Bourrée nhỏ; Bourrée Mi thứ BWV 996 của Bach);
+- 63: nhịp 9/8 (Vòng xoay ngựa gỗ; Jesu, Joy of Man's Desiring);
+- 64: nhịp 3/8 (Con quay; Bướm vàng), cả hai tự viết;
+- 65: bass Alberti nhanh (Bánh xe nước; Sonatina Sol trưởng);
+- 66: luyện ngón kiểu Czerny (hai bài tự viết theo lối Czerny);
+- 67: hợp âm rải hai tay (Sóng vỗ bờ; Thác nước);
+- 68: giai điệu trên hợp âm lặp (Chiều làng quê; Rondo alla Turca của Mozart);
+- 69: cantabile và rubato (Khúc hát dịu dàng; phỏng theo Prelude op. 28 số 4 của Chopin);
+- 70: pedal liền tiếng (Mặt hồ đêm; Khúc nocturne);
+- 71–74: La giáng trưởng (Wiegenlied của Brahms), Fa thứ (Dies irae), Si trưởng (Valse Si trưởng), Đô thăng thứ (Scarborough Fair), mỗi bài thêm một bản tự viết;
+- 75: hợp âm rải và dấu lặng (Hiệu kèn buổi sáng; Eine kleine Nachtmusik);
+- 76: nốt ngắt kiểu Baroque (Chim sáo; Badinerie của Bach);
+- 77: giai điệu ở tay trái (Tiếng đàn cello; Người lái đò);
+- 78: bắt chéo tay nâng cao (Ngôi sao trên cao; Hai bàn tay nhảy múa);
+- 79: hai bè trong tay phải (Buổi sáng trên đồi; Khúc ca chiều);
+- 80: tốt nghiệp trung cấp (Tarantella nhỏ; Khúc dạo đầu tốt nghiệp).
+
+Đọc nhạc nhanh có thêm thế tay La giáng trưởng, Fa thứ, Si trưởng, Đô thăng thứ (bài 71–74).
+
+**Chưa làm được trong đợt 5:** Chopin Prelude số 7, Tchaikovsky (Album for the Young), Burgmüller op. 100 và bài gốc của Czerny. Lý do: cần bản nhạc gốc để đối chiếu, không viết theo trí nhớ được.
+
+### Đợt 6 (bài 81–90): đệm theo hợp âm
+
+Phần lõi mới:
+- ký hiệu hợp âm trong văn bản: `$C`, `$Am`, `$G7`, `$C/E` đứng riêng, gắn vào nốt kế tiếp; vẽ thành một hàng trên cùng; đọc được cả `<harmony>` trong MusicXML;
+- `Score(..., comping: true)`: tay trái được chơi bất kỳ nốt nào thuộc hợp âm đang có, miễn đúng nhịp (cả chế độ Chờ từng nốt, Theo nhịp và phần xem lại lượt chơi); tay phải vẫn chấm từng nốt;
+- nút "Tay trái chỉ nhìn hợp âm" làm mờ tay trái viết sẵn;
+- test `testWaveSixLeftHandMatchesTheChordSymbols`: mọi nốt tay trái gợi ý phải thuộc hợp âm đang có.
+
+Các bài (bản a tự viết; bản b):
+- 81: Đô, Fa, Sol (I–IV–V), hợp âm khối (Good King Wenceslas);
+- 82: Am, Dm, Em (We Wish You a Merry Christmas);
+- 83: G7 (Aura Lee, chỉ câu đầu);
+- 84: thế đảo và dẫn giọng (Cánh đồng lúa, tự viết);
+- 85: hợp âm có bass riêng, bass đi bộ (Lên dốc, tự viết);
+- 86: ùm-pa và ùm-pa-pa (Oh My Darling, Clementine);
+- 87: hợp âm rải (Mây trắng, tự viết);
+- 88: Alberti từ ký hiệu (Buổi hòa nhạc nhỏ, tự viết);
+- 89: kiểu ballad có pedal (Ngọn đèn khuya, tự viết);
+- 90: tự đặt hợp âm cho giai điệu (Deck the Halls).
+
+Cần soát giai điệu: Clementine (nhịp ô 3 và ô 7), Deck the Halls (câu 3–4), We Wish You a Merry Christmas, Aura Lee, Good King Wenceslas.
+
+Hiện có **90 bài, 180 bản nhạc**, dịch đủ 11 ngôn ngữ.
 
 ### Chưa kiểm tra được (nên làm trước đợt 4)
 
@@ -113,8 +167,8 @@ Hiện có **60 bài, 120 bản nhạc**, dịch đủ 11 ngôn ngữ.
   - 31b Row Row Row, 32b Go Tell Aunt Rhody, 33b God Rest Ye, 35b chủ đề của Haydn;
   - đợt 4, cần soát kỹ nhất: 60b K. 545 (ô 4–8 và bè trái), 45b Korobeiniki (ô 5), 48b Mùa xuân, 53b Hồ thiên nga, 41b "Ánh trăng" (hoà âm ô 3), 59b Mountain King;
   - đợt 4, nên xem lại: 52b Giao hưởng số 40, 43b Alouette, 46b Pachelbel, 57b Prelude in C.
-- **Bài 55 (bắt chéo tay):** nốt tay trái vắt sang trên vẫn viết ở khoá Fa với 3–4 dòng kẻ phụ, hơi khó đọc. Cần cách đổi khoá giữa bài hoặc cho nốt tay trái nằm ở khuông trên (ghi "m.g.").
-- **Bài 57b (Prelude in C):** móc kép dày, khuông nhạc hơi chật.
+  - đợt 5, cần soát kỹ nhất: 69b Prelude số 4 (chỉ giữ giai điệu, hợp âm tay trái tự soạn, không theo đường bán cung của Chopin), 68b Rondo alla Turca (ô 4–8; cùng sonata K. 331 với bài 40a), 61b Invention số 1 (ô 3–5), 63b Jesu, Joy (ô 3–4), 76b Badinerie, 62b Bourrée;
+  - đợt 5, nên xem lại: 71b Wiegenlied (ô 3), 75b Nachtmusik, nhịp của 74b Scarborough Fair và 72b Dies irae.
 - **Bản dịch cần người bản xứ xem lại:** các thuật ngữ nhạc trong tiếng Ả Rập và Hindi, câu trên chứng nhận ở tiếng Nhật, và cách đếm móc kép ở tiếng Nga và tiếng Nhật.
 
 ## Làm tiếp
@@ -130,18 +184,17 @@ Hiện có **60 bài, 120 bản nhạc**, dịch đủ 11 ngôn ngữ.
 
 ### Còn thiếu sau đợt 4 (làm trước đợt 5)
 
-- **Nhịp 9/8 và 3/8:** `beatsPerBar` đang là số nguyên nốt đen, nên ô nhịp dài 4,5 hay 1,5 nốt đen bị báo lỗi. Cần đổi sang `Double` (hoặc đếm theo móc đơn) ở `Score`, máy đếm nhịp, `SightReading` và MusicXML, rồi thêm một bài 9/8 (ví dụ bài 43c).
-- **Đổi khoá giữa bài** và nốt tay trái viết ở khuông trên (cho bài bắt chéo tay).
+- **Đổi khoá giữa bài** (nốt vắt chéo khuông `@x` đã có; đổi khóa thật thì chưa).
 - **Bài dài hơn:** trọn một bài Burgmüller op. 100 (Arabesque, Progrès) hay một chương sonatina của Clementi/Kuhlau/Diabelli. Đợt 4 chưa làm vì cần bản nhạc gốc để đối chiếu, không viết theo trí nhớ được.
 - **Bài luyện theo giọng:** app tự tạo thang âm, hợp âm rải và năm ngón cho mọi giọng đã học. Có thể dùng lại cách làm của `SightReading`.
 
-### Đợt 5 (bài 61–80): trung cấp, vượt Méthode Rose
+### Bổ sung cho đợt 5 (khi có bản nhạc gốc để đối chiếu)
 
-Bach (Invention, các bài prelude nhỏ), Czerny, thêm các bài Burgmüller op. 100, Chopin (Prelude op. 28 số 4 và số 7), Tchaikovsky (Album for the Young).
+Chopin Prelude op. 28 số 7, Tchaikovsky (Album for the Young), Burgmüller op. 100, Czerny op. 599. Viết lại 69b theo đúng hòa âm của Chopin.
 
-### Đợt 6: đệm hát và chơi theo hợp âm
+### Thêm cho phần đệm (sau đợt 6)
 
-Đọc ký hiệu hợp âm (C, Am, G7), đệm cho bài hát, tự hòa âm cho giai điệu.
+Bài đệm có hợp âm thứ bảy khác (Dm7, Cmaj7), đệm cho bài hát có lời, và một chế độ để app chấm "tự hòa âm": người học chọn hợp âm cho từng ô, app nghe và nhận xét.
 
 ### Đợt 7: công cụ cho giáo viên
 
@@ -157,6 +210,8 @@ Giáo viên giao bài, xem sổ liên lạc của học trò. Đợt này cần 
 | `Sources/KeyraCore/CourseSecond.swift` | bài 11–30 (`secondLessons`, `makeSecondScores()`) |
 | `Sources/KeyraCore/CourseThird.swift` | bài 31–40 (`thirdLessons`, `makeThirdScores()`) |
 | `Sources/KeyraCore/CourseFourth.swift` | bài 41–60 (`fourthLessons`, `makeFourthScores()`) |
+| `Sources/KeyraCore/CourseFifth.swift` | bài 61–80 (`fifthLessons`, `makeFifthScores()`) |
+| `Sources/KeyraCore/CourseSixth.swift` | bài 81–90 (`sixthLessons`, `makeSixthScores()`) |
 | `Sources/KeyraCore/Score.swift` | bản nhạc và ký hiệu văn bản (đọc phần chú thích đầu file) |
 | `Sources/KeyraCore/ScorePractice.swift` | chấm điểm: chế độ Chờ từng nốt, Theo nhịp, Biểu diễn; sao |
 | `Sources/KeyraCore/PracticeJournal.swift` | sổ liên lạc |

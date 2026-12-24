@@ -89,4 +89,34 @@ public struct Chord: Equatable, Sendable {
         }
         return nil
     }
+
+    /// Reads a chord symbol as printed above a song: `C`, `Am`, `G7`, `F#m`, `Bb`, `Dm7`, `Cmaj7`, `Gsus4`, `Bdim`,
+    /// and a bass note after a slash, as in `C/E`. The bass is a pitch class.
+    public static func parse(_ symbol: String) -> (chord: Chord, bass: Int?)? {
+        let parts = symbol.split(separator: "/", omittingEmptySubsequences: false)
+        guard (1...2).contains(parts.count), let (root, suffix) = rootName(parts[0]) else { return nil }
+        let qualities: [String: Quality] = [
+            "": .major, "m": .minor, "dim": .diminished, "aug": .augmented, "+": .augmented, "sus2": .sus2, "sus4": .sus4,
+            "sus": .sus4, "7": .dominant7, "maj7": .major7, "M7": .major7, "m7": .minor7,
+        ]
+        guard let quality = qualities[String(suffix)] else { return nil }
+        var bass: Int?
+        if parts.count == 2 {
+            guard let (note, rest) = rootName(parts[1]), rest.isEmpty else { return nil }
+            bass = note
+        }
+        return (Chord(root: root, quality: quality), bass)
+    }
+
+    static func pitchClassOf(_ pitch: Int) -> Int { Note.pitchClass(pitch) }
+
+    private static func rootName(_ text: Substring) -> (Int, Substring)? {
+        let letters: [Character: Int] = ["C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11]
+        guard let first = text.first, let base = letters[first] else { return nil }
+        var rest = text.dropFirst()
+        var shift = 0
+        if rest.first == "#" || rest.first == "♯" { shift = 1; rest = rest.dropFirst() }
+        else if rest.first == "b" || rest.first == "♭" { shift = -1; rest = rest.dropFirst() }
+        return ((base + shift + 12) % 12, rest)
+    }
 }

@@ -162,7 +162,7 @@ extension Course {
                 id: "course-55", number: 55, title: L("Bắt chéo tay"), summary: L("Tay trái vắt qua tay phải"),
                 paragraphs: [
                     L("Đôi khi một tay phải vắt qua tay kia để chơi nốt ở xa. Trong bài này, tay phải giữ yên hợp âm, còn tay trái nhấc lên và vắt qua phía trên tay phải."),
-                    L("Các nốt tay trái vẫn ghi ở khóa Fa, nhưng cao hơn khuông, trên các dòng kẻ phụ. Nhìn kỹ: đó là Sol, La và Si ở trên Đô giữa."),
+                    L("Nốt tay trái vắt qua được ghi lên khuông trên, ở khóa Sol, cho dễ đọc. Đuôi nốt quay xuống và số ngón cho biết đó vẫn là tay trái: Sol, La và Si ở trên Đô giữa."),
                     L("Nhấc tay trái lên vừa đủ, như một cây cầu bắc qua tay phải, rồi đặt ngón 2 xuống thật nhẹ. Tay phải không nhấc lên."),
                     L("“Tiếng chuông gió” ở Sol trưởng, nhịp ba. Mỗi ô tay trái chơi hai nốt trầm, rồi vắt qua để gõ một tiếng chuông cao."),
                 ],
@@ -349,13 +349,13 @@ extension Course {
                       upper: "mf e4+e5q'15 d4+d5q'15 c4+c5q'15 | g3+g4h.'15 | c4+c5q'15 e4+e5q'15 d4+d5q'15 | g3+g4h.'15 | c4+c5q'15 d4+d5q'15 e4+e5q'15 | c4+c5h.'15 | e4+e5q'15 c4+c5q'15 d4+d5q'15 | g3+g4h.'15 | g3+g4q'15 d4+d5q'15 e4+e5q'15 | c4+c5h.'15",
                       lower: "c3+g3h.'51 | g2+d3h.'51 | c3+g3h.'51 | g2+d3h.'51 | a2+e3h.'51 | f2+c3h.'51 | c3+g3h.'51 | g2+d3h.'51 | g2+d3h.'51 | c3+g3h.'51"),
             // 55
-            try Score(id: "course-55-visual", title: "", upper: "c4+e4w'13", lower: "c3q'5 g3q'1 g4h'2"),
+            try Score(id: "course-55-visual", title: "", upper: "c4+e4w'13", lower: "c3q'5 g3q'1 g4h'2@x"),
             try Score(id: "course-55a", title: LKey("Chú ếch nhảy qua"), bpm: 72,
                       upper: "p c4+e4w'13 | c4+f4w'14 | c4+e4w'13 | b3+d4w'12 | c4+e4w'13 | c4+f4w'14 | b3+d4w'12 | c4+e4+g4w'135",
-                      lower: "c3q'5 g3q'1 g4h'2 | f2q'5 c3q'1 a4h'2 | c3q'5 g3q'1 g4h'2 | g2q'5 d3q'1 g4h'2 | c3q'5 g3q'1 g4h'2 | f2q'5 c3q'1 a4h'2 | g2q'5 d3q'1 g4h'2 | c3+g3w'51"),
+                      lower: "c3q'5 g3q'1 g4h'2@x | f2q'5 c3q'1 a4h'2@x | c3q'5 g3q'1 g4h'2@x | g2q'5 d3q'1 g4h'2@x | c3q'5 g3q'1 g4h'2@x | f2q'5 c3q'1 a4h'2@x | g2q'5 d3q'1 g4h'2@x | c3+g3w'51"),
             try Score(id: "course-55b", title: LKey("Tiếng chuông gió"), beats: 3, key: 1, bpm: 88,
                       upper: "mp b3+d4h.'13 | c4+e4h.'24 | b3+d4h.'13 | a3+c4h.'12 | b3+d4h.'13 | c4+e4h.'24 | a3+c4h.'12 | b3+d4h.'13",
-                      lower: "g2q'5 d3q'1 b4q'2 | c3q'5 g3q'1 a4q'2 | g2q'5 d3q'1 g4q'2 | d3q'5 a3q'1 f#4q'2 | g2q'5 d3q'1 g4q'2 | c3q'5 g3q'1 g4q'2 | d3q'5 a3q'1 f#4q'2 | g2+d3h.'51"),
+                      lower: "g2q'5 d3q'1 b4q'2@x | c3q'5 g3q'1 a4q'2@x | g2q'5 d3q'1 g4q'2@x | d3q'5 a3q'1 f#4q'2@x | g2q'5 d3q'1 g4q'2@x | c3q'5 g3q'1 g4q'2@x | d3q'5 a3q'1 f#4q'2@x | g2+d3h.'51"),
             // 56
             try Score(id: "course-56-visual", title: "", upper: "e4q'3 f4q'4 g4h'5", upper2: "c4w'1"),
             try Score(id: "course-56a", title: LKey("Hai giọng hát"), bpm: 76,

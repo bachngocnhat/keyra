@@ -19,6 +19,19 @@ public struct ScorePractice: Equatable, Sendable {
         public let index: Int
         public let pitch: Int
         public let start: Double
+        /// With comping, the pitch classes of the chord: any of them plays this note.
+        public var chordClasses: Set<Int>? = nil
+
+        public init(index: Int, pitch: Int, start: Double, chordClasses: Set<Int>? = nil) {
+            self.index = index
+            self.pitch = pitch
+            self.start = start
+            self.chordClasses = chordClasses
+        }
+
+        public func accepts(_ key: Int) -> Bool {
+            key == pitch || chordClasses?.contains(Note.pitchClass(key)) == true
+        }
     }
 
     /// Keys that are part of an ornament or a grace note: playing them is never a mistake.
@@ -53,7 +66,8 @@ public struct ScorePractice: Equatable, Sendable {
             let note = score.notes[index]
             guard let pitch = note.pitch, !note.isTiedFromPrevious, score.includes(note, hand: hand),
                   note.start >= from, note.start < to else { return nil }
-            return Target(index: index, pitch: pitch, start: note.start)
+            let free = score.comping && note.staff == .lower ? score.chord(at: note.start)?.pitchClasses : nil
+            return Target(index: index, pitch: pitch, start: note.start, chordClasses: free)
         }
         var extras: [Extra] = score.graces.compactMap { grace in
             let staff = grace.staff
@@ -86,7 +100,8 @@ public struct ScorePractice: Equatable, Sendable {
     /// Wait mode. True for a note of the current beat.
     @discardableResult
     public mutating func press(_ pitch: Int) -> Bool {
-        guard let target = current.first(where: { $0.pitch == pitch }) else {
+        let now = current
+        guard let target = now.first(where: { $0.pitch == pitch }) ?? now.first(where: { $0.accepts(pitch) }) else {
             if let beat = current.first?.start, isExtra(pitch, atBeat: beat) || isExtra(pitch, atBeat: lastBeat ?? beat) {
                 return true
             }
@@ -104,7 +119,9 @@ public struct ScorePractice: Equatable, Sendable {
     /// Timed mode. The grade for the nearest waiting note of that pitch, or nil for a wrong or extra key.
     @discardableResult
     public mutating func press(_ pitch: Int, atBeat beat: Double) -> Grade? {
-        let open = targets.filter { $0.pitch == pitch && grades[$0.index] == nil && abs($0.start - beat) <= Self.window }
+        let near = targets.filter { grades[$0.index] == nil && abs($0.start - beat) <= Self.window }
+        let exact = near.filter { $0.pitch == pitch }
+        let open = exact.isEmpty ? near.filter { $0.accepts(pitch) } : exact
         guard let target = open.min(by: { abs($0.start - beat) < abs($1.start - beat) }) else {
             if isExtra(pitch, atBeat: beat) { return .played }
             wrong += 1

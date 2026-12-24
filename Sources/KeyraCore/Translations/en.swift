@@ -14,6 +14,7 @@ extension Localization {
 6 trưởng	Major 6th
 8 đúng	Octave
 Accordion	Accordion
+Alberti khi đệm hát	Alberti for accompanying songs
 Antonio Vivaldi viết “Bốn mùa” cho đàn violon và dàn nhạc. “La primavera” là mùa xuân, mở đầu bằng giai điệu vui như tiếng chim. Ở đây chỉ giữ chủ đề đầu, và câu cuối được viết lại để kết về Mi.	Antonio Vivaldi wrote “The Four Seasons” for violin and orchestra. “La primavera” is spring, and it opens with a happy tune like birdsong. Here we keep only the first theme, and the last phrase is rewritten to end on E.
 App chơi phần còn lại cho bạn nghe.	The app plays the rest for you.
 App chờ bạn nhấn đúng	The app waits for the right key
@@ -27,29 +28,45 @@ Ba chú chim	Three Birds
 Ba dấu giáng: Si, Mi và La giáng	Three flats: B, E and A flat
 Ba dấu thăng: Fa, Đô và Sol thăng	Three sharps: F, C and G sharp
 Ba hợp âm	Three chords
+Ba hợp âm buồn hơn, cùng nằm trong Đô trưởng	Three sadder chords, all in C major
 Ba hợp âm bậc 1, 4 và 5 đủ để đệm rất nhiều bài hát. Trong Đô trưởng đó là C, F và G.	The chords on degrees 1, 4 and 5 are enough to accompany lots of songs. In C major they are C, F and G.
+Ba hợp âm chính và ký hiệu hợp âm	The three main chords and chord symbols
+Ba móc đơn, đếm một phách cho cả ô	Three eighth notes, one beat for the whole bar
 Ba ngày liền	Three in a Row
 Ba ngón 1, 2, 3 của tay phải nằm trên Đô, Rê, Mi.	Fingers 1, 2 and 3 of your right hand rest on C, D and E.
 Ba ngón 1-3-5 rồi hai ngón 2-4	Fingers 1-3-5, then fingers 2-4
 Ba ngón đầu và nốt đi lên, đi xuống	The first three fingers, notes going up and down
+Ba người bạn	Three Friends
 Ba nốt cùng vang lên một lúc	Three notes ringing out together
 Ba nốt trong một phách	Three notes in one beat
+Ba phách lớn, mỗi phách ba móc đơn	Three big beats, three eighth notes each
 Ba sao cần chơi Theo nhịp ở tốc độ 100% và gần như không sai.	Three stars need In time mode at 100% speed with almost no mistakes.
+Bach viết 15 bản Invention hai bè để dạy con trai học đàn. Đây là bốn ô đầu của Invention số 1 ở Đô trưởng: chủ đề tám móc kép vang ở tay phải, rồi tay trái nhắc lại ngay nửa ô sau. Bè trái ở ô 3–4 được viết gọn, và ô cuối do Keyra thêm để kết bài.	Bach wrote 15 two-part Inventions to teach his son to play. These are the first four bars of Invention No. 1 in C major: a theme of eight sixteenth notes rings out in the right hand, and the left hand repeats it just half a bar later. The left-hand part in bars 3–4 is simplified, and Keyra added the last bar as an ending.
 Bach và cuốn sổ của Anna Magdalena	Bach and Anna Magdalena's notebook
+Badinerie là chương cuối Tổ khúc cho dàn nhạc số 2 của Bach, viết cho sáo. Tên bài nghĩa là “trò đùa”. Đây là bốn ô đầu ở Si thứ; ô cuối do Keyra thêm.	The Badinerie is the last movement of Bach's Orchestral Suite No. 2, written for flute. Its name means “a jest”. These are the first four bars, in B minor; Keyra added the last bar.
 Bass Alberti là kiểu rải rất quen thuộc trong nhạc thời Mozart: thấp, cao, giữa, cao. Với hợp âm Đô là Đô, Sol, Mi, Sol, ngón 5, 1, 3, 1.	The Alberti bass is a broken-chord pattern you hear all the time in Mozart's era: low, high, middle, high. For a C chord that's C, G, E, G, with fingers 5, 1, 3, 1.
+Bass Alberti nhanh	Fast Alberti bass
 Bass Alberti và Sonatina op. 36 số 1	The Alberti bass and Sonatina Op. 36 No. 1
 Bass Alberti, tay trái	Alberti bass, left hand
+Bass và hợp âm	Bass and chord
 Bass và hợp âm, tay trái	Bass and chord, left hand
 Beethoven viết Sonata “Ánh trăng” năm 1801. Phần mở đầu chỉ có những chùm ba lặng lẽ trôi trên nốt trầm ngân dài. Bản gốc ở Đô thăng thứ; ở đây được dịch sang La thứ và chỉ giữ năm ô đầu, trước khi giai điệu xuất hiện.	Beethoven wrote the “Moonlight” Sonata in 1801. The opening has only quiet triplets drifting over a long, held bass note. The original is in C sharp minor; here it is moved to A minor, and we keep only the first five bars, before the melody comes in.
+Beethoven viết Sonata “Ánh trăng” ở giọng này; ở bài 41 bạn đã chơi phần mở đầu, dịch sang La thứ. Đô thăng thứ nghe trầm và sâu.	Beethoven wrote the “Moonlight” Sonata in this key; in lesson 41 you played its opening, transposed to A minor. C-sharp minor sounds dark and deep.
 Beethoven, dịch sang La thứ	Beethoven, transposed to A minor
 Biến tấu “Ah! vous dirai-je, maman”	Variations on “Ah! vous dirai-je, maman”
 Biểu diễn	Perform
 Biểu diễn: chơi một lèo như trên sân khấu, không gợi ý, chấm điểm ở cuối bài.	Perform: play straight through as if on stage, with no hints, and get your score at the end.
 Biểu diễn: không gợi ý, chấm điểm ở cuối bài	Perform: no hints, scored at the end
+Bourrée là một điệu nhảy vui của Pháp. Bài luôn bắt đầu bằng hai móc đơn lấy đà, rơi vào phách mạnh của ô đầu.	The bourrée is a cheerful French dance. It always starts with two eighth-note pickups that land on the strong beat of the first bar.
+Bourrée nhỏ	Little Bourrée
+Bourrée ở Mi thứ là một chương trong tổ khúc Bach viết cho đàn luýt, và rất được yêu thích trên đàn ghi-ta. Đây là câu nhạc mở đầu; bè trầm đơn giản ở tay trái do Keyra soạn.	The Bourrée in E minor is a movement from a suite Bach wrote for the lute, and it's much loved by guitarists. This is the opening phrase; the simple left-hand bass is by Keyra.
+Brahms, dịch sang La giáng trưởng	Brahms, transposed to A-flat major
 Burgmüller: Sự trong sáng	Burgmüller: Candor
 Buổi biểu diễn cuối chặng	End-of-stage concert
 Buổi biểu diễn nhỏ	A little concert
+Buổi hòa nhạc nhỏ	A Little Concert
 Buổi hòa nhạc tốt nghiệp	Graduation Concert
+Buổi sáng trên đồi	Morning on the Hill
 Buổi tập hôm nay	Today's practice session
 Buổi tập · bước {0}/{1}	Practice session · step {0}/{1}
 Bài	Song
@@ -57,6 +74,8 @@ Bài Musette này từ lâu được in dưới tên Bach, nhưng ngày nay ngư
 Bài bạn nhập	Your imported pieces
 Bài ca không lời	Song Without Words
 Bài hát	Songs
+Bài hát chậm cần tiếng đệm rộng và êm. Kiểu ballad đơn giản: nốt gốc dài một phách rưỡi, nốt năm nửa phách, rồi nốt gốc cao hơn một quãng tám ngân hai phách.	Slow songs need a wide, gentle accompaniment. A simple ballad pattern: the root lasts a beat and a half, the fifth half a beat, then the root an octave higher rings for two beats.
+Bài hát ru (Wiegenlied) của Johannes Brahms ra đời năm 1868. Bản gốc ở Mi giáng trưởng; ở đây được dịch sang La giáng trưởng, tay trái đung đưa nhẹ như chiếc nôi.	Johannes Brahms wrote his Lullaby (Wiegenlied) in 1868. The original is in E-flat major; here it's transposed to A-flat major, with the left hand rocking gently like a cradle.
 Bài hát đầu	First Song
 Bài hát đầu tiên: Twinkle Twinkle	Your first song: Twinkle Twinkle
 Bài học	Lesson
@@ -79,14 +98,20 @@ Bài ở giọng Sol trưởng thường kết thúc ở nốt Sol, nghe như v�
 Bài “Au clair de la lune” là một bài dân ca Pháp mà trẻ em nào ở Pháp cũng biết.	“Au clair de la lune” is a French folk song that every child in France knows.
 Bàn tay cong tròn như đang cầm một quả cam nhỏ. Chạm phím bằng đầu ngón, cổ tay không gập xuống.	Curve your hand as if holding a small orange. Touch the keys with your fingertips and don't let your wrist drop.
 Bàn tay mở rộng, nhảy xa và bấm nhiều nốt cùng lúc	Open hand, wide leaps and several notes at once
+Bàn tay đặt sâu hơn vào trong, gần các phím đen. Ngón cái thường nằm trên phím trắng Đô và Fa.	Place your hand further in, closer to the black keys. The thumb usually sits on the white keys C and F.
+Bánh xe nước	The Water Wheel
 Bây giờ hai tay thay phiên nhau: tay phải hỏi, tay trái đáp.	Now your hands take turns: the right hand asks, the left hand answers.
+Bên cửa sổ	By the Window
 Bình minh	Sunrise
+Bí quyết là cổ tay mềm, hơi xoay qua lại, thay vì nhấn mạnh từng ngón. Ngón cái chơi nốt lặp lại thật nhẹ.	The secret is a relaxed wrist that rocks gently back and forth, instead of pressing hard with each finger. Play the thumb's repeated note very lightly.
 Bóng chiều trên sông	Evening Shadows on the River
 Bóng ma tinh nghịch	The Mischievous Ghost
 Bù độ trễ: {0} ms	Latency offset: {0} ms
+Bước chân nhẹ	Light Footsteps
 Bước nhảy	Leap
 Bước tiếp	Next step
 Bước {0}/{1}{2}. App chờ bạn nhấn đúng.	Step {0}/{1}{2}. The app is waiting for you to press it.
+Bướm vàng	Yellow Butterfly
 Bạn chơi	You play
 Bạn chưa chơi nốt nào trong 5 phút vừa qua.	You haven't played any notes in the last 5 minutes.
 Bạn chậm dần về cuối. Chơi chậm hơn ngay từ đầu để giữ được đến hết.	You slowed down toward the end. Start slower so you can keep it up to the end.
@@ -94,6 +119,8 @@ Bạn hay chậm nhịp, nhất là ở ô nhịp {0}. Nhìn trước nốt ti�
 Bạn hay vội, nhất là ở ô nhịp {0}. Nghe tiếng gõ và chờ đúng phách.	You tend to rush, especially in bar {0}. Listen to the click and wait for the beat.
 Bạn nghe thấy gì?	What do you hear?
 Bạn nhanh dần về cuối. Giữ tốc độ như lúc bắt đầu.	You sped up toward the end. Keep the tempo you started with.
+Bạn đã gặp bass Alberti ở bài 24 và bài 65. Giờ bạn tự dựng nó từ ký hiệu hợp âm: lấy ba nốt của hợp âm ở thế gần, rồi chơi thấp, cao, giữa, cao.	You met the Alberti bass in lessons 24 and 65. Now you build it yourself from chord symbols: take the three notes of the chord in close position, then play low, high, middle, high.
+Bạn đã gặp bass Alberti ở bài 24: thấp, cao, giữa, cao. Giờ ta chơi nó nhanh hơn, bằng móc kép, hoặc bằng móc đơn ở tốc độ cao.	You met the Alberti bass in lesson 24: low, high, middle, high. Now we play it faster, in sixteenth notes, or in eighth notes at a quick tempo.
 Bạn đã đi qua hai mươi bài mới: chùm ba, nhịp 12/8 và 2/2, nốt dựa, dấu láy, láy rền, bảy giọng mới, quãng tám, bắt chéo tay và hai giọng trong một tay. Bài cuối này là một buổi biểu diễn nhỏ.	You've made it through twenty new lessons: triplets, 12/8 and 2/2 time, grace notes, mordents, trills, seven new keys, octaves, hand crossing and two voices in one hand. This last piece is a little concert.
 Bạn đọc hai khuông cùng lúc, nhưng thật ra chỉ cần nhớ một giai điệu.	You're reading two staves at once, but really there's only one melody to remember.
 Bản Clementi ở đây được rút gọn còn tám ô nhịp, viết ở nhịp 4/4 thay vì 2/2, và ô cuối được viết lại để kết về Đô.	The Clementi piece here is shortened to eight bars, written in 4/4 instead of 2/2, and the last bar is rewritten to end on C.
@@ -111,14 +138,17 @@ Bấm hợp âm	Play the chord
 Bấm nhầm	Wrong keys
 Bấm đúng 10 hợp âm	Play 10 chords correctly
 Bấm đúng hợp âm để đặt một tầng. Bạn có 90 giây.	Play the right chord to add a floor. You have 90 seconds.
+Bầu trời xanh	Blue Sky
 Bậc I, IV, V	Degrees I, IV, V
 Bậc thang	Staircase
 Bậc thầy	Master
+Bật máy đếm nhịp thật chậm. Chỉ tăng tốc khi đã chơi đều được ba lần liền.	Set the metronome very slow. Only speed up once you've played it evenly three times in a row.
 Bật nguồn đàn, nếu đàn có công tắc.	Turn on your keyboard, if it has a power switch.
 Bật nhịp trống ở thanh công cụ để chơi cùng.	Turn on the drum beat in the toolbar to play along.
 Bắn hạ quái vật bằng tên nốt	Shoot down monsters with note names
 Bắn nốt	Note Blaster
 Bắt chéo tay	Hand crossing
+Bắt chéo tay nâng cao	Advanced hand crossing
 Bắt đom đóm	Catch the Fireflies
 Bắt được {0}/{1} con, để bay mất {2} con.	Caught {0}/{1}, {2} flew away.
 Bắt đầu	Start
@@ -129,19 +159,33 @@ Bắt đầu thật chậm ở chế độ Theo nhịp, rồi tăng tốc độ 
 Bắt đầu thật nhỏ, pp, để còn chỗ to dần đến ff ở cuối bài.	Start very softly, pp, so there's room to grow to ff at the end.
 Bắt đầu từ ngón út, đi xuống rồi quay lên	Start from the little finger, go down, then come back up
 Bắt đầu từ {0}, phím có chấm tròn.	Start at {0}, the key with the dot.
+Bỏ tiếng riêng của bài này	Remove this piece's own sound
+Bốn dấu giáng: Si, Mi, La, Rê	Four flats: B, E, A and D
 Bốn dấu thăng	Four sharps
+Bốn dấu thăng, giọng thứ của Mi trưởng	Four sharps, the relative minor of E major
+Bốn nốt là nhiều với tay trái, nên ta bỏ Rê và đặt Si xuống dưới: Si, Fa, Sol. Từ hợp âm Đô (Đô–Mi–Sol), ngón 5 lùi xuống Si, ngón giữa nhích lên Fa, ngón 1 giữ nguyên Sol.	Four notes is a lot for the left hand, so we drop D and put B at the bottom: B, F, G. From the C chord (C–E–G), finger 5 slips down to B, the middle finger moves up to F, and finger 1 stays on G.
+Bốn nốt muốn trở về nhà	Four notes that want to go home
 Bốn nốt trong một phách	Four notes in one beat
 Bốn phách lớn, mỗi phách ba móc đơn	Four big beats, each with three eighth notes
 Bốn việc nhỏ mỗi ngày	Four small tasks a day
 Bốn việc nhỏ, khoảng 15 phút.	Four small tasks, about 15 minutes.
 Bốn ô tiếp theo là những chuỗi móc kép chạy lên rồi chạy xuống, mỗi ô bắt đầu thấp hơn một bậc. Ngón cái luồn dưới khi đi lên, ngón 4 vắt qua khi đi xuống. Hai ô cuối được viết thêm để kết về Đô.	The next four bars are runs of sixteenth notes going up and then down, each bar starting one step lower. The thumb passes under on the way up, and finger 4 crosses over on the way down. The last two bars were added to end on C.
+C là hợp âm Đô trưởng: Đô, Mi, Sol. F là Fa trưởng: Fa, La, Đô. G là Sol trưởng: Sol, Si, Rê. Ở giọng Đô trưởng, ba hợp âm này dựng trên bậc I, IV và V, và đệm được rất nhiều bài hát.	C is the C major chord: C, E, G. F is F major: F, A, C. G is G major: G, B, D. In C major, these three chords are built on degrees I, IV and V, and they can accompany a great many songs.
+C/E, G/B và đường bass đi bộ	C/E, G/B and the walking bass
 Canon	Canon
 Canon là khi một bè chơi giai điệu, rồi bè thứ hai đuổi theo, chơi lại đúng giai điệu đó nhưng muộn hơn.	A canon is when one part plays a melody and a second part chases after it, playing exactly the same melody but later.
+Cantabile nghĩa là “như hát”. Mỗi nốt nối liền với nốt sau, và câu nhạc có chỗ dâng lên, có chỗ lắng xuống như hơi thở.	Cantabile means “singing”. Each note joins the next, and the phrase rises and settles like breathing.
+Cantabile và rubato	Cantabile and rubato
 Cao nhất	Best
+Carl Czerny là học trò của Beethoven và là thầy của Liszt. Ông viết hàng nghìn bài luyện ngón, như tập op. 599 cho người mới học.	Carl Czerny was Beethoven's student and Liszt's teacher. He wrote thousands of finger exercises, such as the op. 599 set for beginners.
+Chia phách	Subdivision
 Chia đàn: trái bass, phải tiếng chính	Split keyboard: bass left, lead right
+Chim sáo	The Starling
 Chim sẻ hót	The Sparrow Sings
 Chiếc thuyền buồm	The Sailboat
+Chiều làng quê	Evening in the Village
 Chiều mưa	Rainy Afternoon
+Chiều xuống	Evening Falls
 Chiều yên tĩnh	Quiet Evening
 Cho mèo ra đàn	Bring the cat to the piano
 Chuông chiều	Evening Bells
@@ -162,17 +206,21 @@ Chùm ba là ba nốt móc đơn chơi đều nhau trong thời gian của một
 Chú lính chì	The Tin Soldier
 Chú ong vo ve	The Buzzing Bee
 Chú ếch nhảy qua	The Frog Hops By
+Chúc mừng bạn đã đến bài 80! Hai bài cuối gom lại những gì vừa học: nhịp kép, hợp âm rải, pedal, giọng thứ và sắc thái.	Congratulations on reaching lesson 80! The last two lessons bring together what you've just learned: compound time, broken chords, pedal, minor keys and dynamics.
 Chúc mừng bạn đã đến bài cuối cùng của khóa học! Từ nốt Đô giữa đầu tiên, giờ bạn đọc được hai khuông nhạc, chơi ở nhiều giọng, dùng pedal và chơi nhạc của Bach, Clementi, Schumann.	Congratulations on reaching the last lesson of the course! From your very first middle C, you can now read two staves, play in many keys, use the pedal, and play music by Bach, Clementi and Schumann.
 Chúc mừng bạn đã đến bài cuối của chặng này! Bài biểu diễn là Minuet in G, một điệu nhảy nhịp ba thế kỷ 18. Bài từng được cho là của Bach, nay được biết là của Christian Petzold.	Congratulations on reaching the last lesson of this stage! Your performance piece is the Minuet in G, an 18th-century dance in three. It was long thought to be by Bach, but we now know it was written by Christian Petzold.
 Chơi	Play
+Chơi C rồi Am thật chậm: hai hợp âm chung hai nốt Đô và Mi, chỉ khác một nốt.	Play C and then Am very slowly: the two chords share C and E, and differ by just one note.
 Chơi Nốt rơi	Play Falling Notes
 Chơi Rê, Fa, La rồi Rê, Fa thăng, La: chỉ một phím đổi mà màu sắc khác hẳn.	Play D, F, A and then D, F sharp, A: just one key changes, yet the color is completely different.
 Chơi bất kỳ	Play anything
 Chơi chắc và đều. Thử tăng tốc độ nhé!	Steady and even. Try going a bit faster!
 Chơi câu thứ hai thật nhỏ, để hợp âm cuối càng bất ngờ.	Play the second phrase very softly, so the final chord is all the more surprising.
+Chơi gam La giáng trưởng thật chậm trước khi vào bài, để tay quen bốn phím đen.	Play the A-flat major scale very slowly before the piece, so your hand gets used to the four black keys.
 Chơi giai điệu quen, app chờ bạn từng nốt	Play a familiar tune, the app waits for each note
 Chơi gì cũng được, app đoán hợp âm	Play anything, the app guesses the chord
 Chơi hết bài một lượt, app sẽ chấm độ đều của nhịp và lực tay.	Play the whole piece once, and the app will rate how even your timing and touch are.
+Chơi hợp âm mới trước, rồi mới nhả pedal và nhấn lại ngay. Chân đi sau tay một chút, nhờ vậy hai hợp âm nối nhau mà không trộn vào nhau.	Play the new chord first, then lift the pedal and press it down again right away. Your foot follows your hand a moment later, so the two chords connect without blurring together.
 Chơi lên rồi xuống, nhanh và thật đều.	Play up and then down, fast and steady.
 Chơi lại	Play again
 Chơi lại bài cũ để không quên. Mỗi lần ôn xong, lần ôn sau sẽ cách xa hơn.	Replay old pieces so you don't forget them. Each time you review, the next review comes later.
@@ -182,12 +230,14 @@ Chơi một câu ở Đô trưởng rồi ở La thứ, và lắng nghe màu s�
 Chơi nhanh mà vẫn đều, tăng tốc độ từng chút một	Play fast but even, speeding up little by little
 Chơi năm ngón rồi dời cả bàn tay lên một phím trắng	Play five fingers, then move the whole hand up one white key
 Chơi quãng tám bằng sức nặng của cổ tay và cánh tay, để tiếng đàn tròn và vang như tiếng chuông.	Play octaves with the weight of your wrist and arm, so the sound is round and rings like a bell.
+Chơi riêng giai điệu trước với đúng ngón 4–5, rồi thêm bè trong thật nhẹ.	First play the melody alone with the proper fingers 4–5, then add the inner voice very softly.
 Chơi theo tiếng gõ	Play to the taps
 Chơi thêm vài lượt Theo nhịp để sổ có nhận xét.	Play a few more times in In time mode so the notebook has something to say.
 Chơi thử	Try it
 Chơi tự do	Free play
 Chơi xong nốt xa, để bàn tay khép lại về thế cũ.	After the far note, let your hand close back into its usual position.
 Chơi Đô, Rê, Mi bằng ngón 1, 2, 3. Trong lúc ngón 3 giữ Mi, ngón cái luồn dưới lòng bàn tay sang Fa. Từ đó các ngón 2, 3, 4, 5 chơi Sol, La, Si, Đô.	Play C, D, E with fingers 1, 2, 3. While finger 3 holds E, pass your thumb under your palm to F. From there, fingers 2, 3, 4, 5 play G, A, B, C.
+Chơi “pa” nhẹ như hơi thở; chỉ “ùm” mới cần sâu.	Play the “pah” as light as a breath; only the “oom” needs depth.
 Chưa có lượt chơi nào.	No plays yet.
 Chưa có lượt chơi nào. Mỗi lần chơi xong một bài, app ghi lại kết quả và những ô nhịp hay sai vào đây.	No plays yet. Each time you finish a piece, the app records the result and the bars you often miss here.
 Chưa có đàn	No keyboard yet
@@ -198,15 +248,20 @@ Chạy nhảy	Skip and Run
 Chậm hơn bài gốc, nốt rơi từ từ, dễ được điểm.	Slower than the original, notes fall gently, easy to score.
 Chặn hợp âm	Block chords
 Chế độ Chờ cho một sao. Chơi Theo nhịp để có thêm sao.	Wait mode earns one star. Play In time for more stars.
+Chỉ số	Metric
 Chỉnh đúng nhịp ({0} BPM)	Tune the tempo ({0} BPM)
+Chọn I, IV hay V cho mỗi ô	Choose I, IV or V for each bar
 Chọn SoundFont (.sf2, .dls) hoặc một file âm thanh (.wav, .aif, .mp3, .m4a)	Choose a SoundFont (.sf2, .dls) or an audio file (.wav, .aif, .mp3, .m4a)
 Chọn bài khác	Choose another piece
 Chọn bản nhạc MusicXML (.musicxml, .mxl hoặc .xml), ví dụ xuất từ MuseScore.	Choose a MusicXML score (.musicxml, .mxl or .xml), for example one exported from MuseScore.
 Chọn file MIDI (.mid) hoặc MusicXML (.musicxml, .mxl) để chơi Nốt rơi.	Choose a MIDI file (.mid) or a MusicXML file (.musicxml, .mxl) to play in Falling Notes.
+Chọn file sao lưu của Keyra.	Choose a Keyra backup file.
 Chọn một plug-in ở bước 2 trước.	Choose a plug-in in step 2 first.
 Chọn nhiều file. File đầu gán cho C4, các file sau lần lượt vào phím trắng kế tiếp.	Choose several files. The first goes to C4, the rest go to the next white keys in order.
 Chọn plug-in để chơi	Choose a plug-in to play
 Chọn tiếng và chơi thử	Choose a sound and try it
+Chồng thêm tiếng	Layer a sound
+Chỗ chuyền giữa hai tay phải liền như một tay. Đừng để có khoảng hở hay nốt nào to hẳn lên.	The handover between the hands should be as smooth as if one hand played. Don't leave a gap or let any note stick out.
 Chỗ nhẹ và chỗ mạnh chưa khác nhau rõ. Chơi p thật nhẹ, f thật đầy.	Soft and loud parts don't sound different enough yet. Play p very softly and f nice and full.
 Chỗ đổi thế thuận tiện nhất là lúc có dấu lặng hoặc sau một nốt dài: tay có thời gian nhẹ nhàng dời đi.	The easiest place to change position is during a rest or after a long note: your hand has time to move gently.
 Chờ phím	Wait for key
@@ -215,9 +270,11 @@ Chứng nhận	Certificate
 Chứng nhận Keyra	Keyra Certificate
 Chứng nhận hoàn thành	Certificate of Completion
 Chữ f (forte) nghĩa là chơi to, p (piano) là chơi nhỏ. Bạn nhấn phím mạnh hay nhẹ sẽ quyết định tiếng to hay nhỏ.	The letter f (forte) means play loudly, p (piano) means play softly. How hard or gently you press the key decides how loud it sounds.
+Chữ “m” nhỏ sau tên hợp âm nghĩa là hợp âm thứ. Am là La thứ: La, Đô, Mi. Dm là Rê thứ: Rê, Fa, La. Em là Mi thứ: Mi, Sol, Si.	A small “m” after a chord name means a minor chord. Am is A minor: A, C, E. Dm is D minor: D, F, A. Em is E minor: E, G, B.
 Clementi và sonatina	Clementi and the sonatina
 Click lần lượt các phím có viền	Click the outlined keys one by one
 Click từng phím để giữ, click lại để nhả.	Click each key to hold it, click again to release.
+Con quay	The Spinning Top
 Crescendo, diminuendo, mp và mf	Crescendo, diminuendo, mp and mf
 Cung và nửa cung	Whole tones and semitones
 Cài một plug-in nhạc cụ	Install an instrument plug-in
@@ -227,14 +284,17 @@ Cài xong, quay lại đây. Danh sách ở bước 2 tự cập nhật; nếu c
 Cài đặt	Settings
 Các ngón vẫn đi như ở thế Đô: nốt lên một bậc thì ngón cũng lên một số. Chỉ có tên nốt là mới.	Your fingers move just like in C position: when the note goes up one step, the finger number goes up by one. Only the note names are new.
 Các nốt của hợp âm lần lượt vang lên	The notes of the chord sound one after another
-Các nốt tay trái vẫn ghi ở khóa Fa, nhưng cao hơn khuông, trên các dòng kẻ phụ. Nhìn kỹ: đó là Sol, La và Si ở trên Đô giữa.	The left-hand notes are still written in the bass clef, but above the staff, on ledger lines. Look closely: they are G, A and B above middle C.
+Các nốt của hợp âm vang lần lượt	The chord's notes ring one after another
 Cách chơi	Mode
 Cách {0} nửa cung	{0} semitones apart
+Cánh đồng lúa	Rice Fields
 Câu thứ hai lặp lại giai điệu cao hơn năm bậc. Ô cuối được viết lại để kết về Si. Bản gốc mỗi lúc một nhanh hơn; bạn có thể tăng tốc độ dần sau mỗi lần tập.	The second phrase repeats the melody five steps higher. The last bar is rewritten to end on B. The original keeps getting faster; you can raise the tempo a little after each practice.
+Câu trả lời là hợp âm C. Si đi lên Đô, Fa đi xuống Mi: G7 về C là cách kết câu quen thuộc nhất trong âm nhạc.	The answer is the C chord. B rises to C, F falls to E: G7 to C is the most familiar way to end a phrase in all of music.
 Có 7 nốt trắng: C D E F G A B, tức Đô Rê Mi Fa Sol La Si, rồi lặp lại. Nốt C luôn nằm ngay bên trái nhóm hai phím đen.	There are 7 white notes: C D E F G A B, then they repeat. C is always just left of the group of two black keys.
 Có bản dùng thử. Nhẹ, độ trễ thấp, chỉnh được rất nhiều.	A trial version is available. Lightweight, low latency, and very adjustable.
 Có lúc tay phải giữ nốt dài khi tay trái đi từng bước, có lúc ngược lại. Đếm phách thật đều để hai tay gặp nhau đúng lúc.	Sometimes the right hand holds a long note while the left hand moves step by step, and sometimes it's the other way round. Count the beats very evenly so both hands meet at the right moment.
 Có những bài không bắt đầu ở phách một mà bằng vài nốt lấy đà, giống như hít một hơi trước khi hát. Vì thế ô nhịp đầu tiên ngắn hơn bình thường.	Some pieces don't start on beat one but with a few pickup notes, like taking a breath before you sing. That's why the first bar is shorter than usual.
+Có ô máy im lặng. Bạn cứ giữ nhịp đều; khi tiếng gõ trở lại, nghe xem mình có còn khớp không.	Some bars are silent. Keep a steady beat; when the click comes back, listen whether you're still together.
 Công thức: cung, cung, nửa, cung, cung, cung, nửa. Bắt đầu từ C thì toàn phím trắng.	The pattern: whole, whole, half, whole, whole, whole, half. Starting on C, it's all white keys.
 Cùng nhau	Together
 Cả bài	Whole piece
@@ -269,12 +329,14 @@ Dân ca Nga	Russian folk song
 Dân ca Pháp	French folk song
 Dân ca Scotland	Scottish folk song
 Dân ca thủy thủ Anh	English sea shanty
+Dân ca xứ Wales	Welsh carol
 Dân ca Đức	German folk song
 Dòng suối	The Stream
 Dòng sông chiều	The Evening River
 Dùng	Use
 Dùng cáp USB truyền được dữ liệu. Nhiều cáp chỉ để sạc.	Use a USB cable that carries data. Many cables only charge.
 Dùng hai ngón kề nhau và khỏe, như 2 và 3, hoặc 3 và 4.	Use two strong fingers next to each other, like 2 and 3, or 3 and 4.
+Dùng tiếng của đàn (app chỉ nghe và chấm)	Use the keyboard's own sound (the app only listens and scores)
 Dưới khuông, chữ Ped. cho biết lúc đạp xuống, đường kẻ phía sau cho biết giữ pedal bao lâu, và vạch dựng ở cuối đường kẻ là lúc nhả. Khi chữ Ped. mới đứng ngay sau vạch dựng, đó là đổi pedal: nhả lên rồi đạp xuống lại ngay.	Below the staff, “Ped.” shows when to press the pedal down, the line after it shows how long to hold it, and the vertical tick at the end of the line is when to release it. When a new “Ped.” comes right after the tick, that's a pedal change: let the pedal up and press it down again right away.
 Dấu > nhỏ ngay trên hoặc dưới nốt là dấu nhấn: chơi nốt đó mạnh hơn các nốt xung quanh một chút. Đừng nhầm với dấu nhỏ dần, là hai đường kéo dài qua nhiều nốt.	A small > just above or below a note is an accent: play that note a little louder than the notes around it. Don't confuse it with a diminuendo, which is two lines stretching across several notes.
 Dấu bình ♮ xóa dấu thăng hay giáng trước đó: nốt trở về phím trắng. Sang ô nhịp mới, mọi dấu hóa bất thường đều tự hết.	A natural sign ♮ cancels an earlier sharp or flat: the note goes back to the white key. When a new bar begins, all accidentals wear off by themselves.
@@ -308,9 +370,13 @@ Dừng	Stop
 Dừng buổi tập	Stop practice session
 Dừng ghi	Stop recording
 Dừng và lưu	Stop & save
+Dữ liệu	Data
+Dữ liệu đang có sẽ được cất sang thư mục “Keyra Backups”, nên bạn vẫn lấy lại được nếu cần.	Your current data will be moved to the “Keyra Backups” folder, so you can still get it back if you need it.
 Edvard Grieg là nhà soạn nhạc Na Uy. Năm 1875 ông viết nhạc cho vở kịch “Peer Gynt”, kể về chàng trai lạc vào cung điện của vua núi.	Edvard Grieg was a Norwegian composer. In 1875 he wrote music for the play “Peer Gynt”, about a young man who wanders into the hall of the mountain king.
 Fa	Fa
 Fa thăng và Sol trưởng	F sharp and G major
+Fa thứ	F minor
+Fa thứ có cùng bốn dấu giáng với La giáng trưởng. Nốt Mi thường có thêm dấu bình, để kéo giai điệu về Fa.	F minor has the same four flats as A-flat major. The note E often gets a natural sign, to pull the melody back to F.
 Fa trưởng	F major
 Fa♯	Fa♯
 File MIDI	MIDI file
@@ -319,9 +385,11 @@ File MusicXML	MusicXML file
 File dùng kiểu thời gian SMPTE, app chưa hỗ trợ.	This file uses SMPTE timing, which the app doesn't support yet.
 File không có nốt nào.	The file has no notes.
 File nhập và bản ghi của bạn đều thành bài để luyện.	Imported files and your recordings all become pieces to practice.
+File này không phải bản sao lưu của Keyra.	This file isn't a Keyra backup.
 Friedrich Burgmüller viết 25 bài luyện tập op. 100 cho các bạn nhỏ học đàn. Mỗi bài có một cái tên kể chuyện, nên nghe như một bản nhạc thật chứ không chỉ là bài tập.	Friedrich Burgmüller wrote the 25 Études, Op. 100, for young piano students. Each piece has a storytelling title, so it sounds like real music, not just an exercise.
 Frère Jacques	Are You Sleeping?
 F♯ cùng phím với nốt nào?	F♯ is the same key as which note?
+G7 là hợp âm Sol trưởng thêm nốt Fa: Sol, Si, Rê, Fa. Nốt Fa làm hợp âm căng lên, như một câu hỏi đang chờ trả lời.	G7 is a G major chord with an added F: G, B, D, F. The F makes the chord tense, like a question waiting for an answer.
 Gam Đô trưởng có tám nốt, từ Đô đến Đô cao, nhiều hơn số ngón tay. Bí quyết là luồn ngón cái.	The C major scale has eight notes, from C to high C, more than you have fingers. The secret is passing your thumb under.
 Gam Đô trưởng tay phải, đi lên	C major scale, right hand, going up
 Gam đi xuống và gam tay trái	Descending scales and the left-hand scale
@@ -331,14 +399,20 @@ Ghi bản mới	New recording
 Ghi chồng	Overdub
 Ghi lại, nghe lại, chỉnh sửa	Record, listen back, edit
 Giai điệu biết hát	A Singing Melody
+Giai điệu có đuôi nốt hướng lên và phải to hơn; bè trong có đuôi nốt hướng xuống và chỉ thì thầm. Đè sâu ngón 4–5, chạm nhẹ ngón 1–2.	The melody has stems pointing up and must be louder; the inner voice has stems pointing down and only whispers. Press deep with fingers 4–5, touch lightly with fingers 1–2.
 Giai điệu rón rén lặp đi lặp lại, mỗi lần một to hơn. Tay trái chơi nốt nảy như bước chân trong hang. Ở ô thứ hai có Fa bình và Đô bình, nghe lạ như bóng tối.	The tiptoeing melody repeats again and again, a little louder each time. The left hand plays bouncy notes like footsteps in a cave. In the second bar there's an F natural and a C natural, which sound strange, like shadows.
+Giai điệu trên hợp âm lặp	Melody over repeated chords
 Giai điệu trên một bè trầm chuyển động	A melody over a moving bass
+Giai điệu ở ngón ngoài, bè trong ở ngón cái	Melody in the outer fingers, inner voice in the thumb
+Giai điệu ở tay trái	Melody in the left hand
 Giao diện	Appearance
 Giao hưởng “Bất ngờ”	The “Surprise” Symphony
 Gió bấc	North Wind
+Gió đồng	Country Breeze
 Giảm	Dim
 Giọng	Key
 Giọng La thứ dùng toàn phím trắng như Đô trưởng, nhưng xoay quanh nốt La. Nghe trầm và buồn hơn, như một câu chuyện cổ.	A minor uses only white keys, just like C major, but it centers on A. It sounds darker and sadder, like an old tale.
+Giọng thứ cùng dấu hóa với La giáng trưởng	The minor key with the same key signature as A-flat major
 Giọng thứ của Fa trưởng, với Đô thăng	The relative minor of F major, with C sharp
 Giọng thứ của Rê trưởng, với La thăng	The relative minor of D major, with A sharp
 Giọng thứ của Si giáng trưởng, với Fa thăng	The relative minor of B-flat major, with F sharp
@@ -346,6 +420,8 @@ Giọng thứ của Sol trưởng, với Rê thăng	The relative minor of G majo
 Giọng trên là giai điệu, chơi rõ hơn. Giọng dưới là phần đệm, chơi nhẹ hơn, dù cùng một bàn tay.	The upper voice is the melody, so play it more clearly. The lower voice is the accompaniment, so play it more softly, even though it's the same hand.
 Giọt mưa	Raindrops
 Giống Sol thăng trong La thứ, ở Mi thứ nốt Rê thường được nâng thành Rê thăng ngay trước khi về Mi. Dấu thăng này ghi ngay trước nốt. Rê thăng là phím đen giữa Rê và Mi.	Like G sharp in A minor, in E minor the note D is often raised to D sharp just before returning to E. This sharp is written right before the note. D sharp is the black key between D and E.
+Giống tiếng chính	Same as main sound
+Giới thiệu	About
 Giữ bàn tay cong tròn, mỗi ngón một phím	Keep your hand curved, one finger per key
 Giữ bàn tay gần phím đen để ngón 3 luôn sẵn sàng; ngón cái chỉ lướt nhẹ dưới bàn tay.	Keep your hand close to the black keys so finger 3 is always ready; the thumb just glides lightly under the hand.
 Giữ bàn tay mở như một chiếc compa, ngón 2, 3, 4 hơi cong lên, không chạm phím. Khi đổi sang quãng tám mới, cả bàn tay dời đi mà vẫn giữ nguyên khoảng cách.	Keep your hand open like a compass, with fingers 2, 3 and 4 slightly raised, not touching the keys. When you move to a new octave, the whole hand moves and keeps the same span.
@@ -356,11 +432,13 @@ Giữ nhịp tim	Steady Heartbeat
 Giữ nốt ngân	Holding notes
 Giữ nốt qua vạch nhịp	Holding a note across the bar line
 Giữ nốt trắng và nốt tròn đủ lâu, đếm thầm trong lúc giữ phím.	Hold half notes and whole notes long enough, counting silently while you hold the key.
+Giữ tay gần nhau khi đổi hợp âm	Keep your hand close when changing chords
 Giữ tiếng đàn ngân và đổi pedal	Sustaining the sound and changing the pedal
 Giữa p và f còn có mp (mezzo piano, hơi nhỏ) và mf (mezzo forte, hơi to). Từ nhỏ đến to: p, mp, mf, f.	Between p and f there are also mp (mezzo piano, fairly soft) and mf (mezzo forte, fairly loud). From soft to loud: p, mp, mf, f.
 Grieg và cung điện vua núi	Grieg and the Hall of the Mountain King
 Guitar	Guitar
 Guitar điện	Electric guitar
+Gõ chân ba lần mỗi ô, và nói “một-hai-ba” trên mỗi tiếng gõ.	Tap your foot three times per bar, and say “one-two-three” on each tap.
 Gõ chân đều theo phách và nói “một-hai-ba” trên mỗi tiếng gõ, rồi mới chơi.	Tap your foot steadily on the beat and say “one-two-three” on each tap, then play.
 Gõ cửa	Knock, Knock
 Gõ từng ngón	Finger taps
@@ -370,12 +448,18 @@ Gần được rồi, thử lại nhé	Almost there, try again
 Gặp một dấu hóa, hãy nhìn tiếp đến hết ô nhịp: nốt cùng tên phía sau cũng bị ảnh hưởng.	When you see an accidental, look on to the end of the bar: later notes with the same name are affected too.
 Gặp sự cố?	Having trouble?
 Gốc	Root
+Gốc, năm, quãng tám, với pedal	Root, fifth, octave, with pedal
 Gợi ý phím	Key hints
 Gợi ý vị trí	Position hints
+Hai bài ở đây do Keyra viết theo lối ấy: một hình móc kép lặp lại trong thế năm ngón, với hợp âm đơn giản ở tay kia.	The two pieces here were written by Keyra in that style: a repeated sixteenth-note figure in five-finger position, with simple chords in the other hand.
+Hai bàn tay nhảy múa	Dancing Hands
 Hai bè trong một tay	Two voices in one hand
+Hai bè trong tay phải	Two voices in the right hand
 Hai dấu giáng: Si giáng và Mi giáng	Two flats: B flat and E flat
 Hai dấu thăng: Fa thăng và Đô thăng	Two sharps: F sharp and C sharp
+Hai giai điệu cùng đi, không bè nào chỉ để đệm	Two melodies together, neither one just accompanying
 Hai giọng hát	Two Voices Singing
+Hai giọng đuổi nhau	Two Voices Chasing
 Hai giọng đứng cạnh nhau chỉ khác một nốt, nên chuyển qua lại nghe rất tự nhiên.	Two neighboring keys differ by only one note, so moving between them sounds very natural.
 Hai ngón bấm cùng lúc, hai nốt kêu đều nhau	Two fingers together, both notes equally loud
 Hai ngón cái cùng bắt đầu, hai tay đi ra xa rồi về	Both thumbs start together, hands move apart and back
@@ -385,6 +469,7 @@ Hai ngón yếu nhất, chơi chậm và nhẹ	Your two weakest fingers, play sl
 Hai nốt cùng lúc	Two notes at once
 Hai nốt cùng lúc, dời dần lên rồi xuống	Two notes at once, moving up then down
 Hai nốt kề nhau đổi qua đổi lại	Two neighboring notes trading back and forth
+Hai nốt lấy đà và hai bè độc lập	Pickup notes and two independent voices
 Hai phách lớn, mỗi phách ba móc đơn	Two big beats, three eighth notes each
 Hai phách, mỗi phách một nốt trắng	Two beats, each one a half note
 Hai phím sát nhau, kể cả phím đen, cách nhau nửa cung. Hai nửa cung là một cung. E–F và B–C không có phím đen ở giữa nên chỉ cách nửa cung.	Two neighboring keys, black ones included, are a semitone apart. Two semitones make a whole tone. E–F and B–C have no black key between them, so they are only a semitone apart.
@@ -400,6 +485,7 @@ Hai tay cùng nốt, cách một quãng tám	Both hands on the same note, an oct
 Hai tay ngược chiều	Contrary motion
 Hai tay thay phiên	Hands take turns
 Hai tay thay phiên nhau	Hands taking turns
+Hai tay thường đi ngược hướng nhau: tay phải đi lên thì tay trái đi xuống. Giữ cả hai bè rõ ràng, như hai người đang trò chuyện.	The hands often move in opposite directions: when the right hand goes up, the left hand goes down. Keep both voices clear, like two people having a conversation.
 Hai tay thế Sol	Both hands in G position
 Hai tay độc lập	Independent hands
 Hai đường thẳng mở rộng dần là crescendo: chơi to dần. Hai đường khép lại là diminuendo: chơi nhỏ dần.	Two lines that open out are a crescendo: play gradually louder. Two lines that close in are a diminuendo: play gradually softer.
@@ -413,6 +499,7 @@ Hiện số ngón	Show finger numbers
 Hiện số nửa cung (dễ hơn)	Show semitone count (easier)
 Hiện tên nốt	Show note names
 Hiện tên nốt trên nốt rơi	Show note names on falling notes
+Hiệu kèn buổi sáng	Morning Bugle
 Hoàn thành	Finished
 Hoàn thành 11 bài luyện ngón đầu tiên	Finish the first 11 finger exercises
 Hoàn thành mọi bài luyện ngón	Finish all finger exercises
@@ -421,10 +508,17 @@ Hoàn thành một vòng hợp âm	Finish a chord progression
 Hoàn thành {0}/{1} bài	{0}/{1} lessons completed
 Hoàn thành, không sai nốt nào.	Done, no wrong notes.
 Hoàn thành, sai {0} lần. Thử lại chậm hơn nhé.	Done, {0} mistakes. Try again a bit slower.
+Hoàng hôn	Sunset
 Huy hiệu	Badges
+Huỷ	Cancel
+Hát giai điệu và chỉ chơi một nốt bass cho mỗi ô: tai sẽ mách bạn nốt nào hợp.	Sing the melody and play just one bass note per bar: your ear will tell you which note fits.
+Hát to giai điệu trước khi chơi. Chỗ nào bạn lấy hơi, chỗ đó câu nhạc nghỉ.	Sing the melody out loud before you play. Wherever you take a breath, the phrase pauses.
+Hát trên phím đàn	Singing at the Keyboard
 Hãy mời người thân đến nghe một buổi hòa nhạc nhỏ. Khóa học kết thúc ở đây, nhưng âm nhạc thì còn tiếp tục mỗi ngày bạn ngồi vào đàn.	Invite your family to a small concert. The course ends here, but the music goes on every day you sit down at the piano.
 Hình bàn tay, các ngón {0}	Hand shape, fingers {0}
 Hình dung một chiếc xe chạy lại gần rồi đi xa: tiếng to dần rồi nhỏ dần.	Picture a car driving toward you and then away: the sound gets louder, then softer.
+Hình này không có nốt ba của hợp âm: chính giai điệu sẽ cho biết hợp âm trưởng hay thứ. “Đêm trăng” đi qua C, Am, F, G và Em.	This pattern has no third of the chord: the melody itself tells you whether the chord is major or minor. “Moonlit Night” goes through C, Am, F, G and Em.
+Hình “một móc đơn, hai móc kép” rất hay gặp. Đếm “một, và-a” để hai móc kép đều nhau.	The “one eighth, two sixteenths” figure is very common. Count “one, and-a” so the two sixteenths are even.
 Hóa biểu La trưởng có ba dấu thăng: Fa thăng, Đô thăng và Sol thăng. Dấu thăng mới, Sol thăng, nằm ngay dưới La và dẫn về nhà.	The A major key signature has three sharps: F sharp, C sharp and G sharp. The new sharp, G sharp, sits just below A and leads home.
 Hóa biểu Rê trưởng có hai dấu thăng: Fa thăng và Đô thăng. Mọi nốt Fa và mọi nốt Đô trong bài đều là phím đen.	The D major key signature has two sharps: F sharp and C sharp. Every F and every C in the piece is a black key.
 Hóa biểu Si giáng trưởng có hai dấu giáng: Si giáng và Mi giáng. Đây là giọng đầu tiên bắt đầu trên một phím đen.	The B-flat major key signature has two flats: B flat and E flat. It's the first key that starts on a black key.
@@ -445,27 +539,43 @@ Hợp âm Si, Rê thăng, Fa thăng ở tay trái gọi nốt Mi về, như ti�
 Hợp âm ba	Triads
 Hợp âm ba gồm ba nốt cách nhau một bậc, chồng lên nhau. Trên khuông, ba nốt nằm trên ba dòng kẻ liền nhau hoặc trong ba khe liền nhau, như một người tuyết nhỏ.	A triad is three notes stacked on top of each other, each skipping one note. On the staff, the three notes sit on three lines in a row or in three spaces in a row, like a little snowman.
 Hợp âm ba nốt	Triads
+Hợp âm bảy: G7	Seventh chord: G7
+Hợp âm có bass riêng	Chords with their own bass
 Hợp âm không nhất thiết phải chơi cùng lúc. Chơi lần lượt từng nốt, ta có hợp âm rải, nghe mềm mại và chuyển động.	You don't have to play a chord all at once. Play its notes one by one and you get a broken chord, which sounds soft and flowing.
+Hợp âm lặp phải nhẹ và ngắn. Để ngón tay sát phím, chỉ nhấn từ khớp ngón, không nhấc cả cánh tay.	Repeated chords must be light and short. Keep your fingers close to the keys and press only from the finger joints, without lifting your whole arm.
+Hợp âm rải hai tay	Broken chords across both hands
 Hợp âm rải kiểu Alberti, tay phải	Alberti-style broken chords, right hand
+Hợp âm rải là khi các nốt của hợp âm vang lần lượt, không cùng lúc. Tay trái chạy lên xuống như dòng nước, mà hòa âm vẫn giữ nguyên.	A broken chord is when the chord's notes sound one after another, not together. The left hand ripples up and down like flowing water, while the harmony stays the same.
+Hợp âm rải nhanh đi lên như một tiếng gọi. Dấu lặng ngay sau đó phải thật im: nhấc tay khỏi phím đúng lúc.	A fast broken chord rises like a call. The rest right after it must be truly silent: lift your hand off the keys right on time.
 Hợp âm rải và bass Alberti	Broken chords and the Alberti bass
+Hợp âm rải và dấu lặng	Broken chords and rests
+Hợp âm rải đều và nhẹ dưới giai điệu	Even, gentle broken chords under the melody
 Hợp âm rải, tay phải	Arpeggio, right hand
 Hợp âm rải, tay trái	Arpeggio, left hand
 Hợp âm thuộc giọng này, click để nghe:	Chords in this key, click to listen:
+Hợp âm thứ có quãng ba nhỏ ở dưới, nên nghe dịu và buồn hơn hợp âm trưởng. Cả ba đều chỉ dùng phím trắng, nên vẫn hợp với giọng Đô trưởng.	A minor chord has a minor third at the bottom, so it sounds softer and sadder than a major chord. All three use only white keys, so they still fit the key of C major.
+Hợp âm thứ: Am, Dm, Em	Minor chords: Am, Dm, Em
 Hợp âm trưởng gồm nốt gốc, cách 4 nửa cung và cách 7 nửa cung. Hạ nốt giữa xuống nửa cung thì thành hợp âm thứ, nghe buồn hơn.	A major chord is the root, plus the notes 4 and 7 semitones above it. Lower the middle note by a semitone and it becomes a minor chord, which sounds sadder.
 Hợp âm và nhạc lý	Chords & theory
 Hợp âm Đô, Fa và Sol ở tay trái	C, F and G chords in the left hand
+Hợp âm Đô, Fa, Sol	C, F and G chords
 I – IV – V – I (cơ bản)	I – IV – V – I (basic)
+Im lặng cũng là âm nhạc	Silence is music too
 Jingle Bells	Jingle Bells
 Johann Pachelbel viết bản Canon ở Rê trưởng vào khoảng năm 1700. Tay trái lặp lại tám nốt trầm, tay phải hát giai điệu bằng nốt trắng. Bốn ô sau là biến tấu được viết lại cho dễ chơi.	Johann Pachelbel wrote his Canon in D major around 1700. The left hand repeats eight bass notes while the right hand sings the melody in half notes. The last four bars are a variation rewritten to be easier to play.
+Keyra chạy hoàn toàn trên máy này, không gửi dữ liệu đi đâu.	Keyra runs entirely on this Mac and never sends your data anywhere.
 Keyra · Khóa học piano	Keyra · Piano Course
+Khi chỉ có giai điệu, bạn có thể tự tìm hợp âm. Nhìn các nốt ở phách mạnh của mỗi ô, rồi tìm hợp âm chứa chúng: C (Đô–Mi–Sol), F (Fa–La–Đô) hay G7 (Sol–Si–Rê–Fa).	When you only have a melody, you can find the chords yourself. Look at the notes on the strong beats of each bar, then find the chord that contains them: C (C–E–G), F (F–A–C) or G7 (G–B–D–F).
 Khi dùng chuột: click gần mép dưới phím sẽ mạnh hơn.	With the mouse: clicking near the bottom edge of a key plays louder.
 Khi ghép tay, để ý những phách mà hai tay cùng nhấn phím: đó là các điểm hẹn.	When you put the hands together, notice the beats where both hands press keys at the same time: those are your meeting points.
 Khi giai điệu đi ra ngoài năm phím, bàn tay chuyển sang một thế mới. Số ngón ghi trên nốt cho biết lúc nào tay đổi chỗ.	When the melody goes beyond five keys, your hand moves to a new position. The finger numbers written on the notes tell you when your hand changes place.
 Khi hai tay cùng ở thế Sol, hai ngón cái hướng vào giữa đàn, hai ngón út ở hai bên. Tay trái giữ những nốt dài, tay phải hát giai điệu.	With both hands in G position, your thumbs point toward the middle of the keyboard and your little fingers are on the outside. The left hand holds long notes while the right hand sings the melody.
 Khi mọi bài tập của cả {0} bài đều có ít nhất một sao, chứng nhận của bạn sẽ ở đây.	Once every piece in all {0} lessons has at least one star, your certificate will appear here.
 Khi một tay chơi, tay kia vẫn đặt sẵn trên phím để vào đúng lúc.	While one hand plays, keep the other resting on the keys, ready to come in on time.
+Khi tay trái hát, tay phải chỉ giữ hợp âm thật nhẹ để bè trầm nổi lên.	When the left hand sings, the right hand just holds its chords very softly so the bass stands out.
 Khi đi lên, phím đen thường được viết với dấu thăng; khi đi xuống, với dấu giáng. Cùng một phím đen có hai tên, như Đô thăng và Rê giáng.	Going up, black keys are usually written with sharps; going down, with flats. The same black key has two names, like C sharp and D flat.
 Khi đã thuộc, hãy chơi cho người thân nghe: biểu diễn cũng là một phần của việc học đàn.	Once you know it by heart, play it for your family: performing is part of learning the piano too.
+Khi đổi C sang G7, ngón 1 không nhấc lên: nó giữ Sol cho cả hai hợp âm.	When changing from C to G7, finger 1 doesn't lift: it holds G for both chords.
 Khi đổi hợp âm, nhìn xem hợp âm mới cao hơn hay thấp hơn, rồi dời cả bàn tay như một khối.	When you change chords, see whether the new chord is higher or lower, then move your whole hand as one unit.
 Khoá học piano	Piano course
 Khuông nhạc	Staff
@@ -476,9 +586,13 @@ Khóa Fa	Bass clef
 Khóa Sol	Treble clef
 Khóa học piano	Piano course
 Khóa học piano Keyra	Keyra Piano Course
+Khôi phục	Restore
+Khôi phục…	Restore…
+Không	None
 Không có dấu hóa	No accidentals
 Không có tiếng: mở bảng điều khiển của plug-in và chọn một tiếng đàn. Một số plug-in cần đăng nhập hoặc kích hoạt bản quyền trong bảng điều khiển trước.	No sound: open the plug-in's editor window and choose a piano sound. Some plug-ins need you to sign in or activate a license in the editor window first.
 Không giới hạn	Unlimited
+Không khôi phục được	Couldn't restore
 Không khởi động được âm thanh	Couldn't start audio
 Không lưu được dữ liệu: {0}	Couldn't save data: {0}
 Không mở được bản nhạc	Couldn't open the score
@@ -488,22 +602,33 @@ Không mở được plug-in {0}. Keyra dùng tiếng piano có sẵn. Bạn có
 Không mở được {0}	Couldn't open {0}
 Không mở được {0}: {1}	Couldn't open {0}: {1}
 Không phải bài nào cũng nằm gọn trong năm phím. Khi giai điệu đi xa hơn một chút, bàn tay có thể mở rộng mà không cần dời chỗ.	Not every piece fits neatly under five keys. When the melody goes a little further, your hand can stretch without moving.
+Không sao lưu được	Couldn't back up
 Không tên	Untitled
 Không tìm thấy plug-in đã chọn lần trước, có thể nó đã bị gỡ. Keyra dùng tiếng piano có sẵn.	Couldn't find the plug-in you chose last time; it may have been removed. Keyra is using the built-in piano sound.
 Không xuất được file	Couldn't export the file
 Không xuất được âm thanh	Couldn't export the audio
+Không đóng gói được dữ liệu: {0}	Couldn't package the data: {0}
 Không đọc được dữ liệu đã lưu, nên lần này app sẽ không ghi đè lên nó: {0}	Couldn't read your saved data, so the app won't overwrite it this time: {0}
 Không đổi được âm thanh	Couldn't change the sound
+Khúc ca chiều	Evening Song
+Khúc dạo đầu tốt nghiệp	Graduation Prelude
 Khúc hoan ca	Ode to Joy
 Khúc hoan ca là giai điệu trong Bản giao hưởng số 9 của Beethoven.	Ode to Joy is a melody from Beethoven's Symphony No. 9.
+Khúc hát dịu dàng	Gentle Song
+Khúc nocturne	Nocturne
 Khớp {0}	Match {0}
 Khởi động hôm nay	Today's warm-up
 Khởi động ngón	Warm up your fingers
+Kiểu gọn nhất là 1–3–5–3: nốt gốc, nốt ba, nốt năm, rồi quay về nốt ba. Kiểu rộng hơn là 1–5–8–5: nốt gốc, nốt năm, quãng tám, nốt năm. Bàn tay mở rộng nhưng cổ tay phải mềm.	The most compact pattern is 1–3–5–3: root, third, fifth, then back to the third. A wider one is 1–5–8–5: root, fifth, octave, fifth. The hand stretches open, but the wrist must stay soft.
 Kiểu đệm	Accompaniment
+Kiểu đệm ballad	Ballad accompaniment
 Kèn đồng diễu hành	Brass Band Parade
+Ký hiệu C/E đọc là “Đô trưởng, bass Mi”: tay trái vẫn chơi hợp âm Đô, nhưng nốt thấp nhất là Mi. Chữ sau dấu gạch chéo là nốt bass.	The symbol C/E reads “C major over E”: the left hand still plays a C chord, but the lowest note is E. The letter after the slash is the bass note.
 Kỷ lục mới!	New best!
 Kỷ lục {0}	Best {0}
 La	La
+La giáng trưởng	A-flat major
+La giáng trưởng có bốn dấu giáng: Si giáng, Mi giáng, La giáng và Rê giáng. Gam bắt đầu từ phím đen La giáng.	A-flat major has four flats: B flat, E flat, A flat and D flat. The scale starts on the black key A flat.
 La thứ	A minor
 La thứ hoà âm	A harmonic minor
 La trưởng	A major
@@ -519,6 +644,8 @@ Luyện 3 ngày liên tiếp	Practice 3 days in a row
 Luyện 7 ngày liên tiếp	Practice 7 days in a row
 Luyện một đoạn (A–B)	Practice a passage (A–B)
 Luyện ngón	Finger exercises
+Luyện ngón kiểu Czerny	Czerny-style finger exercises
+Luyện ngón tay phải	Right-Hand Study
 Luyện tập	Practice
 Luyện tổng cộng 60 phút	Practice 60 minutes in total
 Luồn ngón 1 dưới ngón 3, không nhấc khuỷu tay	Pass finger 1 under finger 3 without lifting your elbow
@@ -527,6 +654,8 @@ Luồn ngón cái dưới ngón 4	Thumb under finger 4
 Luồn ngón cái, tay phải	Thumb crossing, right hand
 Luồn ngón cái, tay trái	Thumb crossing, left hand
 Làm lại	Redo
+Làm mờ nốt tay trái. Bạn được chơi bất kỳ nốt nào của hợp âm, miễn là đúng nhịp.	Left-hand notes are dimmed. You can play any note of the chord, as long as it's in time.
+Lá thu	Autumn Leaf
 Láy ngón {0}-{1}	Trill {0}-{1}
 Láy rền	Trill
 Láy rền được ghi bằng chữ tr trên nốt. Ta chơi đổi qua đổi lại giữa nốt chính và nốt ngay trên nó, suốt độ dài của nốt.	A trill is marked with the letters tr above a note. You switch back and forth between the main note and the note just above it, for the whole length of the note.
@@ -534,6 +663,7 @@ Láy rền đẹp nhờ đều, không cần thật nhanh. Bắt đầu chậm n
 Lâu đài cổ	The Old Castle
 Lên ba nốt, lùi một nốt	Up three notes, back one
 Lên cầu thang	Up the Stairs
+Lên dốc	Uphill
 Lên một quãng tám	Up an octave
 Lên nửa cung	Up a semitone
 Lên tới đỉnh sau {0} lần trượt.	Reached the top after {0} slips.
@@ -543,6 +673,7 @@ Lúc đầu hạ tốc độ thật thấp. Đều quan trọng hơn nhanh.	Star
 Lưu 5 phút vừa chơi	Save the last 5 minutes
 Lưu PDF…	Save PDF…
 Lưu sổ liên lạc thành file PDF để in hoặc gửi cho giáo viên.	Save the practice notebook as a PDF to print or send to your teacher.
+Lưu toàn bộ tiến độ, bản ghi, bản nhạc và bài hát đã mở vào một file.	Saves all your progress, recordings, scores and opened songs into one file.
 Lượt	Play
 Lượt {0}/{1}	Round {0}/{1}
 Lần đầu tiên hai tay chơi cùng nhau: tay trái giữ nốt dài, tay phải chơi giai điệu.	For the first time both hands play together: the left hand holds long notes, the right hand plays the melody.
@@ -567,6 +698,7 @@ Mi trưởng có bốn dấu thăng: Fa, Đô, Sol và Rê thăng. Trong thế M
 Minuet in G, hai tay	Minuet in G, both hands
 Minuet là điệu nhảy: hơi nhấn phách một, để phách hai và ba nhẹ như bước chân lướt.	A minuet is a dance: lean slightly on beat one, and keep beats two and three light, like gliding steps.
 Miễn phí. Có tiếng piano mộc, ấm (Soft Piano).	Free. Has a warm, soft acoustic piano (Soft Piano).
+Mozart viết Eine kleine Nachtmusik (Khúc nhạc đêm nhỏ) năm 1787 cho dàn dây. Bốn ô đầu là tiếng gọi nổi tiếng; ô cuối do Keyra thêm để kết về Sol.	Mozart wrote Eine kleine Nachtmusik (A Little Night Music) for strings in 1787. The first four bars are the famous call; Keyra added the last bar to end on G.
 Mozart viết Giao hưởng số 40 năm 1788, một trong hai bản giao hưởng giọng thứ của ông. Giai điệu mở đầu thì thầm như tiếng thở dài. Bản gốc cao hơn một quãng tám; ở đây chỉ giữ câu đầu, kết trên nốt Si giáng của hợp âm Sol thứ.	Mozart wrote Symphony No. 40 in 1788; it's one of his only two symphonies in a minor key. The opening melody whispers like a sigh. The original is an octave higher; here we keep only the first phrase, ending on B flat of the G minor chord.
 Mozart và Satie	Mozart and Satie
 Mozart, dịch sang Sol trưởng	Mozart, transposed to G major
@@ -576,12 +708,19 @@ Màu buồn của giọng thứ	The sad color of minor keys
 Màu càng đậm, phím bấm càng mạnh. Dải dưới cùng: chấm trắng là độ to bản nhạc cần, chấm màu là bạn chơi.	The darker the colour, the harder the key was pressed. Bottom strip: white dots show how loud the score asks, coloured dots show how you played.
 Máy đã thấy đàn. Nhấn một phím bất kỳ để kiểm tra tín hiệu.	Your Mac can see the keyboard. Press any key to check the signal.
 Máy đếm nhịp	Metronome
+Máy đếm nhịp luyện tập	Practice metronome
+Máy đếm nhịp luyện tập…	Practice metronome…
 Máy đếm nhịp vẫn gõ theo nốt đen; hãy chỉ nhấn nhẹ ở tiếng gõ thứ nhất và thứ ba của mỗi ô.	The metronome still clicks quarter notes; just lean a little on the first and third clicks of each bar.
+Mây trắng	White Clouds
 Mèo Keyra. Bấm để vuốt ve.	Keyra's cat. Click to pet it.
 Mèo con rón rén	Tiptoeing Kitten
 Móc kép	Sixteenth notes
+Móc kép chơi bằng đầu ngón, sát phím; đừng nhấc tay cao.	Play sixteenth notes with your fingertips, close to the keys; don't lift your hand high.
+Móc kép đều trong thế năm ngón	Even sixteenth notes in five-finger position
 Móc đơn	Eighth notes
 Móc đơn liền tiếng trên hợp âm êm	Smooth eighth notes over gentle chords
+Móc đơn nảy nhẹ, móc kép liền và đều	Lightly bouncing eighths, smooth and even sixteenths
+Mưa đêm	Night Rain
 Mười ngón vàng	Ten golden fingers
 Mạng	Lives
 Mạnh	Loud
@@ -589,6 +728,7 @@ Mạnh hay nhẹ	Loud or Soft
 Mẫu chạy ngón {0}	Finger run pattern {0}
 Mẫu chạy ngón {0}, hai tay	Finger run pattern {0}, both hands
 Mẫu khác	Another
+Mặt hồ đêm	The Lake at Night
 Mọi nốt đều to như nhau. Bản nhạc có chỗ nhẹ, chỗ mạnh: hãy làm rõ sự khác nhau.	Every note is equally loud. The music has soft and loud parts: make the difference clear.
 Mỗi bài một ý mới: đọc nốt, đếm phách, rồi chơi bằng cả hai tay. Đọc lý thuyết, nghe mẫu, rồi tự chơi để nhận sao.	One new idea per lesson: reading notes, counting beats, then playing with both hands. Read the theory, hear the example, then play it yourself to earn stars.
 Mỗi bài tập của bài trước cần ít nhất một sao.	Every piece in the previous lesson needs at least one star.
@@ -610,6 +750,9 @@ Một bàn tay hát hai giọng	One hand sings two voices
 Một dấu giáng ở đầu khuông, trên dòng kẻ Si, là hóa biểu của Fa trưởng: mọi nốt Si trong bài đều là Si giáng.	One flat at the start of the staff, on the B line, is the key signature of F major: every B in the piece is B flat.
 Một file cho cả đàn…	One file for the whole keyboard…
 Một giờ	One Hour
+Một hợp âm không nhất thiết có nốt gốc ở dưới cùng. Fa–La–Đô có thể chơi thành Đô–Fa–La: vẫn là F, chỉ đổi thứ tự. Đó là thế đảo.	A chord doesn't have to have its root at the bottom. F–A–C can be played as C–F–A: it's still F, just in a different order. That's an inversion.
+Một hợp âm rải có thể trải dài trên cả hai tay: tay trái chơi nốt trầm, tay phải nối tiếp lên cao rồi quay xuống.	A broken chord can stretch across both hands: the left hand plays the bass note, and the right hand carries it on up high and back down.
+Một ký hiệu có hiệu lực cho đến khi gặp ký hiệu mới. Nốt viết cho tay trái chỉ là gợi ý: Keyra nhận mọi phím thuộc hợp âm đang có, miễn là bạn giữ đúng nhịp. Bật “Tay trái chỉ nhìn hợp âm” để tập đọc ký hiệu mà không nhìn nốt.	A symbol lasts until a new one appears. The notes written for the left hand are only a suggestion: Keyra accepts any key in the current chord, as long as you keep the rhythm. Turn on “Left hand: chords only” to practice reading the symbols without looking at the notes.
 Một mẫu tám nốt dời dần lên rồi xuống, chơi chậm trước khi nhanh	An eight-note pattern moving up then down, slow before fast
 Một ngón giữ phím thật lâu, trong khi các ngón khác của cùng bàn tay vẫn tiếp tục chơi. Nhờ vậy đàn piano hát được nhiều giọng cùng lúc.	One finger holds a key for a long time while the other fingers of the same hand keep playing. That's how the piano can sing several voices at once.
 Một ngón giữ, các ngón khác chơi	One finger holds, the others play
@@ -621,6 +764,7 @@ Mở file MIDI hoặc MusicXML	Open a MIDI or MusicXML file
 Mở lại	Reopen
 Mở rộng bàn tay	Stretching your hand
 Mở tay như xòe một chiếc quạt, từ ngón cái ra, chứ đừng kéo cả cánh tay.	Open your hand like a fan, spreading out from the thumb, rather than pulling your whole arm.
+Mở thư mục dữ liệu	Open data folder
 Mở thư mục plug-in	Open the plug-in folder
 Mở trang web	Open website
 Mở từ file	Open from file
@@ -637,6 +781,7 @@ Nghe một ô nhịp, rồi gõ lại đúng nhịp bằng một phím bất k�
 Nghe nốt đầu	Hear first note
 Nghe rồi chơi lại y hệt	Listen, then play it back exactly
 Nghe rồi chơi lại y hệt. Mỗi vòng thêm một nốt.	Listen, then play it back exactly. Each round adds one note.
+Nghe thật kỹ: nếu hai hợp âm nghe đục, bạn đã đổi pedal quá muộn.	Listen closely: if the two chords sound muddy, you changed the pedal too late.
 Nghe thử	Listen
 Nghe tiếng gõ và nhấn một phím bất kỳ theo nhịp. Khi tiếng gõ tắt, hãy tự giữ nhịp. Mỗi vòng nhanh hơn một chút.	Listen to the clicks and press any key in time. When the clicks stop, keep the beat yourself. Each round gets a little faster.
 Nghe ví dụ	Play example
@@ -654,6 +799,8 @@ Ngón 3 vắt qua bằng một vòng nhẹ phía trên ngón cái, bàn tay ch�
 Ngón 4 và 5, tay phải	Fingers 4 and 5, right hand
 Ngón 4 và 5, tay trái	Fingers 4 and 5, left hand
 Ngón 4-3-2-1 lần lượt trên cùng một phím	Fingers 4-3-2-1 in turn on the same key
+Ngón cái chơi nốt cao nhất thật nhẹ; nốt ấy rất dễ bị to quá.	Play the top note very lightly with your thumb; it easily gets too loud.
+Ngón cái dễ trượt khỏi phím đen; hãy đặt bàn tay tiến sâu vào trong một chút.	The thumb slips off black keys easily; move your hand a little further in.
 Ngón cái luồn dưới, ngón 3 và 4 vắt qua, bàn tay đi xa	Thumb under, fingers 3 and 4 cross over, the hand travels far
 Ngón cái làm trụ	Thumb as anchor
 Ngón cái quay lại sau mỗi ngón, cổ tay không lắc	Thumb comes back after each finger, wrist stays still
@@ -667,20 +814,27 @@ Ngón {0} nhẹ hơn các ngón khác. Chơi chậm và ấn ngón {1} chắc ta
 Ngón út làm trụ	Little finger as anchor
 Ngón út đứng vững, không gập khớp đầu	Little finger stands firm, don't bend the tip joint
 Ngón đang giữ phím phải thả lỏng, chỉ đè vừa đủ để phím không bật lên. Nếu ngón giữ bị căng, các ngón khác cũng sẽ cứng theo.	The finger holding the key should stay relaxed, pressing just enough to keep the key down. If the holding finger is tense, the other fingers will stiffen too.
+Ngôi sao trên cao	Star Up High
 Ngôn ngữ	Language
 Ngũ cung thứ	Minor pentatonic
 Ngũ cung trưởng	Major pentatonic
+Người lái đò	The Ferryman
 Ngẫu nhiên	Random
+Ngọn đèn khuya	Late-Night Lamp
 Ngồi giữa đàn, ngang với Đô giữa. Ghế cao vừa đủ để cẳng tay nằm ngang với phím đàn. Lưng thẳng, vai thả lỏng.	Sit at the middle of the keyboard, in front of middle C. The seat should be just high enough for your forearms to be level with the keys. Back straight, shoulders relaxed.
 Ngồi đẹp, tay tròn	Sit tall, round hands
 Nhanh dần: mỗi vòng đúng từ 90% thì tăng 5% tốc độ	Speed up: each round with 90% or more correct goes 5% faster
 Nhanh hơn bài gốc, nốt rơi rất nhanh, chấm rất chặt.	Faster than the original, notes fall very fast, very strict scoring.
 Nhanh và đều thì về nhất	Fast and steady wins
+Nhiều	Many
+Nhiều bài có tay trái lặp đi lặp lại một hợp âm bằng móc đơn. Tiếng lặp ấy như nhịp tim, giữ cho bài đi đều.	Many pieces have the left hand repeating a chord in eighth notes. That repetition is like a heartbeat, keeping the piece steady.
 Nhìn bản nhạc, không nhìn tay. Các ngón đã nằm sẵn đúng chỗ rồi.	Look at the music, not your hands. Your fingers are already in the right place.
+Nhìn dấu hóa đầu khuông trước khi chơi, và đọc to năm nốt thăng.	Look at the key signature at the start of the staff before playing, and name the five sharps out loud.
 Nhìn hóa biểu trước khi chơi: có một dấu thăng thì mọi nốt Fa đều là phím đen.	Check the key signature before you play: with one sharp, every F is a black key.
 Nhìn lại quãng đường đã đi	Look back at how far you've come
 Nhìn nốt trên khuông, nhấn đúng phím	See the note on the staff, press the right key
 Nhìn trước chỗ sẽ đặt ngón tay, rồi để cánh tay đưa bàn tay đến, đừng với bằng ngón.	Look ahead to where your finger will land, then let your arm carry the hand there; don't reach with the finger.
+Nhìn trước chỗ tay trái sẽ rơi xuống, rồi mới nhấc tay.	Look ahead to where the left hand will land, and only then lift your hand.
 Nhìn trước một chút để biết ngón nào sẽ đặt lên nốt mới, rồi đưa cả bàn tay tới đó như một khối, không vội.	Look ahead a little to see which finger will land on the new note, then move your whole hand there as one unit, without rushing.
 Nhìn trước một chút: trong lúc tay trái giữ nốt, hãy đọc nốt tiếp theo của tay phải.	Look ahead a little: while the left hand holds a note, read the right hand's next note.
 Nhạc Baroque thường có hai bè đi riêng, như hai người trò chuyện. Chơi các móc đơn đều và rõ, hơi tách nhẹ, như trên đàn harpsichord ngày xưa.	Baroque music often has two independent voices, like two people in conversation. Play the eighth notes evenly and clearly, slightly detached, as on the harpsichords of long ago.
@@ -691,6 +845,7 @@ Nhạc cụ có sẵn của macOS (để thử)	Built-in macOS instruments (for 
 Nhạc lãng mạn kể cảm xúc: giai điệu cần hát, có lúc dâng lên, có lúc lắng xuống. Hãy để tay phải rõ hơn tay trái, như người hát và người đệm đàn.	Romantic music tells of feelings: the melody needs to sing, sometimes swelling, sometimes settling down. Let the right hand come through more clearly than the left, like a singer and an accompanist.
 Nhạc lý	Theory
 Nhạc lý dễ hiểu	Music theory made easy
+Nhạc thời Baroque thường chơi móc đơn hơi ngắt, còn móc kép thì liền và nhẹ. Nhờ vậy câu nhạc nghe trong và nảy.	Baroque music often plays eighth notes slightly detached, while sixteenths are smooth and light. That makes the phrase sound clear and bouncy.
 Nhạc ở giọng Sol trưởng luôn dùng Fa thăng. Thay vì viết dấu thăng trước mỗi nốt Fa, người ta đặt một dấu thăng ở đầu khuông, trên dòng kẻ Fa. Dấu ấy gọi là hóa biểu: mọi nốt Fa trong bài đều là Fa thăng.	Music in G major always uses F sharp. Instead of writing a sharp before every F, we put one sharp at the start of the staff, on the F line. That's called the key signature: every F in the piece is F sharp.
 Nhại theo	Copy Me
 Nhả hết phím	Release all keys
@@ -700,6 +855,7 @@ Nhảy quãng ba, tay phải	Jumping thirds, right hand
 Nhảy quãng ba, tay trái	Jumping thirds, left hand
 Nhảy từ nốt trầm lên hợp âm, mắt không nhìn tay	Leap from the low note up to the chord without looking at your hands
 Nhấc tay trái lên vừa đủ, như một cây cầu bắc qua tay phải, rồi đặt ngón 2 xuống thật nhẹ. Tay phải không nhấc lên.	Lift your left hand just enough, like a bridge over the right hand, then place finger 2 down very gently. The right hand doesn't lift.
+Nhấc tay đúng vào dấu lặng, như đang thở ra.	Lift your hand exactly on the rest, as if breathing out.
 Nhấn Bắt đầu, nghe đếm một ô nhịp rồi chơi theo vạch	Press Start, listen to one bar of count-in, then play along with the line
 Nhấn Ghi bản mới rồi chơi. Nếu quên ghi, bạn vẫn lưu lại được 5 phút vừa chơi.	Press New recording and play. If you forget, you can still save the last 5 minutes you played.
 Nhấn Nghe để bắt đầu.	Press Listen to begin.
@@ -727,17 +883,25 @@ Nhịp 12/8	12/8 time
 Nhịp 12/8 giống như hai ô 6/8 ghép lại: mười hai móc đơn chia thành bốn nhóm ba. Mỗi nhóm là một phách lớn, dài bằng một nốt đen chấm.	12/8 time is like two bars of 6/8 joined together: twelve eighth notes split into four groups of three. Each group is one big beat, as long as a dotted quarter note.
 Nhịp 2/2	2/2 time
 Nhịp 2/2 còn gọi là alla breve. Nhạc nghe nhẹ và trôi hơn, vì mỗi ô chỉ có hai lần nhấn thay vì bốn.	2/2 time is also called cut time, or alla breve. The music feels lighter and more flowing, because each bar has only two accents instead of four.
+Nhịp 2/4 là ùm-pa. Nhịp 3/4 là ùm-pa-pa, kiểu đệm của điệu valse. Nốt bass sâu và rõ, hợp âm nhẹ và ngắn hơn.	In 2/4 it's oom-pah. In 3/4 it's oom-pah-pah, the accompaniment of the waltz. The bass note is deep and clear; the chord is lighter and shorter.
 Nhịp 2/4, mỗi ô hai phách	2/4 time, two beats per bar
 Nhịp 3/4 và nốt trắng chấm	3/4 time and the dotted half note
+Nhịp 3/8	3/8 time
+Nhịp 3/8 có ba móc đơn trong mỗi ô. Ô nhịp rất ngắn, nên khi chơi nhanh ta chỉ đếm một phách cho cả ô.	3/8 time has three eighth notes in each bar. The bar is very short, so when playing fast we count just one beat for the whole bar.
 Nhịp 6/8	6/8 time
+Nhịp 9/8	9/8 time
+Nhịp 9/8 có chín móc đơn trong một ô, chia thành ba nhóm ba. Mỗi nhóm là một phách lớn, dài bằng một nốt đen chấm.	9/8 time has nine eighth notes in a bar, split into three groups of three. Each group is one big beat, as long as a dotted quarter note.
 Nhịp ba	Three beats
 Nhịp còn chưa đều. Bật máy đếm nhịp thật chậm và chơi khớp từng tiếng.	Your timing isn't steady yet. Turn on a very slow metronome and play with each click.
 Nhịp hai: hành khúc	Two beats: the march
+Nhịp này giống nhịp 3/4, nhưng mỗi phách lại chia ba thay vì chia hai. Đếm: một-hai-ba, hai-hai-ba, ba-hai-ba.	This time is like 3/4, but each beat divides into three instead of two. Count: one-two-three, two-two-three, three-two-three.
 Nhịp đều	Steady timing
 Nhớ được 6 vòng Nhại theo	Remember 6 rounds of Copy Me
+Nhờ vậy, nốt bass có thể đi từng bậc như bước chân: Đô, Si, La, Sol… trong khi hợp âm thay đổi phía trên. Đường bass liền mạch làm bài nghe trôi chảy hơn.	This way the bass can move step by step, like footsteps: C, B, A, G… while the chords change above. A smooth bass line makes the piece flow better.
 Năm 1725, Johann Sebastian Bach tặng vợ là Anna Magdalena một cuốn sổ chép nhạc. Cả nhà chép vào đó những bài nhỏ để học đàn. Minuet in G ở bài 30 cũng nằm trong cuốn sổ này.	In 1725, Johann Sebastian Bach gave his wife, Anna Magdalena, a music notebook. The whole family copied small pieces into it for learning to play. The Minuet in G from lesson 30 is in this notebook too.
 Năm 1788, Mozart viết Sonata K. 545 và ghi trong sổ tay rằng đây là “một sonata nhỏ cho người mới học”. Chủ đề mở đầu rất giản dị: Đô, Mi, Sol, rồi một nốt chấm nhẹ nhàng.	In 1788, Mozart wrote the Sonata K. 545 and noted in his catalog that it was “a little sonata for beginners”. The opening theme is very simple: C, E, G, then a gentle dotted note.
 Năm bậc thang	Five Steps
+Năm dấu thăng	Five sharps
 Năm ngón dời tay	Moving five fingers
 Năm ngón đi xuống	Five fingers going down
 Năm ngón ở thế Đô	Five fingers in C position
@@ -759,15 +923,20 @@ Nốt lặp đổi ngón	Repeated notes, changing fingers
 Nốt móc kép có hai móc, hoặc hai gạch nối. Nó dài bằng nửa móc đơn, nên bốn móc kép mới bằng một phách.	A sixteenth note has two flags, or two beams. It's half as long as an eighth note, so it takes four sixteenths to make one beat.
 Nốt móc đơn dài nửa phách: hai móc đơn bằng một nốt đen. Hai móc đơn liền nhau thường được nối bằng một gạch ngang.	An eighth note lasts half a beat: two eighth notes equal one quarter note. Two eighth notes in a row are often joined by a beam.
 Nốt mỗi giây	Notes per second
+Nốt ngắt kiểu Baroque	Baroque detached notes
 Nốt nhấn	Accented notes
 Nốt nhỏ lướt qua trước nốt chính	A small note slipping in before the main note
 Nốt nào nằm bên trái nhóm hai phím đen?	Which note sits just left of the group of two black keys?
 Nốt rơi	Falling Notes
+Nốt tay trái vắt lên được viết ở khuông trên, nhưng vẫn do tay trái chơi. Nhấc tay trái qua phía trên tay phải, không luồn bên dưới.	The left hand's crossing notes are written on the upper staff but are still played by the left hand. Lift the left hand over the right hand, not underneath.
+Nốt tay trái vắt qua được ghi lên khuông trên, ở khóa Sol, cho dễ đọc. Đuôi nốt quay xuống và số ngón cho biết đó vẫn là tay trái: Sol, La và Si ở trên Đô giữa.	Left-hand notes that cross over are written on the upper staff, in treble clef, so they're easy to read. The downward stems and the finger numbers show it's still the left hand: G, A and B above middle C.
+Nốt thấp rõ hơn một chút; ba nốt còn lại chỉ thì thầm dưới giai điệu.	The low note a little clearer; the other three just whisper under the melody.
 Nốt trên dòng kẻ rồi đến nốt trong khe, cứ xen kẽ nhau như vậy. Nhìn một nốt, bạn đoán được ngay nốt kế bên.	A note on a line, then a note in a space, alternating all the way. See one note and you can instantly work out the one next to it.
 Nốt trên là nốt kế tiếp trong giọng: trên Mi là Fa, trên Rê là Mi. Ba nốt nhanh này như một cái nháy mắt, rồi nốt chính ngân hết phần còn lại.	The upper note is the next note in the key: above E is F, above D is E. These three quick notes are like a wink, and then the main note rings for the rest of its length.
 Nốt tròn, nốt trắng, nốt đen và dấu lặng	Whole, half and quarter notes, and rests
 Nốt trắng chấm dài 3 phách. Trong ô 4/4, nó thường đi cùng một nốt đen cho đủ bốn phách.	A dotted half note lasts 3 beats. In a 4/4 bar it usually comes with a quarter note to make four beats.
 Nốt đen chấm dài một phách rưỡi, thường đi cùng một móc đơn ngay sau nó.	A dotted quarter note lasts one and a half beats and is often followed by an eighth note.
+Nốt đen chấm lấp đầy cả ô. Nốt đầu ô nhấn nhẹ, hai nốt sau nhẹ hơn, như “ùm-ba-ba”.	A dotted quarter note fills the whole bar. Lean lightly on the first note of the bar and play the next two lighter, like “oom-pa-pa”.
 Nốt đen dài 1 phách, nốt trắng 2 phách, nốt tròn 4 phách. Dấu lặng đen là 1 phách im lặng.	A quarter note lasts 1 beat, a half note 2 beats, a whole note 4 beats. A quarter rest is 1 beat of silence.
 Nốt đi lên từng bậc thì các ngón cũng lần lượt đi theo: 1, 2, 3. Nốt đi xuống thì ngược lại: 3, 2, 1.	When the notes step up, your fingers follow in turn: 1, 2, 3. When they step down, it's the other way: 3, 2, 1.
 Nốt đúng	Right notes
@@ -775,7 +944,9 @@ Nốt đầu tiên	First Note
 Nửa phách và nốt đen chấm	Half beats and the dotted quarter note
 Organ nhà thờ	Church organ
 Pedal bên phải dưới chân đàn là pedal ngân. Khi đạp xuống, các nốt vẫn ngân dù tay đã nhấc khỏi phím. Đặt gót chân phải trên sàn, dùng mũi bàn chân để đạp.	The right pedal at the foot of the piano is the sustain pedal. When you press it down, the notes keep ringing even after your hands leave the keys. Rest your right heel on the floor and press with the ball of your foot.
+Pedal liền tiếng	Legato pedaling
 Pedal ngân	The sustain pedal
+Phiên bản	Version
 Phách một là bước chân trái, hơi nhấn; phách hai nhẹ hơn. Nhạc hành khúc cho đoàn diễu hành thường viết ở nhịp này.	Beat one is the left foot, slightly stronger; beat two is lighter. Marches for parades are often written in this time.
 Phát lặp lại	Loop playback
 Phím đen ngón 3, phím trắng ngón 1 hoặc 2	Black keys with finger 3, white keys with finger 1 or 2
@@ -785,6 +956,9 @@ Phòng thu của bạn	Your studio
 Phút luyện 7 ngày qua	Practice minutes, last 7 days
 Phần đi lên, giữ đều từng ngón	Going up, keep every finger even
 Phần đi lên, mở rộng bàn tay	Going up, open your hand wide
+Phỏng theo Chopin, rút gọn	After Chopin, simplified
+Phố cũ	Old Street
+Piae Cantiones, 1582	Piae Cantiones, 1582
 Piano	Piano
 Piano sáng	Bright piano
 Piano điện	Electric piano
@@ -793,6 +967,7 @@ Plug-in là phần mềm nhạc cụ của các hãng khác, cho tiếng piano t
 Plug-in nhạc cụ (Audio Unit)…	Instrument plug-in (Audio Unit)…
 Plug-in này không có bảng điều khiển. Hãy chọn tiếng trong danh sách bên dưới.	This plug-in has no editor window. Choose a sound from the list below.
 Plug-in này trễ thêm khoảng {0} ms.	This plug-in adds about {0} ms of delay.
+Prelude op. 28 số 4 của Chopin gần như chỉ có một nốt Si ngân dài, trong khi hợp âm tay trái chậm rãi đổi màu. Đây là bản rút gọn: hòa âm đơn giản hơn nhiều so với bản gốc, để bạn tập hát nốt ngân trên hợp âm lặp.	Chopin's Prelude op. 28 no. 4 is almost just one long-held B, while the left-hand chords slowly change color. This is a simplified version: the harmony is much simpler than the original, so you can practice singing a held note over repeated chords.
 Prelude ở Đô trưởng mở đầu tập “Bình quân luật” của Bach, viết năm 1722. Tay trái giữ nốt trầm, nốt thứ hai đến sau một chút và cũng được giữ, còn tay phải rải ba nốt cao. Ở đây giữ bảy ô đầu, thêm một ô Sol bảy và một hợp âm Đô để kết; tay trái được hạ xuống một quãng tám.	The Prelude in C major opens Bach's “Well-Tempered Clavier”, written in 1722. The left hand holds a bass note, a second note comes a moment later and is held too, while the right hand spreads out three high notes. Here we keep the first seven bars, plus a G7 bar and a C chord to finish; the left hand is moved down an octave.
 Pyotr Ilyich Tchaikovsky viết vở ba lê “Hồ thiên nga” năm 1876. Giai điệu nổi tiếng nhất kể về nàng công chúa bị biến thành thiên nga. Ở đây chỉ giữ câu đầu, sáu ô nhịp.	Pyotr Ilyich Tchaikovsky wrote the ballet “Swan Lake” in 1876. Its most famous melody tells of a princess turned into a swan. Here we keep only the first phrase, six bars long.
 Quay lại màn hình của bước này	Go back to this step's screen
@@ -802,8 +977,10 @@ Quãng tám	Octaves
 Quãng tám là hai nốt cùng tên cách nhau tám bậc, như Đô và Đô cao. Tay phải chơi bằng ngón 1 và ngón 5 cùng lúc.	An octave is two notes with the same name, eight steps apart, like C and high C. The right hand plays them with fingers 1 and 5 at the same time.
 Quãng {0}	{0}
 Robert Schumann viết “Album cho tuổi trẻ” op. 68 tặng các con gái của ông. Bài số 1, “Melodie”, là một giai điệu hát nhẹ nhàng trên tay trái chảy đều từng móc đơn.	Robert Schumann wrote the “Album for the Young”, Op. 68, for his daughters. No. 1, “Melodie”, is a gently singing tune over a left hand that flows in steady eighth notes.
+Rondo alla Turca là chương cuối của Sonata K. 331 của Mozart, bắt chước ban nhạc quân đội Thổ Nhĩ Kỳ. Đây là câu mở đầu; tay trái được viết gọn thành nốt trầm và hợp âm lặp.	Rondo alla Turca is the last movement of Mozart's Sonata K. 331, imitating a Turkish military band. This is the opening phrase; the left hand is simplified into bass notes and repeated chords.
 Rondo nhỏ	Little Rondo
 Rondo nhỏ và nhạc kể chuyện	Little rondos and story music
+Rubato là kéo dài một chút vài nốt rồi bù lại ngay sau đó. Tay trái vẫn giữ nhịp đều; chỉ giai điệu được thả lỏng một chút.	Rubato means stretching a few notes a little and then making up the time right after. The left hand keeps a steady beat; only the melody loosens up a little.
 Rê	Re
 Rê thứ	D minor
 Rê thứ có cùng hóa biểu với Fa trưởng: một dấu giáng, Si giáng. Nhưng giai điệu xoay quanh nốt Rê, nên nghe trầm và xa xăm.	D minor has the same key signature as F major: one flat, B flat. But the melody circles around D, so it sounds deep and faraway.
@@ -820,6 +997,10 @@ Rất đều! Lần sau thử nhanh hơn 5 BPM.	Very even! Next time try 5 BPM f
 Rừng thu	Autumn Forest
 Sai	Missed
 Sai rồi, nghe lại từ đầu.	Not right, listen again from the start.
+Sao lưu tiến độ, bản ghi và bài hát để chuyển sang máy khác hoặc cất giữ.	Back up your progress, recordings and songs to move them to another Mac or keep them safe.
+Sao lưu…	Back Up…
+Sau bài này, bạn có thể tìm đọc bản gốc của Bach, Mozart hay Chopin. Những bài rút gọn trong khóa là cánh cửa để bước vào.	After this lesson, you can look up the originals by Bach, Mozart or Chopin. The simplified pieces in this course are a door to step through.
+Sau mỗi {0} ô	Every {0} bars
 Saxophone	Saxophone
 Schumann và nhạc lãng mạn	Schumann and Romantic music
 Si	Ti
@@ -827,6 +1008,8 @@ Si giáng trưởng	B-flat major
 Si giáng và Fa trưởng	B flat and F major
 Si thứ	B minor
 Si thứ có hai dấu thăng như Rê trưởng: Fa thăng và Đô thăng. Nốt dẫn là La thăng, phím đen ngay dưới Si.	B minor has two sharps, like D major: F sharp and C sharp. The leading note is A sharp, the black key just below B.
+Si trưởng	B major
+Si trưởng có năm dấu thăng: Fa, Đô, Sol, Rê và La. Chỉ còn Mi và Si là phím trắng.	B major has five sharps: F, C, G, D and A. Only E and B are white keys.
 So từng nốt bạn chơi với bản nhạc: sớm hay trễ, mạnh hay nhẹ.	Compares each note you played with the score: early or late, loud or soft.
 Sol	Sol
 Sol thấp, rồi hai tay cùng ở thế Sol	Low G, then both hands in G position
@@ -835,6 +1018,7 @@ Sol thứ có hai dấu giáng như Si giáng trưởng: Si giáng và Mi giáng
 Sol trưởng	G major
 Sol trưởng có nốt nào là phím đen?	Which note in G major is a black key?
 Sol♯	Sol♯
+Sonatina Sol trưởng	Sonatina in G
 Sonatina là bản sonata nhỏ. Muzio Clementi, nghệ sĩ dương cầm cùng thời với Mozart, viết sáu sonatina op. 36 cho học trò. Đến nay người học đàn khắp nơi vẫn chơi chúng.	A sonatina is a little sonata. Muzio Clementi, a pianist of Mozart's time, wrote six sonatinas, Op. 36, for his students. Piano students everywhere still play them today.
 Sonatina nhỏ	Little Sonatina
 Sonatina số 1 mở đầu bằng các nốt của hợp âm Đô: Đô, Mi, Đô, Sol, như tiếng kèn hiệu. Rồi một chuỗi móc đơn chạy xuống, và ngón 3 vắt qua ngón cái như ở bài 22.	Sonatina No. 1 opens with the notes of the C chord: C, E, C, G, like a bugle call. Then a run of eighth notes comes down, and finger 3 crosses over the thumb as in lesson 22.
@@ -848,6 +1032,7 @@ Sáng phím khi app chơi mẫu (dễ hơn)	Light up keys when the app plays the
 Sáng tạo	Create
 Sáo	Flute
 Sóng biển	Ocean Waves
+Sóng vỗ bờ	Waves on the Shore
 Sót hoặc thừa	Missed or extra
 Sắc thái	Dynamics
 Sắc thái to nhỏ rất đúng bản nhạc!	Your dynamics match the score perfectly!
@@ -856,7 +1041,9 @@ Số 2 trên 2 nghĩa là mỗi ô có hai phách, mỗi phách là một nốt 
 Số 2 trên 4 ở đầu bài nghĩa là mỗi ô nhịp chỉ có 2 phách. Đếm: một, hai, một, hai, đều như tiếng bước chân.	The 2 over 4 at the start means each bar has only 2 beats. Count: one, two, one, two, steady as footsteps.
 Số 4 trên 4 ở đầu bài nghĩa là mỗi ô nhịp có 4 phách. Hãy đếm thành tiếng: một, hai, ba, bốn.	The 4 over 4 at the start means each bar has 4 beats. Count out loud: one, two, three, four.
 Số 6 trên 8 nghĩa là mỗi ô nhịp có sáu móc đơn. Nhưng ta không đếm sáu phách đều nhau: sáu móc đơn chia thành hai nhóm ba.	6 over 8 means each bar has six eighth notes. But we don't count six equal beats: the six eighth notes split into two groups of three.
+Số phách mỗi ô	Beats per bar
 Số phím trên màn hình	Keys on screen
+Số ô câm	Silent bars
 Sổ liên lạc	Practice notebook
 Sổ liên lạc Keyra	Keyra Practice Notebook
 Sổ tay Anna Magdalena Bach	Notebook for Anna Magdalena Bach
@@ -864,14 +1051,22 @@ Sớm	Early
 Sửa	Edit
 Sửa ô nhịp {0}	Fix bar {0}
 Tai thính	Sharp Ear
+Tarantella nhỏ	Little Tarantella
 Tay	Hand
 Tay phải	Right hand
 Tay phải dời lên cao hơn một chút. Đặt ngón 1 lên Sol, phím trắng thứ năm tính từ Đô giữa. Các ngón 2, 3, 4, 5 nằm trên La, Si, Đô cao và Rê cao. Cách đặt tay này gọi là thế Sol.	Move your right hand a little higher. Put finger 1 on G, the fifth white key up from middle C. Fingers 2, 3, 4, 5 rest on A, B, high C and high D. This hand placement is called G position.
 Tay trái	Left hand
+Tay trái bay lên cao hát giai điệu	The left hand flies up high to sing the melody
+Tay trái bắt đầu, tay phải nối tiếp	The left hand starts, the right hand carries on
+Tay trái chơi chắc và liền tiếng, tay phải nhỏ hơn hẳn. Đây là bài tập rất tốt để cân bằng hai tay.	The left hand plays firmly and legato, the right hand much softer. It's a great exercise for balancing the two hands.
 Tay trái chơi các móc đơn đều đặn và nhẹ hơn, để giai điệu tay phải nổi lên trên.	The left hand plays steady, lighter eighth notes so the right-hand melody stands out above them.
 Tay trái chơi hợp âm bằng ngón 5, 3, 1. Hợp âm Đô là Đô, Mi, Sol; hợp âm Fa là Fa, La, Đô; hợp âm Sol là Sol, Si, Rê.	The left hand plays chords with fingers 5, 3, 1. The C chord is C, E, G; the F chord is F, A, C; the G chord is G, B, D.
+Tay trái chạy ngón	Left-Hand Runs
+Tay trái chỉ nhìn hợp âm	Left hand: chords only
 Tay trái cũng có thế Sol. Ngón 5 đặt lên Sol thấp, thấp hơn Sol của tay phải hai quãng tám. Các ngón 4, 3, 2, 1 nằm trên La, Si, Đô, Rê.	The left hand has a G position too. Finger 5 goes on low G, two octaves below the right hand's G. Fingers 4, 3, 2, 1 rest on A, B, C, D.
 Tay trái giữ nốt dài, tay phải hát giai điệu	Left hand holds long notes, right hand sings the melody
+Tay trái hát, tay phải đệm	The left hand sings, the right hand accompanies
+Tay trái luôn nhỏ hơn tay phải một bậc: giai điệu mf thì Alberti chỉ p.	The left hand is always one level softer than the right: if the melody is mf, the Alberti bass is just p.
 Tay trái một nốt, tay phải một nốt, cùng số ngón	One note in the left hand, one in the right, same finger number
 Tay trái thường yếu hơn. Chơi chậm và đều, để từng ngón tự đứng vững.	The left hand is usually weaker. Play slowly and evenly so each finger stands firm on its own.
 Tay trái thật nhẹ, để các móc đơn tay phải trôi như dòng nước.	Keep the left hand very light, so the right-hand eighth notes flow like water.
@@ -883,17 +1078,25 @@ Tay trái đi bộ	Left Hand Walk
 Tay trái đi lên dùng đúng dãy số ấy: 5 4 3 2 1, rồi ngón 3 vắt qua lên La, tiếp 2, 1. Khi tay trái đi xuống, ngón cái luồn dưới: 1 2 3 1 2 3 4 5.	Going up, the left hand uses that same pattern: 5 4 3 2 1, then finger 3 crosses over to A, then 2, 1. Coming down, the left thumb passes under: 1 2 3 1 2 3 4 5.
 Tay trái đuổi theo tay phải	The left hand chases the right
 Tay trái đặt ngón 5 lên Đô thấp, thấp hơn Đô giữa một quãng tám, và ngón 1 lên Sol.	Put left-hand finger 5 on low C, one octave below middle C, and finger 1 on G.
+Tay trái đều đặn, tay phải hát	Steady left hand, singing right hand
 Tay trái đọc khuông khóa Fa. Hai chấm của khóa Fa ôm lấy dòng kẻ thứ tư, đó là nốt Fa.	The left hand reads the bass clef staff. The two dots of the bass clef sit around the fourth line: that line is F.
 Thang âm hai tay	Scales with both hands
 Thang âm nửa cung	Chromatic scale
 Thang âm Đô trưởng	The C major scale
+Thay dữ liệu hiện tại bằng bản sao lưu?	Replace your current data with the backup?
+Thay vì giữ cả hợp âm, tay trái có thể tách làm hai: nốt gốc ở phách mạnh, rồi phần còn lại của hợp âm ở phách nhẹ. Nghe như “ùm-pa”.	Instead of holding the whole chord, the left hand can split it in two: the root on the strong beat, then the rest of the chord on the weak beat. It sounds like “oom-pah”.
 Theo máy	Auto
 Theo nhịp	In time
+Thu âm bài của mình rồi nghe lại như một khán giả.	Record yourself, then listen back as if you were in the audience.
 Thuyền trên sông	Boat on the River
+Thác nước	The Waterfall
+Thánh ca Gregorian	Gregorian chant
 Thêm Fa cho ngón 4 và Sol cho ngón 5: năm ngón nằm trên năm phím trắng liền nhau. Cách đặt tay này gọi là thế Đô.	Add F for finger 4 and G for finger 5: five fingers on five white keys in a row. This hand placement is called C position.
 Thêm phím đen	Add black keys
+Thêm {0} BPM	Add {0} BPM
 Thăng, giáng và bình ngay trong ô nhịp	Sharps, flats and naturals within the bar
 Thư viện hợp âm	Chord library
+Thường một bè đưa ra một câu nhạc ngắn, rồi bè kia nhắc lại, cao hơn hoặc thấp hơn. Câu nhạc ấy gọi là chủ đề.	Usually one voice plays a short phrase, then the other repeats it, higher or lower. That phrase is called the theme.
 Thả file MIDI hoặc MusicXML để chơi	Drop a MIDI or MusicXML file to play
 Thả lỏng cổ tay	Relax your wrist
 Thấp, cao, giữa, cao, cổ tay xoay nhẹ	Low, high, middle, high, with a gentle wrist roll
@@ -911,7 +1114,9 @@ Thế Sol, tay phải	G position, right hand
 Thế Sol, tay trái	G position, left hand
 Thế Sol: tay phải đặt ngón 1 lên Sol, rồi La, Si giáng, Đô, Rê. Ngón 3 nằm trên phím đen Si giáng.	G position: put right-hand finger 1 on G, then A, B flat, C and D. Finger 3 sits on the black key B flat.
 Thế bấm	Shape
+Thế tay Fa thứ: tay phải từ Fa đến Đô, ngón 3 trên phím đen La giáng. Tay trái giữ Fa và Đô.	F minor position: right hand from F to C, with finger 3 on the black key A flat. The left hand holds F and C.
 Thế Đô của tay trái	C position for the left hand
+Thế đảo giúp tay trái đi ít nhất. Từ C (Đô–Mi–Sol) sang F (Đô–Fa–La), ngón 5 giữ Đô, hai ngón kia nhích lên. Từ C sang G (Si–Rê–Sol), ngón 1 giữ Sol. Mỗi nốt đi đến nốt gần nhất: người ta gọi là dẫn giọng.	Inversions let the left hand move as little as possible. From C (C–E–G) to F (C–F–A), finger 5 keeps C and the other two fingers move up. From C to G (B–D–G), finger 1 keeps G. Each note goes to the nearest note: this is called voice leading.
 Thời gian	Duration
 Thứ	Minor
 Thứ hòa âm	Harmonic minor
@@ -921,20 +1126,24 @@ Thử chế độ Theo nhịp: app gõ phách, bạn nhấn phím đúng lúc v�
 Thử cổng khác trên máy, tránh hub USB.	Try another port on your Mac, and avoid USB hubs.
 Thử mức khó hơn	Try a harder level
 Thử theo nhịp	Try in time
+Thử tài đệm đàn	Accompaniment Challenge
 Tiến bộ	Progress
 Tiến bộ rõ: từ {0} lên {1} nốt đúng.	Clear progress: from {0} to {1} correct notes.
 Tiếng bị rè hoặc lụp bụp: plug-in đang dùng nhiều CPU. Đóng bớt app khác, hoặc chọn tiếng nhẹ hơn trong plug-in.	Crackling or popping sound: the plug-in is using a lot of CPU. Close some other apps, or choose a lighter sound in the plug-in.
 Tiếng chuông gió	Wind Chime Song
 Tiếng chuông ngân	Ringing Bells
 Tiếng chuông xa	Distant Bells
+Tiếng chọn lúc này được nhớ riêng cho bài đang mở	The sound chosen now is remembered just for the open piece
 Tiếng có sẵn	Built-in sounds
 Tiếng gõ tắt rồi, nhịp vẫn phải đều	The clicks stop, but the beat must stay steady
 Tiếng gõ đã tắt, giữ nhịp!	The clicks have stopped, keep the beat!
+Tiếng khi app chơi (đệm, nghe mẫu)	Sound when the app plays (accompaniment, examples)
 Tiếng kèn ngân	The Singing Horn
 Tiếng riêng ({0})	Custom sound ({0})
 Tiếng trống	The Drum
 Tiếng tù và	The Mountain Horn
 Tiếng vọng	Echo
+Tiếng đàn cello	The Cello
 Tiếng đàn từ plug-in	Plug-in piano sound
 Tiếp tục	Continue
 Tiếp tục buổi tập	Continue practice session
@@ -953,15 +1162,21 @@ Trong nhạc La thứ, Sol thường được nâng thành Sol thăng ngay trư�
 Trong nhịp 3/4, mỗi ô nhịp có 3 phách: một, hai, ba. Phách một hơi nhấn hơn, nghe như điệu valse.	In 3/4 time, each bar has 3 beats: one, two, three. Beat one is a little stronger, like a waltz.
 Trong nhịp 4/4: nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách, nốt móc đơn nửa phách.	In 4/4: a whole note lasts 4 beats, a half note 2 beats, a quarter note 1 beat, an eighth note half a beat.
 Trong ô 2/4, một nốt trắng chiếm trọn cả ô. Hai móc đơn vẫn bằng một phách: một và, hai và.	In a 2/4 bar, a half note fills the whole bar. Two eighth notes still make one beat: one and, two and.
+Trong “Bánh xe nước”, mỗi phách có bốn móc kép ở tay trái. Tay phải hát giai điệu chậm rãi phía trên.	In “The Water Wheel”, each beat has four sixteenth notes in the left hand. The right hand sings a slow melody above.
+Trong “Bước chân nhẹ”, hãy tìm nốt chung giữa hai hợp âm liền nhau. Giữ nguyên ngón đó, chỉ di chuyển những ngón còn lại.	In “Light Footsteps”, look for the note shared by two neighboring chords. Keep that finger still and move only the others.
 Trong “Chim sẻ hót”, nốt dựa giống tiếng chim kêu “chíp”. Ứng dụng chỉ chấm nốt chính, nên đừng lo nếu nốt dựa chưa thật nhanh.	In “The Sparrow Sings”, the grace notes sound like a bird's “cheep”. The app only checks the main notes, so don't worry if your grace notes aren't fast yet.
 Trong “Chuông gió”, dấu láy được đặt trên ngón 2, 3 và 4, vì ngón bên cạnh luôn sẵn sàng chơi nốt trên.	In “Wind Chimes”, the mordents are played by fingers 2, 3 and 4, because the finger next door is always ready to play the upper note.
 Trong “Cờ bay trong gió”, nốt trắng rơi đúng phách. Các nốt đen đi từng cặp trong một phách, như hai bước chân nhanh.	In “Flags in the Wind”, the half notes land right on the beat. The quarter notes go in pairs within one beat, like two quick steps.
 Trong “Gió bấc”, ngón cái lướt xuống La thăng ở ô thứ bảy rồi trở về Si.	In “North Wind”, the thumb slips down to A sharp in bar seven, then goes back to B.
 Trong “Hai giọng hát”, ngón cái giữ nốt dài ở giọng dưới, còn ngón 3, 4, 5 hát giai điệu ở giọng trên. Giữ ngón cái đủ độ dài của nốt.	In “Two Voices Singing”, the thumb holds long notes in the lower voice, while fingers 3, 4 and 5 sing the melody in the upper voice. Hold the thumb for the full length of each note.
+Trong “Hai giọng đuổi nhau”, chùm bốn móc đơn đi lên được chuyền qua lại giữa hai tay. Hãy nghe xem chủ đề đang ở tay nào.	In “Two Voices Chasing”, a group of four rising eighth notes is passed back and forth between the hands. Listen for which hand has the theme.
 Trong “London Bridge”, tay đặt ngón 1 trên Rê. Đến cuối bài, ngón cái với xuống Đô mà bàn tay không phải nhấc lên.	In “London Bridge”, your hand puts finger 1 on D. At the end of the piece, your thumb reaches down to C without lifting your hand.
 Trong “Lâu đài cổ”, ngón cái lướt xuống Đô thăng ở ô thứ bảy rồi trở về Rê.	In “The Old Castle”, the thumb slips down to C sharp in bar seven, then goes back to D.
 Trong “Melodie”, tay phải nhảy lên một quãng tám ở đầu câu mới, và ngón 3 vắt qua ngón cái ở cuối câu. Bản này ghép câu đầu với câu kết của bài, và tay trái được viết thấp hơn một quãng tám, ở khóa Fa.	In “Melodie”, the right hand leaps up an octave at the start of a new phrase, and finger 3 crosses over the thumb at the end of the phrase. This version joins the opening phrase to the closing phrase of the piece, and the left hand is written an octave lower, in the bass clef.
+Trong “Mặt hồ đêm”, pedal đổi ở mỗi nửa ô, theo nốt trầm tay trái.	In “The Lake at Night”, the pedal changes every half bar, following the left-hand bass note.
+Trong “Thử tài đệm đàn”, ô 1 có Mi và Sol nên là C; ô 2 có Fa và La nên là F; ô 3 có Rê và Si nên là G. Hãy tự đoán từng ô trước khi nhìn ký hiệu.	In “Accompaniment Challenge”, bar 1 has E and G, so it's C; bar 2 has F and A, so it's F; bar 3 has D and B, so it's G. Guess each bar yourself before looking at the symbols.
 Trong “Tiếng kèn ngân”, ngón 5 giữ nốt Sol suốt cả ô nhịp, như tiếng kèn kéo dài. Bên dưới, ngón 1, 2, 3 chơi những nốt nhỏ.	In “The Singing Horn”, finger 5 holds G for the whole bar, like a long horn call. Underneath, fingers 1, 2 and 3 play small notes.
+Trong “Tiếng đàn cello”, tay phải nghỉ ở phách một rồi chơi hai hợp âm, như một điệu valse chậm.	In “The Cello”, the right hand rests on beat one and then plays two chords, like a slow waltz.
 Trong “Vó ngựa”, chùm ba xen với nốt đen, nghe như tiếng ngựa phi lộc cộc. Giữ nốt đen đủ một phách để nghe rõ sự khác nhau.	In “Galloping Hooves”, triplets mix with quarter notes, sounding like a horse trotting clip-clop. Hold each quarter note for a full beat so you can hear the difference.
 Trong “Đồng ca”, đến lượt tay trái chơi hai giọng: ngón 5 giữ nốt trầm cả ô, còn ngón 2 và 1 chơi hợp âm ở phách hai và ba.	In “Singing Together”, it's the left hand's turn to play two voices: finger 5 holds the bass note for the whole bar, while fingers 2 and 1 play the chord on beats two and three.
 Trumpet	Trumpet
@@ -973,7 +1188,9 @@ Trên khuông, móc đơn được nối thành từng nhóm ba. Nốt đen rồ
 Trăm nốt	Hundred Notes
 Trước khi chơi, chạm nhẹ phím Fa thăng và Đô thăng để tay nhớ chỗ của chúng.	Before you play, lightly touch the F sharp and C sharp keys so your hand remembers where they are.
 Trước khi chơi, ngồi yên vài giây, thở chậm, rồi mới đặt tay lên phím.	Before you play, sit still for a few seconds and breathe slowly, then place your hands on the keys.
+Trước khi chơi, đọc to các ký hiệu của cả bài, rồi đặt sẵn tay trái lên hợp âm đầu tiên.	Before playing, read all the symbols in the piece out loud, then place your left hand ready on the first chord.
 Trước khi chơi, đọc to tên nốt một lượt: Sol, La, Si, Đô, Rê.	Before you play, say the note names out loud once: G, A, B, C, D.
+Trước khi đổi hợp âm, tự hỏi: nốt nào giữ nguyên? Ngón đó không nhấc lên.	Before changing chords, ask yourself: which note stays the same? That finger doesn't lift.
 Trường độ	Note length
 Trưởng	Major
 Trễ	Late
@@ -1000,29 +1217,38 @@ Tải plug-in từ trang web của hãng rồi cài. Khi trình cài đặt hỏ
 Tất cả bài	All lessons
 Tập	Practice
 Tập bỏ nốt dựa trước cho đúng giai điệu, rồi mới thêm nốt dựa vào.	First practice without the grace notes to get the melody right, then add them in.
+Tập chậm với ba tiếng gõ mỗi ô, rồi nhanh dần đến khi chỉ còn cảm thấy một phách.	Practice slowly with three clicks per bar, then speed up until you feel only one beat.
 Tập các chuỗi móc kép thật chậm, từng nhóm bốn nốt, rồi mới nối lại thành cả ô.	Practice the sixteenth-note runs very slowly, one group of four notes at a time, then join them into the whole bar.
 Tập các ngón di chuyển độc lập	Train your fingers to move independently
 Tập giai điệu ở tay phải cho thuộc trước, tay trái sẽ thấy quen ngay.	Learn the melody in the right hand first, and the left hand will feel familiar right away.
 Tập một tay chưa tính sao. Chọn Cả hai tay để nhận sao.	One-hand practice doesn't earn stars. Choose Both hands to earn stars.
 Tập riêng chân: tay chơi hợp âm, đếm “một”, rồi mới “nhả, đạp”, thật chậm đến khi thành thói quen.	Practice the foot on its own: play a chord with your hands, count “one”, then “up, down”, very slowly until it becomes a habit.
+Tập riêng chỗ nối: nốt cuối của tay trái và nốt đầu của tay phải.	Practice the join on its own: the left hand's last note and the right hand's first note.
 Tập riêng chỗ đổi thế: chơi hai nốt trước và hai nốt sau nó nhiều lần cho thật quen.	Practice the position change on its own: play the two notes before and the two notes after it many times until it feels natural.
 Tập riêng tay trái cho tiếng Rê, La đều như nhịp tim, rồi mới thêm giai điệu.	Practice the left hand alone until the D and A are as steady as a heartbeat, then add the melody.
 Tập riêng từng giọng trước, rồi mới ghép hai giọng lại trong cùng một bàn tay.	Practice each voice on its own first, then put the two voices together in the same hand.
+Tập riêng đường bass bằng ngón 5 trước, rồi mới thêm hai nốt phía trên.	Practice the bass line alone with finger 5 first, then add the two notes above.
 Tập riêng động tác: Mi bằng ngón 3, rồi Fa bằng ngón 1, thật chậm, đến khi ngón cái tự tìm đường.	Practice just the move: E with finger 3, then F with finger 1, very slowly, until your thumb finds its own way.
 Tập riêng:	Practice:
+Tập tay trái một mình cho thật đều trước, rồi mới thêm giai điệu.	Practice the left hand alone until it's really even, then add the melody.
 Tập tay trái một mình cho vững, rồi mới ghép hai tay ở tốc độ chậm.	Get the left hand solid on its own first, then put both hands together at a slow speed.
+Tập tay trái một mình và hát theo, để biết giai điệu muốn đi về đâu.	Practice the left hand alone and sing along, so you know where the melody wants to go.
 Tập tay trái một mình đến khi các móc đơn đều như tiếng đồng hồ, rồi mới ghép tay phải.	Practice the left hand alone until the eighth notes are as even as a ticking clock, then add the right hand.
 Tập theo máy đếm nhịp {0} BPM	Practice with the metronome at {0} BPM
 Tập theo đoạn chưa tính sao. Chơi cả bài để nhận sao.	Practising a section doesn't earn stars. Play the whole piece to earn stars.
 Tập từng tay cho vững, rồi ghép từng ô nhịp một ở tốc độ chậm.	Get each hand solid, then put them together one bar at a time at a slow speed.
+Tập từng tay thật kỹ, rồi vừa chơi bè này vừa hát khẽ bè kia.	Practice each hand thoroughly, then play one voice while softly singing the other.
 Tập từng tay trước (chọn Tay phải hoặc Tay trái), rồi mới ghép hai tay ở tốc độ chậm.	Practice each hand first (choose Right hand or Left hand), then put both hands together at a slow speed.
 Tắt	Off
 Tắt máy đếm nhịp	Turn off metronome
 Tốc độ theo ô BPM trên thanh công cụ.	Speed follows the BPM box in the toolbar.
 Tốc độ {0}	Speed {0}
 Tốc độ đều nhất: {0} BPM	Most even tempo: {0} BPM
+Tốc độ: {0} BPM	Tempo: {0} BPM
 Tối	Dark
 Tốt	Good
+Tốt nghiệp trung cấp	Intermediate Graduation
+Từ bài này, phía trên bản nhạc có thêm những chữ cái như C, F, G. Đó là ký hiệu hợp âm: chúng cho tay trái biết nên chơi hợp âm nào.	From this lesson on, letters like C, F and G appear above the music. These are chord symbols: they tell the left hand which chord to play.
 Từ bước {0}	From step {0}
 Từ lúc nhấn phím đến lúc màn hình vẽ: thường {0} ms, chậm nhất {1} ms ({2} lần gần nhất).	From key press to the screen drawing it: usually {0} ms, slowest {1} ms (last {2} presses).
 Từ một phím đến phím kề bên, trắng hay đen, là nửa cung. Thang âm nửa cung đi qua cả mười hai phím trong một quãng tám.	From one key to the very next one, white or black, is a semitone. The chromatic scale goes through all twelve keys in an octave.
@@ -1033,20 +1259,28 @@ Từ ô nhịp {0}, nốt dài bị nhấc tay sớm. Giữ phím đủ số ph�
 Từ đầu	From start
 Từng bước một, từ nốt đầu tiên	One step at a time, from the very first note
 Từng cặp ngón	Finger pairs
+Tự dựng bass Alberti từ ký hiệu	Build an Alberti bass from symbols
+Tự tăng tốc	Auto speed-up
 Tự đo	Auto measure
+Tự đặt hợp âm cho giai điệu	Harmonize a melody yourself
+Valse Si trưởng	Waltz in B Major
 Valse nhỏ	Little Waltz
 Valse tốt nghiệp	Graduation Waltz
 Vang	Reverb
 Vibraphone	Vibraphone
 Violin	Violin
 Vài hợp âm đủ đệm cả trăm bài hát	A few chords can accompany a hundred songs
+Vài quy tắc nhỏ: bài thường bắt đầu và kết thúc bằng C; ô áp chót hay dùng G hoặc G7; nốt Fa và La thường gọi F, nốt Si và Rê thường gọi G.	A few simple rules: a piece usually starts and ends on C; the second-to-last bar often uses G or G7; the notes F and A usually call for F, and B and D usually call for G.
+Vì gần hết là phím đen, các ngón dài 2, 3, 4 nằm trên phím đen, ngón cái trên phím trắng Si và Mi. Bàn tay thấy rất thoải mái.	Since most of the keys are black, the long fingers 2, 3 and 4 sit on black keys and the thumb on the white keys B and E. The hand feels very comfortable.
 Vòng	Round
 Vòng bậc 5	Circle of fifths
 Vòng hợp âm	Chord progressions
+Vòng xoay ngựa gỗ	The Merry-Go-Round
 Vòng {0} · ô {1}–{2} · {3}	Round {0} · bars {1}–{2} · {3}
 Vòng {0}/{1}, {2} BPM	Round {0}/{1}, {2} BPM
 Vòng {0}: đúng {1}	Round {0}: {1} correct
 Vó ngựa	Galloping Hooves
+Với C: Đô, Sol, Mi, Sol. Với F ở thế đảo: Đô, La, Fa, La. Với G7: Si, Sol, Fa, Sol. Tay gần như không phải rời chỗ.	For C: C, G, E, G. For F in inversion: C, A, F, A. For G7: B, G, F, G. Your hand hardly has to move.
 Với tới quãng sáu	Reaching a sixth
 Với “Frère Jacques”, tay trái vào sau hai ô nhịp, như khi cả lớp hát đuổi.	In “Frère Jacques”, the left hand comes in two bars later, like when a whole class sings a round.
 Vừa	Medium
@@ -1108,7 +1342,10 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 Âm giai Đô trưởng, hai tay	C major scale, both hands
 Âm lượng	Volume
 Âm thanh (.m4a)	Audio (.m4a)
+Ít	Few
 Ô cuối thường ngắn đi đúng bằng ô lấy đà, để hai ô ghép lại thành một ô đủ phách.	The last bar is usually short by exactly the length of the pickup, so the two together make one full bar.
+Ô câm ngẫu nhiên	Random silent bars
+Ô câm: tự giữ nhịp	Silent bars: keep the beat yourself
 Ô nhịp hay sai: {0}	Trouble bars: {0}
 Ô nhịp {0}	Bar {0}
 Ô nhịp {0} bị chậm hơn nhịp. Nhìn trước nốt tiếp theo.	Bar {0} is dragging behind the beat. Look ahead to the next note.
@@ -1116,12 +1353,15 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 Ô nhịp {0} bị sót {1} nốt. Tập riêng ô này thật chậm.	Bar {0} has {1} missed notes. Practice this bar on its own, very slowly.
 Ô nhịp {0} hay sai ({1} lỗi gần đây). Tập riêng ô này thật chậm.	Bar {0} often goes wrong ({1} recent mistakes). Practice this bar on its own, very slowly.
 Ô nhịp {0} hay sai. Tập riêng ô này vài lượt.	Bar {0} often goes wrong. Practice this bar on its own a few times.
+Ô {0}	Bar {0}
 Ô {0} có dấu nhỏ dần nhưng tiếng chưa nhỏ dần đi.	Bar {0} has a diminuendo, but the sound isn't getting softer yet.
 Ô {0} có dấu to dần nhưng tiếng chưa to dần lên.	Bar {0} has a crescendo, but the sound isn't getting louder yet.
 Ô {0}–{1} có dấu nhỏ dần nhưng tiếng chưa nhỏ dần đi.	Bars {0}–{1} have a diminuendo, but the sound isn't getting softer yet.
 Ô {0}–{1} có dấu to dần nhưng tiếng chưa to dần lên.	Bars {0}–{1} have a crescendo, but the sound isn't getting louder yet.
 Ôn bài cũ	Review an old piece
+Ôn lại cả đợt bài 61–80	Review of lessons 61–80
 Ôn lại hôm nay	Today's review
+Ùm-pa và ùm-pa-pa	Oom-pah and oom-pah-pah
 Ý tưởng	Idea
 Đang chơi bằng {0}. Nhấn vài phím trên đàn để nghe thử.	Playing with {0}. Press a few keys on your keyboard to try it.
 Đang có 1 sao. Thử Theo nhịp để có thêm sao.	You have 1 star. Try In time to earn more stars.
@@ -1141,10 +1381,12 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 Đi xuống thì ngược lại: chơi Đô, Si, La, Sol, Fa bằng 5, 4, 3, 2, 1, rồi ngón 3 vắt qua ngón cái xuống Mi. Ngón tay: 5 4 3 2 1 3 2 1.	Coming down is the reverse: play C, B, A, G, F with 5, 4, 3, 2, 1, then finger 3 crosses over the thumb down to E. Fingering: 5 4 3 2 1 3 2 1.
 Điểm	Score
 Điểm tính theo tốc độ và độ đều, mỗi lỗi trừ 20.	Score is based on speed and steadiness, minus 20 for each mistake.
+Điệu bourrée	The bourrée
 Điệu minuet nhỏ	Little Minuet
 Đom đóm	Fireflies
 Đom đóm đậu lên một phím bất kỳ. Nhấn đúng phím đó thật nhanh trước khi nó bay mất.	A firefly lands on a random key. Press that key quickly before it flies away.
 Đom đóm đậu đâu, nhấn ngay phím đó	Wherever the firefly lands, press that key
+Đoàn xiếc vui	The Merry Circus
 Đoán hợp âm	Guess the chord
 Đoán nốt	Guess the note
 Đoán quãng	Guess the interval
@@ -1168,11 +1410,14 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 Đã xong	Done
 Đã đặt mức bù {0} ms.	Offset set to {0} ms.
 Đêm hội làng	Village Festival Night
+Đêm trăng	Moonlit Night
 Đóng	Close
 Đô	Do
 Đô Rê Mi	Do Re Mi
 Đô giữa là phím trắng ngay bên trái nhóm hai phím đen ở giữa đàn. Trên khuông khóa Sol, nó nằm trên một dòng kẻ phụ ngay dưới khuông.	Middle C is the white key just left of the group of two black keys in the middle of the keyboard. On the treble clef staff, it sits on a ledger line just below the staff.
 Đô thăng nằm ngay dưới Rê, như bậc thang cuối cùng dẫn về nhà. Trong bài “Bình minh”, tay trái chơi Đô thăng ở ô thứ tư.	C sharp sits right below D, like the last step leading home. In “Sunrise”, the left hand plays C sharp in the fourth bar.
+Đô thăng thứ	C-sharp minor
+Đô thăng thứ có bốn dấu thăng giống Mi trưởng: Fa, Đô, Sol và Rê. Nốt chủ là phím đen Đô thăng.	C-sharp minor has the same four sharps as E major: F, C, G and D. The tonic is the black key C sharp.
 Đô thứ gồm những nốt nào?	Which notes make up C minor?
 Đô trưởng	C major
 Đô trưởng thế gốc, đảo 1, đảo 2 rồi lên quãng tám	C major root position, 1st inversion, 2nd inversion, then up an octave
@@ -1181,6 +1426,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 Đô và Rê	C and D
 Đô, Rê, Mi	C, D, E
 Đô, Rê, Mi, Fa, Sol với cả năm ngón	C, D, E, F, G with all five fingers
+Đôi khi giai điệu nằm ở tay trái, như tiếng đàn cello. Lúc ấy tay phải chỉ đệm những hợp âm nhẹ.	Sometimes the melody is in the left hand, like a cello. Then the right hand just accompanies with soft chords.
 Đôi khi một tay chơi cùng lúc hai giọng. Trên khuông, giọng trên có đuôi nốt quay lên, giọng dưới có đuôi nốt quay xuống.	Sometimes one hand plays two voices at once. On the staff, the upper voice has stems pointing up and the lower voice has stems pointing down.
 Đôi khi một tay phải vắt qua tay kia để chơi nốt ở xa. Trong bài này, tay phải giữ yên hợp âm, còn tay trái nhấc lên và vắt qua phía trên tay phải.	Sometimes one hand crosses over the other to play a faraway note. In this piece, the right hand holds its chord still while the left hand lifts and crosses over above the right hand.
 Đô♯	Do♯
@@ -1194,6 +1440,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 Đúng {0} nốt, đúng nhịp {1}, {2} phím thừa.	{0} right notes, {1} in time, {2} extra keys.
 Đưa bàn tay vào sâu trong phím đàn một chút, để các ngón dễ chạm phím đen.	Move your hand a little further in on the keys, so your fingers can easily reach the black keys.
 Đưa bóng vào vùng xanh bằng lực nhấn.	Move the ball into the green zone with your touch.
+Đường về nhà	The Way Home
 Đạt 1.500 điểm Nốt rơi	Score 1,500 in Falling Notes
 Đảo 1 của C có nốt thấp nhất là gì?	What is the lowest note of C in 1st inversion?
 Đảo hợp âm	Chord inversions
@@ -1203,6 +1450,7 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 Đảo {0}	Inv. {0}
 Đặt ngón 1 tay phải lên Đô giữa, các ngón còn lại nằm nhẹ trên Rê, Mi, Fa, Sol.	Put right-hand finger 1 on middle C and rest the other fingers lightly on D, E, F and G.
 Đếm chậm: “một-i-và-a, hai-i-và-a”. Mỗi tiếng đếm là một móc kép.	Count slowly: “one-e-and-a, two-e-and-a”. Each syllable is one sixteenth note.
+Đếm dấu lặng như đếm nốt. Dấu lặng móc đơn chỉ dài nửa phách, nhưng nếu thiếu nó, câu nhạc mất sức bật.	Count rests the way you count notes. An eighth rest is only half a beat, but without it the phrase loses its bounce.
 Đếm nhịp 3/4	Count-in 3/4
 Đếm nhịp 4/4	Count-in 4/4
 Đếm phách	Counting beats
@@ -1210,14 +1458,18 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 Đếm trước một ô nhịp trọn vẹn, rồi vào đúng phách của nốt lấy đà.	Count one full bar first, then come in right on the beat of the pickup note.
 Đếm vào… bắt đầu sau một ô nhịp	Count-in… starting after one bar
 Đếm “MỘT hai ba, MỘT hai ba” và hơi nhấn ở phách một.	Count “ONE two three, ONE two three” and lean a little on beat one.
+Đếm “bốn-và” trước khi vào bài: hai nốt lấy đà thật nhẹ, phách một rõ hơn.	Count “four-and” before you start: two very light pickup notes, then a clearer beat one.
+Đếm “một – hai – và, ba – bốn”. Nhấn pedal ở đầu mỗi ô và đổi pedal khi đổi hợp âm, để ba nốt vang chung.	Count “one – two – and, three – four”. Press the pedal at the start of each bar and change it when the chord changes, so the three notes ring together.
 Đếm “một-hai-ba” thật nhanh cho mỗi phách. Ba nốt phải dài bằng nhau, không nốt nào được dài hơn hay ngắn hơn.	Count “one-two-three” quickly for each beat. The three notes must be equally long, none longer or shorter than the others.
 Đếm: một và hai và ba và bốn và. Móc đơn rơi vào cả chữ số lẫn chữ “và”.	Count: one and two and three and four and. Eighth notes land on both the numbers and the “and”s.
 Đếm: một-hai-ba, bốn-năm-sáu, hơi nhấn ở “một” và “bốn”. Mỗi nhóm ba là một phách lớn, dài bằng một nốt đen chấm. Vì thế ô 6/8 nghe như hai nhịp đung đưa.	Count: one-two-three, four-five-six, leaning a little on “one” and “four”. Each group of three is one big beat, as long as a dotted quarter note. That's why a 6/8 bar feels like two swaying beats.
 Đếm: một-hai-ba, hai-hai-ba, ba-hai-ba, bốn-hai-ba. Phách một nhấn rõ nhất, phách ba nhấn vừa. Nốt trắng chấm dài nửa ô, bằng hai phách lớn.	Count: one-two-three, two-two-three, three-two-three, four-two-three. Beat one is the strongest, beat three a little less. A dotted half note lasts half a bar, two big beats.
 Đến giờ, thường chỉ một tay chuyển động còn tay kia giữ nốt dài. Bây giờ cả hai tay cùng đi, mỗi tay một đường riêng.	Until now, usually one hand moved while the other held long notes. Now both hands move at the same time, each on its own path.
 Đến lượt bạn	Your turn
+Đến {0} BPM thì dừng tăng	Stop speeding up at {0} BPM
 Đều và đúng nhịp. Thử tăng tốc độ nhé!	Steady and in time. Try a faster tempo!
 Để vào đúng lúc, hãy đếm những phách còn thiếu. Bài “When the Saints Go Marching In” lấy đà ba phách: đếm “một” trong đầu, rồi chơi ở “hai, ba, bốn”.	To come in at the right time, count the missing beats. “When the Saints Go Marching In” has a three-beat pickup: count “one” in your head, then play on “two, three, four”.
+Đệm hợp âm rải	Broken-chord accompaniment
 Đọc cả hai khuông cùng lúc: khuông trên cho tay phải, khuông dưới cho tay trái.	Read both staves at once: the top staff is for the right hand, the bottom staff for the left hand.
 Đọc khuông nhạc	Read the Staff
 Đọc nhạc nhanh	Sight-reading
@@ -1225,10 +1477,14 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 Đọc nốt trên lá sen để ếch nhảy qua	Read the notes on the lily pads to help the frog hop across
 Đọc to các dấu thăng theo thứ tự: Fa, Đô, Sol. Thứ tự này không bao giờ thay đổi.	Say the sharps out loud in order: F, C, G. This order never changes.
 Đọc đúng 20 nốt trên khuông nhạc	Read 20 notes on the staff correctly
+Đối âm hai bè	Two-part counterpoint
+Đối âm là khi hai tay cùng hát hai giai điệu riêng. Không tay nào chỉ đệm: mỗi bè đều quan trọng như nhau.	Counterpoint is when both hands sing their own melodies. Neither hand just accompanies: each voice matters equally.
 Đồng ca	Singing Together
 Đồng cỏ	The Meadow
 Đồng hồ tích tắc	Tick-Tock Clock
 Đổi ngón trên một phím	Changing fingers on one key
+Đổi pedal ngay sau khi chơi nốt bass mới, như ở bài 70.	Change the pedal right after playing the new bass note, as in lesson 70.
+Đổi pedal ngay sau khi đổi hợp âm	Change the pedal right after the chord changes
 Đổi pedal theo kiểu “pedal sau”: tay nhấn hợp âm mới trước, rồi ngay sau đó chân nhả lên và đạp xuống lại. Hợp âm cũ tắt đi, còn hợp âm mới được giữ lại mà không bị đứt tiếng.	Change the pedal “late”, after the chord (legato pedaling): your hands press the new chord first, then right after that your foot lets the pedal up and presses it down again. The old chord fades away, and the new chord is held without any break in the sound.
 Đổi thế tay	Changing hand position
 Độ cao	Height
@@ -1243,6 +1499,9 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 đến ô nhịp {0}	to bar {0}
 Ẩn mèo trên đàn	Hide the cat on the piano
 Ếch qua sông	Frog Crossing
+Ở bài 34, bạn đã giữ pedal cho cả ô. Giờ ta học cách đổi pedal để tiếng đàn liền mà không bị nhòe.	In lesson 34 you held the pedal for a whole bar. Now we learn to change the pedal so the sound stays connected without blurring.
+Ở bài 55, tay trái vắt qua tay phải để chơi một nốt. Giờ tay trái vừa giữ bè trầm, vừa bay lên hát giai điệu ở trên cao.	In lesson 55, the left hand crossed over the right to play one note. Now the left hand both holds the bass and flies up to sing the melody up high.
+Ở bài 56, bạn đã giữ hai bè trong một tay. Giờ tay phải hát giai điệu bằng ngón 4 và 5, đồng thời chơi một bè trong chuyển động bằng ngón 1 và 2.	In lesson 56 you held two voices in one hand. Now the right hand sings the melody with fingers 4 and 5, while playing a moving inner voice with fingers 1 and 2.
 Ở tay trái, nốt đi lên thì số ngón đi xuống: 5, 4, 3, 2, 1.	In the left hand, as the notes go up the finger numbers go down: 5, 4, 3, 2, 1.
 Ở ô thứ ba, ngón 2 vắt qua ngón cái xuống Si rồi trở về Đô. Ở ô thứ bảy, bàn tay dời xuống thế Sol thấp, hãy nhìn số ngón để chuẩn bị. Bản gốc viết cao hơn một quãng tám; ở đây được hạ xuống cho dễ đọc và rút gọn còn mười ô.	In the third bar, finger 2 crosses over the thumb down to B and then returns to C. In the seventh bar, the hand moves down to low G position; look at the finger numbers to get ready. The original is written an octave higher; here it is moved down to make it easier to read and shortened to ten bars.
 Ở đây “Für Elise” được soạn đơn giản, viết ở nhịp 3/4 bằng móc đơn cho dễ đọc.	Here “Für Elise” is simplified and written in 3/4 with eighth notes so it's easier to read.
@@ -1250,31 +1509,75 @@ vi – IV – I – V (trữ tình)	vi – IV – I – V (emotional)
 “Alouette” là bài hát vui của người Canada nói tiếng Pháp. Ở ô thứ ba, ngón cái tay phải với xuống Sol thấp rồi trở về Đô.	“Alouette” is a cheerful song from French-speaking Canada. In bar three, the right-hand thumb reaches down to low G and then comes back to C.
 “Amazing Grace” xuống tới Sol dưới Đô giữa rồi lên tới Sol phía trên, nên tay phải đổi thế vài lần.	“Amazing Grace” goes down to the G below middle C and up to the G above it, so the right hand changes position a few times.
 “Auld Lang Syne” là bài dân ca Scotland được hát vào đêm giao thừa. Nốt dựa ở đây bắt chước tiếng kèn túi của người Scotland.	“Auld Lang Syne” is a Scottish folk song sung on New Year's Eve. The grace notes here imitate the sound of Scottish bagpipes.
+“Ba người bạn” giữ mỗi hợp âm trọn một ô. “Good King Wenceslas” là bài hát mừng Giáng sinh, giai điệu lấy từ tập ca khúc Piae Cantiones in năm 1582; hợp âm Sol chen vào giữa ô 2 và ô 6.	“Three Friends” holds each chord for a whole bar. “Good King Wenceslas” is a Christmas carol whose tune comes from the song collection Piae Cantiones, printed in 1582; a G chord slips in halfway through bars 2 and 6.
+“Bourrée nhỏ” ở Sol trưởng. Tay trái đi từng nốt đen đều đặn như bước chân.	“Little Bourrée” is in G major. The left hand walks in steady quarter notes, like footsteps.
+“Buổi hòa nhạc nhỏ” ở Sol trưởng, theo lối các sonatina cổ điển, với G, C và D7.	“A Little Concert” is in G major, in the style of the classical sonatinas, with G, C and D7.
+“Buổi sáng trên đồi”: giai điệu nốt trắng ở trên, bè trong là những nốt đen chuyển động bên dưới.	“Morning on the Hill”: a half-note melody on top, with an inner voice of quarter notes moving underneath.
 “Bài ca không lời” được viết theo phong cách lãng mạn: tay trái rải hợp âm, pedal đổi ở mỗi ô nhịp.	“Song Without Words” is written in the Romantic style: the left hand plays broken chords, and the pedal changes every bar.
+“Bên cửa sổ” ở Đô trưởng đi qua C, F, G7, Am và Dm. Ở Am, ngón 5 vẫn giữ Đô.	“By the Window” in C major goes through C, F, G7, Am and Dm. On Am, finger 5 still keeps C.
 “Bóng chiều trên sông” là điệu nhịp ba chậm và buồn. Ở ô thứ bảy, ngón cái lướt xuống Fa thăng. Hãy để tay trái thật nhẹ.	“Evening Shadows on the River” is a slow, sad piece in triple time. In bar seven, the thumb slips down to F sharp. Keep the left hand very light.
 “Bóng ma tinh nghịch” dùng những bước nửa cung để rón rén leo lên rồi trượt xuống, trên nền La thứ.	“The Mischievous Ghost” uses semitone steps to creep up and slide back down, over an A minor background.
+“Bướm vàng” ở Sol trưởng có những cặp nốt luyến: nốt đầu đặt xuống, nốt sau nhấc lên nhẹ như cánh bướm.	“Yellow Butterfly” in G major has slurred pairs of notes: set the first note down, and lift off the second lightly like a butterfly's wing.
+“Bầu trời xanh” ở thế tay Si: tay phải từ Si đến Fa thăng, tay trái giữ quãng năm.	“Blue Sky” is in B position: right hand from B to F sharp, left hand holding a fifth.
+“Chim sáo” ở Sol trưởng nhảy nhót với những nốt ngắt ở cả hai tay.	“The Starling” in G major hops about with staccato notes in both hands.
+“Chiều làng quê” ở Fa trưởng: tay phải hát giai điệu dài, tay trái gõ tám hợp âm nhỏ mỗi ô.	“Evening in the Village” is in F major: the right hand sings a long melody, while the left hand taps eight small chords in each bar.
+“Chiều xuống” có đường bass đi xuống từ Đô đến Rê, mỗi nửa ô một bậc. Nghe kỹ nốt thấp nhất của tay trái.	“Evening Falls” has a bass line that walks down from C to D, one step every half bar. Listen closely to the left hand's lowest note.
+“Con quay” có nốt ngắt ở tay phải và kiểu “trầm, hợp âm, hợp âm” ở tay trái, quay tít không ngừng.	“The Spinning Top” has staccato notes in the right hand and a “bass, chord, chord” pattern in the left, spinning without stopping.
+“Cánh đồng lúa” ở Sol trưởng, nhịp 3/4: G, C, D7 và Em đều nằm gọn quanh nốt Sol thấp. D7 là hợp âm bảy của Sol trưởng, giống G7 của Đô trưởng.	“Rice Fields” is in G major, in 3/4: G, C, D7 and Em all sit neatly around the low G. D7 is the seventh chord of G major, like G7 in C major.
+“Deck the Halls” là bài hát mừng xứ Wales. Ở ô 2, hợp âm đổi từ F sang C giữa ô; câu thứ ba thoáng sang Sol trưởng nhờ D7. Tay trái chơi bass và hợp âm như bài 86; bạn cũng có thể thử khối, rải hay Alberti.	“Deck the Halls” is a Welsh carol. In bar 2 the chord changes from F to C halfway through; the third phrase briefly visits G major thanks to D7. The left hand plays bass and chord as in lesson 86; you can also try block chords, broken chords or Alberti.
+“Dies irae” là bài thánh ca Gregorian từ thế kỷ 13, sau được Berlioz, Liszt và Rachmaninoff dùng lại. Câu hát vang ba lần: ở tay phải, ở tay trái, rồi hai tay cùng chơi.	“Dies irae” is a Gregorian chant from the 13th century, later reused by Berlioz, Liszt and Rachmaninoff. The tune sounds three times: in the right hand, in the left hand, then with both hands together.
 “Drunken Sailor” là bài hát của thủy thủ Anh khi cùng nhau kéo dây buồm. Bài dân ca này cổ hơn giọng thứ thường gặp: ở ô thứ sáu có một Si bình, nghe mạnh mẽ và hơi lạ tai.	“Drunken Sailor” is a song English sailors sang while hauling on the sail ropes together. This folk song is older than the usual minor key: in bar six there's a B natural, which sounds strong and a little unusual.
 “Dòng sông chiều” ở Sol trưởng: tay trái đi theo từng phách lớn, tay phải đung đưa với nhịp dài-ngắn quen thuộc.	“The Evening River” is in G major: the left hand follows each big beat while the right hand sways in the familiar long-short rhythm.
+“Gió đồng” dùng kiểu 1–3–5–3 với móc đơn đều. Ở ô 7, hợp âm đổi giữa ô: Dm rồi G7.	“Country Breeze” uses the 1–3–5–3 pattern in even eighth notes. In bar 7 the chord changes halfway through: Dm, then G7.
 “Go Tell Aunt Rhody” là bài dân ca Mỹ nằm gọn trong thế Rê của tay phải, không cần đổi thế lần nào. Tay trái chỉ giữ Rê và La.	“Go Tell Aunt Rhody” is an American folk song that fits entirely in the right hand's D position, with no position changes at all. The left hand just holds D and A.
 “God Rest Ye Merry, Gentlemen” là bài hát mừng Giáng sinh rất cổ của Anh. Ở đây câu nhạc được chơi hai lần, lần sau kết về Mi.	“God Rest Ye Merry, Gentlemen” is a very old English Christmas carol. Here the phrase is played twice, ending on E the second time.
 “Greensleeves” là bài dân ca Anh rất cổ, nhịp 3/4, bắt đầu bằng một nốt lấy đà. Tay phải đổi thế vài lần, hãy theo số ngón.	“Greensleeves” is a very old English folk song in 3/4 that starts with a pickup note. The right hand changes position a few times, so follow the finger numbers.
+“Hai bàn tay nhảy múa” ở Sol trưởng: tay phải chơi hai phách đầu, tay trái chơi nốt trầm rồi vắt qua chơi phách ba ở trên cao.	“Dancing Hands” in G major: the right hand plays the first two beats, and the left hand plays a bass note, then crosses over to play beat three up high.
+“Hiệu kèn buổi sáng” giống tiếng kèn gọi mọi người thức dậy. Tay trái gõ hợp âm ngắn rồi nghỉ.	“Morning Bugle” sounds like a bugle call waking everyone up. The left hand taps short chords, then rests.
+“Hoàng hôn” ở thế tay La giáng: tay phải từ La giáng đến Mi giáng, tay trái giữ quãng năm.	“Sunset” is in A-flat position: right hand from A flat to E flat, left hand holding a fifth.
 “Hänschen klein” là bài đồng dao Đức về cậu bé Hans đi chu du rồi trở về với mẹ.	“Hänschen klein” is a German children's song about little Hans, who goes off to see the world and then comes home to his mother.
 “Hồ trên núi” là một điệu valse êm. Tay trái rải ba nốt của hợp âm trong mỗi ô.	“The Mountain Lake” is a gentle waltz. In each bar, the left hand spreads out the three notes of the chord.
+“Jesu, Joy of Man's Desiring” là khúc hợp xướng trong cantata BWV 147 của Bach. Dòng móc đơn chảy đều không ngừng, ba nốt một nhóm. Hai ô đầu theo bản gốc; hai ô sau được viết gọn lại để kết.	“Jesu, Joy of Man's Desiring” is the chorale from Bach's cantata BWV 147. A stream of eighth notes flows on without stopping, three notes to a group. The first two bars follow the original; the next two are simplified to make an ending.
 “Joy to the World” mở đầu bằng đúng một gam đi xuống từ Đô cao.	“Joy to the World” opens with a complete descending scale from high C.
+“Khúc ca chiều” ở Sol trưởng đảo lại: bè trong giữ nốt dài, giai điệu đi từng nốt đen.	“Evening Song” in G major turns things around: the inner voice holds long notes, while the melody moves in quarter notes.
+“Khúc dạo đầu tốt nghiệp” ở Đô thứ: tay trái rải hợp âm rộng với pedal, tay phải hát cantabile, lớn dần rồi nhỏ lại.	“Graduation Prelude” in C minor: the left hand spreads wide broken chords with pedal, and the right hand sings cantabile, growing louder and then softer again.
+“Khúc hát dịu dàng” ở Rê trưởng: tay trái rải hợp âm đều, tay phải hát với những vòng luyến dài.	“Gentle Song” in D major: the left hand plays even broken chords, and the right hand sings in long slurs.
+“Khúc nocturne” ở Fa trưởng: tay trái rải hợp âm rộng, chỉ nối liền được nhờ pedal. Đổi pedal ở đầu mỗi ô.	“Nocturne” in F major: the left hand plays wide broken chords that only connect thanks to the pedal. Change the pedal at the start of each bar.
 “Korobeiniki” là bài hát về những người bán hàng rong ở Nga. Dấu láy làm giai điệu thêm lấp lánh như một điệu múa dân gian.	“Korobeiniki” is a song about peddlers in Russia. The mordents make the melody sparkle like a folk dance.
 “Largo” là giai điệu chậm trong Bản giao hưởng Từ Thế giới Mới của Dvořák.	“Largo” is the slow melody from Dvořák's Symphony From the New World.
+“Luyện ngón tay phải” chạy lên xuống từ Đô đến Sol. Bốn móc kép phải đều như hạt chuỗi. Bốn ô sau nhắc lại nhỏ hơn, như tiếng vọng.	“Right-Hand Study” runs up and down from C to G. The four sixteenths must be as even as beads on a string. The next four bars repeat more softly, like an echo.
+“Lá thu” chơi trong thế tay Đô thăng: tay phải từ Đô thăng đến Sol thăng.	“Autumn Leaf” is played in C-sharp position: right hand from C sharp to G sharp.
+“Lên dốc” ở Fa trưởng, nhịp 3/4, làm ngược lại: bass đi lên từng bậc từ Fa đến Mi, qua C/G, F/A và C/E. Bb đọc là Si giáng trưởng.	“Uphill”, in F major and 3/4, does the opposite: the bass climbs step by step from F to E, through C/G, F/A and C/E. Bb means B-flat major.
+“Mây trắng” ở Sol trưởng, dùng kiểu 1–5–8–5, nghe như tiếng đàn ghi-ta đệm hát.	“White Clouds” is in G major and uses the 1–5–8–5 pattern, sounding like a guitar accompanying a song.
+“Mưa đêm” buồn và chậm. Hãy nghe nốt Mi bình ở ô bảy dẫn giai điệu về Fa.	“Night Rain” is sad and slow. Listen to the E natural in bar seven leading the melody to F.
+“Ngôi sao trên cao”: tay phải rải hợp âm đều ở giữa, tay trái chơi nốt trầm rồi vắt lên gõ một nốt sáng.	“Star Up High”: the right hand plays even broken chords in the middle, and the left hand plays a bass note, then crosses over to tap a bright note.
+“Người lái đò” ở La thứ, nhịp 6/8: tay trái chèo đều theo giai điệu, tay phải đáp lại sau mỗi phách lớn.	“The Ferryman” is in A minor, 6/8 time: the left hand rows steadily along with the melody, and the right hand answers after each big beat.
+“Ngọn đèn khuya” ở Fa trưởng, với Dm, Bb và C7. C7 là hợp âm bảy của Fa trưởng; tay trái chơi Đô, Sol, rồi Si giáng.	“Late-Night Lamp” is in F major, with Dm, Bb and C7. C7 is the seventh chord of F major; the left hand plays C, G, then B flat.
 “Nắng sớm” nằm gọn trong thế La. Để ngón 3 nằm sẵn trên phím đen Đô thăng.	“Morning Sun” fits entirely in A position. Keep finger 3 ready on the black key C sharp.
+“Oh My Darling, Clementine” là dân ca Mỹ thế kỷ 19, nhịp 3/4, chỉ cần C và G7. Mỗi câu bắt đầu bằng hai nốt lấy đà: một móc đơn chấm và một móc kép.	“Oh My Darling, Clementine” is a 19th-century American folk song in 3/4 that needs only C and G7. Each phrase starts with two pickup notes: a dotted eighth and a sixteenth.
 “Old Hundredth” là bài thánh ca do Louis Bourgeois soạn ở Genève năm 1551. Mỗi câu bắt đầu và kết thúc bằng một nốt dài; hãy thở ở cuối mỗi câu như người hát.	“Old Hundredth” is a hymn tune composed by Louis Bourgeois in Geneva in 1551. Each phrase begins and ends with a long note; breathe at the end of each phrase, like a singer.
+“Phố cũ” đi qua đủ sáu hợp âm: C, Am, Dm, G, Em, rồi về C. Tay trái giữ cùng một hình 5–3–1, chỉ trượt sang phím khác.	“Old Street” goes through all six chords: C, Am, Dm, G, Em, then back to C. The left hand keeps the same 5–3–1 shape and just slides to other keys.
 “Rondo nhỏ” có ba phần: câu A, câu B ở Mi thứ, rồi câu A trở lại. Hình thức A-B-A này gặp rất nhiều trong nhạc cổ điển.	“Little Rondo” has three parts: phrase A, phrase B in E minor, then phrase A again. This A-B-A form is very common in classical music.
 “Row, Row, Row Your Boat” là bài hát về chiếc thuyền nhỏ trôi trên dòng sông. Ở ô thứ năm, tay phải dời lên một chút để với tới Đô cao.	“Row, Row, Row Your Boat” is a song about a little boat drifting down a stream. In the fifth bar, the right hand shifts up a little to reach high C.
+“Scarborough Fair” là bài dân ca Anh rất cổ. Giai điệu dùng điệu thức Dorian, nên có nốt La thăng không nằm trong dấu hóa. Tay trái chỉ giữ quãng năm, như tiếng kèn túi.	“Scarborough Fair” is a very old English folk song. The melody uses the Dorian mode, so it has an A sharp that isn't in the key signature. The left hand just holds a fifth, like a bagpipe.
+“Sonatina Sol trưởng” viết theo kiểu các sonatina cổ điển: giai điệu rõ ràng, tay trái là dòng móc đơn đều như bánh xe.	“Sonatina in G” is written in the style of classical sonatinas: a clear melody, with the left hand a stream of eighth notes as even as a turning wheel.
 “Sonatina nhỏ” ôn lại bass Alberti: tay trái rải hợp âm thấp, cao, giữa, cao, đều và nhẹ, tay phải hát giai điệu.	“Little Sonatina” reviews the Alberti bass: the left hand plays broken chords low, high, middle, high, evenly and lightly, while the right hand sings the melody.
 “Sonatina tốt nghiệp” ôn lại bass Alberti: tay trái rải hợp âm đều, tay phải hát câu hỏi và câu trả lời.	“Graduation Sonatina” reviews the Alberti bass: the left hand plays even broken chords while the right hand sings a question and an answer.
 “Stille Nacht” (Đêm yên lặng) được Franz Xaver Gruber viết năm 1818 cho một nhà thờ nhỏ ở Áo. Ở đây bài hát được viết ở nhịp 12/8: mỗi ô bằng hai ô 6/8 của bản thường gặp.	“Stille Nacht” (Silent Night) was written by Franz Xaver Gruber in 1818 for a small church in Austria. Here it's written in 12/8 time: each bar equals two 6/8 bars of the usual version.
+“Sóng vỗ bờ” dùng pedal cho mỗi ô, để cả hợp âm vang chung như một con sóng.	“Waves on the Shore” uses the pedal in each bar, so the whole chord rings together like a wave.
+“Tarantella nhỏ” là điệu nhảy nhanh của Ý ở nhịp 6/8, giọng La trưởng. Giữ móc đơn nhẹ và đều, nhấn vào hai phách lớn.	“Little Tarantella” is a fast Italian dance in 6/8, in A major. Keep the eighth notes light and even, and lean on the two big beats.
+“Tay trái chạy ngón” đổi vai: tay trái chạy, tay phải chỉ gõ hợp âm ngắn. Ngón 4 và 5 tay trái thường yếu, hãy nghe kỹ chúng.	“Left-Hand Runs” swaps roles: the left hand runs, and the right hand just taps short chords. Left-hand fingers 4 and 5 are often weak, so listen to them closely.
+“Thác nước” là bài luyện ở Sol trưởng, theo lối Czerny: tay phải rải hợp âm lên đến quãng tám rồi đổ xuống, tay trái giữ nốt trầm.	“The Waterfall” is a study in G major in the style of Czerny: the right hand spreads a broken chord up to the octave and pours back down, while the left hand holds the bass note.
 “Tiếng chuông gió” ở Sol trưởng, nhịp ba. Mỗi ô tay trái chơi hai nốt trầm, rồi vắt qua để gõ một tiếng chuông cao.	“Wind Chime Song” is in G major, in triple time. In each bar, the left hand plays two low notes, then crosses over to ring a high bell.
 “Tiếng tù và” vang lên các nốt của hợp âm Si giáng, như tiếng tù và gọi nhau trên núi.	“The Mountain Horn” sounds the notes of the B-flat chord, like horns calling to each other across the mountains.
+“Valse Si trưởng” là một bài valse nhỏ: tay trái chơi trầm, hợp âm, hợp âm, tay phải lượn trên các phím đen.	“Waltz in B Major” is a little waltz: the left hand plays bass, chord, chord, and the right hand glides over the black keys.
+“Vòng xoay ngựa gỗ” ở Fa trưởng: tay trái chơi một nốt cho mỗi phách lớn, tay phải xoay tròn với những nhóm ba móc đơn.	“The Merry-Go-Round” is in F major: the left hand plays one note for each big beat, and the right hand whirls in groups of three eighth notes.
+“We Wish You a Merry Christmas” là bài hát mừng của Anh, nhịp 3/4. Ở ô 3, 5 và 6, Dm, Em và Am nối nhau, để giai điệu đi xuống như một chuỗi bậc thang.	“We Wish You a Merry Christmas” is an English carol in 3/4. In bars 3, 5 and 6, Dm, Em and Am follow one another, so the melody steps down like a staircase.
 “Westminster Quarters” là tiếng chuông đồng hồ của tháp Big Ben ở London, do William Crotch viết năm 1793. Cứ mười lăm phút, chuông lại vang lên một câu.	“Westminster Quarters” is the clock chime of Big Ben's tower in London, written by William Crotch in 1793. Every fifteen minutes, the bells ring out one phrase.
 “Yankee Doodle” là bài hát vui từ thời nước Mỹ mới lập. Ở ô thứ hai, ngón cái với xuống Mi; ở ô thứ bảy, bàn tay lùi xuống để chơi Sol thăng và Mi.	“Yankee Doodle” is a cheerful song from the early days of the United States. In bar two, the thumb reaches down to E; in bar seven, the hand moves back down to play G sharp and E.
+“Đoàn xiếc vui” ở nhịp 2/4, với C, F và G7. Với G7, tay trái chơi Sol ở dưới rồi Fa–Sol ở trên.	“The Merry Circus” is in 2/4, with C, F and G7. For G7, the left hand plays G below, then F–G above.
 “Đêm hội làng” là một điệu nhảy nhịp ba. Tay trái giữ Mi giáng và Si giáng như tiếng trống làng.	“Village Festival Night” is a dance in triple time. The left hand holds E flat and B flat like the village drum.
+“Đường về nhà” chỉ có C và G7. “Aura Lee” là bài hát Mỹ năm 1861 của George R. Poulton; ở ô 2 có thêm hợp âm Dm, rồi G7 đưa giai điệu về nhà.	“The Way Home” has only C and G7. “Aura Lee” is an American song from 1861 by George R. Poulton; bar 2 adds a Dm chord, then G7 brings the melody home.
 “Đồng cỏ” ôn lại nhịp 6/8, với tay trái giữ những quãng năm như tiếng sáo của người chăn cừu.	“The Meadow” reviews 6/8 time, with the left hand holding open fifths like a shepherd's pipe.
 ✓ Đúng	✓ Right
 ✕ Thử lại	✕ Try again

@@ -15,6 +15,12 @@ final class AudioEngine: @unchecked Sendable {
         var pads: [Int: AVAudioPlayer] = [:]
         /// Plays the main sound instead of the sampler while set.
         var plugin: AVAudioUnitMIDIInstrument?
+        /// A second sound played with the main one, such as strings under the piano.
+        var hasLayer = false
+        /// The app's own playing (accompaniment, demos) uses its own sound while set.
+        var hasBacking = false
+        /// Keys from the MIDI keyboard stay silent here, because the piano makes its own sound.
+        var keyboardIsSilent = false
     }
 
     private let live = OSAllocatedUnfairLock(uncheckedState: Live())
@@ -23,6 +29,8 @@ final class AudioEngine: @unchecked Sendable {
     private let sampler = AVAudioUnitSampler()
     private let bass = AVAudioUnitSampler()
     private let drums = AVAudioUnitSampler()
+    private let layerSampler = AVAudioUnitSampler()
+    private let backingSampler = AVAudioUnitSampler()
     private let mixer = AVAudioMixerNode()
     private let echoUnit = AVAudioUnitDelay()
     private let reverbUnit = AVAudioUnitReverb()
@@ -42,8 +50,10 @@ final class AudioEngine: @unchecked Sendable {
     private static let percussionBank: UInt8 = 0x78
 
     init() {
-        for node in [sampler, bass, drums, mixer, echoUnit, reverbUnit] as [AVAudioNode] { engine.attach(node) }
+        for node in [sampler, bass, drums, layerSampler, backingSampler, mixer, echoUnit, reverbUnit] as [AVAudioNode] { engine.attach(node) }
         engine.connect(sampler, to: mixer, format: nil)
+        engine.connect(layerSampler, to: mixer, format: nil)
+        engine.connect(backingSampler, to: mixer, format: nil)
         engine.connect(bass, to: mixer, format: nil)
         engine.connect(mixer, to: echoUnit, format: nil)
         engine.connect(echoUnit, to: reverbUnit, format: nil)
@@ -91,6 +101,29 @@ final class AudioEngine: @unchecked Sendable {
         live.withLockUnchecked { $0.pads = [:] }
     }
 
+    /// Adds a second built-in sound under every note, at `level` of the main one; nil takes it away.
+    func setLayer(program: Int?, level: Double = 0.6) throws {
+        if let program {
+            try layerSampler.loadSoundBankInstrument(at: Self.systemBank, program: UInt8(program), bankMSB: Self.melodicBank, bankLSB: 0)
+            layerSampler.volume = Float(level)
+        }
+        live.withLockUnchecked { $0.hasLayer = program != nil }
+    }
+
+    /// Gives what the app plays (the other hand, demos, backing parts) its own built-in sound; nil uses the main one.
+    func setBacking(program: Int?) throws {
+        if let program {
+            try backingSampler.loadSoundBankInstrument(at: Self.systemBank, program: UInt8(program), bankMSB: Self.melodicBank, bankLSB: 0)
+        }
+        live.withLockUnchecked { $0.hasBacking = program != nil }
+    }
+
+    /// For a digital piano with its own speakers: its keys are heard from the piano, and the app only listens.
+    var keyboardIsSilent: Bool {
+        get { live.withLockUnchecked { $0.keyboardIsSilent } }
+        set { live.withLockUnchecked { $0.keyboardIsSilent = newValue } }
+    }
+
     /// `.sf2`/`.dls` files are instrument banks; any other audio file is pitched across the keys.
     func loadFile(_ url: URL) throws {
         removePlugin()
@@ -126,8 +159,15 @@ final class AudioEngine: @unchecked Sendable {
                 return
             }
             try? start()  // the engine stops when the output device changes
+            if source == .playback, live.hasBacking {
+                backingSampler.startNote(UInt8(note), withVelocity: UInt8(velocity), onChannel: 0)
+                return
+            }
             let target = live.splitNote.map { note < $0 } == true ? bass : live.plugin ?? sampler
             target.startNote(UInt8(note), withVelocity: UInt8(velocity), onChannel: 0)
+            if live.hasLayer, target !== bass {
+                layerSampler.startNote(UInt8(note), withVelocity: UInt8(velocity), onChannel: 0)
+            }
         }
     }
 
@@ -137,6 +177,8 @@ final class AudioEngine: @unchecked Sendable {
             guard live.holders.stop(note, by: source) else { return }
             sampler.stopNote(UInt8(note), onChannel: 0)
             bass.stopNote(UInt8(note), onChannel: 0)
+            layerSampler.stopNote(UInt8(note), onChannel: 0)
+            backingSampler.stopNote(UInt8(note), onChannel: 0)
             live.plugin?.stopNote(UInt8(note), onChannel: 0)
         }
     }
@@ -145,6 +187,7 @@ final class AudioEngine: @unchecked Sendable {
     func setPedal(_ down: Bool) {
         live.withLockUnchecked { live in
             (live.plugin ?? sampler).sendController(64, withValue: down ? 127 : 0, onChannel: 0)
+            layerSampler.sendController(64, withValue: down ? 127 : 0, onChannel: 0)
         }
     }
 
@@ -199,6 +242,8 @@ final class AudioEngine: @unchecked Sendable {
 
     /// Any thread. Sounds a key press from the keyboard straight away.
     func play(_ event: NoteEvent) {
+        if keyboardIsSilent, case .on = event { return }
+        if keyboardIsSilent, case .pedal = event { return }
         switch event {
         case let .on(note, velocity): noteOn(note, velocity: velocity, by: .keyboard)
         case let .off(note): noteOff(note, by: .keyboard)

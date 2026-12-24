@@ -26,6 +26,10 @@ public enum SightReading {
         Position(key: -1, right: ["d4", "e4", "f4", "g4", "a4"], left: ("d3", "a3", 5), lesson: 51),
         Position(key: -2, right: ["g4", "a4", "bb4", "c5", "d5"], left: ("g3", "d3", 1), lesson: 52),
         Position(key: 2, right: ["b3", "c#4", "d4", "e4", "f#4"], left: ("b2", "f#3", 5), lesson: 53),
+        Position(key: -4, right: ["ab4", "bb4", "c5", "db5", "eb5"], left: ("ab2", "eb3", 5), lesson: 71),
+        Position(key: -4, right: ["f4", "g4", "ab4", "bb4", "c5"], left: ("f3", "c3", 1), lesson: 72),
+        Position(key: 5, right: ["b4", "c#5", "d#5", "e5", "f#5"], left: ("b2", "f#3", 5), lesson: 73),
+        Position(key: 4, right: ["c#4", "d#4", "e4", "f#4", "g#4"], left: ("c#3", "g#3", 5), lesson: 74),
     ]
 
     /// A new piece of four bars for someone who has reached `lesson`.
@@ -40,9 +44,11 @@ public enum SightReading {
         if lesson >= 7 { meters.append((3, 4)) }
         if lesson >= 13 { meters.append((2, 4)) }
         if lesson >= 31 { meters.append((6, 8)) }
+        if lesson >= 63 { meters.append((9, 8)) }
+        if lesson >= 64 { meters.append((3, 8)) }
         let meter = meters[random.next(meters.count)]
-        let isCompound = meter == (6, 8)
-        let beats = isCompound ? 3.0 : Double(meter.0)
+        let isCompound = meter.1 == 8
+        let beats = Double(meter.0) * 4 / Double(meter.1)
 
         // Rhythm cells: lengths of notes, `nil` for a rest.
         let third = 1.0 / 3
@@ -55,6 +61,11 @@ public enum SightReading {
             if lesson >= 41 { cells.append([third, third, third]) }
         }
         let names: [Double: String] = [third: "e", 0.25: "s", 0.5: "e", 1: "q", 1.5: "q.", 2: "h", 3: "h.", 4: "w"]
+        /// A note held for the whole bar; 9/8 needs a dotted half tied to a dotted quarter.
+        func whole(_ pitch: String, finger: String) -> String {
+            if let name = names[beats] { return pitch + name + finger }
+            return pitch + "h." + finger + "~ " + pitch + "q."
+        }
 
         var degree = 0
         var upper: [String] = []
@@ -64,7 +75,7 @@ public enum SightReading {
             var tokens: [String] = []
             if bar == bars - 1 {
                 // End on the home note, held for the whole bar.
-                tokens.append(position.right[0] + (names[beats] ?? "h.") + (fingered ? "" : "'1"))
+                tokens.append(whole(position.right[0], finger: fingered ? "" : "'1"))
             } else {
                 var left = beats
                 while left > 0.001 {
@@ -91,10 +102,9 @@ public enum SightReading {
         // From lesson 8 the left hand holds the home note or its fifth under each bar.
         var lower: String?
         if lesson >= 8 {
-            let whole = names[beats] ?? "h."
             lower = (0..<bars).map { bar in
                 let note = bar == bars - 1 || bar == 0 || random.next(2) == 0 ? position.left.tonic : position.left.fifth
-                return note + whole + (bar == 0 ? "'\(position.left.finger)" : "")
+                return whole(note, finger: bar == 0 ? "'\(position.left.finger)" : "")
             }.joined(separator: " | ")
         }
         let id = "\(prefix)\(lesson)-\(seed)"

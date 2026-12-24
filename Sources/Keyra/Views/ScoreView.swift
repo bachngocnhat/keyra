@@ -21,9 +21,11 @@ struct ScoreView: View {
     var section: ClosedRange<Int>?
     /// Space between staff lines, for a smaller staff than `isCompact` gives.
     var lineGap: Double?
+    /// For comping: the written left hand is only a hint, drawn faint so the chord symbols lead.
+    var fadesLower = false
 
     private var gap: Double { lineGap ?? (isCompact ? 8 : 10) }
-    private var beatWidth: Double { lineGap.map { $0 * 5.4 } ?? (isCompact ? 42 : 58) }
+    private var beatWidth: Double { (lineGap.map { $0 * 5.4 } ?? (isCompact ? 42 : 58)) * score.spacing }
     private var barPadding: Double { gap * 1.6 }
     private var header: Double { gap * (9 + Double(abs(score.key)) * 1.1) }
     private var hasTwo: Bool { score.hasUpper && score.hasLower }
@@ -42,7 +44,7 @@ struct ScoreView: View {
 
     /// Tops of the staves and the full height.
     private var layout: (upper: Double?, lower: Double?, height: Double) {
-        let top = gap * 4.5 + chordRoom + fingerRoom
+        let top = gap * 4.5 + chordRoom + fingerRoom + (score.chords.isEmpty ? 0 : gap * 2.6)
         let between = gap * (showsNames || !score.lyrics.isEmpty ? 10.5 : 8) + chordRoom * 2
         switch (score.hasUpper || !score.hasLower, score.hasLower) {
         case (true, true): return (top, top + gap * 4 + between, top + gap * 8 + between + gap * 4.5 + fingerRoom + pedalRoom)
@@ -146,8 +148,21 @@ struct ScoreView: View {
                                                   height: (staves.last?.1 ?? 0) - (staves.first?.1 ?? 0) + gap * 9), cornerRadius: 2),
                          with: .color(palette.start.opacity(0.55)))
         }
+        // Chord symbols in a row of their own above everything else.
+        for symbol in score.chords {
+            context.draw(Text(symbol.text).font(.system(size: gap * 1.7, weight: .bold, design: .serif)).foregroundStyle(palette.start),
+                         at: CGPoint(x: x(symbol.start) - gap * 0.4, y: gap * 1.7), anchor: .leading)
+        }
         let accidentals = score.accidentals()
-        for (staff, top) in staves { drawNotes(on: staff, top: top, accidentals: accidentals, in: &context) }
+        for (staff, top) in staves {
+            if fadesLower, staff == .lower {
+                var faint = context
+                faint.opacity = 0.22
+                drawNotes(on: staff, top: top, accidentals: accidentals, in: &faint)
+            } else {
+                drawNotes(on: staff, top: top, accidentals: accidentals, in: &context)
+            }
+        }
     }
 
     private func color(_ index: Int) -> Color {
@@ -162,7 +177,7 @@ struct ScoreView: View {
     private func position(_ index: Int) -> Int { score.position(of: score.notes[index]) ?? 4 }
 
     private func drawNotes(on staff: Score.Staff, top: Double, accidentals: [Int: Int], in context: inout GraphicsContext) {
-        let indices = score.notes.indices.filter { score.notes[$0].staff == staff }
+        let indices = score.notes.indices.filter { score.notes[$0].drawnStaff == staff }
         func y(_ position: Int) -> Double { top + gap * 4 - Double(position) * gap / 2 }
         func stroke(_ path: Path, _ color: Color, _ width: Double = 1.4) { context.stroke(path, with: .color(color), lineWidth: width) }
 
@@ -251,7 +266,8 @@ struct ScoreView: View {
             // With two voices in a staff, the first always points up and the second down.
             let key = indices.first { together($0, index) } ?? index
             let places = (beamed[key] ?? chord).map { position($0) }
-            let stemUp = note.voice == 1 ? true : note.voice == 2 ? false
+            // A note from the other hand, crossing over, points its stem away from this staff's own notes.
+            let stemUp = note.shownStaff != nil ? note.staff == .upper : note.voice == 1 ? true : note.voice == 2 ? false
                 : places.isEmpty ? place < 4 : Double(places.reduce(0, +)) / Double(places.count) < 4
             if note.baseLength < 4 {
                 let stemX = stemUp ? noteX + gap * 0.6 : noteX - gap * 0.6

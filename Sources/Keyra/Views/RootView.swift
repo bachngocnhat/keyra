@@ -43,6 +43,7 @@ struct RootView: View {
             .toolbar { toolbar }
         }
         .sheet(isPresented: Binding(get: { model.showsConnection }, set: { model.showsConnection = $0 })) { ConnectionPanel() }
+        .sheet(isPresented: Binding(get: { model.showsMetronome }, set: { model.showsMetronome = $0 })) { MetronomePanel() }
         .sheet(isPresented: Binding(get: { model.plugins.showsPanel }, set: { model.plugins.showsPanel = $0 })) { PluginPanel().environment(model) }
         .alert("Keyra", isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
             Button("OK") {}
@@ -60,8 +61,33 @@ struct RootView: View {
             Button(L("Xuống một quãng tám"), systemImage: "chevron.left") { model.shiftOctave(-12) }
             Button(L("Lên một quãng tám"), systemImage: "chevron.right") { model.shiftOctave(12) }
             Menu {
+                if model.soundPieceID != nil {
+                    Text(L("Tiếng chọn lúc này được nhớ riêng cho bài đang mở"))
+                }
                 ForEach(Instrument.builtIn, id: \.self) { instrument in
                     Button(instrument.name) { model.select(instrument) }
+                }
+                Divider()
+                Menu(L("Chồng thêm tiếng")) {
+                    Picker(L("Chồng thêm tiếng"), selection: Binding(get: { model.layerProgram ?? -1 },
+                                                                    set: { model.layerProgram = $0 >= 0 ? $0 : nil })) {
+                        Text(L("Không")).tag(-1)
+                        ForEach(Instrument.builtIn, id: \.self) { Text($0.name).tag($0.program) }
+                    }
+                    .pickerStyle(.inline).labelsHidden()
+                }
+                Menu(L("Tiếng khi app chơi (đệm, nghe mẫu)")) {
+                    Picker(L("Tiếng khi app chơi (đệm, nghe mẫu)"), selection: Binding(get: { model.backingProgram ?? -1 },
+                                                                                      set: { model.backingProgram = $0 >= 0 ? $0 : nil })) {
+                        Text(L("Giống tiếng chính")).tag(-1)
+                        ForEach(Instrument.builtIn, id: \.self) { Text($0.name).tag($0.program) }
+                    }
+                    .pickerStyle(.inline).labelsHidden()
+                }
+                Toggle(L("Dùng tiếng của đàn (app chỉ nghe và chấm)"), isOn: Binding(get: { model.usesPianoSound },
+                                                                                   set: { model.usesPianoSound = $0 }))
+                if let piece = model.soundPieceID, model.pieceSound(piece) != nil {
+                    Button(L("Bỏ tiếng riêng của bài này")) { model.forgetPieceSound() }
                 }
                 Divider()
                 Button(L("Một file cho cả đàn…")) { model.chooseSoundFile() }
@@ -77,7 +103,8 @@ struct RootView: View {
             Menu {
                 ForEach(Groove.all) { groove in Button(groove.title) { model.startGroove(groove) } }
                 Divider()
-                Button(L("Tắt")) { model.stopGroove() }
+                Button(L("Máy đếm nhịp luyện tập…")) { model.showsMetronome = true }
+                Button(L("Tắt")) { model.stopGroove(); model.playback.stopMetronome() }
             } label: {
                 Label(model.groove?.title ?? L("Nhịp"), systemImage: "metronome").labelStyle(.titleAndIcon)
             }

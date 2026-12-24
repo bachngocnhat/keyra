@@ -21,7 +21,7 @@ public struct CourseLesson: Identifiable, Sendable {
 
 public enum Course {
     /// Built each time, so the text follows the chosen language.
-    public static var lessons: [CourseLesson] { firstLessons + secondLessons + thirdLessons + fourthLessons }
+    public static var lessons: [CourseLesson] { firstLessons + secondLessons + thirdLessons + fourthLessons + fifthLessons + sixthLessons }
 
     /// Lessons 1 to 10.
     static var firstLessons: [CourseLesson] {
@@ -134,7 +134,7 @@ public enum Course {
     /// Every piece, read once. Titles stay in Vietnamese here and are translated with `tr` when shown.
     public static let scores: [String: Score] = {
         var all: [String: Score] = [:]
-        for score in try! makeScores() + makeSecondScores() + makeThirdScores() + makeFourthScores() { all[score.id] = score }
+        for score in try! makeScores() + makeSecondScores() + makeThirdScores() + makeFourthScores() + makeFifthScores() + makeSixthScores() { all[score.id] = score }
         return all
     }()
 

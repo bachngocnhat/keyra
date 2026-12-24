@@ -16,7 +16,7 @@ extension AppModel {
     static func readSong(at url: URL, id: String, name: String) throws -> FallingSong {
         let kind = url.pathExtension.lowercased()
         if kind == "mid" || kind == "midi" {
-            return FallingSong(recorded: try MIDIFile.read(Data(contentsOf: url)), id: id, title: name, detail: L("File MIDI"))
+            return FallingSong(midi: try MIDIFile.readSong(Data(contentsOf: url)), id: id, title: name, detail: L("File MIDI"))
         }
         let data = kind == "mxl" ? try unpack(url) : try Data(contentsOf: url)
         let score = try MusicXML.read(data, id: id, fallbackTitle: name)

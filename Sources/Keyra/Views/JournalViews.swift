@@ -47,8 +47,16 @@ struct AccuracyChart: View {
     var isCompact = false
 
     var body: some View {
+        if isCompact || !attempts.contains(where: { $0.steadiness != nil || $0.dynamics != nil }) {
+            accuracyOnly
+        } else {
+            ProgressLines(attempts: attempts)
+        }
+    }
+
+    private var accuracyOnly: some View {
         let points = Array(attempts.suffix(isCompact ? 12 : 20).enumerated())
-        Chart(points, id: \.offset) { offset, attempt in
+        return Chart(points, id: \.offset) { offset, attempt in
             LineMark(x: .value(L("Lượt"), offset + 1), y: .value(L("Đúng"), attempt.accuracy * 100))
                 .foregroundStyle(Screen.course.palette.start)
                 .interpolationMethod(.monotone)
@@ -60,6 +68,55 @@ struct AccuracyChart: View {
         .chartYAxis(isCompact ? .hidden : .automatic)
         .chartXAxis(isCompact ? .hidden : .automatic)
         .chartYAxisLabel(isCompact ? "" : L("% nốt đúng"))
+    }
+}
+
+/// Right notes, steadiness on the beat and loud-and-soft over the latest tries, one line each.
+private struct ProgressLines: View {
+    let attempts: [PieceLog.Attempt]
+
+    private struct Point: Identifiable {
+        let id: String
+        let attempt: Int
+        let series: String
+        let value: Double
+    }
+
+    private var points: [Point] {
+        let recent = Array(attempts.suffix(20).enumerated())
+        let notes = L("Nốt đúng"), beat = L("Đúng nhịp"), dynamics = L("Sắc thái")
+        var points: [Point] = []
+        for (offset, attempt) in recent {
+            points.append(Point(id: "n\(offset)", attempt: offset + 1, series: notes, value: attempt.accuracy * 100))
+            if let steadiness = attempt.steadiness {
+                points.append(Point(id: "b\(offset)", attempt: offset + 1, series: beat, value: steadiness * 100))
+            }
+            if let value = attempt.dynamics {
+                points.append(Point(id: "d\(offset)", attempt: offset + 1, series: dynamics, value: value * 100))
+            }
+        }
+        return points
+    }
+
+    var body: some View {
+        let palette = Screen.course.palette
+        // Only the lines that have points get a colour and a place in the legend.
+        let all = [(L("Nốt đúng"), palette.start), (L("Đúng nhịp"), Palette.orange.start), (L("Sắc thái"), Palette.blue.start)]
+        let shown = all.filter { name, _ in points.contains { $0.series == name } }
+        let count = points.map(\.attempt).max() ?? 1
+        return Chart(points) { point in
+            LineMark(x: .value(L("Lượt"), point.attempt), y: .value("%", point.value), series: .value(L("Chỉ số"), point.series))
+                .foregroundStyle(by: .value(L("Chỉ số"), point.series))
+                .interpolationMethod(.monotone)
+            PointMark(x: .value(L("Lượt"), point.attempt), y: .value("%", point.value))
+                .foregroundStyle(by: .value(L("Chỉ số"), point.series))
+                .symbolSize(28)
+        }
+        .chartForegroundStyleScale(domain: shown.map(\.0), range: shown.map(\.1))
+        .chartXScale(domain: 1...max(count, 2))
+        .chartYScale(domain: 0...100)
+        .chartYAxisLabel("%")
+        .chartLegend(position: .top, alignment: .leading)
     }
 }
 

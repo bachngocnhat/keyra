@@ -30,6 +30,10 @@ public struct PieceLog: Codable, Equatable, Sendable {
         public var isSection: Bool
         /// By bar index from 0.
         public var bars: [Int: BarLog]
+        /// From the run review of a timed try: how close to the beat the notes came, 0 to 1.
+        public var steadiness: Double?
+        /// From the run review: how well the loud and soft followed the score, 0 to 1, when there was any to judge.
+        public var dynamics: Double?
     }
 
     public static let keptAttempts = 40
@@ -44,7 +48,7 @@ public struct PieceLog: Codable, Equatable, Sendable {
     public static let looseness = 0.15
 
     public mutating func record(_ practice: ScorePractice, score: Score, tempo: Double, hand: Hand,
-                                isSection: Bool, stars: Int, on date: Date = Date()) {
+                                isSection: Bool, stars: Int, review: RunReview? = nil, on date: Date = Date()) {
         guard !practice.targets.isEmpty else { return }
         var bars: [Int: BarLog] = [:]
         for target in practice.targets {
@@ -63,7 +67,9 @@ public struct PieceLog: Codable, Equatable, Sendable {
         }
         attempts.append(Attempt(date: date, mode: practice.mode.rawValue, hand: hand.rawValue, tempo: tempo,
                                 accuracy: practice.accuracy, timing: practice.timing, stars: stars,
-                                isSection: isSection, bars: bars))
+                                isSection: isSection, bars: bars,
+                                steadiness: review.flatMap { $0.played.isEmpty ? nil : $0.timing },
+                                dynamics: review?.dynamics(in: score)))
         if attempts.count > Self.keptAttempts { attempts.removeFirst(attempts.count - Self.keptAttempts) }
     }
 

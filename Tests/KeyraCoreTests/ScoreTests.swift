@@ -40,11 +40,12 @@ final class ScoreTests: XCTestCase {
 
     func testEveryCoursePieceReads() throws {
         let scores = try Course.makeScores() + Course.makeSecondScores() + Course.makeThirdScores() + Course.makeFourthScores()
+            + Course.makeFifthScores() + Course.makeSixthScores()
         XCTAssertEqual(Set(scores.map(\.id)).count, scores.count)
         let lessons = Course.lessons
-        XCTAssertEqual(lessons.count, 60)
-        XCTAssertEqual(lessons.map(\.number), Array(1...60))
-        XCTAssertEqual(Set(lessons.map(\.id)).count, 60)
+        XCTAssertEqual(lessons.count, 90)
+        XCTAssertEqual(lessons.map(\.number), Array(1...90))
+        XCTAssertEqual(Set(lessons.map(\.id)).count, 90)
         for lesson in lessons {
             XCTAssertFalse(lesson.pieces.isEmpty)
             for piece in lesson.pieces {
@@ -131,7 +132,7 @@ final class ScoreNotationTests: XCTestCase {
         XCTAssertFalse(score.isPulse(1.5))
         XCTAssertTrue(score.isDownbeat(0.5))
         XCTAssertTrue(score.isDownbeat(-2.5))
-        XCTAssertThrowsError(try Score(id: "five", title: "", meter: (5, 8), upper: "c4q. d4q"))
+        XCTAssertThrowsError(try Score(id: "seven", title: "", meter: (7, 16), upper: "c4q. d4q"))
     }
 
     func testPedalSustainsAndAccentsAreLouder() throws {

@@ -126,6 +126,7 @@ final class Playback {
 
     func startGroove(_ next: Groove, bpm: Double) {
         stopGroove()
+        stopMetronome()
         groove = next
         let interval = 60 / bpm / Double(next.stepsPerBeat)
         let begin = ContinuousClock.now
@@ -147,4 +148,43 @@ final class Playback {
     }
 
     func click(accent: Bool) { audio.drum(accent ? 76 : 77) }
+
+    // MARK: Practice metronome
+
+    /// Where the practice metronome is, for the screen: nil while it is off.
+    private(set) var metronome: MetronomePlan.Tick?
+    @ObservationIgnored private var metronomeTask: Task<Void, Never>?
+
+    /// Runs until stopped: beats, smaller clicks, a climbing tempo and silent bars, as `plan` says.
+    func startMetronome(_ plan: MetronomePlan) {
+        stopMetronome()
+        stopGroove()
+        metronomeTask = Task { [weak self] in
+            var random = SystemRandomNumberGenerator()
+            let begin = ContinuousClock.now
+            var start = 0.0
+            var bar = 0
+            var lastMuted = false
+            while !Task.isCancelled {
+                let muted = plan.isMuted(bar: bar, afterMuted: lastMuted, random: &random)
+                for tick in plan.ticks(ofBar: bar, from: start, isMuted: muted) {
+                    try? await Task.sleep(until: begin + .seconds(tick.time), clock: .continuous)
+                    guard !Task.isCancelled, let self else { return }
+                    if tick.isBeat { self.metronome = tick }
+                    guard !tick.isMuted else { continue }
+                    // Accent on the bar, plain beats, and softer side-stick clicks in between.
+                    self.audio.drum(tick.isDownbeat ? 76 : tick.isBeat ? 77 : 37)
+                }
+                start += plan.length(ofBar: bar)
+                lastMuted = muted
+                bar += 1
+            }
+        }
+    }
+
+    func stopMetronome() {
+        metronomeTask?.cancel()
+        metronomeTask = nil
+        metronome = nil
+    }
 }

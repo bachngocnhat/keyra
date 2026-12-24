@@ -72,4 +72,30 @@ final class WaveFourNotationTests: XCTestCase {
         let practice = ScorePractice(score: score, hand: .right, mode: .wait)
         XCTAssertEqual(practice.current.map(\.pitch).sorted(), [60, 76])
     }
+
+    func testNineEightAndThreeEight() throws {
+        let nine = try Score(id: "n", title: "", meter: (9, 8), upper: "c4q. d4q. e4q. | f4e g4e a4e b4q. c5q. | c5q.~ c5q.~ c5q.")
+        XCTAssertEqual(nine.beatsPerBar, 4.5)
+        XCTAssertEqual(nine.bars, 3)
+        XCTAssertTrue(nine.isCompound)
+        XCTAssertEqual(nine.pulsesPerBar, 3)
+        XCTAssertTrue(nine.isDownbeat(4.5))
+        let three = try Score(id: "t", title: "", meter: (3, 8), upper: "c4e d4e e4e | f4q.")
+        XCTAssertEqual(three.beatsPerBar, 1.5)
+        XCTAssertEqual(three.bars, 2)
+        XCTAssertThrowsError(try Score(id: "f", title: "", meter: (5, 16), upper: "c4s c4s c4s c4s c4s"))
+        let song = FallingSong(score: nine, title: "n")
+        XCTAssertEqual(song.barStart(2), 9)
+    }
+
+    func testCrossingNotesAreDrawnOnTheOtherStaff() throws {
+        let score = try Score(id: "x", title: "", upper: "c4+e4w", lower: "c3q g3q g4h@x")
+        let crossing = try XCTUnwrap(score.notes.first { $0.pitch == 67 })
+        XCTAssertEqual(crossing.staff, .lower)
+        XCTAssertEqual(crossing.drawnStaff, .upper)
+        XCTAssertEqual(score.position(of: crossing), 2)
+        XCTAssertTrue(score.includes(crossing, hand: .left))
+        XCTAssertEqual(score.spacing, 1)
+        XCTAssertGreaterThan(try Score(id: "s", title: "", upper: "c4s d4s e4s f4s g4h.").spacing, 1)
+    }
 }

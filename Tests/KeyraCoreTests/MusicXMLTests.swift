@@ -81,6 +81,35 @@ final class MusicXMLTests: XCTestCase {
         XCTAssertEqual(score.notes.map(\.isAccented), [true, false, false])
     }
 
+    func testReadsChordSymbolsAndNineEight() throws {
+        let xml = """
+        <score-partwise version="4.0">
+          <part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>
+          <part id="P1">
+            <measure number="1">
+              <attributes><divisions>2</divisions><time><beats>9</beats><beat-type>8</beat-type></time></attributes>
+              <harmony><root><root-step>C</root-step></root><kind>major</kind></harmony>
+              <note><pitch><step>C</step><octave>4</octave></pitch><duration>3</duration><type>quarter</type><dot/></note>
+              <harmony><root><root-step>G</root-step></root><kind>dominant</kind><bass><bass-step>B</bass-step></bass></harmony>
+              <note><pitch><step>D</step><octave>4</octave></pitch><duration>3</duration><type>quarter</type><dot/></note>
+              <harmony><root><root-step>B</root-step><root-alter>-1</root-alter></root><kind>minor</kind></harmony>
+              <note><pitch><step>E</step><octave>4</octave></pitch><duration>3</duration><type>quarter</type><dot/></note>
+            </measure>
+            <measure number="2">
+              <harmony><root><root-step>F</root-step></root><kind>Neapolitan</kind></harmony>
+              <note><pitch><step>C</step><octave>4</octave></pitch><duration>9</duration><type>half</type><dot/></note>
+            </measure>
+          </part>
+        </score-partwise>
+        """
+        let score = try MusicXML.read(Data(xml.utf8), id: "import-3")
+        XCTAssertEqual(score.beatsPerBar, 4.5)
+        XCTAssertEqual(score.barLines, [0, 4.5, 9])
+        XCTAssertEqual(score.chords.map(\.text), ["C", "G7/B", "Bbm"])
+        XCTAssertEqual(score.chords.map(\.start), [0, 1.5, 3])
+        XCTAssertEqual(score.chords[1].bass, 11)
+    }
+
     func testReadsAPianoPart() throws {
         let score = try MusicXML.read(Data(piano.utf8), id: "import-1")
         XCTAssertEqual(score.title, "Little Song")

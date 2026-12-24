@@ -13,9 +13,47 @@ public enum MIDIReadError: LocalizedError {
     }
 }
 
+/// A note of a MIDI file in ticks, with the track and channel it came from.
+private struct RawNote {
+    let note: Int
+    let velocity: Int
+    let start: Int
+    let end: Int
+    /// Track and channel together: one part of the music.
+    let part: Int
+}
+
+private struct RawFile {
+    let division: Int
+    var tempos: [(tick: Int, microseconds: Int)] = [(0, 500_000)]
+    /// Time signatures as numerator and the power of two of the denominator.
+    var meters: [(tick: Int, top: Int, power: Int)] = []
+    var notes: [RawNote] = []
+}
+
+/// A MIDI file read in beats, with its hands told apart by track where it has them.
+public struct MIDISong: Sendable {
+    public struct Note: Equatable, Sendable {
+        public let note: Int
+        public let velocity: Int
+        /// In quarter-note beats from the start of the file.
+        public let start: Double
+        public let length: Double
+        /// 0 right hand, 1 left hand, 2 other parts the app plays along.
+        public let role: Int
+    }
+
+    public let notes: [Note]
+    /// The first tempo in the file, in quarter notes a minute.
+    public let bpm: Double
+    /// Quarter notes in a bar, from the first time signature, 4 if none.
+    public let beatsPerBar: Double
+    /// True when the hands came from separate tracks or channels rather than a split at middle C.
+    public let handsFromTracks: Bool
+}
+
 extension MIDIFile {
-    /// Reads the notes of a Standard MIDI File, merging all tracks except drums.
-    public static func read(_ data: Data) throws -> [RecordedNote] {
+    private static func readRaw(_ data: Data) throws -> RawFile {
         var reader = ByteReader(bytes: [UInt8](data))
         guard (try? reader.take(4)) == Array("MThd".utf8) else { throw MIDIReadError.notMIDI }
         let headerLength = try reader.number(4)
@@ -23,15 +61,54 @@ extension MIDIFile {
         guard header.count >= 6 else { throw MIDIReadError.damaged }
         let division = Int(header[4]) << 8 | Int(header[5])
         guard division & 0x8000 == 0, division > 0 else { throw MIDIReadError.unsupportedTiming }
-
-        var tempos: [(tick: Int, microseconds: Int)] = [(0, 500_000)]
-        var raw: [(note: Int, velocity: Int, start: Int, end: Int)] = []
+        var file = RawFile(division: division)
+        var track = 0
         while !reader.isAtEnd {
             let kind = try reader.take(4)
             let chunk = try reader.take(try reader.number(4))
-            if kind == Array("MTrk".utf8) { try readTrack(chunk, notes: &raw, tempos: &tempos) }
+            if kind == Array("MTrk".utf8) {
+                try readTrack(chunk, index: track, file: &file)
+                track += 1
+            }
         }
-        guard !raw.isEmpty else { throw MIDIReadError.empty }
+        guard !file.notes.isEmpty else { throw MIDIReadError.empty }
+        return file
+    }
+
+    /// Reads a Standard MIDI File in beats. Where the music sits in two or more tracks (or channels), the part
+    /// with the highest notes on average is the right hand and the next the left; any others are played along.
+    /// With a single part, notes from middle C up go to the right hand.
+    public static func readSong(_ data: Data) throws -> MIDISong {
+        let file = try readRaw(data)
+        let tempo = file.tempos.sorted { $0.tick < $1.tick }.last { $0.tick <= (file.notes.map(\.start).min() ?? 0) } ?? file.tempos[0]
+        let bpm = 60_000_000 / Double(max(tempo.microseconds, 1))
+        let meter = file.meters.sorted { $0.tick < $1.tick }.first
+        let beatsPerBar = meter.map { Double($0.top) * 4 / pow(2, Double($0.power)) } ?? 4
+        var parts: [(part: Int, average: Double)] = []
+        for (part, notes) in Dictionary(grouping: file.notes, by: \.part) {
+            let total = notes.reduce(0) { $0 + $1.note }
+            parts.append((part, Double(total) / Double(notes.count)))
+        }
+        parts.sort { $0.average > $1.average }
+        var roles: [Int: Int] = [:]
+        if parts.count >= 2 {
+            for (rank, part) in parts.enumerated() { roles[part.part] = min(rank, 2) }
+        }
+        let division = Double(file.division)
+        let notes = file.notes.map { raw in
+            MIDISong.Note(note: raw.note, velocity: raw.velocity, start: Double(raw.start) / division,
+                          length: max(Double(raw.end - raw.start) / division, 0.05),
+                          role: roles[raw.part] ?? (raw.note >= 60 ? 0 : 1))
+        }.sorted { ($0.start, $0.note) < ($1.start, $1.note) }
+        return MIDISong(notes: notes, bpm: (bpm * 10).rounded() / 10, beatsPerBar: max(beatsPerBar, 0.5), handsFromTracks: parts.count >= 2)
+    }
+
+    /// Reads the notes of a Standard MIDI File in seconds, merging all tracks except drums.
+    public static func read(_ data: Data) throws -> [RecordedNote] {
+        let file = try readRaw(data)
+        var tempos = file.tempos
+        let division = file.division
+        let raw = file.notes
 
         // Turn the tempo changes into (tick, seconds) anchors.
         tempos.sort { $0.tick < $1.tick }
@@ -52,8 +129,7 @@ extension MIDIFile {
         return notes.map { var note = $0; note.start -= first; return note }
     }
 
-    private static func readTrack(_ bytes: [UInt8], notes: inout [(note: Int, velocity: Int, start: Int, end: Int)],
-                                  tempos: inout [(tick: Int, microseconds: Int)]) throws {
+    private static func readTrack(_ bytes: [UInt8], index: Int, file: inout RawFile) throws {
         var reader = ByteReader(bytes: bytes)
         var tick = 0
         var status: UInt8 = 0
@@ -66,7 +142,10 @@ extension MIDIFile {
                 let type = try reader.take(1)[0]
                 let body = try reader.take(try reader.variableLength())
                 if type == 0x51, body.count == 3 {
-                    tempos.append((tick, Int(body[0]) << 16 | Int(body[1]) << 8 | Int(body[2])))
+                    file.tempos.append((tick, Int(body[0]) << 16 | Int(body[1]) << 8 | Int(body[2])))
+                }
+                if type == 0x58, body.count >= 2, body[0] > 0, body[1] < 7 {
+                    file.meters.append((tick, Int(body[0]), Int(body[1])))
                 }
             case 0xF0, 0xF7:
                 _ = try reader.take(try reader.variableLength())
@@ -76,7 +155,8 @@ extension MIDIFile {
                 guard status < 0xA0, channel != 9 else { continue }
                 let key = channel << 8 | Int(body[0])
                 if let start = open.removeValue(forKey: key) {
-                    notes.append((Int(body[0]), start.velocity, start.start, tick))
+                    file.notes.append(RawNote(note: Int(body[0]), velocity: start.velocity, start: start.start, end: tick,
+                                              part: index << 4 | channel))
                 }
                 if status >= 0x90, body[1] > 0 { open[key] = (Int(body[1]), tick) }
             case 0xC0...0xDF:
@@ -85,7 +165,9 @@ extension MIDIFile {
                 throw MIDIReadError.damaged
             }
         }
-        for (key, start) in open { notes.append((key & 0xFF, start.velocity, start.start, tick)) }
+        for (key, start) in open {
+            file.notes.append(RawNote(note: key & 0xFF, velocity: start.velocity, start: start.start, end: tick, part: index << 4 | key >> 8))
+        }
     }
 }
 

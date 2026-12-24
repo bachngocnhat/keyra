@@ -436,6 +436,8 @@ struct ScorePlayer: View {
     @State private var tempo = 0.8
     @State private var metronome = true
     @State private var showsNames = false
+    /// Comping pieces: show only the chord symbols for the left hand.
+    @AppStorage("score.chordsOnly") private var chordsOnly = false
     @State private var showsHints = true
     @State private var firstBar = 0
     @State private var lastBar: Int
@@ -525,8 +527,8 @@ struct ScorePlayer: View {
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 14)
-        .onAppear { model.focus(on: score.pitches) }
-        .onDisappear { stop() }
+        .onAppear { model.focus(on: score.pitches); if !isSight { model.openSoundPiece(score.id) } }
+        .onDisappear { stop(); model.closeSoundPiece(score.id) }
         .onChange(of: mode) { reset() }
         .onChange(of: hand) { reset() }
         .onChange(of: firstBar) { if lastBar < firstBar { lastBar = firstBar }; reset() }
@@ -579,7 +581,8 @@ struct ScorePlayer: View {
         let names: ((Int) -> String)? = showsNames && isHelping ? { model.name($0) } : nil
         let trouble = phase == .ready || phase == .done ? Set(log?.troubleBars ?? []) : []
         return ScoreView(score: score, states: isHelping ? states : [:], cursor: cursor, focus: focus,
-                         noteNames: names, palette: Screen.course.palette, marked: trouble, section: firstBar...lastBar)
+                         noteNames: names, palette: Screen.course.palette, marked: trouble, section: firstBar...lastBar,
+                         fadesLower: score.comping && chordsOnly)
     }
 
     private var controls: some View {
@@ -630,6 +633,10 @@ struct ScorePlayer: View {
                 Toggle(L("Máy đếm nhịp"), isOn: $metronome)
                 Toggle(L("Gợi ý phím"), isOn: $showsHints)
                 Toggle(L("Hiện tên nốt"), isOn: $showsNames)
+                if score.comping {
+                    Toggle(L("Tay trái chỉ nhìn hợp âm"), isOn: $chordsOnly)
+                        .help(L("Làm mờ nốt tay trái. Bạn được chơi bất kỳ nốt nào của hợp âm, miễn là đúng nhịp."))
+                }
             }
             .font(.callout)
         }
@@ -825,7 +832,7 @@ struct ScorePlayer: View {
         run = Task {
             // Quarter-beat steps: clicks on the beats, missed notes checked in between.
             let first = Int((from * 4).rounded())
-            var step = first - countIn * 4
+            var step = first - Int((countIn * 4).rounded())
             while Double(step) / 4 <= to + ScorePractice.window + 0.05 {
                 let beat = Double(step) / 4
                 try? await Task.sleep(for: .seconds(max(begin + beat * spb - AppModel.now, 0)))
@@ -848,11 +855,13 @@ struct ScorePlayer: View {
     }
 
     private func finish() {
+        var thisReview: RunReview?
         if mode.isTimed {
             lastTake = model.finishTake()
             if !lastTake.isEmpty {
-                review = RunReview(score: score, hand: hand, from: sectionStart, to: sectionEnd, played: lastTake,
-                                   secondsPerBeat: secondsPerBeat, latency: model.latencyMs / 1000)
+                thisReview = RunReview(score: score, hand: hand, from: sectionStart, to: sectionEnd, played: lastTake,
+                                       secondsPerBeat: secondsPerBeat, latency: model.latencyMs / 1000)
+                review = thisReview
             }
         }
         let stars = countsForStars ? practice.stars(tempo: tempo) : 0
@@ -861,7 +870,7 @@ struct ScorePlayer: View {
         earned = stars
         phase = .done
         run = nil
-        if !isSight { model.log(practice, score: score, tempo: tempo, hand: hand, isSection: !isWhole, stars: stars) }
+        if !isSight { model.log(practice, score: score, tempo: tempo, hand: hand, isSection: !isWhole, stars: stars, review: thisReview) }
         if stars > 0, !isSight {
             model.saveStars(stars, for: score.id)
             model.complete(score.id)

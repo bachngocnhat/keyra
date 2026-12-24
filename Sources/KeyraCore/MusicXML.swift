@@ -64,11 +64,11 @@ public enum MusicXML {
         guard reader.notes.contains(where: { $0.pitch != nil }) else { throw ReadError.noNotes }
         let (top, bottom) = reader.meter
         let quarterBeats = Double(top) * 4 / Double(bottom)
-        guard quarterBeats == quarterBeats.rounded(), quarterBeats >= 1 else { throw ReadError.unsupported("\(top)/\(bottom)") }
-        return Score(id: id, title: title, detail: composer, beats: Int(quarterBeats), meter: (top, bottom), key: reader.key,
+        guard quarterBeats * 2 == (quarterBeats * 2).rounded(), quarterBeats >= 1 else { throw ReadError.unsupported("\(top)/\(bottom)") }
+        return Score(id: id, title: title, detail: composer, beats: quarterBeats, meter: (top, bottom), key: reader.key,
                      bpm: reader.bpm ?? 80, notes: reader.notes, marks: reader.marks, slurs: reader.slurs,
                      hairpins: reader.hairpins, pedals: reader.pedals, lyrics: reader.lyrics, barLines: reader.barLines,
-                     graces: reader.graces, tuplets: reader.tuplets)
+                     graces: reader.graces, tuplets: reader.tuplets, chords: reader.chords)
     }
 
     // MARK: Walking the parts
@@ -86,6 +86,28 @@ public enum MusicXML {
         /// The `voice` number written for each note, in step with `notes`.
         var writtenVoices: [String] = []
         var tuplets: [Score.Tuplet] = []
+        var chords: [Score.ChordSymbol] = []
+        /// MusicXML chord kinds Keyra can name, by their suffix.
+        private static let chordKinds: [String: String] = [
+            "major": "", "minor": "m", "dominant": "7", "major-seventh": "maj7", "minor-seventh": "m7",
+            "diminished": "dim", "augmented": "aug", "suspended-fourth": "sus4", "suspended-second": "sus2",
+        ]
+
+        /// `<harmony>`: a chord symbol such as C, Am or G7/B. Kinds Keyra has no sound for are left out.
+        mutating func readHarmony(_ item: Element, at beat: Double) {
+            func name(_ element: Element?, step: String, alter: String) -> String? {
+                guard let element, let letter = element.child(step)?.text.trimmingCharacters(in: .whitespacesAndNewlines),
+                      letter.count == 1 else { return nil }
+                let shift = element.child(alter)?.number ?? 0
+                return letter + (shift > 0 ? "#" : shift < 0 ? "b" : "")
+            }
+            guard let root = name(item.child("root"), step: "root-step", alter: "root-alter"),
+                  let suffix = Self.chordKinds[item.child("kind")?.text.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""] else { return }
+            var text = root + suffix
+            if let bass = name(item.child("bass"), step: "bass-step", alter: "bass-alter") { text += "/" + bass }
+            guard let (chord, bass) = Chord.parse(text), !chords.contains(where: { abs($0.start - beat) < 0.001 }) else { return }
+            chords.append(Score.ChordSymbol(start: beat, text: text, chord: chord, bass: bass))
+        }
         var barLines: [Double] = [0]
         var key = 0
         var meter = (4, 4)
@@ -175,6 +197,8 @@ public enum MusicXML {
                                 bpm = perMinute * (Self.quarters[unit] ?? 1) * (dotted ? 1.5 : 1)
                             }
                         }
+                    case "harmony":
+                        readHarmony(item, at: measureStart + time + (item.child("offset")?.number ?? 0) / divisions)
                     case "sound":
                         if bpm == nil, let tempo = item.attributes["tempo"].flatMap(Double.init) { bpm = tempo }
                     case "note":
